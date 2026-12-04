@@ -3,7 +3,7 @@ id: "radik-checkpoints"
 route: "/radik/checkpoints/"
 title: "Engineering checkpoints"
 visitor_question: "What did the published Radik rehearsal demonstrate?"
-short_answer: "Compare the Green 21.2 field purchase on three physical Macs with the Green 21.3-r05 live rehearsal on one Mac."
+short_answer: "Compare the Green Cockpit 21.2 field purchase on three physical Macs with the Green Cockpit 21.3-r05 live rehearsal on one Mac."
 genre: "Engineering evidence"
 sources: ["radik-green-field-and-live", "radik-green-21-3-rehearsal", "radik-green-21-2-field-purchase", "radik-green-21-2-guide", "radik-green-21-2-report", "radik-station-workshop"]
 related_pages: ["/radik/play/", "/radik/local/", "/radik/principles/"]
@@ -16,7 +16,9 @@ updated_at: "2026-12-03"
 
 <h2 id="field-run-2026-12-03">A field purchase, from discovery to kitchen acceptance</h2>
 
-**3 December 2026 · Green 21.2 · three participants on three Macs · simulated funds**
+[Read the field milestone and see the four participant captures](/milestones/green-21-2-three-macs/).
+
+**3 December 2026 · Green Cockpit 21.2 · three participants on three Macs · simulated funds**
 
 The customer ordered one mushroom pizza and three lemonades. Their screen initially reported that the bank response was unavailable. The bank had recorded the payment, and the customer later saw the same kitchen ticket as the pizzeria. The signed documents let a reader follow this order across the participants’ records.
 
@@ -58,13 +60,15 @@ The signature checks establish the documents for this particular order. The sing
 
 The package does not establish ledger completeness, general exactly-once behavior, a new recovery or restart experiment, a model-call audit, or a packet or OTLP capture.
 
-<h2 id="green-21-3-rehearsal">Three owners ask Green, then settle one purchase</h2>
+<h2 id="green-21-3-rehearsal">Three owners ask Green Cockpit, then settle one purchase</h2>
 
-**3 December 2026 · Green 21.3-r05 · three installations on one physical Mac · simulated funds**
+[Read the full saved answers and inspect the original purchase trace](/milestones/green-21-3-live-questions/).
+
+**3 December 2026 · Green Cockpit 21.3-r05 · three installations on one physical Mac · simulated funds**
 
 | Owner | Result in the rehearsal |
 | --- | --- |
-| Pizzeria and kitchen | Three completed role calls. Green proposed keeping the mushroom pizza at 14.25. The owner approved menu revision 3 and the customer read it. |
+| Pizzeria and kitchen | Three completed role calls. Green Cockpit proposed keeping the mushroom pizza at 14.25. The owner approved menu revision 3 and the customer read it. |
 | Bank | Three completed role calls. For a hypothetical 21.75 sale at 2%, half-up rounding gives a fee of 0.44 and a merchant payment of 21.31. |
 | Customer | Three completed role calls. On menu 3 a mushroom pizza and two lemonades cost 19.25. The basket leaves 0.75 of the 20.00 shopping budget. |
 
@@ -72,7 +76,7 @@ Three questions across Orchestrator, Architect and Critic produced **nine comple
 
 **Actual settlement:** 19.25 GAME EUR paid, 0.39 fee and 18.86 to the merchant. The customer’s training account went from 80.00 to 60.75. When the first bank response was lost, the customer read the original outcome. There was one debit and one kitchen ticket. The draft survived over four minutes of typing delay, followed by a further pause of over two minutes before confirmation under fresh signed menu evidence.
 
-After a full restart, all three installations reopened their saved role answers and the original order. The trace downloaded from history matched the original export byte for byte. It contained 18 spans, including five `drs.discover` and two `menu.read` spans. The public acceptance directory contains the XML summary and supporting instructions. It does not include the original OTLP JSON. The customer measured the directory request and verified its signed response. An independent server-side DRS span was not observed. The 21.3 rehearsal used a single Mac. A new guest network route, first launch on a fresh Mac and a separate owner account each require their own observation before claiming coverage.
+After a full restart, all three installations reopened their saved role answers and the original order. The trace downloaded from history matched the original export byte for byte. It contained 18 spans, including five `drs.discover` and two `menu.read` spans. The original release published an XML summary and supporting instructions. The preserved OTLP exports are available with the [purchase trace](/milestones/green-21-3-live-questions/trace/): [original export](/assets/milestones/green-21-3-live-questions/purchase-original.otlp.json) and [export after restart](/assets/milestones/green-21-3-live-questions/purchase-after_restart.otlp.json). The customer measured the directory request and verified its signed response. An independent server-side DRS span was not observed. The 21.3 rehearsal used a single Mac. A new guest network route, first launch on a fresh Mac and a separate owner account each require their own observation before claiming coverage.
 
 [Read the published XML](https://gitlab.com/radiolaria/radik/-/raw/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/REPORT.xml) · [Read the release guide](https://gitlab.com/radiolaria/radik/-/blob/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/README.md) · [Inspect the release commit](https://gitlab.com/radiolaria/radik/-/commit/3f3b8ba9d322313d555171f071d7787d49132c90) · [Review the earlier three-Mac field checkpoint](https://gitlab.com/radiolaria/radik/-/blob/e5de896206c72b68a985009ad43a6b15c438df20/docs/public/evidence/green-21-2-field-drs/README.md)
 
@@ -100,6 +104,8 @@ The later [3 December field purchase](#field-run-2026-12-03) involved three phys
 Earlier two-round results belong to the [archived 21.1 field checkpoint](https://gitlab.com/radiolaria/radik/-/blob/2224d1b76d1ba13c151ab587f0cdc99f0ce93171/docs/public/online-pizzeria-field/README.md).
 
 ## Station → Workshop · who could authorize code authorship?
+
+[Read the milestone on the workshop owner’s decision](/milestones/station-workshop-owner-decision/).
 
 A station asked when a technician and a test stand would be free together for 35 minutes. The workshop returned a signed response requiring its own owner's decision. At that point it had spent zero author calls and installed zero modules.
 

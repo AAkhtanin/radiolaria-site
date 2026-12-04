@@ -14,6 +14,8 @@ updated_at: '2026-10-02'
 
 ## Keep the connections in view
 
+[Browse Milestones](/milestones/) for the conditions, dates and evidence behind the demonstrations.
+
 [Radik: a shared training world and local workspaces](/radik/).
 
 <!-- factual-index -->

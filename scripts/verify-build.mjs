@@ -18,15 +18,18 @@ import fieldPurchase from '../src/data/radik-field-purchase.json' with { type: '
 import green213 from '../src/data/radik-green-21-3.json' with { type: 'json' };
 import { currentGreen, greenChecksum, greenReleaseMetadata, greenReleases } from '../src/lib/green-releases.mjs';
 
+import milestoneData from '../src/data/milestones.json' with { type: 'json' };
+import { milestoneRoutes, milestoneSources, milestoneAssetPaths } from '../src/lib/milestones.mjs';
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const policy = getSitePolicy();
 const dist = path.join(root, policy.outputDir);
 const origin = policy.origin;
-const reportPrefix = `review/green-21-3-${policy.mode}`;
+const reportPrefix = `review/milestones-${policy.mode}`;
 const contentRoutes = ['/', '/vision/', '/understand/', '/demonstrations/', '/demonstrations/workspace/', '/build/', '/research/', '/about/', '/read-with-ai/', '/read-with-ai/start/', '/workshop/', '/workshop/work-assistant-handoff/', '/downloads/'];
 contentRoutes.push('/downloads/source-links/');
 contentRoutes.push('/understand/one-request/');
-contentRoutes.push(...radikRoutes);
+contentRoutes.push(...radikRoutes, ...milestoneRoutes);
 contentRoutes.push('/demonstrations/wedding/', '/demonstrations/football/', '/demonstrations/sentinel/', '/demonstrations/testflix/', '/demonstrations/airline/', '/demonstrations/supplier/', '/demonstrations/experience/', '/demonstrations/external-drs/', '/research/incident-atlas/', '/research/geometry/', '/build/football-authorship/', '/understand/growth/', '/understand/one-kernel/');
 const requiredCaseIds = ['workspace','wedding','football','sentinel','testflix','airline','supplier','experience','external-drs','incident-atlas'];
 const readerRoute = '/workshop/work-assistant-handoff/read/';
@@ -125,7 +128,7 @@ await section('Generated source map and source identities', async () => {
     'lg-v01-gnu-faq': 'https://www.gnu.org/licenses/gpl-faq.en.html#DoesTheGPLAllowMoney',
   };
   check(licensingSources.length === 4 && new Set(licensingSources.map(source => source.id)).size === 4 && licensingSources.every(source => source.url === licensingSourceURLs[source.id]), 'Only four reviewed licensing/governance primary-source records are added');
-  const expectedWebSources = [...sourceSources, ...contextSources, ...licensingSources, ...radikRelease.sources, fieldPurchase.source, ...green213.sources].map(source => sourceForReading({ ...source, url: source.local_route ? new URL(source.local_route, origin).href : source.url, alternatives:sourceAlternatives(source.url) }, origin));
+  const expectedWebSources = [...sourceSources, ...contextSources, ...licensingSources, ...radikRelease.sources, fieldPurchase.source, ...green213.sources, ...milestoneSources].map(source => sourceForReading({ ...source, url: source.local_route ? new URL(source.local_route, origin).href : source.url, alternatives:sourceAlternatives(source.url) }, origin));
   check(JSON.stringify(map.sources) === JSON.stringify(expectedWebSources), 'Website preserves source provenance and adds the field checkpoint with active reading links');
   map.claims = [];
   for (const page of map.pages) {
@@ -140,14 +143,20 @@ await section('Generated source map and source identities', async () => {
     map.claims.push(...topic.claims);
   }
   check(map.version === 'radiolaria-site-source-map-v2', 'Normalized v2 source map');
-  check((await readFile(path.join(dist,'read-with-ai/source-map.json'))).length < 32768, 'Root map stays compact');
+  check((await readFile(path.join(dist,'read-with-ai/source-map.json'))).length < 65536, 'Root map stays under 64 KiB with the Milestones pages');
   check(map.site_origin === origin, 'Source-map origin matches SITE_ORIGIN');
   check(map.artifacts_url === new URL('/downloads/artifacts.json', origin).href && ['artifacts_url', 'original_publications', 'reader_id', 'XML'].every(term => map.scope.includes(term)), 'Root map explains reader resolution through both catalog namespaces');
   check(Array.isArray(map.pages) && map.pages.length === contentRoutes.length, 'Source map has all required content entries');
   check(Array.isArray(map.sources) && map.sources.length > 0, 'Source registry is nonempty');
   check(new Set(map.sources.map(s => s.id)).size === map.sources.length, 'Source IDs are unique');
   for (const source of map.sources) {
-    check(['id', 'origin', 'url', 'path', 'ref', 'source_role', 'source_date', 'checked_at', 'access_state'].every(key => typeof source[key] === 'string' && source[key].length), `Complete source record: ${source.id}`);
+    if (milestoneSources.some(record => record.id === source.id)) {
+      check(['id', 'origin', 'url', 'source_role', 'access_state'].every(key => typeof source[key] === 'string' && source[key].length), `Complete milestone source: ${source.id}`);
+      if (source.ref) check(/^[0-9a-f]{40}$/.test(source.ref) && source.path, `Full pin and source path: ${source.id}`);
+      if (source.local_route) check(/^[0-9a-f]{64}$/.test(source.sha256) && source.bytes > 0, `Supplied file identity: ${source.id}`);
+    } else {
+      check(['id', 'origin', 'url', 'path', 'ref', 'source_role', 'source_date', 'checked_at', 'access_state'].every(key => typeof source[key] === 'string' && source[key].length), `Complete source record: ${source.id}`);
+    }
     check(/^https?:\/\//.test(source.url), `Full source URL: ${source.id}`);
     if (source.local_route) check(source.url === new URL(source.local_route, origin).href, `Local source origin: ${source.id}`);
   }
@@ -224,6 +233,14 @@ await section('Complete progressive disclosures retain visible claim scope', asy
   for (const route of contentRoutes) {
     const $ = html.get(route).$;
     const page = pageByRoute.get(route);
+    if (milestoneRoutes.includes(route)) {
+      const visible = new Set($('article a[href]').toArray().map(node => $(node).attr('href')));
+      check(page.sources.every(id => {
+        const source = milestoneSources.find(source => source.id === id);
+        return source && (visible.has(source.url) || visible.has(evidenceReadingUrl(source.url)));
+      }), `Milestone references are accessible in the server HTML: ${route}`);
+      continue;
+    }
     const sources = $('details[data-secondary-disclosure="sources"]');
     check(sources.length === 1 && sources.is('[open]'), `Complete source disclosure starts open without JavaScript: ${route}`);
     check(sources.find('li.source-record').length === page.sources.length, `Source disclosure retains every bibliographic record: ${route}`);
@@ -436,11 +453,13 @@ await section('Prepared image provenance and exact public asset identities', asy
     const asset = assetManifest.assets.find(asset => asset.local_route === node.attr('src'));
     const radikImage = radikRoutes.includes(route) && radikAssets.find(asset => asset.dimensions && `/${asset.path}` === node.attr('src'));
     const localIllustration = route === '/' && node.attr('src') === '/radik/assets/21.2/media/03-warehouse-recorded.png';
+    const milestoneImage = milestoneRoutes.includes(route) && milestoneData.gallery.frames.find(frame => frame.site_path === node.attr('src'));
     const derivative = uxImage(route, node.attr('src'));
-    check(Boolean(asset || radikImage || derivative || localIllustration) || architectureImage(route, node.attr('src')), `Displayed image is explicitly allowlisted: ${route} ${node.attr('src')}`);
+    check(Boolean(asset || radikImage || derivative || localIllustration || milestoneImage) || architectureImage(route, node.attr('src')), `Displayed image is explicitly allowlisted: ${route} ${node.attr('src')}`);
     const width = Number(node.attr('width')), height = Number(node.attr('height'));
     check(width > 0 && height > 0 && (!asset || Math.abs(width / height - asset.width / asset.height) < 0.001) && (!radikImage || (width === radikImage.dimensions[0] && height === radikImage.dimensions[1])), `Image reserves its intrinsic aspect ratio: ${route} ${node.attr('src')}`);
     check(node.attr('alt') !== undefined, `Image has a deliberate text alternative: ${route} ${node.attr('src')}`);
+    if (milestoneImage) check(width === milestoneImage.width && height === milestoneImage.height, `Milestone capture dimensions: ${node.attr('src')}`);
     if (derivative) check(width === derivative.width && height === derivative.height, `UX derivative has exact intrinsic dimensions: ${node.attr('src')}`);
     for (const candidate of (node.attr('srcset') || '').split(',').filter(Boolean)) {
       const source = candidate.trim().split(/\s+/)[0];
@@ -451,7 +470,7 @@ await section('Prepared image provenance and exact public asset identities', asy
 });
 
 await section('Publication allowlist and static-search outputs', async () => {
-  const preservedPaths = new Set([...oneRequestAssetPaths, ...radikAssetPaths]);
+  const preservedPaths = new Set([...oneRequestAssetPaths, ...radikAssetPaths, ...milestoneAssetPaths]);
   const publicAllowed = new Set(['robots.txt', '_headers', `downloads/${handoffName}`, ...preservedPaths,
     ...uxImages.assets.map(asset => asset.path.slice(1)),
     ...registry.filter(a => a.case_id).map(a => a.local_route.slice(1)),
@@ -475,6 +494,10 @@ await section('Publication allowlist and static-search outputs', async () => {
         check(!/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|\bgh[pousr]_[A-Za-z0-9]{30,}|\bsk-(?:proj-)?[A-Za-z0-9_-]{32,}/.test(text), 'No recognizable private-key/token material', relative);
       }
     }
+  }
+  for (const asset of milestoneData.assets) for (const folder of [path.join(root, 'public'), dist]) {
+    const raw = await readFile(path.join(folder, asset.site_path));
+    check(raw.length === asset.bytes && digest(raw) === asset.sha256, 'Milestone approved asset retains its exact bytes', asset.site_path);
   }
   for (const asset of radikAssets) for (const folder of [path.join(root, 'public'), dist]) {
     const raw = await readFile(path.join(folder, asset.path));
@@ -562,7 +585,7 @@ await section('Task04 shared editorial content and readable event hierarchy', as
   for (const item of editorial.formulas) check(textOf(understand, '.formula-explanations').includes(item.explanation), 'Formula keeps its human explanation', formula(item));
   const bridge = home('[data-home-bridge]');
   const heroIntro = [
-    'Radiolaria OS is a computing architecture with a working execution kernel and runtime. In the Green app, you can try work that continues across models, programs and independent owners.',
+    'Radiolaria OS is a computing architecture with a working execution kernel and runtime. In Green Cockpit, Radik’s interface, you can try work that continues across models, programs and independent owners.',
     'The published reference v0.1 includes source code, contracts and recorded demonstrations—a foundation for building domain-specific systems.',
   ];
   const heroParagraphs = home('.hero-description p').length ? home('.hero-description p') : home('p.hero-description');
@@ -721,7 +744,7 @@ await section('Published website preservation, legacy anchors, facts and case Re
   for(const [route, value] of html) for(const a of value.$('.table-of-contents a[href^="#"]').toArray()) check(value.$(`[id="${value.$(a).attr('href').slice(1)}"]`).length===1, `TOC target: ${route} ${value.$(a).text()}`);
   const cases = await readJSON(path.join(root,'src/data/cases.generated.json'));
   check(preservation.result === 'PASS', 'Immutable accepted evidence, current Reader fields and available before comparison');
-  metrics.task06_preservation = { result: preservation.result, before: preservation.before, completion_status: preservation.completion_status, immutable_files: preservation.immutable_files.length, payloads: preservation.reader_payloads.length, report: `review/green-21-3-${policy.mode}-one-request-preservation.json` };
+  metrics.task06_preservation = { result: preservation.result, before: preservation.before, completion_status: preservation.completion_status, immutable_files: preservation.immutable_files.length, payloads: preservation.reader_payloads.length, report: `review/milestones-${policy.mode}-one-request-preservation.json` };
   metrics.reader_serialization_delta = preservation.reader_payloads.filter(row => row.changed).map(row => ({id: row.id, before: row.before, after: row.after}));
   check(JSON.stringify(cases.map(c=>c.id).sort())===JSON.stringify([...requiredCaseIds].sort()),'Exact ten focus case IDs');
   const expectations = {

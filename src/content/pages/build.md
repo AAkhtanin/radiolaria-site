@@ -38,7 +38,7 @@ Reusable capability development, local configuration and current execution have 
 
 ## Existing interfaces to inspect
 
-[Run Green and inspect the recorded checkpoints](/radik/checkpoints/).
+[Run Green Cockpit and inspect the recorded checkpoints](/radik/checkpoints/).
 
 The names below are source routes, not a runnable quickstart. Read the exact applicable signatures and their contracts before implementation. The [Public Work Assistant Handoff](/workshop/work-assistant-handoff/) explains these interfaces in Sections 4.1–4.5.
 

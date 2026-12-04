@@ -3,7 +3,7 @@ id: "downloads"
 route: "/downloads/"
 title: "Downloads"
 visitor_question: "Which file is useful for my next step?"
-short_answer: "Get Green for Mac, open the presentation or choose a technical document."
+short_answer: "Get Green Cockpit for Mac, open the presentation or choose a technical document."
 genre: "Downloads"
 sources: [release, zenodo, rights, source-handoff]
 related_pages: [/read-with-ai/, /research/, /workshop/work-assistant-handoff/]

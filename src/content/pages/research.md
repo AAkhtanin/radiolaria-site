@@ -10,6 +10,8 @@ related_pages: [/understand/, /demonstrations/, /read-with-ai/, /downloads/]
 updated_at: '2026-10-03'
 ---
 
+[Follow the research milestones](/milestones/) from the reference kernel to recorded experiments.
+
 ## Architecture
 
 [Seven views of the same activity — Geometry Atlas](/research/geometry/) connects each GEO-1…GEO-7 source to concrete episodes and the [one-kernel map](/understand/one-kernel/). It is distinct from the Incident Atlas.

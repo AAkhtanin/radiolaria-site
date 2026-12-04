@@ -2,7 +2,7 @@
 id: "radik-local"
 route: "/radik/local/"
 title: "Explore Oil Station, Warehouse and New task"
-visitor_question: "What can I try alone in Green?"
+visitor_question: "What can I try alone in Green Cockpit?"
 short_answer: "Explore Station and Warehouse on one installation, with recorded examples and separate drafts."
 genre: "Application guide"
 sources: ["radik-green-21-3-guide", "radik-green-21-2-guide", "radik-station-workshop"]
@@ -10,7 +10,7 @@ related_pages: ["/radik/download/", "/radik/checkpoints/", "/radik/principles/"]
 updated_at: "2026-12-03"
 ---
 
-Open **Mac_client → Open Green.command** in your Green 21.3-r05 installation and choose an activity from Green home. You can explore the station simulator, the recorded warehouse example and the question editor while your group gets ready. Fresh model work uses your own session and allowance.
+Open **Mac_client → Open Green.command** in your Green Cockpit 21.3-r05 installation and choose an activity from **Green home**. You can explore the station simulator, the recorded warehouse example and the question editor while your group gets ready. Fresh model work uses your own session and allowance.
 
 ## Follow the stock count from 27 to 19 in Warehouse
 
@@ -20,7 +20,7 @@ Select **Open Warehouse → Explore recorded example**. The original count is se
 
 Viewing the recorded example needs no model session. [Try the Oil Station simulator](#investigate-oil-station).
 
-To try your own task, choose **Start inventory task**. Green opens an editable draft with bench, stores and packing documents. Review the files and the question. Preparing the draft makes no model call; sending it requires the owner's applicable live allowance.
+To try your own task, choose **Start inventory task**. Green Cockpit opens an editable draft with bench, stores and packing documents. Review the files and the question. Preparing the draft makes no model call; sending it requires the owner's applicable live allowance.
 
 <img src="/radik/assets/21.2/media/04-warehouse-draft.png" alt="Editable inventory task with the separate source documents" width="1320" height="930" loading="lazy" decoding="async">
 

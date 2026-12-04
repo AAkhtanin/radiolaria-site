@@ -2,7 +2,7 @@
 id: "radik-field-and-live"
 route: "/radik/field-and-live/"
 title: "One purchase across independent owners"
-visitor_question: "How did two Green purchases connect work across independent owners?"
+visitor_question: "How did two Green Cockpit purchases connect work across independent owners?"
 short_answer: "How a menu, a bank payment and a kitchen ticket stayed linked across independent owners in two December experiments."
 genre: "Engineering evidence"
 sources: ["radik-green-field-and-live","radik-green-21-2-field-purchase","radik-green-21-3-rehearsal"]
@@ -10,7 +10,7 @@ related_pages: ["/radik/checkpoints/#field-run-2026-12-03","/radik/checkpoints/#
 updated_at: "2026-12-03"
 ---
 
-Radik Green · 3 December 2026
+Green Cockpit · 3 December 2026
 
 <nav aria-label="Contents" class="guide-actions"><a href="#field">The field purchase</a><a href="#live">Three live answers</a><a href="#trace">Recovery and trace</a></nav>
 
@@ -22,7 +22,7 @@ Radik Green · 3 December 2026
 
 <h2 id="live">What the models answered</h2>
 
-<p>In Green 21.3 each owner authorized one question. The Orchestrator, Architect and Critic each completed a call on that question. These excerpts come from the three saved, verified answers.</p>
+<p>In Green Cockpit 21.3 each owner authorized one question. The Orchestrator, Architect and Critic each completed a call on that question. These excerpts come from the three saved, verified answers.</p>
 
 <article><h3>Pizzeria · set a price</h3><div><blockquote>“I recommend keeping the mushroom pizza at 14.25 GAME EUR.”</blockquote><p>The owner reviewed the recommendation and signed menu revision 3. The customer then read the new revision.</p></div></article>
 
@@ -32,9 +32,9 @@ Radik Green · 3 December 2026
 
 <h2 id="trace">Recovering the original payment</h2>
 
-<p>The first bank reply was lost. Green read the original payment result and the kitchen issued one ticket. After a full restart the bank still showed one debit and the customer’s account held 60.75 GAME EUR. The purchase trace downloaded from history matched the first export byte for byte.</p>
+<p>The first bank reply was lost. Green Cockpit read the original payment result and the kitchen issued one ticket. After a full restart the bank still showed one debit and the customer’s account held 60.75 GAME EUR. The purchase trace downloaded from history matched the first export byte for byte.</p>
 
-<p>18 OpenTelemetry spans describe this purchase. The client timed its directory request and verified the signed reply. A separate DRS server span was not observed. The public release includes a summary of the trace. The original OTLP JSON is unavailable in the public acceptance directory.</p>
+<p>18 OpenTelemetry spans describe this purchase. The client timed its directory request and verified the signed reply. A separate DRS server span was not observed. The original release published a trace summary. The two preserved OTLP exports are available with the <a href="/milestones/green-21-3-live-questions/">detailed milestone</a>. <a href="/milestones/green-21-3-live-questions/trace/">Explore the 18 spans</a> · <a href="/assets/milestones/green-21-3-live-questions/purchase-original.otlp.json">Original OTLP export</a> · <a href="/assets/milestones/green-21-3-live-questions/purchase-after_restart.otlp.json">OTLP export after restart</a>.</p>
 
 <details><summary>Inspect the 18 recorded spans by operation</summary><table><thead><tr><th scope="col">Operation</th><th scope="col">Count</th></tr></thead><tbody>
 <tr><td><code>bank.post</code></td><td>1</td></tr>
@@ -58,4 +58,4 @@ Radik Green · 3 December 2026
 
 <a href="https://gitlab.com/radiolaria/radik/-/raw/e5de896206c72b68a985009ad43a6b15c438df20/docs/public/evidence/green-21-2-field-drs/downloads/RADIK_21_2_FIELD_DRS_TRACE_20261203_V2.zip?inline=false">Download the original 21.2 evidence</a> · <a href="https://gitlab.com/radiolaria/radik/-/raw/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/REPORT.xml">Read the 21.3 acceptance XML</a> · <a href="https://gitlab.com/radiolaria/radik/-/blob/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/README.md">Read the 21.3 release guide</a>
 
-[Published walkthrough](https://gitlab.com/radiolaria/radik/-/blob/d45533dfb1a15542032ce5201af0b181abcce328/docs/public/evidence/green-field-and-live/README.md) · [Download presentation ZIP](https://gitlab.com/radiolaria/radik/-/raw/d45533dfb1a15542032ce5201af0b181abcce328/docs/public/evidence/green-field-and-live/downloads/Green_Field_and_Live_EN.zip?inline=false) · [Download and first launch](/radik/download/).
+[Three-Mac field milestone](/milestones/green-21-2-three-macs/) · [Published walkthrough](https://gitlab.com/radiolaria/radik/-/blob/d45533dfb1a15542032ce5201af0b181abcce328/docs/public/evidence/green-field-and-live/README.md) · [Download presentation ZIP](https://gitlab.com/radiolaria/radik/-/raw/d45533dfb1a15542032ce5201af0b181abcce328/docs/public/evidence/green-field-and-live/downloads/Green_Field_and_Live_EN.zip?inline=false) · [Download and first launch](/radik/download/).

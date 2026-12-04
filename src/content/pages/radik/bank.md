@@ -1,7 +1,7 @@
 ---
 id: "radik-bank"
 route: "/radik/play/bank/"
-title: "Play as the bank · Green 21.3-r05"
+title: "Play as the bank · Green Cockpit 21.3-r05"
 visitor_question: "What does the bank decide?"
 short_answer: "Wait for the pizzeria to select Admit these players. Then review and activate your training tariff. The pizzeria must accept it before the customer confirms a cart."
 genre: "Application guide"
@@ -25,15 +25,15 @@ You set a merchant-funded fee and read the resulting training ledger. The seller
 
 [Follow the shared room steps](/radik/play/#create-or-join-a-room).
 
-1. [Download Green 21.3-r05 for Apple Silicon](/radik/download/). Extract the whole archive into a new writable folder. Keep your full 21.2 installation for its history. Inside the extracted folder, open **Mac_client → Open Green.command**. A Terminal window starts Green and the workspace opens in your browser. Keep Terminal open during play. If macOS blocks the launcher, verify your download against the [release checksum](/radik/assets/21.3/downloads/RELEASE_SHA256SUMS.txt). A managed Mac may need its administrator. [First-launch guide](/radik/download/#first-launch)
-2. Choose **Bank** on Green home under **Online Pizzeria**. Three players use the same release. An easy arrangement is for the pizzeria to create the room and the bank and customer to join. Any role can create it. That person clicks **Create room → Copy invitation code** and sends the code privately to the other two. If someone else creates it, paste their code into **Invitation code from another player** and click **Join with code**.
-3. Leave the room screen open while the count rises to **3/3**. Use **Check room** if you reopen Green during enrollment. Once Green connects, click **Join as Bank**. Your screen should show your seat and **Connected**. Each role can be claimed once. If the 40-minute enrollment window expires, click **Return to room selection** and agree on a new code. Once connected, read **Join by** and **round ends** on your screen.
+1. [Download Green Cockpit 21.3-r05 for Apple Silicon](/radik/download/). Extract the whole archive into a new writable folder. Keep your full 21.2 installation for its history. Inside the extracted folder, open **Mac_client → Open Green.command**. A Terminal window starts Green Cockpit and the workspace opens in your browser. Keep Terminal open during play. If macOS blocks the launcher, verify your download against the [release checksum](/radik/assets/21.3/downloads/RELEASE_SHA256SUMS.txt). A managed Mac may need its administrator. [First-launch guide](/radik/download/#first-launch)
+2. Choose **Bank** on **Green home** in Green Cockpit under **Online Pizzeria**. Three players use the same release. An easy arrangement is for the pizzeria to create the room and the bank and customer to join. Any role can create it. That person clicks **Create room → Copy invitation code** and sends the code privately to the other two. If someone else creates it, paste their code into **Invitation code from another player** and click **Join with code**.
+3. Leave the room screen open while the count rises to **3/3**. Use **Check room** if you reopen Green Cockpit during enrollment. Once Green Cockpit connects, click **Join as Bank**. Your screen should show your seat and **Connected**. Each role can be claimed once. If the 40-minute enrollment window expires, click **Return to room selection** and agree on a new code. Once connected, read **Join by** and **round ends** on your screen.
 
 </details>
 
 [All roles](/radik/play/#bank)
 
-## Ask your own Green
+<h2 id="ask-your-own-green">Ask a question in Green Cockpit</h2>
 
 Ask about a fee or a rounding rule. Verify the answer before reviewing the separately controlled tariff. The rehearsal question used a hypothetical 21.75 sale, while the recorded purchase was 19.25.
 
@@ -49,4 +49,4 @@ Agree with the other players before choosing **Leave world**, which closes the s
 
 After restart, reopen recorded role answers and the original order from the same installation’s history. **Download purchase trace** reads the saved trace for the purchase.
 
-[Green 21.3-r05 rehearsal](/radik/checkpoints/#green-21-3-rehearsal) · [Earlier 21.2 rehearsal](/radik/assets/21.2/downloads/FIELD_REPORT_21_2.xml)
+[Green Cockpit 21.3-r05 rehearsal](/radik/checkpoints/#green-21-3-rehearsal) · [Earlier 21.2 rehearsal](/radik/assets/21.2/downloads/FIELD_REPORT_21_2.xml)

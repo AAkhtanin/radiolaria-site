@@ -11,10 +11,13 @@ import radikRelease from '../src/data/radik-green-21-2.json' with { type: 'json'
 import fieldPurchase from '../src/data/radik-field-purchase.json' with { type: 'json' };
 import green213 from '../src/data/radik-green-21-3.json' with { type: 'json' };
 
+import milestoneData from '../src/data/milestones.json' with { type: 'json' };
+
+const milestonePins = new Set(milestoneData.sources.map(source => source.url).filter(url => url.startsWith('https://gitlab.com/')));
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const mode = process.env.SITE_MODE === 'preview' ? 'preview' : 'production';
 const dist = path.join(root, mode === 'preview' ? 'dist-preview' : 'dist');
-const out = path.join(root, 'deliverables/green-21-3-site-20261203', mode);
+const out = path.join(root, 'deliverables/milestones-20261204', mode);
 const before = path.join(root, 'deliverables/github-gitlab-links-20261109/before/dist');
 const supplied = load(await readFile(path.join(root, 'src/fragments/one-request/ONE_REQUEST_CONTENT.html'), 'utf8'));
 const suppliedGitLab = new Set(supplied('a[href^="https://gitlab.com/"]').toArray().map(node=>supplied(node).attr('href')));
@@ -70,6 +73,10 @@ function exception(url, location) {
   }
   if (location.page === '/understand/one-request/' && suppliedGitLab.has(url)) {
     exclusions.push({...location, original_url:url, reason:'Exact GitLab permalink supplied by the December handoff. No confirmed GitHub counterpart in the paired registry.', status:'SUPPLIED_PERMALINK'});
+    return;
+  }
+  if (milestonePins.has(url)) {
+    exclusions.push({...location, original_url:url, reason:'Exact public permalink in the Milestones handoff. No confirmed GitHub counterpart in the paired registry.', status:'MILESTONE_SUPPLIED_PERMALINK'});
     return;
   }
   const row = exceptionFor(url);
@@ -164,7 +171,9 @@ await section('Complete HTML navigation and Markdown parity', async()=> {
 await section('Compatible source identities and machine navigation',async()=> {
   const old=(await json(path.join(before,'read-with-ai/sources.json'))).sources;
   const sourceMap=await json(path.join(dist,'read-with-ai/source-map.json'));
-  check(isDeepStrictEqual(sources.filter(s=>!old.some(p=>p.id===s.id)).map(s=>strip(s,['alternatives'])),[...radikRelease.sources,fieldPurchase.source,...green213.sources]),'Only the declared Radik source records are added',sources.length);
+  const addedSources = [...radikRelease.sources,fieldPurchase.source,...green213.sources,...milestoneData.sources]
+    .map(source => source.local_route ? { ...source, url: new URL(source.local_route, sourceMap.site_origin).href } : source);
+  check(isDeepStrictEqual(sources.filter(s=>!old.some(p=>p.id===s.id)).map(s=>strip(s,['alternatives'])),addedSources),'Only the declared Radik and Milestones source records are added',sources.length);
   for (const previous of old) {
     const current=sources.find(s=>s.id===previous.id);
     check(Boolean(current),'Source ID retained',previous.id);

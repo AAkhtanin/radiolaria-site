@@ -6,7 +6,7 @@ export const greenReleases = [historical.software_release, currentGreen];
 
 export const greenChecksum = `${currentGreen.sha256}  ${currentGreen.filename}\n`;
 export const greenReleaseMetadata = {
-  version: currentGreen.version.replace(/^Green /, ''),
+  version: currentGreen.version.replace(/^Green Cockpit /, ''),
   date: current.sources[0].source_date,
   platform: currentGreen.platform,
   file: currentGreen.filename,

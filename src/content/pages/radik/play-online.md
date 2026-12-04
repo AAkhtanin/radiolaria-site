@@ -10,13 +10,13 @@ related_pages: ["/radik/play/pizzeria/", "/radik/play/bank/", "/radik/play/custo
 updated_at: "2026-12-03"
 ---
 
-You need three people with separate installations of Green for Apple Silicon Macs. Ordinary training orders need no model account.
+You need three people with separate installations of Green Cockpit for Apple Silicon Macs. Ordinary training orders need no model account.
 
 <p class="guide-meta"><!-- green-metadata --></p>
 
 <a class="role-shortcut" href="#pizzeria">Pizzeria</a> · <a class="role-shortcut" href="#bank">Bank</a> · <a class="role-shortcut" href="#customer">Customer</a>
 
-<h2 id="get-green" class="numbered-step"><span aria-hidden="true">1</span> Get Green</h2>
+<h2 id="get-green" class="numbered-step"><span aria-hidden="true">1</span> Get Green Cockpit</h2>
 
 <!-- green-actions -->
 
@@ -24,9 +24,9 @@ Extract the whole archive into a new writable folder. Keep your entire 21.2 inst
 
 <h2 id="create-or-join-a-room" class="numbered-step"><span aria-hidden="true">2</span> Create or join a room</h2>
 
-1. Each player selects an intended role on Green home to open the room screen.
+1. Each player selects an intended role on **Green home** in Green Cockpit to open the room screen.
 2. Any one player selects **Create room → Copy invitation code** and privately sends the **same code** to the other two.
-3. The other two paste it in **Invitation code from another player** and select **Join with code**. Keep the room screen open until Green shows **3/3** and prepares the room.
+3. The other two paste it in **Invitation code from another player** and select **Join with code**. Keep the room screen open until Green Cockpit shows **3/3** and prepares the room.
 
 <details>
 <summary>If the room is still waiting</summary>

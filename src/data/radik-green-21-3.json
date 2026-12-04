@@ -1,7 +1,7 @@
 {
   "software_release": {
     "id": "radik-green-21-3-r05",
-    "version": "Green 21.3-r05",
+    "version": "Green Cockpit 21.3-r05",
     "release_tag": "online-pizzeria-21.3",
     "filename": "Radik_Online_Pizzeria_21.3-r05_Mac_arm64.tar.gz",
     "bytes": 38108950,
@@ -23,7 +23,7 @@
   "sources": [
     {
       "id": "radik-green-21-3-guide",
-      "title": "Green 21.3-r05 game instructions",
+      "title": "Green Cockpit 21.3-r05 game instructions",
       "origin": "Radik publisher · GitLab",
       "url": "https://gitlab.com/radiolaria/radik/-/blob/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/ONLINE_GAME_EN.md",
       "path": "docs/public/online-pizzeria-21-3/ONLINE_GAME_EN.md",
@@ -35,7 +35,7 @@
     },
     {
       "id": "radik-green-21-3-rehearsal",
-      "title": "Green 21.3-r05 published rehearsal XML",
+      "title": "Green Cockpit 21.3-r05 published rehearsal XML",
       "origin": "Radik publisher · GitLab",
       "url": "https://gitlab.com/radiolaria/radik/-/raw/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/REPORT.xml",
       "path": "docs/public/online-pizzeria-21-3/REPORT.xml",
@@ -136,7 +136,7 @@
       "export_after_restart": "The release report records byte identity between the history download and the initial export."
     },
     "wallet_opening_minor": 8000,
-    "published_trace_scope": "The linked acceptance directory contains summaries of the live role answers and trace. The exact saved OTel JSON was not included in that directory or in the installer as an .otlp.json file.",
+    "published_trace_scope": "The original acceptance directory published summaries of the live role answers and trace. The milestone publishes the two preserved OTLP exports separately.",
     "guest_checks": "Record a targeted result for a new guest network route, a first launch on a new Mac or a separate owner account when a specific question arises."
   },
   "presentation": {

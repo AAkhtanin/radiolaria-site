@@ -1,0 +1,62 @@
+.milestone-page .reading-content { max-width: 76ch; }
+.milestone-page .reading-header { margin-bottom: 1.25rem; }
+.milestone-page .content-section { min-width: 0; }
+.milestone-page .reading-content:has(.milestone-month),
+.milestone-page .reading-content:has(.milestone-gallery, .milestone-trace) { max-width: 100%; }
+.milestone-page :is(.reading-content, .reading-header) :is(p, blockquote, ul, ol) { max-width: 76ch; }
+.milestone-page .reading-content code { overflow-wrap: anywhere; }
+.milestone-page :is(p, time, dd) { overflow-wrap: anywhere; }
+
+.milestone-filter { margin-block: 1.25rem 1.5rem; }
+.milestone-filter > div { display: flex; flex-wrap: wrap; gap: .5rem; }
+.milestone-filter button {
+  border: 1px solid var(--rule);
+  background: white;
+  color: var(--ink);
+  min-height: 44px;
+  padding: .3rem .75rem;
+  border-radius: .4rem;
+  font: inherit;
+  cursor: pointer;
+}
+.milestone-filter [aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.milestone-filter button span { font-size: .82em; margin-left: .25em; }
+.milestone-filter [role="status"] { margin: .45rem 0 0; color: var(--muted); font-size: .87rem; }
+.milestone-page [hidden] { display: none; }
+.milestone-month { margin-block: 2rem; }
+.milestone-card {
+  border-top: 1px solid var(--rule);
+  padding-block: 1.45rem;
+  display: grid;
+  grid-template-columns: minmax(8rem, 11rem) minmax(0, 1fr);
+  gap: 1.3rem;
+}
+.milestone-page .milestone-card h3 { margin: .15rem 0 .5rem; }
+.milestone-page .milestone-date, .milestone-device { color: var(--muted); font-size: .88rem; }
+.milestone-date > * { display: block; }
+.milestone-page .milestone-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.25rem; margin-bottom: 0; }
+.milestone-card-image { display: block; max-width: 24rem; }
+.milestone-page .milestone-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.2vw, 1.8rem); align-items: start; }
+.milestone-page .milestone-frame { min-width: 0; margin: 0; }
+.milestone-page .milestone-frame h3 { margin: .75rem 0 .25rem; font-size: 1.05rem; }
+.milestone-page .milestone-frame img, .milestone-card-image img { display: block; width: 100%; height: auto; object-fit: contain; }
+.milestone-page .milestone-frame figcaption { margin-top: .6rem; font-size: .88rem; color: var(--muted); }
+.milestone-return-frame { max-width: 38rem; margin-block: 1.5rem; border-top: 1px solid var(--rule); }
+.milestone-page .milestone-answer { margin-inline: 0; padding-inline: 1rem; white-space: pre-wrap; }
+.milestone-support-record { border-bottom: 1px solid var(--rule); margin-bottom: 1.6rem; }
+.milestone-evidence li { overflow-wrap: anywhere; padding-block: .45rem; }
+.milestone-evidence li > span { display: block; color: var(--muted); font-size: .86rem; }
+.milestone-evidence details { margin-block: .4rem 0; }
+.milestone-evidence dd { margin-inline: 0; }
+.milestone-trace { max-width: 100%; overflow-x: auto; }
+.milestone-trace caption { text-align: left; padding-bottom: .5rem; }
+.milestone-trace :is(th, td) { white-space: nowrap; }
+.milestone-trace td code { white-space: nowrap; }
+
+@media (max-width: 700px) {
+  .milestone-page .milestone-gallery, .milestone-card { grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+  .milestone-date > * { display: inline; }
+  .milestone-date time { margin-right: .5rem; }
+  .milestone-page .milestone-date { margin: 0; }
+  .milestone-frame + .milestone-frame { margin-top: .8rem; }
+}

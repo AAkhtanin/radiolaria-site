@@ -21,7 +21,7 @@ edited = {
     "src/lib/origin.mjs", "tests/site-policy.test.mjs",
     "src/content/pages/build.md", "src/content/pages/demonstrations.md",
     "src/content/pages/downloads.md", "src/pages/downloads/artifacts.json.ts",
-    "src/components/Header.astro", "src/components/HeroVisualSlot.astro",
+    "src/components/Header.astro", "src/components/Footer.astro", "src/content/pages/research.md", "src/components/HeroVisualSlot.astro",
     "src/lib/source-links.mjs",
     "src/pages/read-with-ai/sources.json.ts", "src/pages/downloads/source-links/index.json.ts",
     "tests/source-links.test.mjs",
@@ -77,7 +77,7 @@ report = {
     "reader_payloads": readers, "assets": assets, "integrated_route": route,
     "failures": failures,
 }
-report_path = ROOT / "review" / f"green-21-3-{MODE}-one-request-preservation.json"
+report_path = ROOT / "review" / f"milestones-{MODE}-one-request-preservation.json"
 report_path.write_text(json.dumps(report, indent=2) + "\n")
 print(json.dumps(report))
 sys.exit(bool(failures))

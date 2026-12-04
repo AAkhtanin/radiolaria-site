@@ -1,0 +1,23 @@
+<script>
+  const container = document.querySelector<HTMLElement>('[data-milestone-filter]');
+  const buttons = container?.querySelectorAll<HTMLButtonElement>('button[data-filter]');
+  if (container && buttons?.length) {
+    const article = container.closest('article');
+    const items = article?.querySelectorAll<HTMLElement>('[data-filter-item]');
+    const groups = article?.querySelectorAll<HTMLElement>('[data-filter-group]');
+    const status = container.querySelector<HTMLElement>('[role="status"]');
+    const noun = status?.textContent?.replace(/^\d+\s+/, '') || 'results';
+
+    container.hidden = false;
+    for (const button of buttons) button.addEventListener('click', () => {
+      for (const sibling of buttons) sibling.setAttribute('aria-pressed', String(sibling === button));
+      let visible = 0;
+      items?.forEach(item => {
+        item.hidden = button.dataset.filter !== 'All' && item.dataset.filterItem !== button.dataset.filter;
+        if (!item.hidden) visible++;
+      });
+      groups?.forEach(group => { group.hidden = !group.querySelector('[data-filter-item]:not([hidden])'); });
+      if (status) status.textContent = `${visible} ${noun}`;
+    });
+  }
+</script>

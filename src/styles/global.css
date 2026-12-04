@@ -321,8 +321,7 @@
 }
 
 @layer responsive {
-  @media (max-width: 1100px) {
-    .home-demo-grid, .catalogue-page .case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 1340px) {
     .header-inner { min-height: 88px; gap: 0; padding-block: 12px; }
     .brand-mark img { width: 155px; }
     .mobile-controls { display: flex; gap: 8px; align-items: center; }
@@ -331,6 +330,9 @@
     .site-navigation { width: 100%; padding-top: 20px; gap: 18px; }
     .site-navigation .desktop-download { display: none; }
     .menu-enhanced:not(.menu-open) .site-navigation { display: none; }
+  }
+  @media (max-width: 1100px) {
+    .home-demo-grid, .catalogue-page .case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .hero-main { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 28px; }
     .hero-sculpture { width: 270px; }
     .home-event-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -414,6 +416,10 @@
     .menu-toggle span { margin-left: 8px; }
     .copy-block { padding: 17px; }
     .case-card, .home-event-grid article { padding: 18px; }
+  }
+  @media (max-width: 340px) {
+    .site-header .brand-mark img { width: 106px; }
+    .mobile-controls { gap: 4px; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

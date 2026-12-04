@@ -16,7 +16,7 @@ globalThis.fetch = async input => {
 const pf = await import(pathToFileURL(path.join(dist,'pagefind/pagefind.js')).href);
 await pf.options({ basePath: '/pagefind/', baseUrl: '/', language: 'en', noWorker: true });
 const fieldQueries = ['field purchase', 'three Macs', '11 signatures'];
-const rehearsalQuery = 'Three owners ask Green';
+const rehearsalQuery = 'Three owners ask Green Cockpit';
 const queries = [
   ...['Rigetti','Cepheus','Braket','quantum','Gemini'].map(q=>[q,'/demonstrations/wedding/']),
   ['model','/demonstrations/testflix/'],
@@ -34,7 +34,10 @@ const queries = [
   ['Football','/demonstrations/football/'],['Airline','/demonstrations/airline/'],
   ['commercial licensing','/about/'],['governance','/research/'],
   ['Disclosure decisions for the proposed report','/understand/one-request/'],
-  ['Radik Green','/radik/'], ['Green 21.2','/radik/checkpoints/'], ['Green 21.3-r05','/radik/download/'],
+  ['Green Cockpit','/radik/'], ['Green Cockpit 21.2','/radik/checkpoints/'], ['Green Cockpit 21.3-r05','/radik/download/'],
+  ['three Macs','/milestones/green-21-2-three-macs/'], ['21.3','/milestones/green-21-3-live-questions/'],
+  ['Station Workshop','/milestones/station-workshop-owner-decision/'], ['Gate2','/milestones/reuse-recheck-and-continue/'],
+  ['independent authoring','/milestones/football-exchange-and-authoring/'], ['Green Cockpit','/milestones/green-21-3-live-questions/'],
   ['Create room','/radik/play/'], ['Join with code','/radik/play/'],
   ['Pizzeria','/radik/play/pizzeria/'], ['Bank','/radik/play/bank/'],
   ['Customer','/radik/play/customer/'], ['Copy order','/radik/play/customer/'],
@@ -52,7 +55,7 @@ for(const [query,expected] of queries){
   const result=results[index];
   let quantumAnchor=true;
   if(['Rigetti','Cepheus','Braket','quantum'].includes(query)) quantumAnchor=selectSearchSections(result?.sub_results,query).some(s=>s.url===expected+'#quantum');
-  const section = fieldQueries.includes(query) ? expected + '#field-run-2026-12-03' : query===rehearsalQuery ? expected + '#green-21-3-rehearsal' : null;
+  const section = fieldQueries.includes(query) && expected === '/radik/checkpoints/' ? expected + '#field-run-2026-12-03' : query===rehearsalQuery ? expected + '#green-21-3-rehearsal' : null;
   const fieldAnchor = !section || selectSearchSections(result?.sub_results,query).some(s => s.url === section);
   const file=path.join(dist,expected,'index.html');
   const $=load(await readFile(file,'utf8'));
@@ -85,7 +88,7 @@ for(const query of ['PRIVATE_MISTRAL_DIALOGUE','TASK02_MASTER_BRIEF','749028','4
 }
 await pf.destroy();
 const result=checks.every(c=>c.pass)&&privacy.every(c=>c.pass)&&disclosureChecks.every(c=>c.pass)?'PASS':'FAIL';
-await writeFile(`review/green-21-3-${policy.mode}-offline-search.json`,JSON.stringify({result,site_mode:policy.mode,site_origin:policy.origin,checked_at:new Date().toISOString(),scope:'Actual Pagefind WASM and built index, loaded from filesystem using a file-only fetch adapter; shared UI section selection points to existing server-open disclosures. No HTTP, browser UI, keyboard or rendering claim.',checks,disclosureChecks,privacy},null,2)+'\n');
+await writeFile(`review/milestones-${policy.mode}-offline-search.json`,JSON.stringify({result,site_mode:policy.mode,site_origin:policy.origin,checked_at:new Date().toISOString(),scope:'Actual Pagefind WASM and built index, loaded from filesystem using a file-only fetch adapter; shared UI section selection points to existing server-open disclosures. No HTTP, browser UI, keyboard or rendering claim.',checks,disclosureChecks,privacy},null,2)+'\n');
 console.log(`${result}: ${checks.length} Pagefind queries over built bytes; disclosure targets ${disclosureChecks.length}; privacy queries ${privacy.length}.`);
 for(const c of checks.filter(c=>!c.pass))console.log(c);
 if(result!=='PASS')process.exitCode=1;

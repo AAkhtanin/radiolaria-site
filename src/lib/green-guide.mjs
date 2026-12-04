@@ -7,7 +7,7 @@ const warehouse = '/radik/local/#follow-the-stock-count-from-27-to-19-in-warehou
 const size = `${(green.bytes / 1_000_000).toFixed(1)} MB`;
 const warehouseCrop = images.assets.find(asset => asset.path === images.warehouse.cropped);
 export const greenMetadata = `Apple Silicon · ${green.version} · ${size}`;
-const download = `<a class="button button-primary" data-green-download href="${green.download_url}">Download Green for Mac</a>`;
+const download = `<a class="button button-primary" data-green-download href="${green.download_url}">Download Green Cockpit for Mac</a>`;
 export const greenFirstLaunch = `<a class="text-link" href="${launch}">First launch</a>`;
 export const greenActions = `<div class="guide-actions">${download}${greenFirstLaunch}</div>`;
 export const homeGreenActions = `<div class="hero-actions">${download}<a class="button button-secondary" href="#try-the-work-yourself">See it in action</a></div>`;
@@ -40,9 +40,9 @@ The owner separately decides whether to publish a menu change, activate a tariff
 
 const fieldCheckpoint = '/radik/checkpoints/#field-run-2026-12-03';
 const liveCheckpoint = release.rehearsal.site_section;
-export const greenEvidenceSummary = `Three people completed a purchase on three physical Macs with Green 21.2. Their records connect signed discovery, a 21.75 GAME EUR settlement and a kitchen ticket. The public package lets a reader verify eleven signatures. [Examine the field purchase](${fieldCheckpoint}).
+export const greenEvidenceSummary = `Three people completed a purchase on three physical Macs with Green Cockpit 21.2. Their records connect signed discovery, a 21.75 GAME EUR settlement and a kitchen ticket. The public package lets a reader verify eleven signatures. [Examine the field purchase](${fieldCheckpoint}).
 
-With Green 21.3-r05, three independent installations on one physical Mac joined a hosted room. Each owner authorized one question for their role. The questions produced nine completed calls across Orchestrator, Architect and Critic. One 19.25 GAME EUR purchase produced one debit and one kitchen ticket. [Inspect the 21.3 rehearsal](${liveCheckpoint}) · [View the presentation](${release.presentation.route}).`;
+With Green Cockpit 21.3-r05, three independent installations on one physical Mac joined a hosted room. Each owner authorized one question for their role. The questions produced nine completed calls across Orchestrator, Architect and Critic. One 19.25 GAME EUR purchase produced one debit and one kitchen ticket. [Inspect the 21.3 rehearsal](${liveCheckpoint}) · [View the presentation](${release.presentation.route}).`;
 
 const quoteContexts = [
   ['Pizzeria', 'The owner reviewed the price recommendation and signed menu revision 3.'],
@@ -81,7 +81,7 @@ export const greenPaths = home => `<div class="green-paths">
 export function downloadChoices(presentationUrl) {
   const cover = images.assets.find(asset => asset.path === images.presentation);
   return `<div class="guide-cards download-choices">
-  <section><h2 id="radik-green-for-mac">Green for Mac</h2><p>${greenMetadata}</p><p>Try a shared training order or explore a local workspace.</p>${greenActions}</section>
+  <section><h2 id="radik-green-for-mac">Green Cockpit for Mac</h2><p>${greenMetadata}</p><p>Try a shared training order or explore a local workspace.</p>${greenActions}</section>
   <section><h2>Visual presentation</h2><img src="${cover.path}" width="${cover.width}" height="${cover.height}" alt="Cover of the Radiolaria Reference v0.1 visual presentation" decoding="async"><p><a class="button button-secondary" data-release-open="presentation" href="${presentationUrl}">Open PDF</a></p></section>
   <section><h2>Read with AI</h2><p>Start with a guide for your assistant and follow its source links.</p><p><a class="button button-secondary" href="/read-with-ai/">Read with AI</a></p></section>
 </div>`;

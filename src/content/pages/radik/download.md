@@ -1,9 +1,9 @@
 ---
 id: "radik-download"
 route: "/radik/download/"
-title: "Download Radik Green for Mac"
-visitor_question: "How do I download and launch Green 21.3-r05?"
-short_answer: "Get Green for Apple Silicon and open the local app from Finder."
+title: "Download Green Cockpit for Mac"
+visitor_question: "How do I download and launch Green Cockpit 21.3-r05?"
+short_answer: "Get Green Cockpit for Apple Silicon and open the local app from Finder."
 genre: "Application guide"
 sources: ["radik-green-21-3-guide", "radik-green-21-3-rehearsal", "radik-green-21-2-guide"]
 related_pages: ["/radik/play/", "/radik/host/"]
@@ -18,7 +18,7 @@ updated_at: "2026-12-03"
 
 <ol class="launch-steps">
 <li><h3>Download and extract</h3><p>All players download the same archive. Extract it into a <strong>new writable folder</strong> on each Mac. If your browser already extracted it, keep the complete folder. Keep the entire earlier 21.2 installation, including its keys and history, to reopen its recorded games.</p></li>
-<li><h3>Open Green</h3><p>In Finder, open <strong>Mac_client → Open Green.command</strong>. The local app opens in your browser. Leave its Terminal window open.</p></li>
+<li><h3 id="open-green">Open Green Cockpit</h3><p>In Finder, open <strong>Mac_client → Open Green.command</strong>. The local app opens in your browser. Leave its Terminal window open.</p></li>
 <li><h3>Choose what to try</h3><p><a href="/radik/play/">Play with two friends</a>, or <a href="/radik/local/#follow-the-stock-count-from-27-to-19-in-warehouse">explore the recorded Warehouse example</a> on your own.</p></li>
 </ol>
 
@@ -43,7 +43,7 @@ updated_at: "2026-12-03"
 <details>
 <summary>Network and room guidance</summary>
 
-The online game uses outbound **HTTPS (TCP 443)** and the hosted player gateway on **TCP 2443**. Green handles room enrollment and connection setup. If a managed network blocks the gateway, record the connection error and check its policy with the administrator.
+The online game uses outbound **HTTPS (TCP 443)** and the hosted player gateway on **TCP 2443**. Green Cockpit handles room enrollment and connection setup. If a managed network blocks the gateway, record the connection error and check its policy with the administrator.
 
 Any role can create the room. Start enrollment when everyone is ready: it has a **40-minute window**. Use **Check room** to resume pending enrollment, and follow **Join by** and **round ends** once connected. [Room steps and recovery](/radik/play/#create-or-join-a-room).
 

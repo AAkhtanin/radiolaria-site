@@ -3,7 +3,7 @@ id: "home"
 route: "/"
 title: "Computing, assembled around intent."
 visitor_question: "What is Radiolaria, and why does it matter?"
-short_answer: "Radiolaria OS is a computing architecture with a working execution kernel and runtime. In the Green app, you can try work that continues across models, programs and independent owners."
+short_answer: "Radiolaria OS is a computing architecture with a working execution kernel and runtime. In Green Cockpit, Radik’s interface, you can try work that continues across models, programs and independent owners."
 genre: "Overview"
 sources: [chapter-intent, chapter-workspace, workspace-fields, chapter-wedding, chapter-football, chapter-method, release, t2-w4-keep-raw, t2-w4-mix-raw, t2-w3-capture, t2-airline-report, t2-authoring-result, chapter-time-memory, authoring-how, architecture-lock, airline-showcase, chapter-verification, t2-atlas-readme, chapter-compute, chapter-experience, t2-reuse-checked, t2-experience-ledger]
 related_pages: [/understand/, /read-with-ai/, /vision/, /demonstrations/workspace/]
@@ -12,7 +12,7 @@ updated_at: '2026-11-09'
 
 <!-- home-formulas -->
 
-<h2 id="try-the-work-yourself">Try it in Green</h2>
+<h2 id="try-the-work-yourself">Try it in Green Cockpit</h2>
 
 <!-- green-paths -->
 
@@ -75,6 +75,8 @@ This is the horizon: reusable capabilities with local data, policy and decisions
 [Enter the Workshop →](/workshop/) · [Read the public handoff →](/workshop/work-assistant-handoff/)
 
 ## What you can examine today.
+
+[Explore the Milestones](/milestones/) that show how the reference and Radik developed.
 
 The published reference v0.1 includes source code, contracts and recorded demonstrations—a foundation for building domain-specific systems. The demonstrations state their limits. Follow a claim to its source, inspect an offline Reader, or explore the presentation, whitepaper and seven Geometry Atlas views.
 

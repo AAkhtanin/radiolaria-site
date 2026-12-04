@@ -1,8 +1,8 @@
 ---
 id: "radik"
 route: "/radik/"
-title: "Radik Green"
-visitor_question: "How do I try Radik Green?"
+title: "Radik · Green Cockpit"
+visitor_question: "How do I try Green Cockpit, Radik’s interface?"
 short_answer: "Try Radiolaria in a shared training game or explore a recorded result on your own."
 genre: "Application guide"
 sources: ["radik-green-21-3-guide", "radik-green-21-3-rehearsal", "radik-green-field-and-live", "radik-green-21-2-field-purchase", "radik-green-21-2-guide", "radik-green-21-2-report"]
@@ -20,9 +20,11 @@ updated_at: "2026-12-03"
 
 <h2 id="create-a-room-share-one-code-make-the-decisions-yourself">How it works</h2>
 
-Take a seat as customer, bank or pizzeria. Agree the terms, place a training order and inspect what each participant recorded: the bank's payment, the seller's settlement and the kitchen's acceptance. Each participant uses their own installation of Green and approves the actions that belong to them.
+Take a seat as customer, bank or pizzeria. Agree the terms, place a training order and inspect what each participant recorded: the bank's payment, the seller's settlement and the kitchen's acceptance. Each participant uses their own installation of Green Cockpit and approves the actions that belong to them.
 
 One player shares the room code with two friends. Ordinary purchases work without a model account. Pizzeria, Bank and Customer can each ask an optional question with their own session and allowance. The original order and its trace can be reopened from history after restart. You can also [investigate Oil Station](/radik/local/#investigate-oil-station) or [prepare a new task](/radik/local/#ask-your-own-question-with-new-task). A fresh model task requires your own session and allowance.
+
+[Explore the Milestones](/milestones/) for the recorded development of Radik and Green Cockpit.
 
 ## Three roles, one shared order
 
@@ -64,6 +66,6 @@ The station received the signed offer **[95, 130)**, measured in minutes from th
 
 <!-- green-rehearsal-overview -->
 
-An earlier Green 21.2 rehearsal used three installations on one Mac through a public VPS. Its eight verified signatures, reopened order history and zero model attempts are documented in that rehearsal. The Station–Workshop experiment separately records a workshop owner authorizing code authorship and two local Hosts admitting the resulting module.
+An earlier Green Cockpit 21.2 rehearsal used three installations on one Mac through a public VPS. Its eight verified signatures, reopened order history and zero model attempts are documented in that rehearsal. The Station–Workshop experiment separately records a workshop owner authorizing code authorship and two local Hosts admitting the resulting module.
 
 [Radiolaria architecture](/understand/) · [Workshop](/workshop/) · [Create a room](/radik/host/) · [Checkpoints and source records](/radik/checkpoints/)
