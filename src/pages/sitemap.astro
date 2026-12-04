@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { allEntries, handoffRoute, handoffTitle, policy } from '../lib/content';
+const entries = await allEntries();
+---
+<BaseLayout title="Site map" description={policy.labels.sitemapDescription} route="/sitemap/">
+  <article class="service-page prose">
+    <p class="eyebrow">Find your next step</p>
+    <h1>Site map</h1>
+    <p>{policy.labels.sitemapIntro}</p>
+    <ul class="sitemap-list">{entries.map(entry => <li><a href={entry.data.route}>{entry.data.title}</a><p>{entry.data.visitor_question}</p></li>)}</ul>
+    <h2>Document and tools</h2>
+    <ul>
+      <li><a href={handoffRoute}>{handoffTitle}</a> — complete derived reading view.</li>
+      <li><a href="/search/">Search the site</a> — static keyword search, with a material filter.</li>
+      <li><a href="/llms.txt">Short machine index</a> — annotated Markdown routes.</li>
+      <li><a href="/read-with-ai/source-map.json">Source map JSON</a> and <a href="/downloads/artifacts.json">download registry</a>.</li>
+    </ul>
+  </article>
+</BaseLayout>

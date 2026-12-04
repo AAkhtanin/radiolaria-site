@@ -1,0 +1,19 @@
+{
+  "revision": "Task06",
+  "date": "2026-10-02",
+  "label": "Task06 publication metadata revision",
+  "month_label": "October 2026",
+  "reader_edition": "site-2026-10-02-task06-publication",
+  "reader_initial_date": "2026-10-02",
+  "reference_version": "V01",
+  "reader_metadata_replacements": [
+    {
+      "before": "Task04 editorial revision \u00b7 2026-10-02. Updated local draft; stable V01 file identity, not a reissue of frozen originals.",
+      "after": "Task06 publication metadata revision \u00b7 2026-10-02. Website publication edition; stable V01 file identity, not a reissue of frozen originals."
+    },
+    {
+      "before": "Rights: new site explanations are an editorial candidate;",
+      "after": "Rights: new site explanations are a site editorial selection;"
+    }
+  ]
+}

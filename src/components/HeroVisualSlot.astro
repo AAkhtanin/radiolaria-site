@@ -1,0 +1,10 @@
+---
+import images from '../data/site-ux-images.json';
+interface Props { html: string }
+const { html } = Astro.props;
+const hero = images.assets.find(asset => asset.path === images.hero[0])!;
+---
+<aside class="hero-visual-slot" aria-label="Work and authority">
+  <img data-hero-art class="hero-sculpture" src={hero.path} width={hero.width} height={hero.height} alt="" fetchpriority="high" decoding="async" />
+  <div class="prose hero-formulas" set:html={html} />
+</aside>

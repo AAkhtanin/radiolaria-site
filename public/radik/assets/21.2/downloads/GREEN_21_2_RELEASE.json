@@ -1,0 +1,13 @@
+{
+  "version": "21.2",
+  "date": "2026-12-03",
+  "platform": "macOS Apple Silicon",
+  "file": "Radik_Online_Pizzeria_21.2_Mac_arm64.tar.gz",
+  "bytes": 38090999,
+  "sha256": "3926c29836c64979ffee5e30cbb2f043d8563f8433f15c75956189101f9d3054",
+  "download_url": "https://gitlab.com/radiolaria/radik/-/releases/online-pizzeria-21.2/downloads/Radik_Online_Pizzeria_21.2_Mac_arm64.tar.gz",
+  "pinned_download_url": "https://gitlab.com/radiolaria/radik/-/raw/74f90e6fed7a63a055a4d0cb18b84014e3f68964/docs/public/downloads/Radik_Online_Pizzeria_21.2_Mac_arm64.tar.gz?inline=false",
+  "documentation_commit": "013b4737c26151d6f2f3f2d77c71e6b7dcfca663",
+  "installer_commit": "74f90e6fed7a63a055a4d0cb18b84014e3f68964",
+  "guide_url": "https://gitlab.com/radiolaria/radik/-/blob/013b4737c26151d6f2f3f2d77c71e6b7dcfca663/docs/public/online-pizzeria-21-2/README.md"
+}

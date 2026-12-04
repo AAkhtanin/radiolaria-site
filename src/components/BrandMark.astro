@@ -1,0 +1,7 @@
+---
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+---
+<a class:list={['brand-mark', { 'brand-mark-compact': compact }]} href="/" aria-label="Radiolaria home">
+  <img data-brand-mark src="/assets/radiolaria-lockup-190.webp" srcset="/assets/radiolaria-lockup-190.webp 1x, /assets/radiolaria-lockup-380.webp 2x" width="190" height="75" alt="" decoding="async" />
+</a>

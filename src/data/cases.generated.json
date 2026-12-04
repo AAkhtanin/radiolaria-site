@@ -1,0 +1,374 @@
+[
+  {
+    "id": "workspace",
+    "label": "Workspace",
+    "route": "/demonstrations/workspace/",
+    "title": "An audio process stopped. The photo work survived.",
+    "description": "When the audio process stopped, visual work continued silently and the photograph result stayed intact. Only affected media work was recomputed; saving the chosen settings still required a separate decision.",
+    "source_ids": [
+      "chapter-workspace",
+      "workspace-fields",
+      "workspace-showcase",
+      "geo-3",
+      "paper-source-key"
+    ],
+    "reader_ids": [
+      "site-focus-workspace-xml",
+      "site-focus-workspace-txt"
+    ],
+    "episode_ids": [
+      "P_events",
+      "P_temporal",
+      "P_consumption",
+      "P_save_receipt",
+      "EWS3R2"
+    ],
+    "headings": [
+      "Start with the person's work",
+      "Who does what",
+      "Audio disappears",
+      "Preserve one result and recompute another",
+      "Saving has its own decision",
+      "Recorded evidence",
+      "What this demonstrates",
+      "What this does not establish",
+      "Close what is running. Record what already stopped.",
+      "Read the original publication",
+      "This is the same kernel",
+      "Case identity"
+    ]
+  },
+  {
+    "id": "wedding",
+    "label": "Wedding",
+    "route": "/demonstrations/wedding/",
+    "title": "The model changed the requirements. The work changed with them.",
+    "description": "Gemini 2.5 Flash amendments changed the seating computation that ran. In a separate episode, real Rigetti Cepheus-1-108Q tasks through Amazon Braket supplied candidates that were checked, used and separately approved for saving.",
+    "source_ids": [
+      "t2-wedding-overview",
+      "t2-wedding-chapter",
+      "t2-w3-capture",
+      "t2-w3-sr2",
+      "t2-w3-sr3",
+      "t2-w3-old-new",
+      "t2-w4-keep-raw",
+      "t2-w4-mix-raw",
+      "t2-w4-keep-validation",
+      "t2-w4-mix-validation",
+      "t2-w4-consumer",
+      "t2-w4-mix-consumer",
+      "t2-w4-save",
+      "t2-w4-mix-save",
+      "t2-wedding-reader-index"
+    ],
+    "reader_ids": [
+      "site-focus-wedding-xml",
+      "site-focus-wedding-txt"
+    ],
+    "episode_ids": [
+      "W3 SR2 request:w3:v02:sr2",
+      "W3 SR3 request:w3:v02:sr3",
+      "W3 old_under_new",
+      "W4 KEEP revision1",
+      "W4 MIX revision1",
+      "W4 KEEP SAVE"
+    ],
+    "headings": [
+      "Twelve guests, explicit conditions, several kinds of participant",
+      "Words changed the work that ran",
+      "The old plan failed the new requirements",
+      "Validate without solving again",
+      "Real quantum hardware: Rigetti Cepheus-1-108Q through Amazon Braket",
+      "A measured candidate became a saved result",
+      "Inspect the selected evidence",
+      "This is the same kernel",
+      "Case identity"
+    ]
+  },
+  {
+    "id": "football",
+    "label": "Football",
+    "route": "/demonstrations/football/",
+    "title": "One permitted change made an impossible request workable.",
+    "description": "Allowing only the 8 January session to move by thirty minutes produced three training slots for EUR 63 under a EUR 70 limit. The requester used the venue’s checked offer; booking remained a separately approved mock action.",
+    "source_ids": [
+      "t2-football-dossier",
+      "t2-football-chapter",
+      "t2-football-body",
+      "t2-football-producer",
+      "t2-football-context",
+      "t2-football-consumer",
+      "t2-football-code",
+      "t2-football-flow",
+      "t2-football-live",
+      "t2-football-refusal",
+      "t2-gate5-reader-index"
+    ],
+    "reader_ids": [
+      "site-focus-football-xml",
+      "site-focus-football-txt"
+    ],
+    "episode_ids": [
+      "G54D1 main p7_candidate_f779b790 SHIFT",
+      "G54D1 main p7_candidate_f779b790",
+      "G54D1 live p7_candidate_66a1519a"
+    ],
+    "headings": [
+      "The exact request had no complete offer",
+      "Thirty minutes changed the offer",
+      "Gemini proposes meaning; native Work chooses the slots",
+      "An offer crossed owners and became a real input",
+      "BOOK, REVOKED, REPEAT and VERIFY answer different questions",
+      "Inspect the selected evidence",
+      "This is the same kernel",
+      "Case identity"
+    ]
+  },
+  {
+    "id": "sentinel",
+    "label": "Sentinel",
+    "route": "/demonstrations/sentinel/",
+    "title": "Research questions became executable checks.",
+    "description": "A changed monitoring note selected a different investigation and actual native work. Landslide Sentinel connects twelve research references to ten software criteria for freshness, independent observations and useful continuation in finite synthetic profiles.",
+    "source_ids": [
+      "t2-sentinel-research",
+      "t2-sentinel-projection",
+      "t2-sentinel-appendix",
+      "t2-domain-fields",
+      "t2-sentinel-reader-index"
+    ],
+    "reader_ids": [
+      "site-focus-sentinel-xml",
+      "site-focus-sentinel-txt"
+    ],
+    "episode_ids": [
+      "LS2R2 compositions 0 and 1"
+    ],
+    "headings": [
+      "Start with the research-to-software map",
+      "Questions become ten testable criteria",
+      "A changed note selects different executed work",
+      "Meaning reaches a checker and an actual consumer",
+      "An optional worker waited; local work continued",
+      "Read the correct original publication",
+      "This is the same kernel",
+      "Case identity"
+    ]
+  },
+  {
+    "id": "testflix",
+    "label": "Testflix",
+    "route": "/demonstrations/testflix/",
+    "title": "The terms changed. Renewal stayed a separate decision.",
+    "description": "A changed preference selected the plan that reached payment and playback. Paid-period history, session life, device permission and renewal consent remained separate in recorded V09/V10 profiles with mock business effects.",
+    "source_ids": [
+      "t2-testflix-preflight",
+      "t2-testflix-roles",
+      "t2-testflix-handler",
+      "t2-testflix-story",
+      "t2-domain-ledger",
+      "t2-domain-fields"
+    ],
+    "reader_ids": [
+      "site-focus-testflix-xml",
+      "site-focus-testflix-txt"
+    ],
+    "episode_ids": [
+      "V10 A/B Completion and Saved-Capture Validation"
+    ],
+    "headings": [
+      "A purchase is followed by several different lifetimes",
+      "Terms and preference become work inputs",
+      "Four semantic duties are not four effect owners",
+      "A selected plan reaches the executor",
+      "New terms do not rewrite the paid period",
+      "Preserve the failed attempts and the successful continuation",
+      "The Atlas is a separate playback profile",
+      "Read this case with its source boundaries",
+      "This is the same kernel",
+      "Case identity"
+    ]
+  },
+  {
+    "id": "airline",
+    "label": "Airline",
+    "route": "/demonstrations/airline/",
+    "title": "Three owners. One coordinated transaction.",
+    "description": "A client, airline and bank completed one bounded mock transaction while keeping separate decisions. Twelve historical Gemini 2.5 Flash calls informed the work; the episode made no real booking or payment.",
+    "source_ids": [
+      "t2-airline-report",
+      "t2-airline-matrix",
+      "t2-domain-ledger",
+      "t2-two-domain"
+    ],
+    "reader_ids": [
+      "site-focus-airline-xml",
+      "site-focus-airline-txt"
+    ],
+    "episode_ids": [
+      "tri_party_airline_live_semantic_lane_v01:attempt_04"
+    ],
+    "headings": [
+      "The client wants a usable trip",
+      "A recommendation becomes an offer-specific transaction",
+      "Twelve model duties, three owners",
+      "Different finals preserve different reasons",
+      "What actually finished",
+      "Keep neighbouring histories separate",
+      "Read the historical presentation",
+      "This is the same kernel",
+      "Case identity"
+    ]
+  },
+  {
+    "id": "supplier",
+    "label": "Supplier · Water Filter",
+    "route": "/demonstrations/supplier/",
+    "title": "One supplier was blocked. Permitted work still continued.",
+    "description": "Corrected evidence opened Supplier A’s payment path. Separate approval allowed one bounded mock payment; Supplier B stayed BLOCKED, the shipment HELD and the overall business outcome MIXED.",
+    "source_ids": [
+      "t2-supplier-report",
+      "t2-supplier-index",
+      "t2-domain-ledger",
+      "t2-two-domain"
+    ],
+    "reader_ids": [
+      "site-focus-supplier-xml",
+      "site-focus-supplier-txt"
+    ],
+    "episode_ids": [
+      "Supplier S1",
+      "S-C1 → S-P1 → S-P2"
+    ],
+    "headings": [
+      "A procurement task with several unfinished parts",
+      "Correct the evidence, then obtain permission",
+      "Six semantic duties inform the local review",
+      "The consumer performs only the approved part",
+      "A refusal has a useful neighbour",
+      "Read the presentation and exact scenario map",
+      "This is the same kernel",
+      "Case identity"
+    ]
+  },
+  {
+    "id": "experience",
+    "label": "Experience",
+    "route": "/demonstrations/experience/",
+    "title": "Same budget. Different work.",
+    "description": "Within the same nine-unit inspection budget, qualified history changed actual work from a 4/3 split to 3/4. A separate reuse witness avoided repeated domain work while keeping current reads and reviews.",
+    "source_ids": [
+      "t2-experience-ledger",
+      "t2-g4-summary",
+      "t2-g4-cold",
+      "t2-g4-warm",
+      "t2-g4-history",
+      "t2-reuse-checked",
+      "t2-reuse-witness",
+      "t2-reuse-cold-observation",
+      "t2-reuse-warm-observation",
+      "t2-pressure",
+      "t2-avf-checked",
+      "t2-geo-6"
+    ],
+    "reader_ids": [
+      "site-focus-experience-xml",
+      "site-focus-experience-txt"
+    ],
+    "episode_ids": [
+      "G4 campaign /comparisons/cp_budget",
+      "G4 cold budget",
+      "N4-04",
+      "N1-05",
+      "N4-04 warm observation"
+    ],
+    "headings": [
+      "Experience changes the next allocation",
+      "From an incorrect prediction to performed Work",
+      "Inspect the performed lists",
+      "Reuse avoids domain work and keeps current review",
+      "A better score cannot buy a forbidden action",
+      "This is the same kernel",
+      "Read the evidence at your chosen depth",
+      "Recorded fields and their scope",
+      "Case identity"
+    ]
+  },
+  {
+    "id": "external-drs",
+    "label": "External DRS",
+    "route": "/demonstrations/external-drs/",
+    "title": "Another owner's result became a checked local input.",
+    "description": "A checked result from another owner changed the receiving calculation from 96 to 102 while its local limit stayed 100. Revocation later blocked current use; recorded history remained readable after the tested restart.",
+    "source_ids": [
+      "t2-drs-dossier",
+      "t2-drs-r1",
+      "t2-drs-r2",
+      "t2-drs-terminal",
+      "t2-drs-rollback",
+      "t2-drs-code",
+      "t2-shared-evidence-contract",
+      "t2-football-producer",
+      "t2-football-body",
+      "t2-football-context",
+      "t2-football-consumer",
+      "t2-gate5-reader-index"
+    ],
+    "reader_ids": [
+      "site-focus-external-drs-xml",
+      "site-focus-external-drs-txt"
+    ],
+    "episode_ids": [
+      "G52 lifecycle06 r1/r2",
+      "G52 lifecycle06 terminal/restart"
+    ],
+    "headings": [
+      "The receiving calculation changed from 96 to 102",
+      "An address starts the exchange; it does not grant the body",
+      "E becomes B, then C, then a consumer's input",
+      "Authenticated STATUS still needs to permit current use",
+      "Revocation stops use while history survives restart",
+      "Inspect the selected evidence",
+      "This is the same kernel",
+      "Case identity"
+    ]
+  },
+  {
+    "id": "incident-atlas",
+    "label": "Incident Atlas",
+    "route": "/research/incident-atlas/",
+    "title": "A refusal is only half the test.",
+    "description": "A rejected claim of completed photo work was followed by actual work and a separately approved save. Twenty finite cards pair refusal with useful continuation; five consumers show how qualified experience changes later work.",
+    "source_ids": [
+      "t2-atlas-readme",
+      "t2-atlas-cases",
+      "t2-atlas-consumers",
+      "t2-atlas-proof",
+      "t2-atlas-index",
+      "t2-atlas-appendix"
+    ],
+    "reader_ids": [
+      "site-focus-incident-atlas-xml",
+      "site-focus-incident-atlas-txt"
+    ],
+    "episode_ids": [
+      "ATLAS_EXACT_CARD_INDEX_V02",
+      "Atlas Supplier consumer",
+      "Atlas A1 and Airline consumer",
+      "Atlas Testflix AT3 consumer",
+      "Atlas W4/D1 consumer",
+      "Atlas Sentinel N2/N4 consumer"
+    ],
+    "headings": [
+      "Rejected proposals beside useful continuations",
+      "A summary cannot finish the missing work",
+      "A refused offer still has a useful neighbour",
+      "An optional worker waited; local work continued",
+      "Five consumers change the next Work",
+      "All twenty cards and their lawful neighbours",
+      "Reading, replay and original publication",
+      "This is the same kernel",
+      "Recorded fields and their scope"
+    ]
+  }
+]

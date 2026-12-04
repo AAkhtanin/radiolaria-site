@@ -1,0 +1,76 @@
+{
+  "review_date": "2026-12-03",
+  "sources": [
+    {
+      "id": "S1",
+      "authors": "Herbert A. Simon",
+      "title": "The Architecture of Complexity",
+      "year": 1962,
+      "journal": "Proceedings of the American Philosophical Society",
+      "volume": "106",
+      "issue": "6",
+      "pages": "467–482",
+      "relevant_pages": "470; 473–477; 479",
+      "url": "https://web.mit.edu/6.033/2007/wwwdocs/papers/protected/simon-complexity.pdf",
+      "primary_scan": "https://www.andrew.cmu.edu/course/15-440/assets/READINGS/simon-architecture-of-complexity-1962.pdf",
+      "read": "full_text"
+    },
+    {
+      "id": "S2",
+      "authors": "Herbert A. Simon; Albert Ando",
+      "title": "Aggregation of Variables in Dynamic Systems",
+      "year": 1961,
+      "journal": "Econometrica",
+      "volume": "29",
+      "issue": "2",
+      "pages": "111–138",
+      "url": "https://www.jstor.org/stable/1909285",
+      "doi": "10.2307/1909285",
+      "abstract": "https://iiif.library.cmu.edu/file/Simon_box00064_fld04869_bdl0001_doc0001/Simon_box00064_fld04869_bdl0001_doc0001.pdf",
+      "read": "publisher_metadata_author_abstract_and_Simon1962_exposition; full_1961_article_not_obtained"
+    },
+    {
+      "id": "S3",
+      "authors": "David L. Parnas",
+      "title": "On the Criteria To Be Used in Decomposing Systems into Modules",
+      "year": 1972,
+      "journal": "Communications of the ACM",
+      "volume": "15",
+      "issue": "12",
+      "pages": "1053–1058",
+      "relevant_pages": "1056–1058",
+      "url": "https://doi.org/10.1145/361598.361623",
+      "full_text": "https://www.cs.lafayette.edu/~gexia/cs301/resources/parnas.html",
+      "scan": "https://ckrybus.com/static/papers/decomposing_systems_into_modules_1972.pdf",
+      "read": "full_text_and_original_scan"
+    },
+    {
+      "id": "S4",
+      "authors": "Herbert A. Simon",
+      "title": "A Behavioral Model of Rational Choice",
+      "year": 1955,
+      "journal": "The Quarterly Journal of Economics",
+      "volume": "69",
+      "issue": "1",
+      "pages": "99–118",
+      "relevant_pages": "99–101;104–105;110–112",
+      "url": "https://iiif.library.cmu.edu/file/Simon_box00063_fld04838_bdl0001_doc0001/Simon_box00063_fld04838_bdl0001_doc0001.pdf",
+      "doi": "10.2307/1884852",
+      "read": "full_text"
+    },
+    {
+      "id": "S5",
+      "authors": "Herbert A. Simon",
+      "title": "Designing Organizations for an Information-Rich World",
+      "year": 1971,
+      "book": "Computers, Communications, and the Public Interest",
+      "editor": "Martin Greenberger",
+      "publisher": "Johns Hopkins Press",
+      "pages": "37–72",
+      "relevant_pages": "40–43",
+      "url": "https://atelierdesfuturs.org/wp-content/uploads/2025/07/1971-simon.pdf",
+      "archival_record": "https://digitalcollections.library.cmu.edu/node/45427",
+      "read": "relevant_original_chapter_sections"
+    }
+  ]
+}

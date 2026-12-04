@@ -1,0 +1,10 @@
+---
+import repositoryLinks from '../data/repository-links.json';
+interface Props { markdownUrl?: string; sourceUrl?: string }
+const { markdownUrl, sourceUrl } = Astro.props;
+const activeSourceUrl = sourceUrl ? (repositoryLinks.source_routes as Record<string, string>)[sourceUrl] || sourceUrl : undefined;
+---
+{(markdownUrl || sourceUrl) && <nav class="page-tools" aria-label="Page formats and sources" data-pagefind-ignore>
+  {markdownUrl && <a href={markdownUrl}>Markdown <span aria-hidden="true">↗</span></a>}
+  {sourceUrl && <a href={activeSourceUrl}>{activeSourceUrl?.startsWith(repositoryLinks.project) ? 'View on GitLab' : 'View source'} <span aria-hidden="true">↗</span></a>}
+</nav>}

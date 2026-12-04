@@ -1,0 +1,229 @@
+{
+  "version": "radiolaria-task03-assets-v1",
+  "date": "2026-10-02",
+  "source_map": "ASSET_MAP.json from the owner-provided Task03 package",
+  "rights_basis": "Owner-provided visual sources authorised for this local site preparation; no additional historic attribution inferred.",
+  "processing_script": "scripts/prepare-task03-assets.mjs",
+  "runtime": {
+    "node": "v26.0.0",
+    "sharp": "0.35.5",
+    "vips": "8.18.7",
+    "webp": "1.6.0"
+  },
+  "source_files_unchanged": true,
+  "generated_artwork": false,
+  "sources": [
+    {
+      "id": "logo-96472",
+      "source_path": "assets/source/logo-96472.jpg",
+      "original_filename": "96472.png",
+      "bytes": 89250,
+      "sha256": "1408a9de5faba0b9217f9a455ffb1ae1d9ef0f50290c4201f4664097d2981171",
+      "width": 1536,
+      "height": 653,
+      "format": "JPEG",
+      "used": true
+    },
+    {
+      "id": "logo-96473",
+      "source_path": "assets/source/logo-96473.jpg",
+      "original_filename": "96473.png",
+      "bytes": 121087,
+      "sha256": "f12a4dd1fcaae88324ac131a5d42d2c1941b1baf1e912551b5dfd136846de2d6",
+      "width": 1536,
+      "height": 1024,
+      "format": "JPEG",
+      "used": false
+    },
+    {
+      "id": "logo-96470",
+      "source_path": "assets/source/logo-96470.jpg",
+      "original_filename": "96470(2).png",
+      "bytes": 124897,
+      "sha256": "7f11ac5747c3dd765f800b1f8a1a1cccdbfef9f5d0bebe75e77208c0640587ca",
+      "width": 1536,
+      "height": 1024,
+      "format": "JPEG",
+      "used": false
+    },
+    {
+      "id": "sculpture-96554",
+      "source_path": "assets/source/sculpture-96554.jpg",
+      "original_filename": "96554(1).png",
+      "bytes": 200464,
+      "sha256": "c84347460fc2bcb8fe1f2520d0fb0e6609464062e1e7e2b6b0ec964960f8c381",
+      "width": 1536,
+      "height": 1152,
+      "format": "JPEG",
+      "used": true
+    },
+    {
+      "id": "sculpture-96479",
+      "source_path": "assets/source/sculpture-96479.jpg",
+      "original_filename": "96479(4).png",
+      "bytes": 211110,
+      "sha256": "feb1b7d99d9ae3aa1f438c2dfa5dc8ba27487a43d8df7a5573aaa284d9ae328f",
+      "width": 1536,
+      "height": 1152,
+      "format": "JPEG",
+      "used": false
+    },
+    {
+      "id": "sculpture-96553",
+      "source_path": "assets/source/sculpture-96553.jpg",
+      "original_filename": "96553(2).png",
+      "bytes": 208265,
+      "sha256": "1ae2212cdab67e1774dca889112391efca0ae130b1888a3676cebc63ae908c87",
+      "width": 1536,
+      "height": 1152,
+      "format": "JPEG",
+      "used": false
+    },
+    {
+      "id": "wright-98952",
+      "source_path": "assets/source/wright-98952.jpg",
+      "original_filename": "98952.jpg",
+      "bytes": 268630,
+      "sha256": "cb2b8fd8173ad875593b08d61c226ae9e33d94e104dbd0efe984c6b3f0f20284",
+      "width": 1536,
+      "height": 1070,
+      "format": "JPEG",
+      "used": true
+    }
+  ],
+  "assets": [
+    {
+      "id": "radiolaria-lockup-190",
+      "source_id": "logo-96472",
+      "local_route": "/assets/radiolaria-lockup-190.webp",
+      "filename": "radiolaria-lockup-190.webp",
+      "width": 190,
+      "height": 75,
+      "bytes": 9002,
+      "sha256": "83857fe890be04c023742e5ee26d42bef464b9fe9224b998eeb674e63cf97674",
+      "media_type": "image/webp",
+      "has_alpha": true,
+      "background": "transparent",
+      "intended_css_width": 190,
+      "processing": "Crop the single original lockup; near-white paper fade mask (RGB retained); Lanczos3 downsample; lossless WebP.",
+      "crop": {
+        "left": 64,
+        "top": 25,
+        "width": 1408,
+        "height": 554
+      },
+      "description": "Selected original long-ray Radiolaria OS lockup, without an alternate icon or reference sheet."
+    },
+    {
+      "id": "radiolaria-lockup-380",
+      "source_id": "logo-96472",
+      "local_route": "/assets/radiolaria-lockup-380.webp",
+      "filename": "radiolaria-lockup-380.webp",
+      "width": 380,
+      "height": 150,
+      "bytes": 26028,
+      "sha256": "2128cfb58bad0992f1e772278a772c4f5d635937aff2e44df97bf995c49a524a",
+      "media_type": "image/webp",
+      "has_alpha": true,
+      "background": "transparent",
+      "intended_css_width": 190,
+      "processing": "Crop the single original lockup; near-white paper fade mask (RGB retained); Lanczos3 downsample; lossless WebP.",
+      "crop": {
+        "left": 64,
+        "top": 25,
+        "width": 1408,
+        "height": 554
+      },
+      "description": "Selected original long-ray Radiolaria OS lockup, without an alternate icon or reference sheet."
+    },
+    {
+      "id": "radiolaria-sculpture-320",
+      "source_id": "sculpture-96554",
+      "local_route": "/assets/radiolaria-sculpture-320.webp",
+      "filename": "radiolaria-sculpture-320.webp",
+      "width": 320,
+      "height": 320,
+      "bytes": 49830,
+      "sha256": "7b63f47099676d1cd3f5eb84f8144145c2044a1e2b28e847200c90cbae080b5d",
+      "media_type": "image/webp",
+      "has_alpha": false,
+      "background": "white",
+      "intended_css_width": 320,
+      "processing": "Crop primary sculpture; source-coordinate outline mask excludes labels, wordmark, secondary icon, sheet rules, exterior construction guides and six endpoint markers; soft 5px mask edge; original RGB and internal shading retained; white flatten; Lanczos3; lossless WebP.",
+      "crop": {
+        "left": 215,
+        "top": 105,
+        "width": 720,
+        "height": 720
+      },
+      "description": "Original six-ray porous sculpture with central ring, selected from the supplied board; a decorative image, not a runtime diagram."
+    },
+    {
+      "id": "radiolaria-sculpture-640",
+      "source_id": "sculpture-96554",
+      "local_route": "/assets/radiolaria-sculpture-640.webp",
+      "filename": "radiolaria-sculpture-640.webp",
+      "width": 640,
+      "height": 640,
+      "bytes": 164138,
+      "sha256": "9781a4e7e5c435b528d991eaec6e2bd622c69ad03fbcfb3d459edba6c19c9577",
+      "media_type": "image/webp",
+      "has_alpha": false,
+      "background": "white",
+      "intended_css_width": 320,
+      "processing": "Crop primary sculpture; source-coordinate outline mask excludes labels, wordmark, secondary icon, sheet rules, exterior construction guides and six endpoint markers; soft 5px mask edge; original RGB and internal shading retained; white flatten; Lanczos3; lossless WebP.",
+      "crop": {
+        "left": 215,
+        "top": 105,
+        "width": 720,
+        "height": 720
+      },
+      "description": "Original six-ray porous sculpture with central ring, selected from the supplied board; a decorative image, not a runtime diagram."
+    },
+    {
+      "id": "wright-cameo-140",
+      "source_id": "wright-98952",
+      "local_route": "/assets/wright-cameo-140.webp",
+      "filename": "wright-cameo-140.webp",
+      "width": 140,
+      "height": 60,
+      "bytes": 5458,
+      "sha256": "c0a3f6d6f4ce06c2877ee6f010fcdc4b9c4eccec99dc5bafc2b64893638d2801",
+      "media_type": "image/webp",
+      "has_alpha": true,
+      "background": "transparent",
+      "intended_css_width": 140,
+      "processing": "Source-coordinate masks select both wings, original frame/struts and three figures; exclude earth and surrounding sky; near-white sky fade; original RGB retained; Lanczos3; lossless WebP.",
+      "crop": {
+        "left": 100,
+        "top": 70,
+        "width": 1428,
+        "height": 612
+      },
+      "description": "Small monochrome glider-and-figures cameo from the owner-provided photograph, with no inferred historical caption."
+    },
+    {
+      "id": "wright-cameo-280",
+      "source_id": "wright-98952",
+      "local_route": "/assets/wright-cameo-280.webp",
+      "filename": "wright-cameo-280.webp",
+      "width": 280,
+      "height": 120,
+      "bytes": 15906,
+      "sha256": "b16eb5381c5dee783101a5a25f6a4e67ab9be44b08c79ba3f5be66455660e548",
+      "media_type": "image/webp",
+      "has_alpha": true,
+      "background": "transparent",
+      "intended_css_width": 140,
+      "processing": "Source-coordinate masks select both wings, original frame/struts and three figures; exclude earth and surrounding sky; near-white sky fade; original RGB retained; Lanczos3; lossless WebP.",
+      "crop": {
+        "left": 100,
+        "top": 70,
+        "width": 1428,
+        "height": 612
+      },
+      "description": "Small monochrome glider-and-figures cameo from the owner-provided photograph, with no inferred historical caption."
+    }
+  ],
+  "total_derivative_bytes": 270362
+}

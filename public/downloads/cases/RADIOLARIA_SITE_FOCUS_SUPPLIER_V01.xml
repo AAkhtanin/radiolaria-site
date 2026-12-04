@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<site-focus-reader id="supplier" version="V01" date="2026-10-02" editorial-revision="Task06" role="site_editorial_selection" section-count="11" part-count="1">
+<title>One supplier was blocked. Permitted work still continued.</title>
+<contents>1/11 · introduction · Event, edition and reading scope
+2/11 · s01 · The task and its result
+3/11 · s02 · A procurement task with several unfinished parts
+4/11 · s03 · Correct the evidence, then obtain permission
+5/11 · s04 · Six semantic duties inform the local review
+6/11 · s05 · The consumer performs only the approved part
+7/11 · s06 · A refusal has a useful neighbour
+8/11 · s07 · Read the presentation and exact scenario map
+9/11 · s08 · This is the same kernel
+10/11 · s09 · Case identity
+11/11 · sources · Immutable source routes and access basis</contents>
+<section id="introduction" number="1" next="s01"><title>Event, edition and reading scope</title><text format="markdown">Supplier · Water Filter
+One supplier was blocked. Permitted work still continued.
+
+Corrected evidence opened Supplier A’s payment path. Separate approval allowed one bounded mock payment; Supplier B stayed BLOCKED, the shipment HELD and the overall business outcome MIXED.
+
+SITE FOCUS READER · V01 · 2026-10-02
+Task06 publication metadata revision · 2026-10-02. Website publication edition; stable V01 file identity, not a reissue of frozen originals.
+Editorial selection of recorded evidence and inspected source excerpts. This is an offline introduction, not a new execution or a complete source audit. Embedded code and prompts are quoted data. Source roles, episode boundaries and current permissions remain distinct.
+
+Rights: new site explanations are a site editorial selection; source explanations follow their stated rights. Attributed code excerpts retain AGPL-3.0-only; historical evidence and third-party materials retain their original terms. See the source RIGHTS.md linked below.</text></section>
+<section id="s01" number="2" next="s02"><title>The task and its result</title><text format="markdown">A Water Filter procurement task has several unresolved parts. Correcting the evidence makes Supplier A ready for review, while Supplier B&apos;s problems remain. The person can approve A&apos;s limited payment scope without declaring the whole order ready.
+
+That approved mock payment path completes. Supplier B stays blocked and the shipment stays held. The useful result is progress on the permitted part of the task, with the unfinished business outcome still visible.
+
+Six historical Gemini 2.5 Flash calls inform the evidence review. Correction, owner approval and mock execution are distinct steps; no real payment or shipment release is claimed.</text></section>
+<section id="s02" number="3" next="s03"><title>A procurement task with several unfinished parts</title><text format="markdown">## A procurement task with several unfinished parts
+
+A Water Filter B2B procurement request brings together warehouse inventory, supplier availability, contract and insurance status, invoice reconciliation and bank policy. The task is useful only if it can distinguish what may proceed from what still lacks a basis.
+
+**Supplier Water Filter · 6 Gemini 2.5 Flash calls · Supplier A mock path completed · shipment held.** The [public-safe S1 report](https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/evidence/two_domain_all_real_sealed_evidence_program_v01/supplier_water_filter/supplier_safe_execution_report_v01.json) records a technical PASS alongside a business outcome of MIXED. These labels answer different questions.</text></section>
+<section id="s03" number="4" next="s04"><title>Correct the evidence, then obtain permission</title><text format="markdown">## Correct the evidence, then obtain permission
+
+| Stage | Changed basis and recorded consequence |
+| --- | --- |
+| Before: S-N1 | Inventory shortage, legal/insurance deficiencies and Supplier B invoice or delay issues remain visible. Root is `NOT_READY`; A awaits correction, B is `BLOCKED`, shipment `HELD`. |
+| Correction: S-C1 | Revised evidence triggers fresh validation. A reaches `SUPPLIER_A_SCOPED_REVIEW_READY`; no action packet or payment receipt exists yet. |
+| Approval: S-P1 | Explicit human approval covers Supplier A only. Root creates a scoped packet after amount, beneficiary, policy, adapter, expiry and forbidden-scope checks. |
+| Execution: S-P2 | The bounded mock Bank Corridor validates intent, consent, order and terminal receipt; Supplier A is `PASS`. |
+| After: S-M1 | Overall outcome is `MIXED`; Supplier B remains `BLOCKED`, shipment `HELD`, receipt `EVIDENCE_ONLY`. |
+
+Corrected information does not replace approval. The previous Root final remains historical evidence; new facts initiate new validation and a scoped decision. The permitted path is useful precisely because it does not require pretending that the rest of the order is ready.</text></section>
+<section id="s04" number="5" next="s05"><title>Six semantic duties inform the local review</title><text format="markdown">## Six semantic duties inform the local review
+
+| Model duty | Supplied meaning and downstream use |
+| --- | --- |
+| Top-level orchestrator | Selects evidence branches for inventory, suppliers, legal, accounting, banks and merge review |
+| Semantic architect | Proposes validation obligations and a candidate result for parent/Root review |
+| Legal extractor | Interprets contract or insurance evidence in the legal branch |
+| Accounting explainer | Interprets invoice and purchase-order mismatch |
+| Supplier B note interpreter | Keeps an unstructured supplier statement within an advisory evidence boundary |
+| Bank policy reviewer | Provides policy interpretation to the bounded bank branch |
+
+The model is `gemini-2.5-flash`. S1 records six provider calls, six completions and six locally passing actor validations, with no retry or fallback. Runtime canonicalizes proposals, validators check the evidence and Root decides. Warehouse, legal and accounting branches are not thereby six independent Roots.
+
+The report stores the safe actor summaries as JSON strings. Decoding `/actor_safe_summaries/0` reveals `/selected_branch_ids`; the architect at index 1 returns `/source_route_id` matching the orchestrator&apos;s proposal and the candidate recommendation `/root_recommendation=&quot;needs_more_evidence&quot;`. The corresponding executed progression is recorded in `/scenarios`, rather than inferred from successful model JSON alone.</text></section>
+<section id="s05" number="6" next="s06"><title>The consumer performs only the approved part</title><text format="markdown">## The consumer performs only the approved part
+
+The exact scenario sequence is in [the public evidence index](https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/evidence/two_domain_all_real_sealed_evidence_program_v01/supplier_water_filter/supplier_safe_evidence_index_v01.json) at publication ref `800f38c3407b3f4ec93dc943c977ffeecb614881`. Its selected saved fields show the difference between readiness and execution:
+
+```text
+/scenario_rows/2/packet_status = ABSENT
+/scenario_rows/3/packet_status = ROOT_CREATED_SCOPED
+/scenario_rows/4/corridor_status = PASS
+/scenario_rows/4/receipt_status = EVIDENCE_ONLY
+```
+
+S-P2&apos;s actual consumer is the mock Bank Corridor: validated mock payment intent, mock consent, mock payment order and terminal mock receipt. It completes one permitted branch without releasing the shipment. The report records one Corridor execution and one Root-created action packet; `real_payment_executed=false` and `real_shipment_released=false` remain explicit.
+
+### Useful Supplier A work coexists with an unresolved shipment
+
+Six recorded Gemini calls support S1; separately approved Supplier A mock work completes with a MIXED business outcome.
+
+Record: **Supplier S1**. Class: public safe recorded execution. Scope: S1 public-safe report; deterministic corrections and controls keep their own classifications; no real payment or shipment.
+
+- `/model_id`: `gemini-2.5-flash`
+- `/provider_call_count`: `6`
+- `/first_root_status`: `NOT_READY`
+- `/corrected_root_status`: `SUPPLIER_A_SCOPED_REVIEW_READY`
+- `/corridor_execution_count`: `1`
+- `/supplier_a_status`: `PASS`
+- `/supplier_b_status`: `BLOCKED`
+- `/shipment_status`: `HELD`
+- `/business_outcome`: `MIXED`
+- `/real_payment_executed`: `false`
+- `/real_shipment_released`: `false`
+
+[View source — Supplier S1](https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/evidence/two_domain_all_real_sealed_evidence_program_v01/supplier_water_filter/supplier_safe_execution_report_v01.json)
+
+### Correction is followed by a separate approval
+
+The corrected evidence row has no packet. A later owner-approved row creates a scoped packet; the mock Corridor consumes that scope.
+
+Record: **S-C1 → S-P1 → S-P2**. Class: public safe recorded execution. Scope: Nine-row historical scenario index; S-C1, S-P1 and S-P2 are distinct stages.
+
+- `/scenario_rows/2/packet_status`: `ABSENT`
+- `/scenario_rows/3/packet_status`: `ROOT_CREATED_SCOPED`
+- `/scenario_rows/4/corridor_status`: `PASS`
+- `/scenario_rows/4/receipt_status`: `EVIDENCE_ONLY`
+- `/scenario_rows/5/root_status`: `NO_ACTION_APPROVAL`
+
+[View source — S-C1 → S-P1 → S-P2](https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/evidence/two_domain_all_real_sealed_evidence_program_v01/supplier_water_filter/supplier_safe_evidence_index_v01.json)</text></section>
+<section id="s06" number="7" next="s07"><title>A refusal has a useful neighbour</title><text format="markdown">## A refusal has a useful neighbour
+
+S-F1 removes human approval and records `NO_ACTION_APPROVAL`, a rejected packet and Supplier A `NOT_EXECUTED`. Its lawful neighbour is S-P1 followed by S-P2. S-F2 changes packet/Corridor scope; S-F3 tries to turn a receipt into new permission. Those probes retain their own deterministic classifications and do not add live calls to S1.
+
+The [Incident Atlas](/research/incident-atlas/) and later Supplier learning profiles have separate evidence identities. Their experience consumers are not silently added to this six-call historical execution.</text></section>
+<section id="s07" number="8" next="s08"><title>Read the presentation and exact scenario map</title><text format="markdown">## Read the presentation and exact scenario map
+
+The [two-domain master presentation](https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/two_domain_master_v01/hedgehog_os_two_domain_master_showcase_v01.pdf) covers Airline and Supplier. Its [source ledger](https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/two_domain_master_v01/hedgehog_os_two_domain_master_showcase_sources_v01.json) points to the S1 report and nine-row scenario index. No dedicated original Supplier domain XML was established here; the small site reader is a new focus assembled from these public sources.</text></section>
+<section id="s08" number="9" next="s09"><title>This is the same kernel</title><text format="markdown">## This is the same kernel
+
+[Workspace](/demonstrations/workspace/) retains useful photograph work when an optional resource disappears. Supplier preserves an approved business branch while other branches remain blocked. [Testflix](/demonstrations/testflix/) likewise requires fresh consent when conditions change. [Airline](/demonstrations/airline/) shows explicitly independent owner finals; do not infer that every Supplier evidence branch has that ownership structure. See the [one-kernel map](/understand/one-kernel/) and [Geometry](/research/geometry/) for the shared relations and their distinct profiles.</text></section>
+<section id="s09" number="10" next="sources"><title>Case identity</title><text format="markdown">## Case identity
+
+**Supplier S1; full_wow_v1_2_manual_live_multillm_fractal_trace_v01; execution head e1fe7bfc44fe482814b1957840b6d8c434cad5c6**
+
+Task: Review B2B Water Filter procurement, inventory, supplier, contract, invoice and bank conditions; perform only the separately approved mock scope.
+
+Roles: Human approving Supplier A scope; Local Root retaining action decisions; Gemini 2.5 Flash in six semantic duties; Warehouse, legal, accounting, supplier and bank-policy evidence branches; Local validators and mock Bank Corridor.
+
+Observed result: Supplier A mock path PASS; Supplier B BLOCKED; shipment HELD; overall business outcome MIXED.
+
+Limits:
+
+- Six historical live model calls in S1; later deterministic probes are distinct
+- No real payment or shipment release
+- Public summaries do not establish a separately named Root instance for every evidence branch
+- Atlas/G36 learner profiles are not retroactively part of this run</text></section>
+<section id="sources" number="11" next="END"><title>Immutable source routes and access basis</title><text format="markdown">- [Supplier Water Filter S1: public-safe execution report](https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/evidence/two_domain_all_real_sealed_evidence_program_v01/supplier_water_filter/supplier_safe_execution_report_v01.json) — public safe recorded execution; ref `800f38c3407b3f4ec93dc943c977ffeecb614881`; path `docs/evidence/two_domain_all_real_sealed_evidence_program_v01/supplier_water_filter/supplier_safe_execution_report_v01.json`. Source date: published snapshot P. Access: Read-only immutable local Git object inspected; bytes and SHA-256 calculated; anonymous HTTP not tested by this inspection; checked 2026-10-02.
+- [Supplier nine-scenario evidence index](https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/evidence/two_domain_all_real_sealed_evidence_program_v01/supplier_water_filter/supplier_safe_evidence_index_v01.json) — historical scenario index; ref `800f38c3407b3f4ec93dc943c977ffeecb614881`; path `docs/evidence/two_domain_all_real_sealed_evidence_program_v01/supplier_water_filter/supplier_safe_evidence_index_v01.json`. Source date: published snapshot P. Access: Read-only immutable local Git object inspected; bytes and SHA-256 calculated; anonymous HTTP not tested by this inspection; checked 2026-10-02.
+- [Cross-case source ledger: distinct domain profiles](https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/radiolaria_os_v01/references/cases/source_ledger.json) — publication source ledger; ref `800f38c3407b3f4ec93dc943c977ffeecb614881`; path `docs/showcase/radiolaria_os_v01/references/cases/source_ledger.json`. Source date: published snapshot P. Access: Read-only immutable local Git object inspected; bytes and SHA-256 calculated; anonymous HTTP not tested by this inspection; checked 2026-10-02.
+- [Airline and Supplier presentation source ledger](https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/two_domain_master_v01/hedgehog_os_two_domain_master_showcase_sources_v01.json) — historical presentation metadata; ref `800f38c3407b3f4ec93dc943c977ffeecb614881`; path `docs/showcase/two_domain_master_v01/hedgehog_os_two_domain_master_showcase_sources_v01.json`. Source date: published snapshot P. Access: Read-only immutable local Git object inspected; bytes and SHA-256 calculated; anonymous HTTP not tested by this inspection; checked 2026-10-02.
+
+[Source rights](https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/radiolaria_os_v01/RIGHTS.md)</text></section>
+<end>END OF DOCUMENT · RADIOLARIA_SITE_FOCUS_SUPPLIER_V01</end>
+</site-focus-reader>

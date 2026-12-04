@@ -1,0 +1,42 @@
+<script>
+  const secondary = Array.from(document.querySelectorAll<HTMLDetailsElement>('details[data-secondary-disclosure]'));
+  const mobileToc = Array.from(document.querySelectorAll<HTMLDetailsElement>('details[data-mobile-toc]'));
+  const hashTarget = () => {
+    try { return document.getElementById(decodeURIComponent(location.hash.slice(1))); }
+    catch { return null; }
+  };
+  const revealHash = (scroll = true) => {
+    const target = hashTarget();
+    if (!target) return;
+    let parent: HTMLElement | null = target;
+    while (parent) {
+      if (parent instanceof HTMLDetailsElement) parent.open = true;
+      parent = parent.parentElement;
+    }
+    if (scroll) requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+  };
+  const afterNavigation = () => revealHash();
+  let printStates: Map<HTMLDetailsElement, boolean> | undefined;
+  const beforePrint = () => {
+    if (printStates) return;
+    printStates = new Map(Array.from(document.querySelectorAll('details')).map(detail => [detail, detail.open]));
+    for (const detail of printStates.keys()) detail.open = true;
+  };
+  const afterPrint = () => {
+    if (!printStates) return;
+    for (const [detail, open] of printStates) detail.open = open;
+    printStates = undefined;
+  };
+  window.addEventListener('hashchange', afterNavigation);
+  window.addEventListener('popstate', afterNavigation);
+  window.addEventListener('pageshow', afterNavigation);
+  window.addEventListener('beforeprint', beforePrint);
+  window.addEventListener('afterprint', afterPrint);
+  // Only collapse after all navigation/print handlers were installed successfully.
+  for (const detail of secondary) detail.open = false;
+  const mobile = matchMedia('(max-width: 700px)');
+  const sizeToc = () => { for (const detail of mobileToc) detail.open = !mobile.matches; };
+  mobile.addEventListener('change', sizeToc);
+  sizeToc();
+  revealHash(Boolean(location.hash));
+</script>

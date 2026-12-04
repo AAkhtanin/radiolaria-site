@@ -1,0 +1,208 @@
+{
+  "revision": "Task04 editorial revision · 2026-10-02",
+  "formulas": [
+    {
+      "left": "Proposal",
+      "right": "Authority",
+      "explanation": "A proposal is still a contribution to an owner's decision.",
+      "route": "/understand/#intent-becomes-work",
+      "mechanism": "Meaning becomes bounded Work"
+    },
+    {
+      "left": "Capability",
+      "right": "Authority",
+      "explanation": "The ability to compute does not give power over another owner's action.",
+      "route": "/understand/#independent-owners-keep-independent-decisions",
+      "mechanism": "Independent local decisions"
+    },
+    {
+      "left": "Result",
+      "right": "Permission",
+      "explanation": "A returned result does not authorise a later effect.",
+      "route": "/demonstrations/football/",
+      "mechanism": "An offer and a mock booking"
+    },
+    {
+      "left": "Measurement",
+      "right": "Decision",
+      "explanation": "A measurement needs an applicability check and a separate decision about its use.",
+      "route": "/demonstrations/wedding/#quantum",
+      "mechanism": "Measured, checked and consumed"
+    },
+    {
+      "left": "Memory",
+      "right": "Renewed Consent",
+      "explanation": "Preserved history does not extend an expired permission.",
+      "route": "/understand/#memory-needs-current-applicability",
+      "mechanism": "History and current applicability"
+    },
+    {
+      "left": "Evidence",
+      "right": "Permission",
+      "explanation": "Checked evidence informs a decision; it does not replace it.",
+      "route": "/demonstrations/external-drs/",
+      "mechanism": "A foreign result, a local decision"
+    },
+    {
+      "left": "Delegating Work",
+      "right": "Delegating Authority",
+      "explanation": "Entrusting work to a participant does not automatically transfer all of the owner's decisions.",
+      "route": "/workshop/",
+      "mechanism": "Delegate work. Keep authorship."
+    }
+  ],
+  "home_formula_order": [
+    1,
+    0,
+    2,
+    6
+  ],
+  "retention": [
+    {
+      "id": "real-qpu",
+      "label": "Real QPU, checked results",
+      "text": "Two Wedding hardware tasks supplied candidates for checked consumption; this is no claim of quantum advantage.",
+      "route": "/demonstrations/wedding/#quantum",
+      "reader_id": "site-focus-wedding-xml",
+      "claim_ids": [
+        "t2-w4-keep",
+        "t2-w4-mix"
+      ],
+      "source_ids": [
+        "t2-w4-keep-raw",
+        "t2-w4-mix-raw"
+      ]
+    },
+    {
+      "id": "semantic-work",
+      "label": "Meaning changed actual Work",
+      "text": "Wedding, Football and Sentinel have recorded semantic consumers. Wedding distinguishes live-origin episodes from captured re-execution.",
+      "route": "/demonstrations/wedding/#semantic-changes",
+      "reader_id": "site-focus-wedding-xml",
+      "claim_ids": [
+        "t2-w3-semantic",
+        "t2-football-live",
+        "t2-sentinel-work"
+      ],
+      "source_ids": [
+        "t2-w3-capture",
+        "t2-football-live",
+        "t2-sentinel-projection"
+      ],
+      "supporting_routes": [
+        {
+          "label": "Football semantics",
+          "route": "/demonstrations/football/",
+          "case_id": "football",
+          "reader_id": "site-focus-football-xml"
+        },
+        {
+          "label": "Sentinel investigation",
+          "route": "/demonstrations/sentinel/",
+          "case_id": "sentinel",
+          "reader_id": "site-focus-sentinel-xml"
+        }
+      ]
+    },
+    {
+      "id": "external-authorship",
+      "label": "An outside author, separate acceptance",
+      "text": "Football's HOW/WHAT author returned candidate code; examination, corrections and owner admission remained separate.",
+      "route": "/build/football-authorship/",
+      "reader_id": "original-21",
+      "claim_ids": [
+        "t2-authorship-acceptance",
+        "t2-authorship-refusal"
+      ],
+      "source_ids": [
+        "t2-authoring-result",
+        "t2-football-refusal"
+      ]
+    },
+    {
+      "id": "foreign-result",
+      "label": "Another owner's result, checked locally",
+      "text": "External DRS changed receiving computation from 96 to 102 without transferring the owner's decision.",
+      "route": "/demonstrations/external-drs/",
+      "reader_id": "site-focus-external-drs-xml",
+      "claim_ids": [
+        "t2-drs-calibration"
+      ],
+      "source_ids": [
+        "t2-drs-r1",
+        "t2-drs-r2"
+      ]
+    },
+    {
+      "id": "independent-owners",
+      "label": "Independent Roots, no SuperRoot",
+      "text": "Airline coordinated client, airline and bank; each retained its own decision and transaction effects were mock.",
+      "route": "/demonstrations/airline/",
+      "reader_id": "site-focus-airline-xml",
+      "claim_ids": [
+        "t2-airline-transaction"
+      ],
+      "source_ids": [
+        "t2-airline-report"
+      ]
+    },
+    {
+      "id": "useful-continuation",
+      "label": "A refusal and useful continuation",
+      "text": "Supplier and Incident Atlas show lawful work alongside a refused path, with unfinished outcomes still visible.",
+      "route": "/research/incident-atlas/",
+      "reader_id": "site-focus-incident-atlas-xml",
+      "claim_ids": [
+        "t2-supplier-mixed",
+        "t2-atlas-supplier"
+      ],
+      "source_ids": [
+        "t2-supplier-report",
+        "t2-atlas-proof"
+      ],
+      "supporting_routes": [
+        {
+          "label": "Supplier continuation",
+          "route": "/demonstrations/supplier/",
+          "case_id": "supplier",
+          "reader_id": "site-focus-supplier-xml"
+        }
+      ]
+    },
+    {
+      "id": "current-reuse",
+      "label": "Useful memory, current grounds for use",
+      "text": "Experience avoids particular repeated work; Workspace retains useful photo work. Neither carries old permission forward.",
+      "route": "/demonstrations/experience/",
+      "reader_id": "site-focus-experience-xml",
+      "claim_ids": [
+        "t2-reuse-n4-04",
+        "workspace-p_temporal"
+      ],
+      "source_ids": [
+        "t2-reuse-checked",
+        "workspace-fields"
+      ],
+      "supporting_routes": [
+        {
+          "label": "Workspace continuation",
+          "route": "/demonstrations/workspace/",
+          "case_id": "workspace",
+          "reader_id": "site-focus-workspace-xml"
+        }
+      ]
+    },
+    {
+      "id": "one-kernel",
+      "label": "Different episodes, one organisation of work",
+      "text": "Intent, actual consumption, time, memory and independent decisions connect the cases; they are not one combined run.",
+      "route": "/understand/one-kernel/",
+      "reader_id": null,
+      "claim_ids": [],
+      "source_ids": [
+        "atlas-overview",
+        "chapter-cross-case"
+      ]
+    }
+  ]
+}

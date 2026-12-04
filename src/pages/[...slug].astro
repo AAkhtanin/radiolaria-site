@@ -1,0 +1,9 @@
+---
+import { allEntries, compilePage } from '../lib/content';
+import ReadingLayout from '../layouts/ReadingLayout.astro';
+export async function getStaticPaths() {
+  return (await allEntries()).map(entry => ({ params: { slug: entry.data.route.slice(1, -1) || undefined }, props: { entry } }));
+}
+const compiled = await compilePage(Astro.props.entry);
+---
+<ReadingLayout {...compiled} />

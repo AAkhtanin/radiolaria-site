@@ -1,0 +1,217 @@
+[
+  {
+    "id": "t2-airline-transaction",
+    "case": "airline",
+    "title": "One transaction retains three owners",
+    "text": "The selected offer reaches one bounded mock Corridor; client, airline and bank retain separate Root finals.",
+    "source_refs": [
+      "t2-airline-report"
+    ],
+    "scope": "Attempt 04 public-safe report; historical Gemini transport and mock business effects; not a real ticket purchase.",
+    "record_id": "tri_party_airline_live_semantic_lane_v01:attempt_04",
+    "evidence_class": "public_safe_recorded_execution",
+    "fields": [
+      {
+        "pointer": "/model_id",
+        "value": "gemini-2.5-flash"
+      },
+      {
+        "pointer": "/counters/provider_call_count",
+        "value": 12
+      },
+      {
+        "pointer": "/selected_offer_id",
+        "value": "offer:mock_airline_al:PAR-LIM:001"
+      },
+      {
+        "pointer": "/corridor/safe_projection/corridor_execution_count",
+        "value": 1
+      },
+      {
+        "pointer": "/corridor/safe_projection/mock_only",
+        "value": true
+      },
+      {
+        "pointer": "/root_finals/0/safe_projection/root_owner",
+        "value": "root:client_os_001"
+      },
+      {
+        "pointer": "/root_finals/1/safe_projection/root_owner",
+        "value": "root:mock_airline_al"
+      },
+      {
+        "pointer": "/root_finals/2/safe_projection/root_owner",
+        "value": "root:mock_bank_a"
+      },
+      {
+        "pointer": "/receipts/2/safe_projection/depends_on",
+        "value": [
+          "mock_ticket_receipt:mock_airline_al:001",
+          "bank_payment_authorization_ref:mock_bank_a:001",
+          "client_purchase_intent:client_001:001"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t2-supplier-mixed",
+    "case": "supplier",
+    "title": "Useful Supplier A work coexists with an unresolved shipment",
+    "text": "Six recorded Gemini calls support S1; separately approved Supplier A mock work completes with a MIXED business outcome.",
+    "source_refs": [
+      "t2-supplier-report"
+    ],
+    "scope": "S1 public-safe report; deterministic corrections and controls keep their own classifications; no real payment or shipment.",
+    "record_id": "Supplier S1",
+    "evidence_class": "public_safe_recorded_execution",
+    "fields": [
+      {
+        "pointer": "/model_id",
+        "value": "gemini-2.5-flash"
+      },
+      {
+        "pointer": "/provider_call_count",
+        "value": 6
+      },
+      {
+        "pointer": "/first_root_status",
+        "value": "NOT_READY"
+      },
+      {
+        "pointer": "/corrected_root_status",
+        "value": "SUPPLIER_A_SCOPED_REVIEW_READY"
+      },
+      {
+        "pointer": "/corridor_execution_count",
+        "value": 1
+      },
+      {
+        "pointer": "/supplier_a_status",
+        "value": "PASS"
+      },
+      {
+        "pointer": "/supplier_b_status",
+        "value": "BLOCKED"
+      },
+      {
+        "pointer": "/shipment_status",
+        "value": "HELD"
+      },
+      {
+        "pointer": "/business_outcome",
+        "value": "MIXED"
+      },
+      {
+        "pointer": "/real_payment_executed",
+        "value": false
+      },
+      {
+        "pointer": "/real_shipment_released",
+        "value": false
+      }
+    ]
+  },
+  {
+    "id": "t2-supplier-approval",
+    "case": "supplier",
+    "title": "Correction is followed by a separate approval",
+    "text": "The corrected evidence row has no packet. A later owner-approved row creates a scoped packet; the mock Corridor consumes that scope.",
+    "source_refs": [
+      "t2-supplier-index"
+    ],
+    "scope": "Nine-row historical scenario index; S-C1, S-P1 and S-P2 are distinct stages.",
+    "record_id": "S-C1 \u2192 S-P1 \u2192 S-P2",
+    "evidence_class": "public_safe_recorded_execution",
+    "fields": [
+      {
+        "pointer": "/scenario_rows/2/packet_status",
+        "value": "ABSENT"
+      },
+      {
+        "pointer": "/scenario_rows/3/packet_status",
+        "value": "ROOT_CREATED_SCOPED"
+      },
+      {
+        "pointer": "/scenario_rows/4/corridor_status",
+        "value": "PASS"
+      },
+      {
+        "pointer": "/scenario_rows/4/receipt_status",
+        "value": "EVIDENCE_ONLY"
+      },
+      {
+        "pointer": "/scenario_rows/5/root_status",
+        "value": "NO_ACTION_APPROVAL"
+      }
+    ]
+  },
+  {
+    "id": "t2-sentinel-work",
+    "case": "sentinel",
+    "title": "A selected investigation changes the computation",
+    "text": "The LS2R2 safe projection records metadata checking followed by native reserve-series work with a measured span and range.",
+    "source_refs": [
+      "t2-sentinel-projection"
+    ],
+    "scope": "Safe-derived LS2R2 CLOUD_LLM projection; synthetic physical context; no raw local_only_drs.json inspection claimed.",
+    "record_id": "LS2R2 compositions 0 and 1",
+    "evidence_class": "public_safe_derived_EVIDENCE_ONLY",
+    "fields": [
+      {
+        "pointer": "/artifacts/0/payload/safe_document/actual_roles/0/actual_mode",
+        "value": "CLOUD_LLM"
+      },
+      {
+        "pointer": "/artifacts/1/payload/safe_document/compositions/0/output/selection",
+        "value": "REFERENCE_INTEGRITY"
+      },
+      {
+        "pointer": "/artifacts/1/payload/safe_document/compositions/1/output/selection",
+        "value": "INDEPENDENT_RESERVE_SERIES"
+      },
+      {
+        "pointer": "/artifacts/1/payload/safe_document/compositions/1/output/checks/0/detail/measured_span",
+        "value": 20
+      },
+      {
+        "pointer": "/artifacts/1/payload/safe_document/compositions/1/output/checks/0/detail/range_value",
+        "value": 150
+      },
+      {
+        "pointer": "/artifacts/1/payload/safe_document/compositions/1/output/checks/0/detail/outcome",
+        "value": "BOUNDED_CONSISTENT"
+      },
+      {
+        "pointer": "/artifacts/1/payload/safe_document/compositions/0/root/permission_created",
+        "value": false
+      }
+    ]
+  },
+  {
+    "id": "t2-testflix-quality",
+    "case": "testflix",
+    "title": "QUALITY reached the mock transaction",
+    "text": "The V10 checkpoint reports plan:ab31 at 600 minor EUR, consumed through quote, independent Root decisions, payment, entitlement, session and device execution.",
+    "evidence_class": "checkpoint_report_with_bounded_local_historical_corroboration",
+    "source_refs": [
+      "t2-testflix-preflight",
+      "t2-testflix-handler"
+    ],
+    "scope": "Isolated V10 A/B mock payment; code inspected as text; selected original historical capture/consumer chain read locally, not republished or rerun. This is not a third purchase in the V09 main history.",
+    "record_id": "V10 A/B Completion and Saved-Capture Validation",
+    "fields": [
+      {
+        "pointer": "docs/testflix_v01_preflight.md: V10 section, selected plan",
+        "value": "plan:ab31; 600 minor EUR"
+      },
+      {
+        "pointer": "docs/testflix_v01_preflight.md: V10 section, captured counterpart",
+        "value": "Fresh genuine Hosts; zero new model calls; two generation-mode differences"
+      },
+      {
+        "pointer": "evidence_v01.py::TestflixHandlerV01.handle_v01",
+        "value": "selected plan \u2192 completed quote \u2192 Bank payment \u2192 Provider entitlement/session \u2192 Device playback"
+      }
+    ]
+  }
+]

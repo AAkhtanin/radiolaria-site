@@ -1,0 +1,76 @@
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('main a[href="mailto:andrii@radiolaria.dev"]').forEach((link) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = 'Copy email';
+    button.dataset.copyText = link.href.replace('mailto:', '');
+    link.insertAdjacentElement('afterend', button);
+  });
+  document.querySelectorAll<HTMLElement>('.copy-block').forEach((block) => {
+    if (block.querySelector('button')) return;
+    const quote = block.querySelector<HTMLElement>('blockquote');
+    if (!quote) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = 'Copy prompt';
+    button.dataset.copyText = quote.textContent?.trim() || '';
+    block.append(button);
+    const status = document.createElement('p');
+    status.className = 'copy-status';
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+    block.append(status);
+  });
+  const fallbackCopy = (value: string, field: HTMLTextAreaElement | HTMLInputElement | null) => {
+    if (field) {
+      field.focus();
+      field.select();
+    } else {
+      // Keep a visible, selectable fallback when the browser denies clipboard access.
+      const fallback = document.createElement('textarea');
+      fallback.value = value;
+      fallback.readOnly = true;
+      fallback.className = 'copy-fallback';
+      fallback.setAttribute('aria-label', 'Text to copy');
+      document.activeElement?.insertAdjacentElement('afterend', fallback);
+      fallback.focus();
+      fallback.select();
+    }
+  };
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-target], [data-copy-text]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const targetId = button.dataset.copyTarget;
+      const field = targetId ? document.getElementById(targetId) : null;
+      const input = field instanceof HTMLTextAreaElement || field instanceof HTMLInputElement ? field : null;
+      const value = button.dataset.copyText || input?.value || field?.textContent || '';
+      let status = button.closest('.copy-block')?.querySelector<HTMLElement>('[role="status"], .copy-status');
+      if (!status) {
+        status = document.createElement('p');
+        status.className = 'copy-status';
+        status.setAttribute('role', 'status');
+        status.setAttribute('aria-live', 'polite');
+        button.insertAdjacentElement('afterend', status);
+      }
+      try {
+        if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(value);
+        status.textContent = 'Copied. Ready to paste into your own assistant.';
+        if (button.dataset.copyText?.includes('@')) status.textContent = 'Email address copied.';
+      } catch {
+        const quote = button.closest('.copy-block')?.querySelector<HTMLElement>('blockquote');
+        if (quote) {
+          quote.tabIndex = -1;
+          quote.focus();
+          const range = document.createRange();
+          range.selectNodeContents(quote);
+          const selection = window.getSelection();
+          selection?.removeAllRanges();
+          selection?.addRange(range);
+        } else {
+          fallbackCopy(value, input);
+        }
+        status.textContent = 'Clipboard unavailable. The text is selected; use your device’s Copy command.';
+      }
+    });
+  });
+</script>

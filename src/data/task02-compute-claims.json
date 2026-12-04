@@ -1,0 +1,673 @@
+[
+  {
+    "id": "t2-w3-semantic",
+    "case": "wedding",
+    "title": "Typed amendments reached actual Work",
+    "text": "SR2 replaces the two guest placement conditions, compiles their reviewed material and consumes a changed arrangement.",
+    "episode": "W3 SR2 request:w3:v02:sr2",
+    "evidence_class": "recorded_execution",
+    "scope": "W3 SR2 request:w3:v02:sr2; historical published evidence read as data, no new core execution or authority.",
+    "source_refs": [
+      "t2-w3-capture",
+      "t2-w3-sr2"
+    ],
+    "record_id": "W3 SR2 request:w3:v02:sr2",
+    "fields": [
+      {
+        "source_id": "t2-w3-capture",
+        "pointer": "/1/model_version",
+        "value": "gemini-2.5-flash"
+      },
+      {
+        "source_id": "t2-w3-capture",
+        "pointer": "/1/raw_response",
+        "value": [
+          {
+            "operation": "REPLACE",
+            "predicate": "ALLOWED_TABLES",
+            "subjects": [
+              "guest_07"
+            ],
+            "tables": [
+              "table_1"
+            ],
+            "source_ref": "request:w3:v02:sr2",
+            "replaces": [
+              "added:cefff2237df9864e94438b6db02b436e"
+            ]
+          },
+          {
+            "operation": "REPLACE",
+            "predicate": "ALLOWED_TABLES",
+            "subjects": [
+              "guest_08"
+            ],
+            "tables": [
+              "table_1"
+            ],
+            "source_ref": "request:w3:v02:sr2",
+            "replaces": [
+              "added:3f21ee24070770e6a7dbc90bd1272907"
+            ]
+          }
+        ],
+        "decode": "JSON string at pointer",
+        "decoded_pointer": "/amendments"
+      },
+      {
+        "source_id": "t2-w3-sr2",
+        "pointer": "/program/ordered_work_ids",
+        "value": [
+          "review",
+          "compile",
+          "solve",
+          "validate",
+          "consume"
+        ]
+      },
+      {
+        "source_id": "t2-w3-sr2",
+        "pointer": "/results/1/consumed_fields/0/disposition",
+        "value": "USED"
+      },
+      {
+        "source_id": "t2-w3-sr2",
+        "pointer": "/output/assignment",
+        "value": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2,
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ]
+      }
+    ],
+    "reader_id": "site-focus-wedding-xml"
+  },
+  {
+    "id": "t2-w3-validate",
+    "case": "wedding",
+    "title": "Check the arrangement without another search",
+    "text": "SR3 performs validate and consume, retaining the SR2 arrangement.",
+    "episode": "W3 SR3 request:w3:v02:sr3",
+    "evidence_class": "recorded_execution",
+    "scope": "W3 SR3 request:w3:v02:sr3; historical published evidence read as data, no new core execution or authority.",
+    "source_refs": [
+      "t2-w3-sr3"
+    ],
+    "record_id": "W3 SR3 request:w3:v02:sr3",
+    "fields": [
+      {
+        "source_id": "t2-w3-sr3",
+        "pointer": "/program/ordered_work_ids",
+        "value": [
+          "validate",
+          "consume"
+        ]
+      },
+      {
+        "source_id": "t2-w3-sr3",
+        "pointer": "/output/assignment",
+        "value": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2,
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "source_id": "t2-w3-sr3",
+        "pointer": "/results/1/consumed_fields/0/disposition",
+        "value": "USED"
+      }
+    ],
+    "reader_id": "site-focus-wedding-xml"
+  },
+  {
+    "id": "t2-w3-current",
+    "case": "wedding",
+    "title": "A historical plan can fail current conditions",
+    "text": "The old SR1 arrangement stays valid historically but fails the current requirement revision; this is a domain check, not a newly executed Root refusal.",
+    "episode": "W3 old_under_new",
+    "evidence_class": "recorded_domain_validation",
+    "scope": "W3 old_under_new; historical published evidence read as data, no new core execution or authority.",
+    "source_refs": [
+      "t2-w3-old-new"
+    ],
+    "record_id": "W3 old_under_new",
+    "fields": [
+      {
+        "source_id": "t2-w3-old-new",
+        "pointer": "/historical/status",
+        "value": "VALID"
+      },
+      {
+        "source_id": "t2-w3-old-new",
+        "pointer": "/current/status",
+        "value": "INVALID"
+      },
+      {
+        "source_id": "t2-w3-old-new",
+        "pointer": "/current_root_refusal",
+        "value": "current_owner_context"
+      },
+      {
+        "source_id": "t2-w3-old-new",
+        "pointer": "/original_sr1_unchanged",
+        "value": true
+      }
+    ],
+    "reader_id": "site-focus-wedding-xml"
+  },
+  {
+    "id": "t2-w4-keep",
+    "case": "wedding",
+    "title": "KEEP: a raw hardware sample was checked and used",
+    "text": "The historical Rigetti task returned 1000 shots. Original-condition checking selected an unchanged raw sample for native consumption.",
+    "episode": "W4 KEEP revision1",
+    "evidence_class": "recorded_execution",
+    "scope": "W4 separate revision-1 hardware task; real provider measurement, historical record reading; no physical error-correction or quantum-advantage claim.",
+    "source_refs": [
+      "t2-w4-keep-raw",
+      "t2-w4-keep-validation",
+      "t2-w4-consumer"
+    ],
+    "record_id": "W4 KEEP revision1",
+    "fields": [
+      {
+        "source_id": "t2-w4-keep-raw",
+        "pointer": "/taskMetadata/deviceId",
+        "value": "arn:aws:braket:us-west-1::device/qpu/rigetti/Cepheus-1-108Q"
+      },
+      {
+        "source_id": "t2-w4-keep-raw",
+        "pointer": "/taskMetadata/shots",
+        "value": 1000
+      },
+      {
+        "source_id": "t2-w4-keep-raw",
+        "pointer": "/measurements/63",
+        "value": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "source_id": "t2-w4-keep-validation",
+        "pointer": "/valid_samples",
+        "value": 33
+      },
+      {
+        "source_id": "t2-w4-keep-validation",
+        "pointer": "/selected/shot_index",
+        "value": 63
+      },
+      {
+        "source_id": "t2-w4-keep-validation",
+        "pointer": "/local_repair",
+        "value": false
+      },
+      {
+        "source_id": "t2-w4-consumer",
+        "pointer": "/results/1/consumed_fields/0/disposition",
+        "value": "USED"
+      },
+      {
+        "source_id": "t2-w4-consumer",
+        "pointer": "/output/origin",
+        "value": "LIVE_QPU_RAW_DECODED_POSTSELECTED"
+      }
+    ],
+    "reader_id": "site-focus-wedding-xml"
+  },
+  {
+    "id": "t2-w4-mix",
+    "case": "wedding",
+    "title": "MIX: a raw hardware sample was checked and used",
+    "text": "The historical Rigetti task returned 1000 shots. Original-condition checking selected an unchanged raw sample for native consumption.",
+    "episode": "W4 MIX revision1",
+    "evidence_class": "recorded_execution",
+    "scope": "W4 separate revision-1 hardware task; real provider measurement, historical record reading; no physical error-correction or quantum-advantage claim.",
+    "source_refs": [
+      "t2-w4-mix-raw",
+      "t2-w4-mix-validation",
+      "t2-w4-mix-consumer"
+    ],
+    "record_id": "W4 MIX revision1",
+    "fields": [
+      {
+        "source_id": "t2-w4-mix-raw",
+        "pointer": "/taskMetadata/deviceId",
+        "value": "arn:aws:braket:us-west-1::device/qpu/rigetti/Cepheus-1-108Q"
+      },
+      {
+        "source_id": "t2-w4-mix-raw",
+        "pointer": "/taskMetadata/shots",
+        "value": 1000
+      },
+      {
+        "source_id": "t2-w4-mix-raw",
+        "pointer": "/measurements/31",
+        "value": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "source_id": "t2-w4-mix-validation",
+        "pointer": "/valid_samples",
+        "value": 42
+      },
+      {
+        "source_id": "t2-w4-mix-validation",
+        "pointer": "/selected/shot_index",
+        "value": 31
+      },
+      {
+        "source_id": "t2-w4-mix-validation",
+        "pointer": "/local_repair",
+        "value": false
+      },
+      {
+        "source_id": "t2-w4-mix-consumer",
+        "pointer": "/results/1/consumed_fields/0/disposition",
+        "value": "USED"
+      },
+      {
+        "source_id": "t2-w4-mix-consumer",
+        "pointer": "/output/origin",
+        "value": "LIVE_QPU_RAW_DECODED_POSTSELECTED"
+      }
+    ],
+    "reader_id": "site-focus-wedding-xml"
+  },
+  {
+    "id": "t2-w4-save",
+    "case": "wedding",
+    "title": "Saving needed a separate current decision",
+    "text": "KEEP consumption was followed by a distinct Root SAVE review and readback-verified JSON output.",
+    "episode": "W4 KEEP SAVE",
+    "evidence_class": "recorded_effect_receipt",
+    "scope": "W4 KEEP SAVE; historical published evidence read as data, no new core execution or authority.",
+    "source_refs": [
+      "t2-w4-save"
+    ],
+    "record_id": "W4 KEEP SAVE",
+    "fields": [
+      {
+        "source_id": "t2-w4-save",
+        "pointer": "/0/root_result/decision",
+        "value": "ACCEPT"
+      },
+      {
+        "source_id": "t2-w4-save",
+        "pointer": "/0/status",
+        "value": "SAVED_READBACK_VERIFIED"
+      },
+      {
+        "source_id": "t2-w4-save",
+        "pointer": "/0/claim/bytes",
+        "value": 520
+      },
+      {
+        "source_id": "t2-w4-save",
+        "pointer": "/0/claim/sha256",
+        "value": "3756378338308c7f97d438519fabb3a64ae98b3c861b96e10aa46976666689c5"
+      }
+    ],
+    "reader_id": "site-focus-wedding-xml"
+  },
+  {
+    "id": "t2-football-shift",
+    "case": "football",
+    "title": "The permitted shift became a usable offer",
+    "text": "Only the January 8 allowance changed to 30 minutes; the requester consumed an OFFER_READY result at 6300 minor EUR under 7000.",
+    "episode": "G54D1 main p7_candidate_f779b790 SHIFT",
+    "evidence_class": "recorded_execution",
+    "scope": "G54D1 main p7_candidate_f779b790 SHIFT; historical published evidence read as data, no new core execution or authority.",
+    "source_refs": [
+      "t2-football-body",
+      "t2-football-context",
+      "t2-football-consumer"
+    ],
+    "record_id": "G54D1 main p7_candidate_f779b790 SHIFT",
+    "fields": [
+      {
+        "source_id": "t2-football-body",
+        "pointer": "/offer/request/sessions/1/allow_shift_minutes",
+        "value": 30
+      },
+      {
+        "source_id": "t2-football-body",
+        "pointer": "/offer/request/budget_minor",
+        "value": 7000
+      },
+      {
+        "source_id": "t2-football-body",
+        "pointer": "/offer/total_minor",
+        "value": 6300
+      },
+      {
+        "source_id": "t2-football-body",
+        "pointer": "/booking",
+        "value": null
+      },
+      {
+        "source_id": "t2-football-consumer",
+        "pointer": "/outputs/result_json",
+        "value": "OFFER_READY",
+        "decode": "JSON string at pointer",
+        "decoded_pointer": "/status"
+      },
+      {
+        "source_id": "t2-football-consumer",
+        "pointer": "/outputs/result_json",
+        "value": {
+          "dispatch": 0,
+          "mutations": 0,
+          "observed": 1,
+          "search": 1
+        },
+        "decode": "JSON string at pointer",
+        "decoded_pointer": "/counts"
+      }
+    ],
+    "reader_id": "site-focus-football-xml"
+  },
+  {
+    "id": "t2-football-book",
+    "case": "football",
+    "title": "One booking; no new effect for repeat or verify",
+    "text": "The main controlled BOOK writes one mock batch; REPEAT and VERIFY preserve history with zero new effects.",
+    "episode": "G54D1 main p7_candidate_f779b790",
+    "evidence_class": "historical_independent_review",
+    "scope": "Synthetic inventory and disposable mock registry; one batch with three slots, not a real venue purchase.",
+    "source_refs": [
+      "t2-football-flow"
+    ],
+    "record_id": "G54D1 main p7_candidate_f779b790",
+    "fields": [
+      {
+        "source_id": "t2-football-flow",
+        "pointer": "/events/book/counts/publisher/EFFECT",
+        "value": 1
+      },
+      {
+        "source_id": "t2-football-flow",
+        "pointer": "/events/repeat/counts/publisher/EFFECT",
+        "value": 0
+      },
+      {
+        "source_id": "t2-football-flow",
+        "pointer": "/events/verify/counts/publisher/EFFECT",
+        "value": 0
+      },
+      {
+        "source_id": "t2-football-flow",
+        "pointer": "/slots",
+        "value": 3
+      }
+    ],
+    "reader_id": "site-focus-football-xml"
+  },
+  {
+    "id": "t2-football-live",
+    "case": "football",
+    "title": "Runtime proposals had actual native consumers",
+    "text": "Gemini proposals reached both owners; SHIFT was consumed by actual producer and requester Work. VERIFY was precollected before the later receipt.",
+    "episode": "G54D1 live p7_candidate_66a1519a",
+    "evidence_class": "historical_consumption_verification",
+    "scope": "G54D1 live p7_candidate_66a1519a; historical published evidence read as data, no new core execution or authority.",
+    "source_refs": [
+      "t2-football-live"
+    ],
+    "record_id": "G54D1 live p7_candidate_66a1519a",
+    "fields": [
+      {
+        "source_id": "t2-football-live",
+        "pointer": "/joins/shift/actual_model",
+        "value": "gemini-2.5-flash"
+      },
+      {
+        "source_id": "t2-football-live",
+        "pointer": "/joins/shift/independently_reviewed_native_result/verdict/native_consumer_work",
+        "value": 1
+      },
+      {
+        "source_id": "t2-football-live",
+        "pointer": "/all_proposals_precollected",
+        "value": true
+      },
+      {
+        "source_id": "t2-football-live",
+        "pointer": "/verify_model_saw_later_receipt",
+        "value": false
+      }
+    ],
+    "reader_id": "site-focus-football-xml"
+  },
+  {
+    "id": "t2-drs-calibration",
+    "case": "external-drs",
+    "title": "The imported correction changed local computation",
+    "text": "G52 receiving Work changed from 96 to 102 when imported offset changed from −10 to −4, while its limit stayed 100.",
+    "episode": "G52 lifecycle06 r1/r2",
+    "evidence_class": "recorded_execution",
+    "scope": "G52 lifecycle06 r1/r2; historical published evidence read as data, no new core execution or authority.",
+    "source_refs": [
+      "t2-drs-r1",
+      "t2-drs-r2"
+    ],
+    "record_id": "G52 lifecycle06 r1/r2",
+    "fields": [
+      {
+        "source_id": "t2-drs-r1",
+        "pointer": "/work/inputs/offset_num",
+        "value": -10
+      },
+      {
+        "source_id": "t2-drs-r1",
+        "pointer": "/work/outputs/corrected_num",
+        "value": 96
+      },
+      {
+        "source_id": "t2-drs-r2",
+        "pointer": "/work/inputs/offset_num",
+        "value": -4
+      },
+      {
+        "source_id": "t2-drs-r2",
+        "pointer": "/work/outputs/corrected_num",
+        "value": 102
+      },
+      {
+        "source_id": "t2-drs-r2",
+        "pointer": "/claim/limit",
+        "value": 100
+      },
+      {
+        "source_id": "t2-drs-r2",
+        "pointer": "/claim/assessment",
+        "value": "REVIEW_REQUIRED"
+      }
+    ],
+    "reader_id": "site-focus-external-drs-xml"
+  },
+  {
+    "id": "t2-drs-revocation",
+    "case": "external-drs",
+    "title": "Revocation survives the recorded requester restart",
+    "text": "An authenticated REVOKED observation remains recorded; an older ACTIVE status is rejected after restart.",
+    "episode": "G52 lifecycle06 terminal/restart",
+    "evidence_class": "recorded_execution",
+    "scope": "Pinned two-process reference lifecycle; historical persistence result, not whole-machine rollback or physical power-loss attestation.",
+    "source_refs": [
+      "t2-drs-terminal",
+      "t2-drs-rollback"
+    ],
+    "record_id": "G52 lifecycle06 terminal/restart",
+    "fields": [
+      {
+        "source_id": "t2-drs-terminal",
+        "pointer": "/status/value/entry/state",
+        "value": "REVOKED"
+      },
+      {
+        "source_id": "t2-drs-terminal",
+        "pointer": "/status/value/entry/revision",
+        "value": 2
+      },
+      {
+        "source_id": "t2-drs-rollback",
+        "pointer": "/reason",
+        "value": "status_rollback"
+      }
+    ],
+    "reader_id": "site-focus-external-drs-xml"
+  },
+  {
+    "id": "t2-authorship-acceptance",
+    "case": "football-authorship",
+    "title": "An external author produced the accepted continuation",
+    "text": "G54D1 records an external gpt-6-astra author and 16 native cases, 56 events, 7 isolated mock starts under an explicit amendment.",
+    "episode": "G54D1 correction4 submission5",
+    "evidence_class": "historical_acceptance",
+    "scope": "G54D1 correction4 submission5; historical published evidence read as data, no new core execution or authority.",
+    "source_refs": [
+      "t2-authoring-result",
+      "t2-authoring-native"
+    ],
+    "record_id": "G54D1 correction4 submission5",
+    "fields": [
+      {
+        "source_id": "t2-authoring-result",
+        "pointer": "/author_model",
+        "value": "gpt-6-astra"
+      },
+      {
+        "source_id": "t2-authoring-result",
+        "pointer": "/author_mode",
+        "value": "RESTORED_CONTINUATION"
+      },
+      {
+        "source_id": "t2-authoring-native",
+        "pointer": "/case_count",
+        "value": 16
+      },
+      {
+        "source_id": "t2-authoring-native",
+        "pointer": "/event_count",
+        "value": 56
+      },
+      {
+        "source_id": "t2-authoring-native",
+        "pointer": "/mock_executor_starts",
+        "value": 7
+      },
+      {
+        "source_id": "t2-authoring-result",
+        "pointer": "/original_result",
+        "value": "G54D_INCOMPLETE"
+      }
+    ],
+    "reader_id": "original-21"
+  },
+  {
+    "id": "t2-authorship-attribution",
+    "case": "football-authorship",
+    "title": "Recorded edits reconstruct the submitted source",
+    "text": "Exact seed plus author edits reconstructs the accepted candidate, with a separately generated coordinator manifest.",
+    "episode": "G54D1 author source reconstruction",
+    "evidence_class": "historical_source_reconstruction",
+    "scope": "G54D1 author source reconstruction; historical published evidence read as data, no new core execution or authority.",
+    "source_refs": [
+      "t2-authoring-reconstruction"
+    ],
+    "record_id": "G54D1 author source reconstruction",
+    "fields": [
+      {
+        "source_id": "t2-authoring-reconstruction",
+        "pointer": "/status",
+        "value": "EXACT_SEED_PLUS_AUTHOR_EDITS"
+      },
+      {
+        "source_id": "t2-authoring-reconstruction",
+        "pointer": "/supervisor_implementation_edits",
+        "value": false
+      },
+      {
+        "source_id": "t2-authoring-reconstruction",
+        "pointer": "/coordinator_manifest",
+        "value": "EXACTLY_RECONSTRUCTED"
+      }
+    ],
+    "reader_id": "original-21"
+  },
+  {
+    "id": "t2-authorship-refusal",
+    "case": "football-authorship",
+    "title": "The final correction obtained the missing local decision",
+    "text": "The revoked-source events now contain actual native refusal calls, causally bound to the authenticated status and original request.",
+    "episode": "G54D1 p7_candidate_7071661f",
+    "evidence_class": "historical_consumption_verification",
+    "scope": "G54D1 p7_candidate_7071661f; historical published evidence read as data, no new core execution or authority.",
+    "source_refs": [
+      "t2-football-refusal"
+    ],
+    "record_id": "G54D1 p7_candidate_7071661f",
+    "fields": [
+      {
+        "source_id": "t2-football-refusal",
+        "pointer": "/events/exact/actual_refusal_call_sequence",
+        "value": 29
+      },
+      {
+        "source_id": "t2-football-refusal",
+        "pointer": "/events/shift/actual_refusal_call_sequence",
+        "value": 66
+      },
+      {
+        "source_id": "t2-football-refusal",
+        "pointer": "/events/exact/native_decision",
+        "value": "BLOCKED_FAIL_CLOSED"
+      },
+      {
+        "source_id": "t2-football-refusal",
+        "pointer": "/events/exact/reason",
+        "value": "status_not_active"
+      }
+    ],
+    "reader_id": "original-21"
+  }
+]

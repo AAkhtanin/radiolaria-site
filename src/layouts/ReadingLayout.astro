@@ -1,0 +1,84 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PageTools from '../components/PageTools.astro';
+import HeroVisualSlot from '../components/HeroVisualSlot.astro';
+import ReaderActions from '../components/ReaderActions.astro';
+import CaseCard from '../components/CaseCard.astro';
+import { cases, homeIntroduction, displayCaseLabel } from '../lib/content';
+import { greenFirstLaunch, greenMetadata, homeGreenActions } from '../lib/green-guide.mjs';
+import { oneRequestHeadingId } from '../lib/one-request.mjs';
+import { radikCopyOrderPath, radikRoutes } from '../lib/radik-assets.mjs';
+interface Props {
+  page: { id: string; route: string; title: string; visitor_question: string; short_answer: string; genre: string; updated_at: string };
+  html: string;
+  sections: { id: string; type: string; html: string }[];
+  headings: { depth: number; slug: string; text: string }[];
+  markdownUrl: string;
+  sourceUrl?: string;
+}
+const { page, html, sections, headings, markdownUrl, sourceUrl } = Astro.props;
+const home = page.route === '/';
+const oneRequest = page.id === 'one-request';
+const radik = radikRoutes.includes(page.route);
+const compact = ['/downloads/', '/radik/', '/radik/download/', '/radik/play/', '/radik/play/pizzeria/', '/radik/play/bank/', '/radik/play/customer/', '/radik/local/'].includes(page.route);
+const introduction = home ? homeIntroduction(page.short_answer) : undefined;
+const catalogue = page.id === 'demonstrations';
+const toc = headings.filter(heading => heading.depth === 2);
+const showToc = !catalogue && toc.length >= 3;
+const label = page.genre.replaceAll('_', ' ').replaceAll('-', ' ');
+const caseInfo = cases.find(c => c.id === page.id);
+---
+<BaseLayout title={oneRequest ? 'One task, independent owners' : page.title} description={page.short_answer} route={page.route} markdownUrl={markdownUrl}>
+  <article class:list={{ 'reading-page': !home, 'home-article': home, 'catalogue-page': catalogue, 'case-page': Boolean(caseInfo), 'radik-guide': radik, 'quick-guide': compact, 'quick-downloads': page.route === '/downloads/' }} data-pagefind-body data-pagefind-filter={`genre:${label}`}>
+    {home ? <>
+      <header class="home-hero">
+        <div class="hero-main">
+          <div class="hero-copy">
+            <p class="eyebrow">An architecture for continuing work</p>
+            <h1 data-pagefind-meta="title">{page.title}</h1>
+            <p class="hero-description"><strong>{introduction!.definition}</strong>{introduction!.continuation}</p>
+            <Fragment set:html={homeGreenActions} />
+            <p class="reference-status">{greenMetadata}</p>
+            <p class="home-understand-link"><Fragment set:html={greenFirstLaunch} /> · <a class="text-link" href="/understand/">Understand Radiolaria</a></p>
+          </div>
+          <HeroVisualSlot html={sections.find(section => section.type === 'hero-formulas')?.html || ''} />
+        </div>
+      </header>
+      <div class="home-content">
+        {sections.filter(section => section.type !== 'hero-formulas').map(section => <section class:list={[`home-section home-${section.id}`, { 'home-supplement': ['sources','related'].includes(section.type) }]} data-section={section.id} data-section-type={section.type}>
+          <div class="prose home-section-content" set:html={section.html} />
+        </section>)}
+        <div class="home-reading-tools"><PageTools markdownUrl={markdownUrl} sourceUrl={sourceUrl} /></div>
+      </div>
+    </> : <>
+      <div class="reading-top"><Breadcrumbs route={page.route} />{!compact && <PageTools markdownUrl={markdownUrl} sourceUrl={sourceUrl} />}</div>
+      <header class="reading-header">
+        {!compact && <p class="eyebrow" data-pagefind-filter="genre" data-pagefind-meta="genre">{caseInfo ? `${displayCaseLabel(caseInfo.id, caseInfo.label)} · ${label}` : label}</p>}
+        <h1 id={oneRequest ? oneRequestHeadingId : undefined} data-pagefind-meta="title">{page.title}</h1>
+        <p class="reading-lead">{page.short_answer}</p>
+        {caseInfo && <ReaderActions caseId={page.id} firstSection={sections.some(section => section.id === 'introduction') ? 'case-story' : toc[0]?.slug} />}
+        {!compact && <p class="page-date">Website explanation · <time datetime={page.updated_at}>{page.updated_at}</time></p>}
+      </header>
+      <div class:list={{ 'reading-grid': true, 'without-toc': compact || !showToc }}>
+        {showToc && !compact && <aside class="table-of-contents" data-pagefind-ignore>
+          <details open data-mobile-toc><summary>On this page <span aria-hidden="true">· {toc.length} sections</span></summary>
+            <nav aria-label="On this page"><ol>{toc.map(heading => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ol><a class="toc-ai-link" href="/read-with-ai/">Read with your assistant <span aria-hidden="true">↗</span></a></nav>
+          </details>
+        </aside>}
+        {catalogue ? <div class="prose reading-content catalogue-content">
+          <div class="case-grid">{sections.filter(section => section.type === 'case-card').map(section => <CaseCard html={section.html} caseId={section.id} />)}</div>
+          {sections.filter(section => section.type !== 'case-card').map(section => <section class="content-section" data-section={section.id} data-section-type={section.type} set:html={section.html} />)}
+        </div> : <div class:list={['prose reading-content', { 'rla-architecture': oneRequest }]} set:html={html} />}
+      </div>
+      {compact && <div class="guide-page-details" data-pagefind-ignore>
+        {showToc && <details><summary>On this page</summary>
+          <nav aria-label="On this page"><ol>{toc.map(heading => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ol></nav>
+        </details>}
+        <PageTools markdownUrl={markdownUrl} sourceUrl={sourceUrl} />
+        <p class="page-date">Website explanation · <time datetime={page.updated_at}>{page.updated_at}</time></p>
+      </div>}
+    </>}
+  </article>
+  {['radik-play', 'radik-customer'].includes(page.id) && <script is:inline src={radikCopyOrderPath} defer></script>}
+</BaseLayout>

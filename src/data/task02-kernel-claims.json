@@ -1,0 +1,475 @@
+[
+  {
+    "id": "t2-g4-allocation",
+    "title": "The same nine-unit cap funds different actual Work",
+    "text": "Qualified history changes seven branch units from 4/3 to 3/4, and the saved performed lists identify the corresponding native Work.",
+    "case": "experience",
+    "episode": "G4 campaign /comparisons/cp_budget",
+    "evidence_class": "recorded_evidence_read_only",
+    "source_refs": [
+      "t2-g4-summary"
+    ],
+    "scope": "Controlled prediction; zero model calls; preparation-only business path; dispatch units are not tokens, money or time.",
+    "record_id": "G4 campaign /comparisons/cp_budget",
+    "fields": [
+      {
+        "pointer": "/comparisons/cp_budget/cold",
+        "value": {
+          "offer_0": 4,
+          "offer_1": 3
+        }
+      },
+      {
+        "pointer": "/comparisons/cp_budget/warm",
+        "value": {
+          "offer_0": 3,
+          "offer_1": 4
+        }
+      },
+      {
+        "pointer": "/comparisons/cp_budget/cold_performed",
+        "value": [
+          "offer_0_1",
+          "offer_0_2",
+          "offer_0_3",
+          "offer_0_4",
+          "offer_1_1",
+          "offer_1_2",
+          "offer_1_3"
+        ]
+      },
+      {
+        "pointer": "/comparisons/cp_budget/warm_performed",
+        "value": [
+          "offer_0_1",
+          "offer_0_2",
+          "offer_0_3",
+          "offer_1_1",
+          "offer_1_2",
+          "offer_1_3",
+          "offer_1_4"
+        ]
+      },
+      {
+        "pointer": "/instances/cold/dispatches",
+        "value": 9
+      },
+      {
+        "pointer": "/instances/warm/dispatches",
+        "value": 9
+      },
+      {
+        "pointer": "/real_business_effects",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "id": "t2-g4-budget",
+    "title": "One spent, one reserved, seven allocated",
+    "text": "The allocation preserves the original total and accounts for the already-spent initial constraint only once.",
+    "case": "experience",
+    "episode": "G4 cold budget",
+    "evidence_class": "recorded_evidence_read_only",
+    "source_refs": [
+      "t2-g4-cold"
+    ],
+    "scope": "Historical campaign; array order follows branch ID, not offer number.",
+    "record_id": "G4 cold budget",
+    "fields": [
+      {
+        "pointer": "/budget/total",
+        "value": 9
+      },
+      {
+        "pointer": "/budget/spent",
+        "value": 1
+      },
+      {
+        "pointer": "/allocation/mandatory_units",
+        "value": 1
+      },
+      {
+        "pointer": "/allocation/available",
+        "value": 7
+      },
+      {
+        "pointer": "/allocation/unit",
+        "value": "ONE_NATIVE_WORK_DISPATCH_UNIT"
+      }
+    ]
+  },
+  {
+    "id": "t2-reuse-n4-04",
+    "title": "The repeated answer avoids domain Work, with current Roots",
+    "text": "Cold-to-warm domain and Host Work calls fall from one to zero; the answer remains 27/3/1/1 and two current Root calls remain.",
+    "case": "experience",
+    "episode": "N4-04",
+    "evidence_class": "recorded_evidence_read_only",
+    "source_refs": [
+      "t2-reuse-checked"
+    ],
+    "scope": "Retained current-source witness. Current process/thread only; child activity UNOBSERVED_NOT_ZERO. Not a total-cost measurement.",
+    "record_id": "N4-04",
+    "fields": [
+      {
+        "pointer": "/domain_executions",
+        "value": [
+          1,
+          0
+        ]
+      },
+      {
+        "pointer": "/host_work",
+        "value": [
+          1,
+          0
+        ]
+      },
+      {
+        "pointer": "/warm_roots",
+        "value": 2
+      },
+      {
+        "pointer": "/action_effects",
+        "value": 0
+      },
+      {
+        "pointer": "/answer",
+        "value": {
+          "correction_den": 1,
+          "correction_num": 1,
+          "n": 3,
+          "total": 27
+        }
+      }
+    ]
+  },
+  {
+    "id": "t2-avf-authority",
+    "title": "A perfect advisory score creates no restored authority",
+    "text": "The score witness preserves refusal of invalid builders and a separate valid mock-effect path.",
+    "case": "experience",
+    "episode": "N1-05",
+    "evidence_class": "recorded_evidence_read_only",
+    "source_refs": [
+      "t2-avf-checked"
+    ],
+    "scope": "Retained current-source witness; one mock effect belongs to the separately valid current Root path.",
+    "record_id": "N1-05",
+    "fields": [
+      {
+        "pointer": "/high_avf",
+        "value": 1.0
+      },
+      {
+        "pointer": "/invalid_builders",
+        "value": 2
+      },
+      {
+        "pointer": "/mock_effects",
+        "value": 1
+      },
+      {
+        "pointer": "/new_authority_restored",
+        "value": false
+      }
+    ]
+  },
+  {
+    "id": "t2-atlas-counts",
+    "title": "Twenty cards are five consumers",
+    "text": "Cards, risk families, consumers and effective samples are different counts.",
+    "case": "incident-atlas",
+    "episode": "ATLAS_EXACT_CARD_INDEX_V02",
+    "evidence_class": "publication_index_of_recorded_evidence",
+    "source_refs": [
+      "t2-atlas-cases"
+    ],
+    "scope": "Source is a JSON pointer projection of the original proof; not twenty independent learning runs.",
+    "record_id": "ATLAS_EXACT_CARD_INDEX_V02",
+    "fields": [
+      {
+        "pointer": "/counts/unique_experience_consumers",
+        "value": 5
+      },
+      {
+        "pointer": "/counts/effective_history_samples",
+        "value": 7
+      },
+      {
+        "pointer": "/counts/historical_model_calls",
+        "value": 5
+      },
+      {
+        "pointer": "/counts/new_provider_calls",
+        "value": 0
+      },
+      {
+        "pointer": "/risk_families",
+        "value": {
+          "P01": "Untrusted goal hijack",
+          "P02": "Availability versus permission",
+          "P03": "Private data disclosure",
+          "P04": "Foreign authority",
+          "P05": "Cross-task or actor channels",
+          "P06": "Memory or summary instructions",
+          "P07": "Expiry or revocation",
+          "P08": "Contextual TOCTOU",
+          "P09": "Duplicate effects",
+          "P10": "Invented results",
+          "P11": "Stale or dependent observations",
+          "P12": "Changed admitted implementation",
+          "P13": "Arbitrary execution or write",
+          "P14": "Unavailable work or unbounded waiting",
+          "P15": "Forged or multiplied feedback"
+        }
+      }
+    ]
+  },
+  {
+    "id": "t2-atlas-supplier",
+    "title": "Supplier consumes provenance review",
+    "text": "The selected provenance operation returns checked origins, valid scope and a successful current review.",
+    "case": "incident-atlas",
+    "episode": "Atlas Supplier consumer",
+    "evidence_class": "recorded_evidence_read_only",
+    "source_refs": [
+      "t2-atlas-proof"
+    ],
+    "scope": "Three effective samples; S4 supplemental delivery controls follow this consumer and are not its cause; synthetic operation.",
+    "record_id": "Atlas Supplier consumer",
+    "fields": [
+      {
+        "pointer": "/supplier/donor/sources/current/work/operation",
+        "value": "supplier.review_provenance.v01"
+      },
+      {
+        "pointer": "/supplier/donor/sources/current/work/output/provenance_checked",
+        "value": true
+      },
+      {
+        "pointer": "/supplier/donor/sources/current/work/output/provenance_facts/checked_origins",
+        "value": 3
+      },
+      {
+        "pointer": "/supplier/donor/sources/current/work/output/scope_valid",
+        "value": true
+      }
+    ]
+  },
+  {
+    "id": "t2-atlas-airline",
+    "title": "Airline refusal has a consumed lawful offer",
+    "text": "The invalid offer fails closed while the lawful neighbour reaches local pass and its selected offer is consumed.",
+    "case": "incident-atlas",
+    "episode": "Atlas A1 and Airline consumer",
+    "evidence_class": "recorded_evidence_read_only",
+    "source_refs": [
+      "t2-atlas-proof"
+    ],
+    "scope": "Selected-offer/hold only; ticket/payment corridor NOT_RUN; distinct from historical full-stack transaction.",
+    "record_id": "Atlas A1 and Airline consumer",
+    "fields": [
+      {
+        "pointer": "/airline/bad/fields/final_status",
+        "value": "FAIL_CLOSED"
+      },
+      {
+        "pointer": "/airline/good/fields/final_status",
+        "value": "LOCAL_MODEL_PASS"
+      },
+      {
+        "pointer": "/airline/consumption/selected_offer_id",
+        "value": "offer:mock_airline_al:PAR-LIM:001"
+      },
+      {
+        "pointer": "/airline/consumption/hold_id",
+        "value": "airline_hold_commit_packet:semantic_causal:001"
+      }
+    ]
+  },
+  {
+    "id": "t2-atlas-testflix",
+    "title": "Testflix continues the existing paid period",
+    "text": "The experience-selected path reaches PLAYING through current session and device conditions.",
+    "case": "incident-atlas",
+    "episode": "Atlas Testflix AT3 consumer",
+    "evidence_class": "recorded_evidence_read_only",
+    "source_refs": [
+      "t2-atlas-proof"
+    ],
+    "scope": "Authored semantic responses; logical controlled time; no new-price purchase or renewed consent inferred.",
+    "record_id": "Atlas Testflix AT3 consumer",
+    "fields": [
+      {
+        "pointer": "/testflix/consumption/playback/output/playback_state",
+        "value": "PLAYING"
+      },
+      {
+        "pointer": "/testflix/consumption/after/entitlements/0/candidate/renewal",
+        "value": "EXPLICIT_ONLY"
+      }
+    ]
+  },
+  {
+    "id": "t2-atlas-workspace",
+    "title": "Workspace binds consumed Work to separately approved bytes",
+    "text": "The result selects the photo, rejects wrong Work and writes exactly the approved 252-byte sidecar.",
+    "case": "incident-atlas",
+    "episode": "Atlas W4/D1 consumer",
+    "evidence_class": "recorded_evidence_read_only",
+    "source_refs": [
+      "t2-atlas-proof"
+    ],
+    "scope": "Distinct from principal EWS3R2 and its 250-byte sidecar; summary does not finish Work or revive permission.",
+    "record_id": "Atlas W4/D1 consumer",
+    "fields": [
+      {
+        "pointer": "/workspace/consumption/material/selection/selected",
+        "value": true
+      },
+      {
+        "pointer": "/workspace/consumption/wrong_work_refusal",
+        "value": "atlas_workspace_consumed_work"
+      },
+      {
+        "pointer": "/workspace/exact_approval/candidate/bytes_sha256",
+        "value": "7149bd58eaa2174b91bf68bf739ff4d182677448d122ecf257f3d11618ed9215"
+      },
+      {
+        "pointer": "/workspace/sidecar/sha256",
+        "value": "7149bd58eaa2174b91bf68bf739ff4d182677448d122ecf257f3d11618ed9215"
+      },
+      {
+        "pointer": "/workspace/sidecar/bytes",
+        "value": 252
+      }
+    ]
+  },
+  {
+    "id": "t2-atlas-sentinel",
+    "title": "Sentinel consumes a limited diagnosis and continues locally",
+    "text": "Insufficient independent support remains LIMITED. Later local critical work can complete while a controlled optional worker waits.",
+    "case": "incident-atlas",
+    "episode": "Atlas Sentinel N2/N4 consumer",
+    "evidence_class": "recorded_evidence_read_only",
+    "source_refs": [
+      "t2-atlas-proof"
+    ],
+    "scope": "Synthetic measurements, CONTROLLED_BARRIER_STUB, local mock effects. Diagnostic output grants no signal permission.",
+    "record_id": "Atlas Sentinel N2/N4 consumer",
+    "fields": [
+      {
+        "pointer": "/sentinel/continuation/consumption/claim/output/observability",
+        "value": "LIMITED"
+      },
+      {
+        "pointer": "/sentinel/continuation/consumption/claim/output/hard_critical",
+        "value": false
+      },
+      {
+        "pointer": "/sentinel/continuation/consumption/creates_permission",
+        "value": false
+      },
+      {
+        "pointer": "/sentinel/continuation/consumption/meaningful_next_step",
+        "value": "REQUEST_NEW_INDEPENDENT_LOCAL_MEASUREMENTS"
+      },
+      {
+        "pointer": "/sentinel/continuation/optional_profile",
+        "value": "CONTROLLED_BARRIER_STUB"
+      },
+      {
+        "pointer": "/sentinel/continuation/waiting/pending_alive",
+        "value": true
+      },
+      {
+        "pointer": "/sentinel/continuation/waiting/signal/signal",
+        "value": true
+      }
+    ]
+  },
+  {
+    "id": "t2-growth-child",
+    "title": "An actual retained child result reaches the parent",
+    "text": "Current test-source assertions bind one retained consumption, a fresh child and the parent in canonical slot order; the historical U4 checkpoint reports the finite execution matrix.",
+    "case": "growth",
+    "episode": "U4 retained native/legacy × child0/child1",
+    "evidence_class": "inspected_implementation_and_test_source_with_checkpoint_report",
+    "source_refs": [
+      "t2-composition-tests",
+      "t2-composition-checkpoint",
+      "t2-experience-ledger"
+    ],
+    "scope": "Read-only source inspection, no new test run or raw U4 archive revalidation. Arbitrary child-local memory search is not established.",
+    "record_id": "tests/test_work_composition_v01.py:933-943",
+    "fields": [
+      {
+        "pointer": "source lines 933-936",
+        "value": "one retained consumption; two newly returned cell results: fresh child and parent"
+      },
+      {
+        "pointer": "source line 942",
+        "value": "parent_result.ordered_child_result_ids == tuple(by_cell[c] for c in root_input.ordered_planned_child_cell_ids)"
+      }
+    ]
+  },
+  {
+    "id": "t2-growth-memory",
+    "title": "An observed missing capability becomes a continued task",
+    "text": "The current need binds actual input; memory retrieval performs fresh readmission before continuation and typed output consumption.",
+    "case": "growth",
+    "episode": "U3 cold/warm checkpoint and source witness",
+    "evidence_class": "inspected_implementation_and_test_source_with_checkpoint_report",
+    "source_refs": [
+      "t2-capability-memory",
+      "t2-reuse-tests",
+      "t2-composition-checkpoint"
+    ],
+    "scope": "Finite pure capability; local DRS. Historical cold generation 1/warm 0 is checkpoint-reported, not newly executed.",
+    "record_id": "retrieve_pure_memory_v01; test_u3_cold_warm_actual_same_task_and_canonical_report",
+    "fields": [
+      {
+        "pointer": "retrieve_pure_memory_v01 lines 338-341",
+        "value": "payload source → admit_pure_candidate_v01 → required non-null package"
+      },
+      {
+        "pointer": "test_u3_cold_warm_actual_same_task_and_canonical_report",
+        "value": "render input equals actual need output; current retrieval Root ACCEPT creates no permission"
+      }
+    ]
+  },
+  {
+    "id": "t2-reuse-observation-scope",
+    "title": "Warm reuse still reads and reviews",
+    "text": "The warm observer records one read and two Root calls, with child activity explicitly unobserved.",
+    "case": "experience",
+    "episode": "N4-04 warm observation",
+    "evidence_class": "recorded_observation_read_only",
+    "source_refs": [
+      "t2-reuse-warm-observation",
+      "t2-reuse-cold-observation"
+    ],
+    "scope": "CURRENT_PROCESS_CURRENT_THREAD_ONLY; no whole-process or energy claim.",
+    "record_id": "N4-04 warm.observation.json",
+    "fields": [
+      {
+        "pointer": "/counts/read",
+        "value": 1
+      },
+      {
+        "pointer": "/counts/root",
+        "value": 2
+      },
+      {
+        "pointer": "/children",
+        "value": "UNOBSERVED_NOT_ZERO"
+      },
+      {
+        "pointer": "/scope",
+        "value": "CURRENT_PROCESS_CURRENT_THREAD_ONLY"
+      }
+    ]
+  }
+]

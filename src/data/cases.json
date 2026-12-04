@@ -1,0 +1,12 @@
+[
+  {"id":"workspace","label":"Workspace","route":"/demonstrations/workspace/"},
+  {"id":"wedding","label":"Wedding","route":"/demonstrations/wedding/"},
+  {"id":"football","label":"Football","route":"/demonstrations/football/"},
+  {"id":"sentinel","label":"Sentinel","route":"/demonstrations/sentinel/"},
+  {"id":"testflix","label":"Testflix","route":"/demonstrations/testflix/"},
+  {"id":"airline","label":"Airline","route":"/demonstrations/airline/"},
+  {"id":"supplier","label":"Supplier · Water Filter","route":"/demonstrations/supplier/"},
+  {"id":"experience","label":"Experience","route":"/demonstrations/experience/"},
+  {"id":"external-drs","label":"External DRS","route":"/demonstrations/external-drs/"},
+  {"id":"incident-atlas","label":"Incident Atlas","route":"/research/incident-atlas/"}
+]

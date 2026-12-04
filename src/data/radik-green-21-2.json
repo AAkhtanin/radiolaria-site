@@ -1,0 +1,220 @@
+{
+  "routes": [
+    "/radik/",
+    "/radik/download/",
+    "/radik/play/",
+    "/radik/play/pizzeria/",
+    "/radik/play/bank/",
+    "/radik/play/customer/",
+    "/radik/host/",
+    "/radik/local/",
+    "/radik/checkpoints/",
+    "/radik/principles/"
+  ],
+  "assets": [
+    {
+      "path": "radik/assets/21.2/copy-order.js",
+      "bytes": 825,
+      "sha256": "20f39ba7dcfa272e2dce70c82749783441226d98fcae347a7a6227f9d98afe11"
+    },
+    {
+      "path": "radik/assets/21.2/downloads/ARCHITECTURE.pdf",
+      "bytes": 1022499,
+      "sha256": "0514c599ce239ae00f82b61c8b9921a2ce2709e29d4a79bf91eb2c46356cc894"
+    },
+    {
+      "path": "radik/assets/21.2/downloads/ENGINEERING_SOURCES.json",
+      "bytes": 2927,
+      "sha256": "3da8356ca6ef569ef58520e627861542c60de1c7abaae61a2ab057ada05f93bc"
+    },
+    {
+      "path": "radik/assets/21.2/downloads/EVIDENCE_MAP.md",
+      "bytes": 10302,
+      "sha256": "3513af65a3d28705fa10a2cdff0eddeecc976b23a37168e9dab437a3cae02a06"
+    },
+    {
+      "path": "radik/assets/21.2/downloads/FIELD_REPORT_21_2.xml",
+      "bytes": 841,
+      "sha256": "33d890221a65002af44c6d9d654a68f89034efd4b2a0e2a49fc4f4b807499eb5"
+    },
+    {
+      "path": "radik/assets/21.2/downloads/FIELD_SHEET_EN.md",
+      "bytes": 1357,
+      "sha256": "adaea8caf7d629675d2a261331fb0d4a59fb49781beca3d7bbbe3173d15b77af"
+    },
+    {
+      "path": "radik/assets/21.2/downloads/GREEN_21_2_RELEASE.json",
+      "bytes": 857,
+      "sha256": "4308f3f4bcc4bab1166626696898f1446484ea38d4a788de3f61f5890fd6bc33"
+    },
+    {
+      "path": "radik/assets/21.2/downloads/PRESENTATION.md",
+      "bytes": 11161,
+      "sha256": "7504eb1c364db2ab07d7274772752d439eb60c189c83dbdaafd35cf1aa5c0c61"
+    },
+    {
+      "path": "radik/assets/21.2/downloads/PRESENTATION.pdf",
+      "bytes": 226420,
+      "sha256": "d901c74bc9abacc86f0ab6246dfa8617b51a2009e576fdaf1b15cfecca7b580d"
+    },
+    {
+      "path": "radik/assets/21.2/downloads/PRESENTATION.pptx",
+      "bytes": 52895,
+      "sha256": "d7419e47e0a5a2105168e71391c6c813996dbe2a1f2f370df9ef207921f5ced4"
+    },
+    {
+      "path": "radik/assets/21.2/downloads/RADIK_STATION_WORKSHOP_PUBLIC_20261202.tar.gz",
+      "bytes": 68375,
+      "sha256": "51166c8c54f888c3f24120c9520eb2eeb27989324141a56ae28d67fcde398c30"
+    },
+    {
+      "path": "radik/assets/21.2/downloads/RELEASE_SHA256SUMS.txt",
+      "bytes": 110,
+      "sha256": "d156da2465a0b9b2638d2852ccabf18c8f63209872a70308e48cc89ec633c3c9"
+    },
+    {
+      "path": "radik/assets/21.2/downloads/STATION_WORKSHOP.xml",
+      "bytes": 2802,
+      "sha256": "1414e98068a223a3cb9e2da1887bac763e61ebffe5327e402938710d9e8b1060"
+    },
+    {
+      "path": "radik/assets/21.2/media/03-warehouse-recorded.png",
+      "bytes": 70529,
+      "sha256": "c856c3cec715edb92bdf37666fa6b7d5b39fe7ea44325ab9679d65fefcf57af0",
+      "dimensions": [
+        1320,
+        930
+      ]
+    },
+    {
+      "path": "radik/assets/21.2/media/04-warehouse-draft.png",
+      "bytes": 113219,
+      "sha256": "8aa5513980de8fdb498bef11ad16f030280664af5dea946e4fbcaa7c0c51bb0e",
+      "dimensions": [
+        1320,
+        930
+      ]
+    },
+    {
+      "path": "radik/assets/21.2/media/05-oil-station.png",
+      "bytes": 194362,
+      "sha256": "d81512967e3b4d555f873ae01dc880f9490f30797bac33e641b6df41fa13df61",
+      "dimensions": [
+        1320,
+        930
+      ]
+    },
+    {
+      "path": "radik/assets/21.2/media/06-station-controls.png",
+      "bytes": 188710,
+      "sha256": "ab36faf10b2c39cb84987172da61e8a7c18504790734079f0ad7e2b3187b025e",
+      "dimensions": [
+        1320,
+        930
+      ]
+    },
+    {
+      "path": "radik/assets/21.2/media/07-station-readback.png",
+      "bytes": 118633,
+      "sha256": "6667be03afe2edfa9e62d9c28ff9cc3d4a9c2e6ff7f429322bb978b78cd38da3",
+      "dimensions": [
+        1320,
+        930
+      ]
+    },
+    {
+      "path": "radik/assets/21.2/media/station-workshop.svg",
+      "bytes": 4511,
+      "sha256": "ae5d259e6c80750be3fcc84ec99fdc6db5c8706d39389346c8e0edd1f24e820b",
+      "dimensions": [
+        1600,
+        900
+      ]
+    },
+    {
+      "path": "radik/assets/21.2/media/two-local-admissions.svg",
+      "bytes": 3318,
+      "sha256": "44d00ed4ec2b7b54a7831a8333e03d6ed1b758cef4420de44c4efec6503507ad",
+      "dimensions": [
+        1440,
+        920
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "radik-green-21-2-guide",
+      "title": "Radik Green 21.2 public guide",
+      "origin": "Radik publisher · GitLab",
+      "url": "https://gitlab.com/radiolaria/radik/-/blob/013b4737c26151d6f2f3f2d77c71e6b7dcfca663/docs/public/online-pizzeria-21-2/README.md",
+      "path": "docs/public/online-pizzeria-21-2/README.md",
+      "ref": "013b4737c26151d6f2f3f2d77c71e6b7dcfca663",
+      "source_role": "published instructions",
+      "source_date": "2026-12-03",
+      "checked_at": "2026-12-03",
+      "access_state": "Pinned public publication supplied in the accepted handoff"
+    },
+    {
+      "id": "radik-green-21-2-report",
+      "title": "Publisher report on the Green 21.2 rehearsal",
+      "origin": "Radik publisher · GitLab",
+      "url": "https://gitlab.com/radiolaria/radik/-/blob/013b4737c26151d6f2f3f2d77c71e6b7dcfca663/docs/public/online-pizzeria-21-2/REPORT.xml",
+      "path": "docs/public/online-pizzeria-21-2/REPORT.xml",
+      "ref": "013b4737c26151d6f2f3f2d77c71e6b7dcfca663",
+      "source_role": "publisher rehearsal report",
+      "source_date": "2026-12-03",
+      "checked_at": "2026-12-03",
+      "access_state": "Pinned public publication supplied in the accepted handoff",
+      "preserved_site_copy": "/radik/assets/21.2/downloads/FIELD_REPORT_21_2.xml"
+    },
+    {
+      "id": "radik-station-workshop",
+      "title": "Station–Workshop evidence",
+      "origin": "Radik publisher · GitLab",
+      "url": "https://gitlab.com/radiolaria/radik/-/blob/9b9ecd32d175da7c30d6ce7e42184f4b41828a10/docs/public/evidence/station-workshop-live-u3/README.md",
+      "path": "docs/public/evidence/station-workshop-live-u3/README.md",
+      "ref": "9b9ecd32d175da7c30d6ce7e42184f4b41828a10",
+      "source_role": "separate historical engineering evidence",
+      "source_date": "2026-12-02",
+      "checked_at": "2026-12-03",
+      "access_state": "Pinned public publication supplied in the accepted handoff",
+      "preserved_site_copy": "/radik/assets/21.2/downloads/STATION_WORKSHOP.xml"
+    }
+  ],
+  "gitlab_only_urls": [
+    "https://gitlab.com/radiolaria/radik/-/blob/013b4737c26151d6f2f3f2d77c71e6b7dcfca663/docs/public/online-pizzeria-21-2/ONLINE_GAME_EN.md",
+    "https://gitlab.com/radiolaria/radik/-/blob/013b4737c26151d6f2f3f2d77c71e6b7dcfca663/docs/public/online-pizzeria-21-2/ONLINE_GAME_EN.md#try-the-local-entries",
+    "https://gitlab.com/radiolaria/radik/-/blob/013b4737c26151d6f2f3f2d77c71e6b7dcfca663/docs/public/online-pizzeria-21-2/README.md",
+    "https://gitlab.com/radiolaria/radik/-/blob/013b4737c26151d6f2f3f2d77c71e6b7dcfca663/docs/public/online-pizzeria-21-2/REPORT.xml",
+    "https://gitlab.com/radiolaria/radik/-/blob/013b4737c26151d6f2f3f2d77c71e6b7dcfca663/source/online-pizzeria-21-2/README.md",
+    "https://gitlab.com/radiolaria/radik/-/blob/2224d1b76d1ba13c151ab587f0cdc99f0ce93171/docs/public/online-pizzeria-field/README.md",
+    "https://gitlab.com/radiolaria/radik/-/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/bank-authored-tariff-settlement/README.md",
+    "https://gitlab.com/radiolaria/radik/-/blob/9b9ecd32d175da7c30d6ce7e42184f4b41828a10/docs/public/evidence/station-workshop-live-u3/README.md",
+    "https://gitlab.com/radiolaria/radik/-/commit/013b4737c26151d6f2f3f2d77c71e6b7dcfca663",
+    "https://gitlab.com/radiolaria/radik/-/commit/3b785edbe0150e39b31f47da25ca6a6507880d16",
+    "https://gitlab.com/radiolaria/radik/-/commit/74f90e6fed7a63a055a4d0cb18b84014e3f68964",
+    "https://gitlab.com/radiolaria/radik/-/commit/884f2841528f53c9cd751b4de03a0f9f8a7d20c5",
+    "https://gitlab.com/radiolaria/radik/-/commit/9b9ecd32d175da7c30d6ce7e42184f4b41828a10",
+    "https://gitlab.com/radiolaria/radik/-/raw/74f90e6fed7a63a055a4d0cb18b84014e3f68964/docs/public/downloads/Radik_Online_Pizzeria_21.2_Mac_arm64.tar.gz?inline=false",
+    "https://gitlab.com/radiolaria/radik/-/releases/online-pizzeria-21.2",
+    "https://gitlab.com/radiolaria/radik/-/releases/online-pizzeria-21.2/downloads/Radik_Online_Pizzeria_21.2_Mac_arm64.tar.gz"
+  ],
+  "software_release": {
+    "id": "radik-green-21-2",
+    "version": "Green 21.2",
+    "release_tag": "online-pizzeria-21.2",
+    "filename": "Radik_Online_Pizzeria_21.2_Mac_arm64.tar.gz",
+    "bytes": 38090999,
+    "sha256": "3926c29836c64979ffee5e30cbb2f043d8563f8433f15c75956189101f9d3054",
+    "media_type": "application/gzip",
+    "platform": "macOS on Apple Silicon",
+    "guide_route": "/radik/download/",
+    "download_url": "https://gitlab.com/radiolaria/radik/-/releases/online-pizzeria-21.2/downloads/Radik_Online_Pizzeria_21.2_Mac_arm64.tar.gz",
+    "pinned_download_url": "https://gitlab.com/radiolaria/radik/-/raw/74f90e6fed7a63a055a4d0cb18b84014e3f68964/docs/public/downloads/Radik_Online_Pizzeria_21.2_Mac_arm64.tar.gz?inline=false",
+    "release_url": "https://gitlab.com/radiolaria/radik/-/releases/online-pizzeria-21.2",
+    "documentation_url": "https://gitlab.com/radiolaria/radik/-/blob/013b4737c26151d6f2f3f2d77c71e6b7dcfca663/docs/public/online-pizzeria-21-2/README.md",
+    "docs_commit": "013b4737c26151d6f2f3f2d77c71e6b7dcfca663",
+    "installer_commit": "74f90e6fed7a63a055a4d0cb18b84014e3f68964",
+    "release_commit": "efd90045c765047759633934f0bef92ec32c3c1e"
+  }
+}

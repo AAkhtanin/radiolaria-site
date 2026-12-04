@@ -1,0 +1,61 @@
+{
+  "source": {
+    "id": "radik-green-21-2-field-purchase",
+    "title": "Green 21.2 field purchase: discovery, payment and kitchen acceptance",
+    "origin": "Radik publisher · GitLab",
+    "url": "https://gitlab.com/radiolaria/radik/-/blob/e5de896206c72b68a985009ad43a6b15c438df20/docs/public/evidence/green-21-2-field-drs/README.md",
+    "path": "docs/public/evidence/green-21-2-field-drs/README.md",
+    "ref": "e5de896206c72b68a985009ad43a6b15c438df20",
+    "source_role": "preserved signed records plus attributed participant and operator observations",
+    "source_date": "2026-12-03",
+    "checked_at": "2026-12-03",
+    "access_state": "Pinned public checkpoint · evidence ZIP anonymously downloaded and verified"
+  },
+  "route": "/radik/checkpoints/#field-run-2026-12-03",
+  "evidence": {
+    "zip_url": "https://gitlab.com/radiolaria/radik/-/raw/e5de896206c72b68a985009ad43a6b15c438df20/docs/public/evidence/green-21-2-field-drs/downloads/RADIK_21_2_FIELD_DRS_TRACE_20261203_V2.zip?inline=false",
+    "bytes": 32980,
+    "sha256": "8acdb2ec588b8fb230d525ea3b02eb86813e7c19ea7fd38d3eeec6a060adf101",
+    "verifier_url": "https://gitlab.com/radiolaria/radik/-/blob/e5de896206c72b68a985009ad43a6b15c438df20/docs/public/evidence/green-21-2-field-drs/verify.mjs",
+    "customer_verifier_url": "https://gitlab.com/radiolaria/radik/-/blob/e5de896206c72b68a985009ad43a6b15c438df20/docs/public/evidence/green-21-2-field-drs/participants/customer/verify.mjs"
+  },
+  "verified_scope": [
+    "11 signatures under packaged keys",
+    "discovery revision and order bindings",
+    "2175 = 2131 + 44",
+    "separate signed kitchen acceptance"
+  ],
+  "publisher_and_curator_checks": [
+    "18 original manifest entries",
+    "3 nested bank manifest entries",
+    "byte identity of 2 bank records across exports"
+  ],
+  "reported_scope": [
+    "3 physical Macs by participants",
+    "3 public IPv4 and route-origin AS from operator summaries",
+    "one debit and 5825 remaining from unsigned bank observation",
+    "Participant device inventory: three MacBook Pro models, M3 Pro 36 GB macOS 26.5.2, M4 Pro 48 GB macOS 26.6.2, M5 24 GB macOS 26.6.2.",
+    "60-second menu request expiry during entry; separate live pricing input stopped before provider dispatch with game_allowance_owned_participant and 0/9 attempts.",
+    "A local kitchen event was observed. No end-to-end OpenTelemetry export for the field purchase.",
+    "First missing bank reply described by participants",
+    "Guest first-launch prompts are not documented"
+  ],
+  "limits": [
+    "full ledger completeness",
+    "general exactly-once behavior",
+    "new recovery/restart experiment",
+    "model-call audit",
+    "packet or OTLP capture",
+    "external identity trust in public keys"
+  ],
+  "late_customer_comparison": {
+    "origin": "Customer export supplied after the original V2 ZIP",
+    "byte_identical": [
+      "order",
+      "bank statement",
+      "kitchen ticket"
+    ],
+    "new_distinct_signatures": 0
+  },
+  "customer_manifest_url": "https://gitlab.com/radiolaria/radik/-/blob/e5de896206c72b68a985009ad43a6b15c438df20/docs/public/evidence/green-21-2-field-drs/participants/customer/SHA256SUMS.txt"
+}

@@ -1,0 +1,46 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CopyEnhancement from '../components/CopyEnhancement.astro';
+import DisclosureEnhancement from '../components/DisclosureEnhancement.astro';
+import { getSitePolicy } from '../lib/origin.mjs';
+interface Props {
+  title: string;
+  description: string;
+  route: string;
+  markdownUrl?: string;
+}
+const { title, description, route, markdownUrl } = Astro.props;
+const policy = getSitePolicy();
+const canonical = new URL(route, policy.origin);
+const robots = policy.robotsMeta(route);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title === 'Radiolaria' ? title : `${title} — Radiolaria`}</title>
+    <meta name="description" content={description} />
+    {robots && <meta name="robots" content={robots} />}
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="data:," />
+    <link rel="canonical" href={canonical} />
+    {markdownUrl && <link rel="alternate" type="text/markdown" href={markdownUrl} title="Read this page as Markdown" />}
+    <link rel="describedby" type="application/json" href="/read-with-ai/source-map.json" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <slot name="head" />
+  </head>
+  <body class:list={{ 'home-page': route === '/' }}>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <Header route={route} />
+    <main id="main-content" tabindex="-1"><slot /></main>
+    <Footer home={route === '/'} />
+    <CopyEnhancement />
+    <DisclosureEnhancement />
+  </body>
+</html>

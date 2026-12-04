@@ -1,0 +1,14 @@
+[
+  {
+    "id": "demo-v03-wedding-paper",
+    "title": "Nicholas & Mulligan: Wedding reception seating benchmarks (arXiv v3)",
+    "origin": "external_primary_research",
+    "url": "https://arxiv.org/html/2604.10497v3",
+    "path": "https://arxiv.org/html/2604.10497v3",
+    "ref": "arXiv:2604.10497v3",
+    "source_role": "external_academic_context_only",
+    "source_date": "2026-07-17",
+    "checked_at": "2026-10-03",
+    "access_state": "Primary arXiv HTML read: title/byline/version, abstract, CFN/protein-design context, methods/benchmarks and 37-person example; not evidence of Radiolaria execution"
+  }
+]

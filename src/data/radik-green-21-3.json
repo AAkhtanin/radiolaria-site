@@ -1,0 +1,166 @@
+{
+  "software_release": {
+    "id": "radik-green-21-3-r05",
+    "version": "Green 21.3-r05",
+    "release_tag": "online-pizzeria-21.3",
+    "filename": "Radik_Online_Pizzeria_21.3-r05_Mac_arm64.tar.gz",
+    "bytes": 38108950,
+    "sha256": "e0951e3b126fc5f8517dcf99bab7cefa35b46f415eab3aa564fdb1dd592055ca",
+    "media_type": "application/gzip",
+    "platform": "macOS on Apple Silicon (arm64)",
+    "guide_route": "/radik/download/",
+    "download_url": "https://gitlab.com/radiolaria/radik/-/releases/online-pizzeria-21.3/downloads/Radik_Online_Pizzeria_21.3-r05_Mac_arm64.tar.gz",
+    "pinned_download_url": "https://gitlab.com/radiolaria/radik/-/raw/0d918448987663f5c0c07ab911d4cab357c19b43/docs/public/downloads/Radik_Online_Pizzeria_21.3-r05_Mac_arm64.tar.gz?inline=false",
+    "release_url": "https://gitlab.com/radiolaria/radik/-/releases/online-pizzeria-21.3",
+    "documentation_url": "https://gitlab.com/radiolaria/radik/-/blob/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/README.md",
+    "docs_commit": "3f3b8ba9d322313d555171f071d7787d49132c90",
+    "installer_commit": "0d918448987663f5c0c07ab911d4cab357c19b43",
+    "release_commit": "3f3b8ba9d322313d555171f071d7787d49132c90",
+    "application_source_commit": "455434cdc52ffb17036c6a1012ab96a4460162ef",
+    "checksums_url": "/radik/assets/21.3/downloads/RELEASE_SHA256SUMS.txt",
+    "metadata_url": "/radik/assets/21.3/downloads/GREEN_21_3_RELEASE.json"
+  },
+  "sources": [
+    {
+      "id": "radik-green-21-3-guide",
+      "title": "Green 21.3-r05 game instructions",
+      "origin": "Radik publisher · GitLab",
+      "url": "https://gitlab.com/radiolaria/radik/-/blob/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/ONLINE_GAME_EN.md",
+      "path": "docs/public/online-pizzeria-21-3/ONLINE_GAME_EN.md",
+      "ref": "3f3b8ba9d322313d555171f071d7787d49132c90",
+      "source_role": "published instructions",
+      "source_date": "2026-12-03",
+      "checked_at": "2026-12-03",
+      "access_state": "Pinned public publication supplied in the accepted handoff"
+    },
+    {
+      "id": "radik-green-21-3-rehearsal",
+      "title": "Green 21.3-r05 published rehearsal XML",
+      "origin": "Radik publisher · GitLab",
+      "url": "https://gitlab.com/radiolaria/radik/-/raw/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/REPORT.xml",
+      "path": "docs/public/online-pizzeria-21-3/REPORT.xml",
+      "ref": "3f3b8ba9d322313d555171f071d7787d49132c90",
+      "source_role": "publisher rehearsal report",
+      "source_date": "2026-12-03",
+      "checked_at": "2026-12-03",
+      "access_state": "Pinned public publication supplied in the accepted handoff"
+    },
+    {
+      "id": "radik-green-field-and-live",
+      "title": "Green field and live presentation",
+      "origin": "Radik publisher · GitLab",
+      "url": "https://gitlab.com/radiolaria/radik/-/blob/d45533dfb1a15542032ce5201af0b181abcce328/docs/public/evidence/green-field-and-live/README.md",
+      "path": "docs/public/evidence/green-field-and-live/README.md",
+      "ref": "d45533dfb1a15542032ce5201af0b181abcce328",
+      "source_role": "published presentation",
+      "source_date": "2026-12-03",
+      "checked_at": "2026-12-03",
+      "access_state": "Pinned public publication supplied in the accepted handoff"
+    }
+  ],
+  "published_checksum_url": "https://gitlab.com/radiolaria/radik/-/raw/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/SHA256SUMS",
+  "published_source_map_url": "https://gitlab.com/radiolaria/radik/-/blob/3f3b8ba9d322313d555171f071d7787d49132c90/source/online-pizzeria-21-3/README.md",
+  "rehearsal": {
+    "site_section": "/radik/checkpoints/#green-21-3-rehearsal",
+    "source": "https://gitlab.com/radiolaria/radik/-/raw/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/REPORT.xml",
+    "release_guide": "https://gitlab.com/radiolaria/radik/-/blob/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/README.md",
+    "physical_macs": 1,
+    "independent_installations": 3,
+    "live_questions": [
+      {
+        "participant": "pizzeria",
+        "completed_roles": [
+          "orchestrator",
+          "architect",
+          "critic"
+        ],
+        "verified_answer_excerpt": "I recommend keeping the mushroom pizza at 14.25 GAME EUR.",
+        "context": "Recommendation on menu pricing. The owner approved and published revision 3 at the existing price."
+      },
+      {
+        "participant": "bank",
+        "completed_roles": [
+          "orchestrator",
+          "architect",
+          "critic"
+        ],
+        "verified_answer_excerpt": "If the bank rounds the fee to the nearest minor unit with halves rounded up, the fee is 0.44 GAME EUR and net settlement is 21.31 GAME EUR.",
+        "context": "Worked example for a hypothetical 21.75 GAME EUR sale. The verified answer explicitly made its rounding result conditional."
+      },
+      {
+        "participant": "customer",
+        "completed_roles": [
+          "orchestrator",
+          "architect",
+          "critic"
+        ],
+        "verified_answer_excerpt": "You can add 2 whole lemonades and have 0.75 GAME EUR left.",
+        "context": "Budget of 20 GAME EUR for one mushroom pizza and at most as many whole lemonades as fit. The signed menu was revision 3."
+      }
+    ],
+    "excerpt_provenance": "Exact contiguous excerpts of the saved verified answer per participant. Each question had three completed role calls. The public release XML summarizes the questions and outcomes.",
+    "sale_minor_GAME_EUR": {
+      "basket": "One mushroom pizza and two lemonades",
+      "gross": 1925,
+      "fee": 39,
+      "seller_net": 1886,
+      "closing_balance": 6075,
+      "customer_question_budget": 2000,
+      "unused_from_question_budget": 75
+    },
+    "observed_debits": 1,
+    "observed_kitchen_tickets": 1,
+    "bank_response": "The customer recovered the original outcome after the first response was lost. The same order and counts were visible after restart.",
+    "pause_observations_seconds_rounded": {
+      "typing": 306,
+      "from_visible_cart_until_confirmation": 159
+    },
+    "saved_purchase_trace": {
+      "span_count": 18,
+      "span_counts_by_name": {
+        "bank.post": 1,
+        "bank.post.handle": 1,
+        "bank.reconcile": 1,
+        "bank.reconcile.handle": 1,
+        "cart.review": 1,
+        "drs.discover": 5,
+        "kitchen.request": 1,
+        "kitchen.request.handle": 1,
+        "kitchen.request_ticket": 1,
+        "menu.read": 2,
+        "payment.confirm": 1,
+        "payment.read_original": 1,
+        "purchase": 1
+      },
+      "interpretation": "Counts describe instrumented operations. Five directory-discovery spans and two menu-read spans were recorded during this one purchase. The customer timed the directory request and signed reply; a separate server-side DRS span was not observed.",
+      "export_after_restart": "The release report records byte identity between the history download and the initial export."
+    },
+    "wallet_opening_minor": 8000,
+    "published_trace_scope": "The linked acceptance directory contains summaries of the live role answers and trace. The exact saved OTel JSON was not included in that directory or in the installer as an .otlp.json file.",
+    "guest_checks": "Record a targeted result for a new guest network route, a first launch on a new Mac or a separate owner account when a specific question arises."
+  },
+  "presentation": {
+    "route": "/radik/field-and-live/",
+    "commit": "d45533dfb1a15542032ce5201af0b181abcce328",
+    "walkthrough_url": "https://gitlab.com/radiolaria/radik/-/blob/d45533dfb1a15542032ce5201af0b181abcce328/docs/public/evidence/green-field-and-live/README.md",
+    "zip_url": "https://gitlab.com/radiolaria/radik/-/raw/d45533dfb1a15542032ce5201af0b181abcce328/docs/public/evidence/green-field-and-live/downloads/Green_Field_and_Live_EN.zip?inline=false",
+    "zip_bytes": 5136,
+    "zip_sha256": "78e83ba0a812b0fae5d12dd5ea4e024a62267fa7f94814642171f5cd58dc353c"
+  },
+  "gitlab_only_urls": [
+    "https://gitlab.com/radiolaria/radik/-/blob/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/ONLINE_GAME_EN.md",
+    "https://gitlab.com/radiolaria/radik/-/blob/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/ONLINE_GAME_EN.md#try-the-local-entries",
+    "https://gitlab.com/radiolaria/radik/-/blob/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/README.md",
+    "https://gitlab.com/radiolaria/radik/-/blob/3f3b8ba9d322313d555171f071d7787d49132c90/source/online-pizzeria-21-3/README.md",
+    "https://gitlab.com/radiolaria/radik/-/blob/d45533dfb1a15542032ce5201af0b181abcce328/docs/public/evidence/green-field-and-live/README.md",
+    "https://gitlab.com/radiolaria/radik/-/commit/0d918448987663f5c0c07ab911d4cab357c19b43",
+    "https://gitlab.com/radiolaria/radik/-/commit/3f3b8ba9d322313d555171f071d7787d49132c90",
+    "https://gitlab.com/radiolaria/radik/-/commit/455434cdc52ffb17036c6a1012ab96a4460162ef",
+    "https://gitlab.com/radiolaria/radik/-/raw/0d918448987663f5c0c07ab911d4cab357c19b43/docs/public/downloads/Radik_Online_Pizzeria_21.3-r05_Mac_arm64.tar.gz?inline=false",
+    "https://gitlab.com/radiolaria/radik/-/raw/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/REPORT.xml",
+    "https://gitlab.com/radiolaria/radik/-/raw/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/SHA256SUMS",
+    "https://gitlab.com/radiolaria/radik/-/raw/d45533dfb1a15542032ce5201af0b181abcce328/docs/public/evidence/green-field-and-live/downloads/Green_Field_and_Live_EN.zip?inline=false",
+    "https://gitlab.com/radiolaria/radik/-/releases/online-pizzeria-21.3",
+    "https://gitlab.com/radiolaria/radik/-/releases/online-pizzeria-21.3/downloads/Radik_Online_Pizzeria_21.3-r05_Mac_arm64.tar.gz"
+  ]
+}

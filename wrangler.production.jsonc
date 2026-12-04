@@ -1,0 +1,18 @@
+{
+  // Task06: existing assets-only Worker; no custom build hook or runtime code.
+  // Before any upload/activation, validate the complete production payload manifest.
+  // Use the bounded version upload/deployment procedure in review/task06-release-procedure.txt.
+  // Domain and zone settings are deliberately outside that write path.
+  "name": "long-math-84ec",
+  "account_id": "f73e03e2155d8f2b8911cf2010a787d4",
+  "compatibility_date": "2026-08-25",
+  "compatibility_flags": [],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": false
+  }
+}

@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSitePolicy } from '../lib/origin.mjs';
+const policy = getSitePolicy();
+---
+<BaseLayout title="Page not found" description="Find a useful path back into Radiolaria." route="/404.html">
+  <article class="service-page prose">
+    <p class="eyebrow">404 · Page not found</p>
+    <h1>Let's find your way.</h1>
+    <p>{policy.labels.notFound}</p>
+    <p><a class="button button-primary" href="/understand/">Understand Radiolaria</a> <a class="button button-secondary" href="/sitemap/">Open the site map</a></p>
+    <p>You can also <a href="/search/">search the available explanations</a> or <a href="/">return home</a>.</p>
+  </article>
+</BaseLayout>

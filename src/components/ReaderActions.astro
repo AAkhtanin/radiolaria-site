@@ -1,0 +1,10 @@
+---
+import { artifacts } from '../lib/content';
+interface Props { caseId: string; firstSection?: string }
+const { caseId, firstSection } = Astro.props;
+const readers = artifacts.filter(item => item.case_id === caseId);
+---
+<nav class="case-actions" aria-label="Read this case" data-pagefind-ignore>
+  {firstSection && <a class="button button-primary" href={`#${firstSection}`}>Read the case</a>}
+  {readers.map(reader => <a class="button button-secondary" href={reader.local_route}>Download {reader.media_type === 'application/xml' ? 'XML' : 'TXT'}</a>)}
+</nav>

@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import images from '../../data/site-ux-images.json';
+import repositories from '../../data/repository-links.json';
+import { githubStatusRoute } from '../../lib/source-links.mjs';
+
+const title = 'GitHub access is temporarily unavailable';
+const description = 'Our GitHub repositories are currently unavailable. Source code, releases and original documents remain available on GitLab.';
+const illustration = images.assets.find(asset => asset.path === images.hero[0])!;
+---
+<BaseLayout title={title} description={description} route={githubStatusRoute}>
+  <article class="service-page repository-status">
+    <img src={illustration.path} width={illustration.width} height={illustration.height} alt="" decoding="async" />
+    <h1>{title}</h1>
+    <p>{description}</p>
+    <ul class="repository-status-links">
+      <li><a data-status-project="gitlab" href={repositories.project}>Radiolaria OS on GitLab</a></li>
+      <li><a data-status-project="gitlab" href="https://gitlab.com/radiolaria/radik">Radik on GitLab</a></li>
+    </ul>
+    <p><a href="/">Back to home</a></p>
+  </article>
+</BaseLayout>

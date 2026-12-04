@@ -1,0 +1,134 @@
+[
+  {
+    "id": "workspace",
+    "title": "Ephemeral Computer",
+    "eyebrow": "TEMPORARY COMPUTING",
+    "lead": "The environment closes. The evidence remains.",
+    "body": "From a user's photo-and-video request, the Radiolaria kernel assembled available capabilities into a temporary computing environment. When the audio process was deliberately stopped, photo results survived and only affected media work was recomputed. Approved output remained after teardown; a cryptographically anchored evidence package could still be checked offline.",
+    "scope": "Real local services · safe-derived replay",
+    "href": "/demonstrations/workspace/",
+    "source_ids": [
+      "chapter-workspace",
+      "workspace-showcase",
+      "workspace-fields"
+    ],
+    "legacy_anchor": "an-audio-process-stopped-the-photo-work-survived"
+  },
+  {
+    "id": "wedding",
+    "title": "Wedding Seating",
+    "eyebrow": "QUANTUM OPTIMIZATION",
+    "lead": "Quantum samples became checked plans.",
+    "body": "In a 12-guest instance of an academic optimization problem, Gemini changed requirements that reached actual computation. Separately, two Rigetti Cepheus-1-108Q jobs through Amazon Braket returned 2,000 measurements. Original-condition checks filtered invalid candidates; selected valid measured plans were consumed and saved without classical repair.",
+    "scope": "Real QPU · original constraints checked",
+    "href": "/demonstrations/wedding/",
+    "source_ids": [
+      "t2-wedding-overview",
+      "t2-wedding-chapter",
+      "demo-v03-wedding-paper"
+    ],
+    "legacy_anchor": "the-model-changed-the-requirements-the-work-changed-with-them"
+  },
+  {
+    "id": "incident-atlas",
+    "title": "Incident-to-Proof Atlas",
+    "eyebrow": "FROM RISKS TO RUNTIME TESTS",
+    "lead": "15 risk families. 20 recorded cases.",
+    "body": "Published incident reports, security research and operational requirements inform concrete runtime tests: injected instructions, private-data disclosure, stale permission, forged completion and repeated effects. Each case identifies the boundary that refuses the invalid path and a permitted continuation. Follow the risk into the checks and recorded outcome—not just a list of safety promises.",
+    "scope": "Five domains · source-linked controls",
+    "href": "/research/incident-atlas/",
+    "source_ids": [
+      "t2-atlas-readme",
+      "t2-atlas-cases",
+      "t2-atlas-appendix"
+    ],
+    "legacy_anchor": "a-refusal-is-only-half-the-test"
+  },
+  {
+    "id": "football",
+    "title": "Football",
+    "eyebrow": "AI-AUTHORED B2B BOOKING",
+    "lead": "An outside AI wrote the domain. The kernel ran it.",
+    "body": "An external AI received a general HOW kit and a football-pitch booking WHAT, without the target implementation. Its code actually ran the workflow: revised requests, offers, consent checks and mock bookings. After recorded corrections, it passed a 16-case independent examination and was separately admitted as a new domain on the existing kernel.",
+    "scope": "Clean-room authoring · mock bookings",
+    "href": "/demonstrations/football/",
+    "source_ids": [
+      "t2-authoring-dossier",
+      "t2-authoring-result",
+      "t2-authoring-reconstruction"
+    ],
+    "legacy_anchor": "one-permitted-change-made-an-impossible-request-workable"
+  },
+  {
+    "id": "airline",
+    "title": "Airline",
+    "eyebrow": "MULTI-OWNER TRANSACTIONS",
+    "lead": "One purchase. Three independent Roots.",
+    "body": "Client, airline and bank coordinated a flight purchase without a superior controller taking over their decisions. Twelve real Gemini calls informed separate owner-specific work. The selected offer, bank authorization, ticket and purchase receipt were bound to the same transaction, while each owner kept its own authority and final record.",
+    "scope": "Live semantic episode · mock transaction",
+    "href": "/demonstrations/airline/",
+    "source_ids": [
+      "t2-airline-report"
+    ],
+    "legacy_anchor": "three-owners-one-coordinated-transaction"
+  },
+  {
+    "id": "supplier",
+    "title": "Supplier",
+    "eyebrow": "B2B PROCUREMENT",
+    "lead": "One branch proceeds. Another stays blocked.",
+    "body": "A water-filter procurement request brought inventory, contracts, insurance, invoices and bank policy into one task. Six real Gemini calls informed the review. Corrected evidence and separate approval let Supplier A’s payment branch complete in the mock bank; Supplier B stayed blocked and shipment remained held. Useful progress did not require inventing an all-clear.",
+    "scope": "Selective progress · mixed outcome preserved",
+    "href": "/demonstrations/supplier/",
+    "source_ids": [
+      "t2-supplier-report",
+      "t2-supplier-index"
+    ],
+    "legacy_anchor": "one-supplier-was-blocked-permitted-work-still-continued"
+  },
+  {
+    "id": "sentinel",
+    "title": "Landslide Sentinel",
+    "eyebrow": "RESEARCH TO EXECUTABLE CHECKS",
+    "lead": "Published monitoring problems became runnable checks.",
+    "body": "Ten engineering mappings connect twelve published sources to software responses for sensor failure, stale measurements, shared-source evidence and alarm recovery. Sentinel changes its investigation, distinguishes reduced visibility from insufficient evidence, and continues authorized local work while an optional worker waits. Each mapping links the criterion to implementation and a recorded result.",
+    "scope": "Controlled observations · mock alerts",
+    "href": "/demonstrations/sentinel/",
+    "source_ids": [
+      "t2-sentinel-research",
+      "t2-sentinel-projection",
+      "t2-sentinel-appendix"
+    ],
+    "legacy_anchor": "research-questions-became-executable-checks"
+  },
+  {
+    "id": "testflix",
+    "title": "Testflix",
+    "eyebrow": "SUBSCRIPTIONS ACROSS OWNERS",
+    "lead": "A paid period is not permission to renew.",
+    "body": "Model roles interpret preferences and provider terms; user, bank, provider and device keep separate decisions. Paid periods, playback sessions and device grants have separate lifetimes. Changed renewal terms require fresh consent. A saved payment does not buy another period, and an expired grant cannot be stretched to keep playback alive.",
+    "scope": "Four owner Hosts · mock business effects",
+    "href": "/demonstrations/testflix/",
+    "source_ids": [
+      "t2-testflix-preflight",
+      "t2-testflix-roles",
+      "t2-testflix-story"
+    ],
+    "legacy_anchor": "the-terms-changed-renewal-stayed-a-separate-decision"
+  },
+  {
+    "id": "external-drs",
+    "title": "External DRS",
+    "eyebrow": "CROSS-OWNER COMPUTATION",
+    "lead": "Share a result. Keep your own authority.",
+    "body": "One owner’s signed evidence changed another owner’s calculation from 96 to 102 while the receiver’s limit stayed 100. Disclosure, source checks and local decisions remained separate. After revocation and a requester restart, an older signed ACTIVE record was rejected. History survived; withdrawn permission did not return.",
+    "scope": "Two-process exchange · recorded restart",
+    "href": "/demonstrations/external-drs/",
+    "source_ids": [
+      "t2-drs-dossier",
+      "t2-drs-r2",
+      "t2-drs-rollback"
+    ],
+    "legacy_anchor": "another-owners-result-became-a-checked-local-input"
+  }
+]

@@ -1,0 +1,689 @@
+[
+  {
+    "id": "original-1",
+    "title": "Airline and Supplier master presentation",
+    "case_ids": [
+      "airline",
+      "supplier"
+    ],
+    "original_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/two_domain_master_v01/hedgehog_os_two_domain_master_showcase_v01.pdf",
+    "path": "docs/showcase/two_domain_master_v01/hedgehog_os_two_domain_master_showcase_v01.pdf",
+    "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+    "filename": "hedgehog_os_two_domain_master_showcase_v01.pdf",
+    "bytes": 1086681,
+    "media_type": "application/pdf",
+    "role": "original_publication",
+    "hash_basis": "not_rehashed",
+    "sha256": null,
+    "size_basis": "immutable_git_object_metadata",
+    "access_state": "LOCAL_GIT_PATH_VERIFIED; anonymous HTTP not confirmed",
+    "source_ids": [
+      "t2-airline-report",
+      "t2-airline-matrix",
+      "t2-domain-ledger",
+      "t2-two-domain",
+      "t2-supplier-report",
+      "t2-supplier-index"
+    ]
+  },
+  {
+    "id": "original-2",
+    "title": "older Airline presentation",
+    "case_ids": [
+      "airline"
+    ],
+    "original_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/airline_all_real_full_stack_v01/hedgehog_os_airline_all_real_showcase_v01.pdf",
+    "path": "docs/showcase/airline_all_real_full_stack_v01/hedgehog_os_airline_all_real_showcase_v01.pdf",
+    "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+    "filename": "hedgehog_os_airline_all_real_showcase_v01.pdf",
+    "bytes": 30816,
+    "media_type": "application/pdf",
+    "role": "original_publication",
+    "hash_basis": "not_rehashed",
+    "sha256": null,
+    "size_basis": "immutable_git_object_metadata",
+    "access_state": "LOCAL_GIT_PATH_VERIFIED; anonymous HTTP not confirmed",
+    "source_ids": [
+      "t2-airline-report",
+      "t2-airline-matrix",
+      "t2-domain-ledger",
+      "t2-two-domain"
+    ]
+  },
+  {
+    "id": "original-3",
+    "title": "technical appendix",
+    "case_ids": [
+      "airline"
+    ],
+    "original_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/airline_all_real_full_stack_v01/technical_appendix_v01.pdf",
+    "path": "docs/showcase/airline_all_real_full_stack_v01/technical_appendix_v01.pdf",
+    "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+    "filename": "technical_appendix_v01.pdf",
+    "bytes": 26082,
+    "media_type": "application/pdf",
+    "role": "original_publication",
+    "hash_basis": "not_rehashed",
+    "sha256": null,
+    "size_basis": "immutable_git_object_metadata",
+    "access_state": "LOCAL_GIT_PATH_VERIFIED; anonymous HTTP not confirmed",
+    "source_ids": [
+      "t2-airline-report",
+      "t2-airline-matrix",
+      "t2-domain-ledger",
+      "t2-two-domain"
+    ]
+  },
+  {
+    "id": "original-4",
+    "title": "Gate 3 compact Reader",
+    "case_ids": [
+      "experience"
+    ],
+    "original_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/gate3_closure_v01/LLM_READER_GATE3_CLOSURE_COMPACT_V01_20260922.xml",
+    "path": "docs/showcase/gate3_closure_v01/LLM_READER_GATE3_CLOSURE_COMPACT_V01_20260922.xml",
+    "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+    "filename": "LLM_READER_GATE3_CLOSURE_COMPACT_V01_20260922.xml",
+    "bytes": 271622,
+    "media_type": "application/xml",
+    "role": "original_publication",
+    "hash_basis": "not_rehashed",
+    "sha256": null,
+    "size_basis": "immutable_git_object_metadata",
+    "access_state": "LOCAL_GIT_PATH_VERIFIED; anonymous HTTP not confirmed",
+    "source_ids": [
+      "t2-experience-ledger",
+      "t2-g4-summary",
+      "t2-g4-cold",
+      "t2-g4-warm",
+      "t2-g4-history",
+      "t2-reuse-checked",
+      "t2-reuse-witness",
+      "t2-reuse-cold-observation",
+      "t2-reuse-warm-observation",
+      "t2-pressure",
+      "t2-avf-checked",
+      "t2-geo-6"
+    ]
+  },
+  {
+    "id": "original-5",
+    "title": "Gate 4 reference Reader",
+    "case_ids": [
+      "experience"
+    ],
+    "original_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/gate4_reference_v01/LLM_READER_GATE4_REFERENCE_V01.xml",
+    "path": "docs/showcase/gate4_reference_v01/LLM_READER_GATE4_REFERENCE_V01.xml",
+    "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+    "filename": "LLM_READER_GATE4_REFERENCE_V01.xml",
+    "bytes": 74672258,
+    "media_type": "application/xml",
+    "role": "original_publication",
+    "hash_basis": "not_rehashed",
+    "sha256": null,
+    "size_basis": "immutable_git_object_metadata",
+    "access_state": "LOCAL_GIT_PATH_VERIFIED; anonymous HTTP not confirmed",
+    "source_ids": [
+      "t2-experience-ledger",
+      "t2-g4-summary",
+      "t2-g4-cold",
+      "t2-g4-warm",
+      "t2-g4-history",
+      "t2-reuse-checked",
+      "t2-reuse-witness",
+      "t2-reuse-cold-observation",
+      "t2-reuse-warm-observation",
+      "t2-pressure",
+      "t2-avf-checked",
+      "t2-geo-6"
+    ]
+  },
+  {
+    "id": "original-6",
+    "title": "Sentinel presentation",
+    "case_ids": [
+      "sentinel"
+    ],
+    "original_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/landslide_sentinel_v01/landslide_sentinel_showcase_v01.pdf",
+    "path": "docs/showcase/landslide_sentinel_v01/landslide_sentinel_showcase_v01.pdf",
+    "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+    "filename": "landslide_sentinel_showcase_v01.pdf",
+    "bytes": 479890,
+    "media_type": "application/pdf",
+    "role": "original_publication",
+    "hash_basis": "not_rehashed",
+    "sha256": null,
+    "size_basis": "immutable_git_object_metadata",
+    "access_state": "LOCAL_GIT_PATH_VERIFIED; anonymous HTTP not confirmed",
+    "source_ids": [
+      "t2-sentinel-research",
+      "t2-sentinel-projection",
+      "t2-sentinel-appendix",
+      "t2-domain-fields",
+      "t2-sentinel-reader-index"
+    ]
+  },
+  {
+    "id": "original-7",
+    "title": "technical appendix",
+    "case_ids": [
+      "sentinel"
+    ],
+    "original_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/landslide_sentinel_v01/technical_appendix_v01.pdf",
+    "path": "docs/showcase/landslide_sentinel_v01/technical_appendix_v01.pdf",
+    "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+    "filename": "technical_appendix_v01.pdf",
+    "bytes": 96550,
+    "media_type": "application/pdf",
+    "role": "original_publication",
+    "hash_basis": "not_rehashed",
+    "sha256": null,
+    "size_basis": "immutable_git_object_metadata",
+    "access_state": "LOCAL_GIT_PATH_VERIFIED; anonymous HTTP not confirmed",
+    "source_ids": [
+      "t2-sentinel-research",
+      "t2-sentinel-projection",
+      "t2-sentinel-appendix",
+      "t2-domain-fields",
+      "t2-sentinel-reader-index"
+    ]
+  },
+  {
+    "id": "original-8",
+    "title": "original V02 XML reader",
+    "case_ids": [
+      "sentinel"
+    ],
+    "original_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/landslide_sentinel_v01/LLM_READER_LANDSLIDE_SENTINEL_PRESENTATION_V02_20260921.xml",
+    "path": "docs/showcase/landslide_sentinel_v01/LLM_READER_LANDSLIDE_SENTINEL_PRESENTATION_V02_20260921.xml",
+    "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+    "filename": "LLM_READER_LANDSLIDE_SENTINEL_PRESENTATION_V02_20260921.xml",
+    "bytes": 10837394,
+    "media_type": "application/xml",
+    "role": "original_publication",
+    "hash_basis": "publisher_reader_index",
+    "sha256": "0a78b7781112e5089edd11a0d837a806b997f4efc94bcfec5e928b4b1d95fc6d",
+    "size_basis": "immutable_git_object_metadata",
+    "access_state": "LOCAL_GIT_PATH_VERIFIED; anonymous HTTP not confirmed",
+    "source_ids": [
+      "t2-sentinel-research",
+      "t2-sentinel-projection",
+      "t2-sentinel-appendix",
+      "t2-domain-fields",
+      "t2-sentinel-reader-index"
+    ],
+    "metadata_path": "docs/showcase/landslide_sentinel_v01/reader_index_v02_20260921.json"
+  },
+  {
+    "id": "original-9",
+    "title": "original Workspace XML",
+    "case_ids": [
+      "workspace"
+    ],
+    "original_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/ephemeral_workspace_v01/LLM_READER_EPHEMERAL_WORKSPACE_V01.xml",
+    "path": "docs/showcase/ephemeral_workspace_v01/LLM_READER_EPHEMERAL_WORKSPACE_V01.xml",
+    "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+    "filename": "LLM_READER_EPHEMERAL_WORKSPACE_V01.xml",
+    "bytes": 3644456,
+    "media_type": "application/xml",
+    "role": "original_publication",
+    "hash_basis": "locally_read_git_blob_bytes",
+    "sha256": "9a80273fb97a96d61e2f987d7f8d82a7d6163296d6a3730aad92c799425c0a46",
+    "size_basis": "immutable_git_object_metadata",
+    "access_state": "LOCAL_GIT_PATH_VERIFIED; anonymous HTTP not confirmed",
+    "source_ids": [
+      "chapter-workspace",
+      "workspace-fields",
+      "workspace-showcase",
+      "geo-3",
+      "paper-source-key"
+    ]
+  },
+  {
+    "id": "original-10",
+    "title": "presentation",
+    "case_ids": [
+      "workspace"
+    ],
+    "original_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/ephemeral_workspace_v01/ephemeral_workspace_showcase_v01.pdf",
+    "path": "docs/showcase/ephemeral_workspace_v01/ephemeral_workspace_showcase_v01.pdf",
+    "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+    "filename": "ephemeral_workspace_showcase_v01.pdf",
+    "bytes": 433962,
+    "media_type": "application/pdf",
+    "role": "original_publication",
+    "hash_basis": "not_rehashed",
+    "sha256": null,
+    "size_basis": "immutable_git_object_metadata",
+    "access_state": "LOCAL_GIT_PATH_VERIFIED; anonymous HTTP not confirmed",
+    "source_ids": [
+      "chapter-workspace",
+      "workspace-fields",
+      "workspace-showcase",
+      "geo-3",
+      "paper-source-key"
+    ]
+  },
+  {
+    "id": "original-11",
+    "title": "technical appendix",
+    "case_ids": [
+      "workspace"
+    ],
+    "original_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/ephemeral_workspace_v01/technical_appendix_v01.pdf",
+    "path": "docs/showcase/ephemeral_workspace_v01/technical_appendix_v01.pdf",
+    "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+    "filename": "technical_appendix_v01.pdf",
+    "bytes": 56063,
+    "media_type": "application/pdf",
+    "role": "original_publication",
+    "hash_basis": "not_rehashed",
+    "sha256": null,
+    "size_basis": "immutable_git_object_metadata",
+    "access_state": "LOCAL_GIT_PATH_VERIFIED; anonymous HTTP not confirmed",
+    "source_ids": [
+      "chapter-workspace",
+      "workspace-fields",
+      "workspace-showcase",
+      "geo-3",
+      "paper-source-key"
+    ]
+  },
+  {
+    "id": "original-12",
+    "title": "22-slide presentation",
+    "case_ids": [
+      "incident-atlas"
+    ],
+    "original_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/incident_to_proof_atlas_v01/incident_to_proof_atlas_V02_20260923.pdf",
+    "path": "docs/showcase/incident_to_proof_atlas_v01/incident_to_proof_atlas_V02_20260923.pdf",
+    "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+    "filename": "incident_to_proof_atlas_V02_20260923.pdf",
+    "bytes": 412308,
+    "media_type": "application/pdf",
+    "role": "original_publication",
+    "hash_basis": "not_rehashed",
+    "sha256": null,
+    "size_basis": "immutable_git_object_metadata",
+    "access_state": "LOCAL_GIT_PATH_VERIFIED; anonymous HTTP not confirmed",
+    "source_ids": [
+      "t2-atlas-readme",
+      "t2-atlas-cases",
+      "t2-atlas-consumers",
+      "t2-atlas-proof",
+      "t2-atlas-index",
+      "t2-atlas-appendix"
+    ]
+  },
+  {
+    "id": "original-13",
+    "title": "V02 XML Reader",
+    "case_ids": [
+      "incident-atlas"
+    ],
+    "original_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/incident_to_proof_atlas_v01/LLM_READER_INCIDENT_TO_PROOF_ATLAS_V02_20260923.xml",
+    "path": "docs/showcase/incident_to_proof_atlas_v01/LLM_READER_INCIDENT_TO_PROOF_ATLAS_V02_20260923.xml",
+    "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+    "filename": "LLM_READER_INCIDENT_TO_PROOF_ATLAS_V02_20260923.xml",
+    "bytes": 75890185,
+    "media_type": "application/xml",
+    "role": "original_publication",
+    "hash_basis": "publisher_reader_index",
+    "sha256": "48c4b979aacec80182af827a4a26e420fe98a1b4f611d2f0fe8b38154823b8da",
+    "size_basis": "immutable_git_object_metadata",
+    "access_state": "LOCAL_GIT_PATH_VERIFIED; anonymous HTTP not confirmed",
+    "source_ids": [
+      "t2-atlas-readme",
+      "t2-atlas-cases",
+      "t2-atlas-consumers",
+      "t2-atlas-proof",
+      "t2-atlas-index",
+      "t2-atlas-appendix"
+    ],
+    "metadata_path": "docs/showcase/incident_to_proof_atlas_v01/LLM_READER_INCIDENT_TO_PROOF_ATLAS_V02_20260923.index.json"
+  },
+  {
+    "case_ids": [
+      "wedding"
+    ],
+    "role": "original_publication",
+    "path": "docs/showcase/wedding_seating_v01/WEDDING_LLM_READER_V01.xml",
+    "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+    "original_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/wedding_seating_v01/WEDDING_LLM_READER_V01.xml",
+    "bytes": 8732562,
+    "sha256": "c6623b09fe0d5032ba2a4fd5cc822f851a2a564afb7382a90d890af271f971eb",
+    "hash_basis": "locally_read_git_blob_bytes",
+    "media_type": "application/xml",
+    "access_state": "LOCAL_GIT_BYTES_VERIFIED; anonymous web open failed: Cache miss",
+    "checked_at": "2026-10-02",
+    "id": "original-14",
+    "title": "WEDDING LLM READER V01",
+    "filename": "WEDDING_LLM_READER_V01.xml",
+    "source_ids": [
+      "t2-wedding-overview",
+      "t2-wedding-chapter",
+      "t2-w3-capture",
+      "t2-w3-sr2",
+      "t2-w3-sr3",
+      "t2-w3-old-new",
+      "t2-w4-keep-raw",
+      "t2-w4-mix-raw",
+      "t2-w4-keep-validation",
+      "t2-w4-mix-validation",
+      "t2-w4-consumer",
+      "t2-w4-mix-consumer",
+      "t2-w4-save",
+      "t2-w4-mix-save",
+      "t2-wedding-reader-index"
+    ],
+    "size_basis": "immutable_git_bytes"
+  },
+  {
+    "case_ids": [
+      "wedding"
+    ],
+    "role": "original_publication",
+    "path": "docs/showcase/wedding_seating_v01/wedding_presentation_v01.pdf",
+    "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+    "original_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/wedding_seating_v01/wedding_presentation_v01.pdf",
+    "bytes": 789458,
+    "sha256": "c2afea7d2c3315c18e7a8b536ad5560cc12d3f9e11b704b1c602e260ecb08b5a",
+    "hash_basis": "locally_read_git_blob_bytes",
+    "media_type": "application/pdf",
+    "access_state": "LOCAL_GIT_BYTES_VERIFIED; anonymous web open failed: Cache miss",
+    "checked_at": "2026-10-02",
+    "id": "original-15",
+    "title": "wedding presentation v01",
+    "filename": "wedding_presentation_v01.pdf",
+    "source_ids": [
+      "t2-wedding-overview",
+      "t2-wedding-chapter",
+      "t2-w3-capture",
+      "t2-w3-sr2",
+      "t2-w3-sr3",
+      "t2-w3-old-new",
+      "t2-w4-keep-raw",
+      "t2-w4-mix-raw",
+      "t2-w4-keep-validation",
+      "t2-w4-mix-validation",
+      "t2-w4-consumer",
+      "t2-w4-mix-consumer",
+      "t2-w4-save",
+      "t2-w4-mix-save",
+      "t2-wedding-reader-index"
+    ],
+    "size_basis": "immutable_git_bytes"
+  },
+  {
+    "case_ids": [
+      "wedding"
+    ],
+    "role": "original_publication",
+    "path": "docs/showcase/wedding_seating_v01/technical_appendix_v01.pdf",
+    "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+    "original_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/wedding_seating_v01/technical_appendix_v01.pdf",
+    "bytes": 180624,
+    "sha256": "4ac9dc476490aa2dcd2b557a5c4d7374abe8f4c990b6ca39784b4ae21ee07177",
+    "hash_basis": "locally_read_git_blob_bytes",
+    "media_type": "application/pdf",
+    "access_state": "LOCAL_GIT_BYTES_VERIFIED; anonymous web open failed: Cache miss",
+    "checked_at": "2026-10-02",
+    "id": "original-16",
+    "title": "technical appendix v01",
+    "filename": "technical_appendix_v01.pdf",
+    "source_ids": [
+      "t2-wedding-overview",
+      "t2-wedding-chapter",
+      "t2-w3-capture",
+      "t2-w3-sr2",
+      "t2-w3-sr3",
+      "t2-w3-old-new",
+      "t2-w4-keep-raw",
+      "t2-w4-mix-raw",
+      "t2-w4-keep-validation",
+      "t2-w4-mix-validation",
+      "t2-w4-consumer",
+      "t2-w4-mix-consumer",
+      "t2-w4-save",
+      "t2-w4-mix-save",
+      "t2-wedding-reader-index"
+    ],
+    "size_basis": "immutable_git_bytes"
+  },
+  {
+    "case_ids": [
+      "football"
+    ],
+    "role": "original_publication",
+    "path": "docs/showcase/gate5_reference_v01/reader/football_domain.xml",
+    "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+    "original_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/gate5_reference_v01/reader/football_domain.xml",
+    "bytes": 114930,
+    "sha256": "2e80efbf7985f26b103c205e50c3006daa315e3706c75319be089801a49ba47c",
+    "hash_basis": "locally_read_git_blob_bytes",
+    "media_type": "application/xml",
+    "access_state": "LOCAL_GIT_BYTES_VERIFIED; anonymous web open failed: Cache miss",
+    "checked_at": "2026-10-02",
+    "id": "original-17",
+    "title": "football domain",
+    "filename": "football_domain.xml",
+    "source_ids": [
+      "t2-football-dossier",
+      "t2-football-chapter",
+      "t2-football-body",
+      "t2-football-producer",
+      "t2-football-context",
+      "t2-football-consumer",
+      "t2-football-code",
+      "t2-football-flow",
+      "t2-football-live",
+      "t2-football-refusal",
+      "t2-gate5-reader-index"
+    ],
+    "size_basis": "immutable_git_bytes"
+  },
+  {
+    "case_ids": [
+      "football"
+    ],
+    "role": "original_publication",
+    "path": "docs/showcase/gate5_reference_v01/football_domain_v01.pdf",
+    "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+    "original_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/gate5_reference_v01/football_domain_v01.pdf",
+    "bytes": 115707,
+    "sha256": "2240e86f0b788607c6fe34287d849c4d0b7cc27cd546953e8b9c01218f976a6d",
+    "hash_basis": "locally_read_git_blob_bytes",
+    "media_type": "application/pdf",
+    "access_state": "LOCAL_GIT_BYTES_VERIFIED; anonymous web open failed: Cache miss",
+    "checked_at": "2026-10-02",
+    "id": "original-18",
+    "title": "football domain v01",
+    "filename": "football_domain_v01.pdf",
+    "source_ids": [
+      "t2-football-dossier",
+      "t2-football-chapter",
+      "t2-football-body",
+      "t2-football-producer",
+      "t2-football-context",
+      "t2-football-consumer",
+      "t2-football-code",
+      "t2-football-flow",
+      "t2-football-live",
+      "t2-football-refusal",
+      "t2-gate5-reader-index"
+    ],
+    "size_basis": "immutable_git_bytes"
+  },
+  {
+    "case_ids": [
+      "external-drs"
+    ],
+    "role": "original_publication",
+    "path": "docs/showcase/gate5_reference_v01/reader/external_drs.xml",
+    "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+    "original_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/gate5_reference_v01/reader/external_drs.xml",
+    "bytes": 111568,
+    "sha256": "a053ffe669f4579a563cd2b8dfff58a060a572cea886e22b73dd77c36eb5f93d",
+    "hash_basis": "locally_read_git_blob_bytes",
+    "media_type": "application/xml",
+    "access_state": "LOCAL_GIT_BYTES_VERIFIED; anonymous web open failed: Cache miss",
+    "checked_at": "2026-10-02",
+    "id": "original-19",
+    "title": "external drs",
+    "filename": "external_drs.xml",
+    "source_ids": [
+      "t2-drs-dossier",
+      "t2-drs-r1",
+      "t2-drs-r2",
+      "t2-drs-terminal",
+      "t2-drs-rollback",
+      "t2-drs-code",
+      "t2-shared-evidence-contract",
+      "t2-football-producer",
+      "t2-football-body",
+      "t2-football-context",
+      "t2-football-consumer",
+      "t2-gate5-reader-index"
+    ],
+    "size_basis": "immutable_git_bytes"
+  },
+  {
+    "case_ids": [
+      "external-drs"
+    ],
+    "role": "original_publication",
+    "path": "docs/showcase/gate5_reference_v01/external_drs_v01.pdf",
+    "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+    "original_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/gate5_reference_v01/external_drs_v01.pdf",
+    "bytes": 103722,
+    "sha256": "0f01bf2af509d6856efea06c07257e8f98a7d5109058a7921c657f9ce27d96c5",
+    "hash_basis": "locally_read_git_blob_bytes",
+    "media_type": "application/pdf",
+    "access_state": "LOCAL_GIT_BYTES_VERIFIED; anonymous web open failed: Cache miss",
+    "checked_at": "2026-10-02",
+    "id": "original-20",
+    "title": "external drs v01",
+    "filename": "external_drs_v01.pdf",
+    "source_ids": [
+      "t2-drs-dossier",
+      "t2-drs-r1",
+      "t2-drs-r2",
+      "t2-drs-terminal",
+      "t2-drs-rollback",
+      "t2-drs-code",
+      "t2-shared-evidence-contract",
+      "t2-football-producer",
+      "t2-football-body",
+      "t2-football-context",
+      "t2-football-consumer",
+      "t2-gate5-reader-index"
+    ],
+    "size_basis": "immutable_git_bytes"
+  },
+  {
+    "case_ids": [
+      "football-authorship"
+    ],
+    "role": "original_publication",
+    "path": "docs/showcase/gate5_reference_v01/reader/independent_authoring.xml",
+    "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+    "original_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/gate5_reference_v01/reader/independent_authoring.xml",
+    "bytes": 57068,
+    "sha256": "da7dc727cce80abaf52945c301177c34c43fee308611f6e337481ab39e6b7650",
+    "hash_basis": "locally_read_git_blob_bytes",
+    "media_type": "application/xml",
+    "access_state": "LOCAL_GIT_BYTES_VERIFIED; anonymous web open failed: Cache miss",
+    "checked_at": "2026-10-02",
+    "id": "original-21",
+    "title": "independent authoring",
+    "filename": "independent_authoring.xml",
+    "source_ids": [
+      "t2-authoring-dossier",
+      "t2-authoring-result",
+      "t2-authoring-native",
+      "t2-authoring-reconstruction",
+      "t2-authoring-clarification",
+      "t2-shared-evidence-contract",
+      "t2-football-refusal",
+      "t2-football-live",
+      "t2-gate5-reader-index"
+    ],
+    "size_basis": "immutable_git_bytes"
+  },
+  {
+    "case_ids": [
+      "football-authorship"
+    ],
+    "role": "original_publication",
+    "path": "docs/showcase/gate5_reference_v01/independent_authoring_v01.pdf",
+    "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+    "original_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/gate5_reference_v01/independent_authoring_v01.pdf",
+    "bytes": 95065,
+    "sha256": "1b16eed685b7357a3ef8930bc1c3771338a2c593f3ba08e238e7c9963c63524f",
+    "hash_basis": "locally_read_git_blob_bytes",
+    "media_type": "application/pdf",
+    "access_state": "LOCAL_GIT_BYTES_VERIFIED; anonymous web open failed: Cache miss",
+    "checked_at": "2026-10-02",
+    "id": "original-22",
+    "title": "independent authoring v01",
+    "filename": "independent_authoring_v01.pdf",
+    "source_ids": [
+      "t2-authoring-dossier",
+      "t2-authoring-result",
+      "t2-authoring-native",
+      "t2-authoring-reconstruction",
+      "t2-authoring-clarification",
+      "t2-shared-evidence-contract",
+      "t2-football-refusal",
+      "t2-football-live",
+      "t2-gate5-reader-index"
+    ],
+    "size_basis": "immutable_git_bytes"
+  },
+  {
+    "case_ids": [
+      "football",
+      "external-drs",
+      "football-authorship"
+    ],
+    "role": "original_publication",
+    "path": "docs/showcase/gate5_reference_v01/technical_appendix_v01.pdf",
+    "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+    "original_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/gate5_reference_v01/technical_appendix_v01.pdf",
+    "bytes": 246779,
+    "sha256": "ba6beb4df952b01b556991d1b957c0f91078cfbcb25a733e91b293ba937c37ae",
+    "hash_basis": "locally_read_git_blob_bytes",
+    "media_type": "application/pdf",
+    "access_state": "LOCAL_GIT_BYTES_VERIFIED; anonymous web open failed: Cache miss",
+    "checked_at": "2026-10-02",
+    "id": "original-23",
+    "title": "technical appendix v01",
+    "filename": "technical_appendix_v01.pdf",
+    "source_ids": [
+      "t2-football-dossier",
+      "t2-football-chapter",
+      "t2-football-body",
+      "t2-football-producer",
+      "t2-football-context",
+      "t2-football-consumer",
+      "t2-football-code",
+      "t2-football-flow",
+      "t2-football-live",
+      "t2-football-refusal",
+      "t2-gate5-reader-index",
+      "t2-drs-dossier",
+      "t2-drs-r1",
+      "t2-drs-r2",
+      "t2-drs-terminal",
+      "t2-drs-rollback",
+      "t2-drs-code",
+      "t2-shared-evidence-contract",
+      "t2-authoring-dossier",
+      "t2-authoring-result",
+      "t2-authoring-native",
+      "t2-authoring-reconstruction",
+      "t2-authoring-clarification"
+    ],
+    "size_basis": "immutable_git_bytes"
+  }
+]

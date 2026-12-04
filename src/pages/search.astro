@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { allEntries, policy } from '../lib/content';
+const genres = [...new Set((await allEntries()).map(entry => entry.data.genre.replaceAll('_', ' ').replaceAll('-', ' ')))].sort();
+---
+<BaseLayout title="Search Radiolaria" description={policy.labels.searchDescription} route="/search/">
+  <article class="service-page prose search-page">
+    <p class="eyebrow">A question, a term, a route</p>
+    <h1>Search Radiolaria</h1>
+    <p>Find an event or a mechanism. Try <strong>Rigetti</strong>, <strong>water filter</strong>, <strong>growth</strong>, <strong>HOW</strong> or <strong>renewal</strong>. This is a static keyword index.</p>
+    <form id="site-search" class="search-form" role="search" action="/search/" method="get" data-search-failure={policy.labels.searchFailure}>
+      <label for="search-query">Search terms</label>
+      <input id="search-query" name="q" type="search" placeholder="What would you like to understand?" autocomplete="off" />
+      <div class="search-controls"><div><label for="search-genre">Kind of material</label><select id="search-genre" name="genre"><option value="">All materials</option>{genres.map(genre => <option value={genre}>{genre}</option>)}</select></div><button type="submit" class="button button-primary">Search</button></div>
+    </form>
+    <p id="search-status" role="status" aria-live="polite">Search loads when you submit a question.</p>
+    <noscript><style is:inline>#site-search, #search-status, #search-results { display: none; }</style><p>Interactive search needs JavaScript. All content remains available through the <a href="/sitemap/">site map</a> and each page's contents.</p></noscript>
+    <ol id="search-results" class="search-results"></ol>
+    <p>Prefer to browse? <a href="/sitemap/">Open the site map</a>. The complete handoff document is outside this index; its <a href="/workshop/work-assistant-handoff/">overview and contents</a> provide the reading route.</p>
+  </article>
+</BaseLayout>
+<!-- Pagefind is generated after Astro. Keep its runtime import native to the browser. -->
+<script>
+  import '../lib/search-controller.mjs';
+</script>

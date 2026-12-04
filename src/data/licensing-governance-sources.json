@@ -1,0 +1,50 @@
+[
+  {
+    "id": "lg-v01-commercial",
+    "title": "Commercial Licensing",
+    "origin": "public_repository",
+    "url": "https://github.com/AAkhtanin/hedgehog-os/blob/main/COMMERCIAL-LICENSING.md",
+    "path": "COMMERCIAL-LICENSING.md",
+    "ref": "git blob cb9f889e0224249ec64dab4de93e53649e41bd17",
+    "source_role": "author_licensing_notice_not_a_grant",
+    "source_date": "not stated",
+    "checked_at": "2026-10-03",
+    "access_state": "Exact supplied Git blob read in full; GitHub main web fetch returned Cache miss."
+  },
+  {
+    "id": "lg-v01-stewardship",
+    "title": "Project Stewardship",
+    "origin": "public_repository",
+    "url": "https://github.com/AAkhtanin/hedgehog-os/blob/main/docs/showcase/radiolaria_os_v01/STEWARDSHIP_DRAFT.md",
+    "path": "docs/showcase/radiolaria_os_v01/STEWARDSHIP_DRAFT.md",
+    "ref": "git blob d6c66c8075cdd463c8c7dc6b8c9176f73fea5ba9",
+    "source_role": "author_transfer_intent_not_an_agreement",
+    "source_date": "not stated",
+    "checked_at": "2026-10-03",
+    "access_state": "Exact supplied Git blob read in full; GitHub main web fetch returned Cache miss."
+  },
+  {
+    "id": "lg-v01-accord",
+    "title": "White House Accord on Super Intelligence",
+    "origin": "external_primary_document",
+    "url": "https://www.presidency.ucsb.edu/documents/white-house-accord-super-intelligence",
+    "path": "documents/white-house-accord-super-intelligence",
+    "ref": "document dated 2026-09-29",
+    "source_role": "governance_context_not_certification",
+    "source_date": "2026-09-29",
+    "checked_at": "2026-10-03",
+    "access_state": "APP full document read; four control/audit layers and possible future codification checked."
+  },
+  {
+    "id": "lg-v01-gnu-faq",
+    "title": "GNU Licenses FAQ: commercial use",
+    "origin": "official_license_guidance",
+    "url": "https://www.gnu.org/licenses/gpl-faq.en.html#DoesTheGPLAllowMoney",
+    "path": "licenses/gpl-faq.en.html#DoesTheGPLAllowMoney",
+    "ref": "GNU FAQ / DoesTheGPLAllowMoney",
+    "source_role": "general_guidance_not_project_licence",
+    "source_date": "not stated",
+    "checked_at": "2026-10-03",
+    "access_state": "Official indexed FAQ money/fee passages read; direct open unavailable. AGPLv3 text cross-checked."
+  }
+]

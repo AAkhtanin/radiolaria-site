@@ -1,0 +1,6 @@
+---
+import demoCards from '../data/demo-cards.json';
+interface Props { html: string; caseId: string }
+const { html, caseId } = Astro.props;
+---
+<section class:list={['case-card', { 'demo-card': demoCards.some(card => card.id === caseId) }]} data-case-card={caseId} set:html={html} />

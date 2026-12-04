@@ -1,0 +1,29 @@
+[
+  {
+    "id": "workspace-process-close",
+    "case": "workspace",
+    "episode": "EWS3R2",
+    "title": "A real process loss keeps its real outcome",
+    "text": "Audio exited with -9 and no graceful receipt; display and media closed through their own acknowledged paths.",
+    "record_id": "P_complete",
+    "evidence_class": "recorded_execution_via_editorial_selected_projection",
+    "source_refs": [
+      "workspace-fields"
+    ],
+    "scope": "Principal EWS3R2; selected values, not a newly run process or universal isolation result.",
+    "fields": [
+      {
+        "pointer": "/cleanup/processes/0/returncode",
+        "value": -9
+      },
+      {
+        "pointer": "/cleanup/processes/0/close_outcome",
+        "value": "ALREADY_EXITED"
+      },
+      {
+        "pointer": "/cleanup/processes/0/receipt",
+        "value": null
+      }
+    ]
+  }
+]

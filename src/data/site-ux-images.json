@@ -1,0 +1,107 @@
+{
+  "originals": {
+    "hero": {
+      "filename": "radiolaria-hero-03-original.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1961448,
+      "sha256": "57f8772536e353818ad8466fae464f113115144f36d8228ce3faf63906e289b0"
+    },
+    "presentation": {
+      "filename": "RADIOLARIA_PRESENTATION.pdf",
+      "bytes": 616975,
+      "sha256": "74bcce61dc67da68ec749a94d1587b1b2c47e795c72c33ac555dc68de6c55fc9",
+      "page": 1
+    },
+    "approved_hero": {
+      "filename": "radiolaria-approved-20261203.webp",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 239510,
+      "sha256": "25e2aea9ef5957769aece0d560adf173499f967104ff4522308e88f70b3a4d02"
+    }
+  },
+  "hero": [
+    "/assets/radiolaria-approved-25e2aea9-20261203.webp"
+  ],
+  "presentation": "/assets/radiolaria-presentation-74bcce61-cover.webp",
+  "assets": [
+    {
+      "path": "/assets/radiolaria-hero-03-57f87725-320.webp",
+      "width": 320,
+      "height": 320,
+      "bytes": 19510,
+      "sha256": "2d63e3640fc14191b9a9a7326df9535db5d9cc7890d1d7d743a344cbc92780b9",
+      "routes": [
+        "/"
+      ]
+    },
+    {
+      "path": "/assets/radiolaria-hero-03-57f87725-480.webp",
+      "width": 480,
+      "height": 480,
+      "bytes": 38048,
+      "sha256": "f0dd9b4464f1eca15491925e5b923ac1ed07822cfaf67da12ba6d571c57a28eb",
+      "routes": [
+        "/"
+      ]
+    },
+    {
+      "path": "/assets/radiolaria-hero-03-57f87725-640.webp",
+      "width": 640,
+      "height": 640,
+      "bytes": 59076,
+      "sha256": "90fed73ef6a8a4263433a0868464939e827b8eb0ca8f6a9554cb9000c618193d",
+      "routes": [
+        "/"
+      ]
+    },
+    {
+      "path": "/assets/radiolaria-hero-03-57f87725-960.webp",
+      "width": 960,
+      "height": 960,
+      "bytes": 107572,
+      "sha256": "f4cc6e2e22e32a999ac13bab1b45b643cf69ba7975b507fba707adfa1035ad56",
+      "routes": [
+        "/"
+      ]
+    },
+    {
+      "path": "/assets/radiolaria-presentation-74bcce61-cover.webp",
+      "width": 480,
+      "height": 270,
+      "bytes": 12448,
+      "sha256": "4c3370a0f0cc99e75a3971e7d2eb11e7f1a1fe466025883344ee3080b2717afb",
+      "routes": [
+        "/downloads/"
+      ]
+    },
+    {
+      "path": "/assets/radiolaria-approved-25e2aea9-20261203.webp",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 239510,
+      "sha256": "25e2aea9ef5957769aece0d560adf173499f967104ff4522308e88f70b3a4d02",
+      "routes": [
+        "/",
+        "/github-status/"
+      ]
+    },
+    {
+      "path": "/assets/warehouse-recorded-cropped-20261203.webp",
+      "width": 1128,
+      "height": 520,
+      "bytes": 24110,
+      "sha256": "65b9c88e312db557e6da2a259a1f28df435739124bdda748a3f59857813b9efd",
+      "routes": [
+        "/",
+        "/radik/",
+        "/radik/local/"
+      ]
+    }
+  ],
+  "warehouse": {
+    "original": "/radik/assets/21.2/media/03-warehouse-recorded.png",
+    "cropped": "/assets/warehouse-recorded-cropped-20261203.webp"
+  }
+}

@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { handoffDocument, handoffRoute, handoffTitle, markdownUrl } from '../../../lib/content';
+const document = handoffDocument();
+---
+<BaseLayout title={handoffTitle} description={document.intro} route={handoffRoute} markdownUrl={markdownUrl(handoffRoute)}>
+  <article class="service-page handoff-reader" data-pagefind-ignore="all">
+    <Breadcrumbs route={handoffRoute} />
+    <header class="prose">
+      <p class="eyebrow">Complete document · Derived reading view</p>
+      <h1>{handoffTitle}</h1>
+      <p>{document.intro}</p>
+      <p><a href={document.artifact.local_route} download>Download original TXT</a> · <a href={markdownUrl(handoffRoute)}>Markdown</a> · <a href="/workshop/work-assistant-handoff/">About this handoff</a> · <a href="/downloads/source-links/#document-public-work-handoff">GitLab links for this document</a></p>
+    </header>
+    <nav aria-label="Document contents" class="document-contents prose"><h2>Contents</h2><ol>{document.sections.map(section => <li><a href={`#${section.id}`}>{section.title}</a></li>)}</ol></nav>
+    {document.sections.map(section => <section class="handoff-section"><h2 id={section.id}>{section.title}</h2><pre class="handoff-text">{section.text}</pre><p><a href="/workshop/work-assistant-handoff/">Return to the handoff overview</a></p></section>)}
+  </article>
+</BaseLayout>

@@ -1,0 +1,47 @@
+---
+import { primaryNavigation, utilityNavigation } from '../data/navigation';
+import BrandMark from './BrandMark.astro';
+interface Props { route: string }
+const { route } = Astro.props;
+const isCurrent = (href: string) => route === href || (href !== '/' && route.startsWith(href));
+---
+<header class="site-header" data-site-header>
+  <div class="header-inner">
+    <BrandMark />
+    <div class="mobile-controls">
+      <a href="/downloads/" class="button button-primary header-download" aria-current={route === '/downloads/' ? 'page' : undefined}>Download</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" hidden>Menu <span aria-hidden="true">+</span></button>
+    </div>
+    <div class="site-navigation" id="site-navigation">
+      <nav class="primary-navigation" aria-label="Main navigation">
+        {primaryNavigation.map(({ label, href }) => <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>{label}</a>)}
+      </nav>
+      <nav class="utility-navigation" aria-label="Reading tools">
+        {utilityNavigation.map(({ label, href }) => <a class:list={{ 'ai-link': label === 'Read with AI', 'desktop-search': label === 'Search' }} href={href} aria-current={route === href ? 'page' : undefined}>{label}{label === 'GitLab' && <span aria-hidden="true"> ↗</span>}</a>)}
+        <a class="button button-primary header-download desktop-download" href="/downloads/" aria-current={route === '/downloads/' ? 'page' : undefined}>Download</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const toggle = header?.querySelector<HTMLButtonElement>('.menu-toggle');
+  if (header && toggle) {
+    header.classList.add('menu-enhanced');
+    toggle.hidden = false;
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      header.classList.toggle('menu-open', open);
+      const symbol = toggle.querySelector('span');
+      if (symbol) symbol.textContent = open ? '−' : '+';
+    };
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    header.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+</script>

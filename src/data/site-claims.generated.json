@@ -1,0 +1,1529 @@
+[
+  {
+    "id": "workspace-p_events",
+    "title": "Media work continues",
+    "text": "After the audio resource is lost, the recorded media continuation increases the frame count while retaining the PCM sample count and photo work.",
+    "evidence_class": "recorded_execution_via_editorial_selected_projection",
+    "source_refs": [
+      "workspace-fields"
+    ],
+    "scope": "Principal EWS3R2; CONTROLLED_DETERMINISTIC roles and SCRIPTED_BROWSER_TEST actions; EVIDENCE_ONLY projection, not a fresh runtime check.",
+    "case": "workspace",
+    "record_id": "P_events",
+    "fields": [
+      {
+        "pointer": "/payload/safe_document/summary/frames_before",
+        "value": 4,
+        "projection_pointer": "/records/2/fields/0/value/frames_before"
+      },
+      {
+        "pointer": "/payload/safe_document/summary/frames_after",
+        "value": 16,
+        "projection_pointer": "/records/2/fields/0/value/frames_after"
+      },
+      {
+        "pointer": "/payload/safe_document/summary/pcm_before",
+        "value": 16000,
+        "projection_pointer": "/records/2/fields/0/value/pcm_before"
+      },
+      {
+        "pointer": "/payload/safe_document/summary/pcm_after",
+        "value": 16000,
+        "projection_pointer": "/records/2/fields/0/value/pcm_after"
+      },
+      {
+        "pointer": "/payload/safe_document/summary/photo_and_old_authority_unchanged",
+        "value": true,
+        "projection_pointer": "/records/2/fields/0/value/photo_and_old_authority_unchanged"
+      }
+    ]
+  },
+  {
+    "id": "workspace-p_temporal",
+    "title": "Photo work is retained; expired permission stays expired",
+    "text": "The retained and current photo preview hashes match, and the producer count remains unchanged. A stale action packet is separately refused.",
+    "evidence_class": "recorded_execution_via_editorial_selected_projection",
+    "source_refs": [
+      "workspace-fields"
+    ],
+    "scope": "Principal EWS3R2; CONTROLLED_DETERMINISTIC roles and SCRIPTED_BROWSER_TEST actions; EVIDENCE_ONLY projection, not a fresh runtime check.",
+    "case": "workspace",
+    "record_id": "P_temporal",
+    "fields": [
+      {
+        "pointer": "/loss_photo_work/producer_count",
+        "value": 3,
+        "projection_pointer": "/records/23/fields/9/value"
+      },
+      {
+        "pointer": "/current_photo_work/producer_count",
+        "value": 3,
+        "projection_pointer": "/records/23/fields/10/value"
+      },
+      {
+        "pointer": "/loss_photo_work/preview/sha256",
+        "value": "114187f18e0b3773feb36def9751076cf72dcd367a2fa1c3d862be0269dea298",
+        "projection_pointer": "/records/23/fields/7/value"
+      },
+      {
+        "pointer": "/current_photo_work/preview/sha256",
+        "value": "114187f18e0b3773feb36def9751076cf72dcd367a2fa1c3d862be0269dea298",
+        "projection_pointer": "/records/23/fields/8/value"
+      },
+      {
+        "pointer": "/stale_packet_refusal",
+        "value": "host_current_action_not_executable",
+        "projection_pointer": "/records/23/fields/0/value"
+      }
+    ]
+  },
+  {
+    "id": "workspace-p_consumption",
+    "title": "The consumer uses a new result and a preserved result",
+    "text": "The recorded consumer follows SILENT_CONTINUE with no available audio and separately names the recomputed result, preserved result and retained consumption.",
+    "evidence_class": "recorded_execution_via_editorial_selected_projection",
+    "source_refs": [
+      "workspace-fields"
+    ],
+    "scope": "Principal EWS3R2; CONTROLLED_DETERMINISTIC roles and SCRIPTED_BROWSER_TEST actions; EVIDENCE_ONLY projection, not a fresh runtime check.",
+    "case": "workspace",
+    "record_id": "P_consumption",
+    "fields": [
+      {
+        "pointer": "/audio_available",
+        "value": false,
+        "projection_pointer": "/records/20/fields/0/value"
+      },
+      {
+        "pointer": "/audio_policy",
+        "value": "SILENT_CONTINUE",
+        "projection_pointer": "/records/20/fields/1/value"
+      },
+      {
+        "pointer": "/recomputed_result_ref",
+        "value": "frcellresult_v02:82cc84532571e4cacfb67fc827451ef2a8646869912f8e6c0ba00b296af17cf3",
+        "projection_pointer": "/records/20/fields/4/value"
+      },
+      {
+        "pointer": "/preserved_D_result_ref",
+        "value": "frcellresult_v02:4b0ce14619db789bb3afd8823f5b3d6381697d8aa0ee22a49035047e777a7493",
+        "projection_pointer": "/records/20/fields/5/value"
+      },
+      {
+        "pointer": "/retained_consumption_ref",
+        "value": "frretained_consumption:a4df1d7b6bc99b5ba37be9083a984acae53de0d2f993b2268d030bd7be37b912",
+        "projection_pointer": "/records/20/fields/6/value"
+      }
+    ]
+  },
+  {
+    "id": "workspace-p_save_receipt",
+    "title": "A separately approved sidecar is saved",
+    "text": "One recorded save writes a 250-byte selection.json sidecar containing selection and parameters. It does not modify the source photograph.",
+    "evidence_class": "recorded_execution_via_editorial_selected_projection",
+    "source_refs": [
+      "workspace-fields"
+    ],
+    "scope": "Principal EWS3R2; CONTROLLED_DETERMINISTIC roles and SCRIPTED_BROWSER_TEST actions; EVIDENCE_ONLY projection, not a fresh runtime check.",
+    "case": "workspace",
+    "record_id": "P_save_receipt",
+    "fields": [
+      {
+        "pointer": "/payload/safe_document/summary/sidecar_bytes",
+        "value": 250,
+        "projection_pointer": "/records/4/fields/0/value/sidecar_bytes"
+      },
+      {
+        "pointer": "/payload/safe_document/summary/sidecar_writes",
+        "value": 1,
+        "projection_pointer": "/records/4/fields/0/value/sidecar_writes"
+      }
+    ]
+  },
+  {
+    "id": "t2-w3-semantic",
+    "case": "wedding",
+    "title": "Typed amendments reached actual Work",
+    "text": "SR2 replaces the two guest placement conditions, compiles their reviewed material and consumes a changed arrangement.",
+    "episode": "W3 SR2 request:w3:v02:sr2",
+    "evidence_class": "recorded_execution",
+    "scope": "W3 SR2 request:w3:v02:sr2; historical published evidence read as data, no new core execution or authority.",
+    "source_refs": [
+      "t2-w3-capture",
+      "t2-w3-sr2"
+    ],
+    "record_id": "W3 SR2 request:w3:v02:sr2",
+    "fields": [
+      {
+        "source_id": "t2-w3-capture",
+        "pointer": "/1/model_version",
+        "value": "gemini-2.5-flash"
+      },
+      {
+        "source_id": "t2-w3-capture",
+        "pointer": "/1/raw_response",
+        "value": [
+          {
+            "operation": "REPLACE",
+            "predicate": "ALLOWED_TABLES",
+            "subjects": [
+              "guest_07"
+            ],
+            "tables": [
+              "table_1"
+            ],
+            "source_ref": "request:w3:v02:sr2",
+            "replaces": [
+              "added:cefff2237df9864e94438b6db02b436e"
+            ]
+          },
+          {
+            "operation": "REPLACE",
+            "predicate": "ALLOWED_TABLES",
+            "subjects": [
+              "guest_08"
+            ],
+            "tables": [
+              "table_1"
+            ],
+            "source_ref": "request:w3:v02:sr2",
+            "replaces": [
+              "added:3f21ee24070770e6a7dbc90bd1272907"
+            ]
+          }
+        ],
+        "decode": "JSON string at pointer",
+        "decoded_pointer": "/amendments"
+      },
+      {
+        "source_id": "t2-w3-sr2",
+        "pointer": "/program/ordered_work_ids",
+        "value": [
+          "review",
+          "compile",
+          "solve",
+          "validate",
+          "consume"
+        ]
+      },
+      {
+        "source_id": "t2-w3-sr2",
+        "pointer": "/results/1/consumed_fields/0/disposition",
+        "value": "USED"
+      },
+      {
+        "source_id": "t2-w3-sr2",
+        "pointer": "/output/assignment",
+        "value": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2,
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ]
+      }
+    ],
+    "reader_id": "site-focus-wedding-xml"
+  },
+  {
+    "id": "t2-w3-validate",
+    "case": "wedding",
+    "title": "Check the arrangement without another search",
+    "text": "SR3 performs validate and consume, retaining the SR2 arrangement.",
+    "episode": "W3 SR3 request:w3:v02:sr3",
+    "evidence_class": "recorded_execution",
+    "scope": "W3 SR3 request:w3:v02:sr3; historical published evidence read as data, no new core execution or authority.",
+    "source_refs": [
+      "t2-w3-sr3"
+    ],
+    "record_id": "W3 SR3 request:w3:v02:sr3",
+    "fields": [
+      {
+        "source_id": "t2-w3-sr3",
+        "pointer": "/program/ordered_work_ids",
+        "value": [
+          "validate",
+          "consume"
+        ]
+      },
+      {
+        "source_id": "t2-w3-sr3",
+        "pointer": "/output/assignment",
+        "value": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2,
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "source_id": "t2-w3-sr3",
+        "pointer": "/results/1/consumed_fields/0/disposition",
+        "value": "USED"
+      }
+    ],
+    "reader_id": "site-focus-wedding-xml"
+  },
+  {
+    "id": "t2-w3-current",
+    "case": "wedding",
+    "title": "A historical plan can fail current conditions",
+    "text": "The old SR1 arrangement stays valid historically but fails the current requirement revision; this is a domain check, not a newly executed Root refusal.",
+    "episode": "W3 old_under_new",
+    "evidence_class": "recorded_domain_validation",
+    "scope": "W3 old_under_new; historical published evidence read as data, no new core execution or authority.",
+    "source_refs": [
+      "t2-w3-old-new"
+    ],
+    "record_id": "W3 old_under_new",
+    "fields": [
+      {
+        "source_id": "t2-w3-old-new",
+        "pointer": "/historical/status",
+        "value": "VALID"
+      },
+      {
+        "source_id": "t2-w3-old-new",
+        "pointer": "/current/status",
+        "value": "INVALID"
+      },
+      {
+        "source_id": "t2-w3-old-new",
+        "pointer": "/current_root_refusal",
+        "value": "current_owner_context"
+      },
+      {
+        "source_id": "t2-w3-old-new",
+        "pointer": "/original_sr1_unchanged",
+        "value": true
+      }
+    ],
+    "reader_id": "site-focus-wedding-xml"
+  },
+  {
+    "id": "t2-w4-keep",
+    "case": "wedding",
+    "title": "KEEP: a raw hardware sample was checked and used",
+    "text": "The historical Rigetti task returned 1000 shots. Original-condition checking selected an unchanged raw sample for native consumption.",
+    "episode": "W4 KEEP revision1",
+    "evidence_class": "recorded_execution",
+    "scope": "W4 separate revision-1 hardware task; real provider measurement, historical record reading; no physical error-correction or quantum-advantage claim.",
+    "source_refs": [
+      "t2-w4-keep-raw",
+      "t2-w4-keep-validation",
+      "t2-w4-consumer"
+    ],
+    "record_id": "W4 KEEP revision1",
+    "fields": [
+      {
+        "source_id": "t2-w4-keep-raw",
+        "pointer": "/taskMetadata/deviceId",
+        "value": "arn:aws:braket:us-west-1::device/qpu/rigetti/Cepheus-1-108Q"
+      },
+      {
+        "source_id": "t2-w4-keep-raw",
+        "pointer": "/taskMetadata/shots",
+        "value": 1000
+      },
+      {
+        "source_id": "t2-w4-keep-raw",
+        "pointer": "/measurements/63",
+        "value": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "source_id": "t2-w4-keep-validation",
+        "pointer": "/valid_samples",
+        "value": 33
+      },
+      {
+        "source_id": "t2-w4-keep-validation",
+        "pointer": "/selected/shot_index",
+        "value": 63
+      },
+      {
+        "source_id": "t2-w4-keep-validation",
+        "pointer": "/local_repair",
+        "value": false
+      },
+      {
+        "source_id": "t2-w4-consumer",
+        "pointer": "/results/1/consumed_fields/0/disposition",
+        "value": "USED"
+      },
+      {
+        "source_id": "t2-w4-consumer",
+        "pointer": "/output/origin",
+        "value": "LIVE_QPU_RAW_DECODED_POSTSELECTED"
+      }
+    ],
+    "reader_id": "site-focus-wedding-xml"
+  },
+  {
+    "id": "t2-w4-mix",
+    "case": "wedding",
+    "title": "MIX: a raw hardware sample was checked and used",
+    "text": "The historical Rigetti task returned 1000 shots. Original-condition checking selected an unchanged raw sample for native consumption.",
+    "episode": "W4 MIX revision1",
+    "evidence_class": "recorded_execution",
+    "scope": "W4 separate revision-1 hardware task; real provider measurement, historical record reading; no physical error-correction or quantum-advantage claim.",
+    "source_refs": [
+      "t2-w4-mix-raw",
+      "t2-w4-mix-validation",
+      "t2-w4-mix-consumer"
+    ],
+    "record_id": "W4 MIX revision1",
+    "fields": [
+      {
+        "source_id": "t2-w4-mix-raw",
+        "pointer": "/taskMetadata/deviceId",
+        "value": "arn:aws:braket:us-west-1::device/qpu/rigetti/Cepheus-1-108Q"
+      },
+      {
+        "source_id": "t2-w4-mix-raw",
+        "pointer": "/taskMetadata/shots",
+        "value": 1000
+      },
+      {
+        "source_id": "t2-w4-mix-raw",
+        "pointer": "/measurements/31",
+        "value": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "source_id": "t2-w4-mix-validation",
+        "pointer": "/valid_samples",
+        "value": 42
+      },
+      {
+        "source_id": "t2-w4-mix-validation",
+        "pointer": "/selected/shot_index",
+        "value": 31
+      },
+      {
+        "source_id": "t2-w4-mix-validation",
+        "pointer": "/local_repair",
+        "value": false
+      },
+      {
+        "source_id": "t2-w4-mix-consumer",
+        "pointer": "/results/1/consumed_fields/0/disposition",
+        "value": "USED"
+      },
+      {
+        "source_id": "t2-w4-mix-consumer",
+        "pointer": "/output/origin",
+        "value": "LIVE_QPU_RAW_DECODED_POSTSELECTED"
+      }
+    ],
+    "reader_id": "site-focus-wedding-xml"
+  },
+  {
+    "id": "t2-w4-save",
+    "case": "wedding",
+    "title": "Saving needed a separate current decision",
+    "text": "KEEP consumption was followed by a distinct Root SAVE review and readback-verified JSON output.",
+    "episode": "W4 KEEP SAVE",
+    "evidence_class": "recorded_effect_receipt",
+    "scope": "W4 KEEP SAVE; historical published evidence read as data, no new core execution or authority.",
+    "source_refs": [
+      "t2-w4-save"
+    ],
+    "record_id": "W4 KEEP SAVE",
+    "fields": [
+      {
+        "source_id": "t2-w4-save",
+        "pointer": "/0/root_result/decision",
+        "value": "ACCEPT"
+      },
+      {
+        "source_id": "t2-w4-save",
+        "pointer": "/0/status",
+        "value": "SAVED_READBACK_VERIFIED"
+      },
+      {
+        "source_id": "t2-w4-save",
+        "pointer": "/0/claim/bytes",
+        "value": 520
+      },
+      {
+        "source_id": "t2-w4-save",
+        "pointer": "/0/claim/sha256",
+        "value": "3756378338308c7f97d438519fabb3a64ae98b3c861b96e10aa46976666689c5"
+      }
+    ],
+    "reader_id": "site-focus-wedding-xml"
+  },
+  {
+    "id": "t2-football-shift",
+    "case": "football",
+    "title": "The permitted shift became a usable offer",
+    "text": "Only the January 8 allowance changed to 30 minutes; the requester consumed an OFFER_READY result at 6300 minor EUR under 7000.",
+    "episode": "G54D1 main p7_candidate_f779b790 SHIFT",
+    "evidence_class": "recorded_execution",
+    "scope": "G54D1 main p7_candidate_f779b790 SHIFT; historical published evidence read as data, no new core execution or authority.",
+    "source_refs": [
+      "t2-football-body",
+      "t2-football-context",
+      "t2-football-consumer"
+    ],
+    "record_id": "G54D1 main p7_candidate_f779b790 SHIFT",
+    "fields": [
+      {
+        "source_id": "t2-football-body",
+        "pointer": "/offer/request/sessions/1/allow_shift_minutes",
+        "value": 30
+      },
+      {
+        "source_id": "t2-football-body",
+        "pointer": "/offer/request/budget_minor",
+        "value": 7000
+      },
+      {
+        "source_id": "t2-football-body",
+        "pointer": "/offer/total_minor",
+        "value": 6300
+      },
+      {
+        "source_id": "t2-football-body",
+        "pointer": "/booking",
+        "value": null
+      },
+      {
+        "source_id": "t2-football-consumer",
+        "pointer": "/outputs/result_json",
+        "value": "OFFER_READY",
+        "decode": "JSON string at pointer",
+        "decoded_pointer": "/status"
+      },
+      {
+        "source_id": "t2-football-consumer",
+        "pointer": "/outputs/result_json",
+        "value": {
+          "dispatch": 0,
+          "mutations": 0,
+          "observed": 1,
+          "search": 1
+        },
+        "decode": "JSON string at pointer",
+        "decoded_pointer": "/counts"
+      }
+    ],
+    "reader_id": "site-focus-football-xml"
+  },
+  {
+    "id": "t2-football-book",
+    "case": "football",
+    "title": "One booking; no new effect for repeat or verify",
+    "text": "The main controlled BOOK writes one mock batch; REPEAT and VERIFY preserve history with zero new effects.",
+    "episode": "G54D1 main p7_candidate_f779b790",
+    "evidence_class": "historical_independent_review",
+    "scope": "Synthetic inventory and disposable mock registry; one batch with three slots, not a real venue purchase.",
+    "source_refs": [
+      "t2-football-flow"
+    ],
+    "record_id": "G54D1 main p7_candidate_f779b790",
+    "fields": [
+      {
+        "source_id": "t2-football-flow",
+        "pointer": "/events/book/counts/publisher/EFFECT",
+        "value": 1
+      },
+      {
+        "source_id": "t2-football-flow",
+        "pointer": "/events/repeat/counts/publisher/EFFECT",
+        "value": 0
+      },
+      {
+        "source_id": "t2-football-flow",
+        "pointer": "/events/verify/counts/publisher/EFFECT",
+        "value": 0
+      },
+      {
+        "source_id": "t2-football-flow",
+        "pointer": "/slots",
+        "value": 3
+      }
+    ],
+    "reader_id": "site-focus-football-xml"
+  },
+  {
+    "id": "t2-football-live",
+    "case": "football",
+    "title": "Runtime proposals had actual native consumers",
+    "text": "Gemini proposals reached both owners; SHIFT was consumed by actual producer and requester Work. VERIFY was precollected before the later receipt.",
+    "episode": "G54D1 live p7_candidate_66a1519a",
+    "evidence_class": "historical_consumption_verification",
+    "scope": "G54D1 live p7_candidate_66a1519a; historical published evidence read as data, no new core execution or authority.",
+    "source_refs": [
+      "t2-football-live"
+    ],
+    "record_id": "G54D1 live p7_candidate_66a1519a",
+    "fields": [
+      {
+        "source_id": "t2-football-live",
+        "pointer": "/joins/shift/actual_model",
+        "value": "gemini-2.5-flash"
+      },
+      {
+        "source_id": "t2-football-live",
+        "pointer": "/joins/shift/independently_reviewed_native_result/verdict/native_consumer_work",
+        "value": 1
+      },
+      {
+        "source_id": "t2-football-live",
+        "pointer": "/all_proposals_precollected",
+        "value": true
+      },
+      {
+        "source_id": "t2-football-live",
+        "pointer": "/verify_model_saw_later_receipt",
+        "value": false
+      }
+    ],
+    "reader_id": "site-focus-football-xml"
+  },
+  {
+    "id": "t2-drs-calibration",
+    "case": "external-drs",
+    "title": "The imported correction changed local computation",
+    "text": "G52 receiving Work changed from 96 to 102 when imported offset changed from −10 to −4, while its limit stayed 100.",
+    "episode": "G52 lifecycle06 r1/r2",
+    "evidence_class": "recorded_execution",
+    "scope": "G52 lifecycle06 r1/r2; historical published evidence read as data, no new core execution or authority.",
+    "source_refs": [
+      "t2-drs-r1",
+      "t2-drs-r2"
+    ],
+    "record_id": "G52 lifecycle06 r1/r2",
+    "fields": [
+      {
+        "source_id": "t2-drs-r1",
+        "pointer": "/work/inputs/offset_num",
+        "value": -10
+      },
+      {
+        "source_id": "t2-drs-r1",
+        "pointer": "/work/outputs/corrected_num",
+        "value": 96
+      },
+      {
+        "source_id": "t2-drs-r2",
+        "pointer": "/work/inputs/offset_num",
+        "value": -4
+      },
+      {
+        "source_id": "t2-drs-r2",
+        "pointer": "/work/outputs/corrected_num",
+        "value": 102
+      },
+      {
+        "source_id": "t2-drs-r2",
+        "pointer": "/claim/limit",
+        "value": 100
+      },
+      {
+        "source_id": "t2-drs-r2",
+        "pointer": "/claim/assessment",
+        "value": "REVIEW_REQUIRED"
+      }
+    ],
+    "reader_id": "site-focus-external-drs-xml"
+  },
+  {
+    "id": "t2-drs-revocation",
+    "case": "external-drs",
+    "title": "Revocation survives the recorded requester restart",
+    "text": "An authenticated REVOKED observation remains recorded; an older ACTIVE status is rejected after restart.",
+    "episode": "G52 lifecycle06 terminal/restart",
+    "evidence_class": "recorded_execution",
+    "scope": "Pinned two-process reference lifecycle; historical persistence result, not whole-machine rollback or physical power-loss attestation.",
+    "source_refs": [
+      "t2-drs-terminal",
+      "t2-drs-rollback"
+    ],
+    "record_id": "G52 lifecycle06 terminal/restart",
+    "fields": [
+      {
+        "source_id": "t2-drs-terminal",
+        "pointer": "/status/value/entry/state",
+        "value": "REVOKED"
+      },
+      {
+        "source_id": "t2-drs-terminal",
+        "pointer": "/status/value/entry/revision",
+        "value": 2
+      },
+      {
+        "source_id": "t2-drs-rollback",
+        "pointer": "/reason",
+        "value": "status_rollback"
+      }
+    ],
+    "reader_id": "site-focus-external-drs-xml"
+  },
+  {
+    "id": "t2-authorship-acceptance",
+    "case": "football-authorship",
+    "title": "An external author produced the accepted continuation",
+    "text": "G54D1 records an external gpt-6-astra author and 16 native cases, 56 events, 7 isolated mock starts under an explicit amendment.",
+    "episode": "G54D1 correction4 submission5",
+    "evidence_class": "historical_acceptance",
+    "scope": "G54D1 correction4 submission5; historical published evidence read as data, no new core execution or authority.",
+    "source_refs": [
+      "t2-authoring-result",
+      "t2-authoring-native"
+    ],
+    "record_id": "G54D1 correction4 submission5",
+    "fields": [
+      {
+        "source_id": "t2-authoring-result",
+        "pointer": "/author_model",
+        "value": "gpt-6-astra"
+      },
+      {
+        "source_id": "t2-authoring-result",
+        "pointer": "/author_mode",
+        "value": "RESTORED_CONTINUATION"
+      },
+      {
+        "source_id": "t2-authoring-native",
+        "pointer": "/case_count",
+        "value": 16
+      },
+      {
+        "source_id": "t2-authoring-native",
+        "pointer": "/event_count",
+        "value": 56
+      },
+      {
+        "source_id": "t2-authoring-native",
+        "pointer": "/mock_executor_starts",
+        "value": 7
+      },
+      {
+        "source_id": "t2-authoring-result",
+        "pointer": "/original_result",
+        "value": "G54D_INCOMPLETE"
+      }
+    ],
+    "reader_id": "original-21"
+  },
+  {
+    "id": "t2-authorship-attribution",
+    "case": "football-authorship",
+    "title": "Recorded edits reconstruct the submitted source",
+    "text": "Exact seed plus author edits reconstructs the accepted candidate, with a separately generated coordinator manifest.",
+    "episode": "G54D1 author source reconstruction",
+    "evidence_class": "historical_source_reconstruction",
+    "scope": "G54D1 author source reconstruction; historical published evidence read as data, no new core execution or authority.",
+    "source_refs": [
+      "t2-authoring-reconstruction"
+    ],
+    "record_id": "G54D1 author source reconstruction",
+    "fields": [
+      {
+        "source_id": "t2-authoring-reconstruction",
+        "pointer": "/status",
+        "value": "EXACT_SEED_PLUS_AUTHOR_EDITS"
+      },
+      {
+        "source_id": "t2-authoring-reconstruction",
+        "pointer": "/supervisor_implementation_edits",
+        "value": false
+      },
+      {
+        "source_id": "t2-authoring-reconstruction",
+        "pointer": "/coordinator_manifest",
+        "value": "EXACTLY_RECONSTRUCTED"
+      }
+    ],
+    "reader_id": "original-21"
+  },
+  {
+    "id": "t2-authorship-refusal",
+    "case": "football-authorship",
+    "title": "The final correction obtained the missing local decision",
+    "text": "The revoked-source events now contain actual native refusal calls, causally bound to the authenticated status and original request.",
+    "episode": "G54D1 p7_candidate_7071661f",
+    "evidence_class": "historical_consumption_verification",
+    "scope": "G54D1 p7_candidate_7071661f; historical published evidence read as data, no new core execution or authority.",
+    "source_refs": [
+      "t2-football-refusal"
+    ],
+    "record_id": "G54D1 p7_candidate_7071661f",
+    "fields": [
+      {
+        "source_id": "t2-football-refusal",
+        "pointer": "/events/exact/actual_refusal_call_sequence",
+        "value": 29
+      },
+      {
+        "source_id": "t2-football-refusal",
+        "pointer": "/events/shift/actual_refusal_call_sequence",
+        "value": 66
+      },
+      {
+        "source_id": "t2-football-refusal",
+        "pointer": "/events/exact/native_decision",
+        "value": "BLOCKED_FAIL_CLOSED"
+      },
+      {
+        "source_id": "t2-football-refusal",
+        "pointer": "/events/exact/reason",
+        "value": "status_not_active"
+      }
+    ],
+    "reader_id": "original-21"
+  },
+  {
+    "id": "t2-airline-transaction",
+    "case": "airline",
+    "title": "One transaction retains three owners",
+    "text": "The selected offer reaches one bounded mock Corridor; client, airline and bank retain separate Root finals.",
+    "source_refs": [
+      "t2-airline-report"
+    ],
+    "scope": "Attempt 04 public-safe report; historical Gemini transport and mock business effects; not a real ticket purchase.",
+    "record_id": "tri_party_airline_live_semantic_lane_v01:attempt_04",
+    "evidence_class": "public_safe_recorded_execution",
+    "fields": [
+      {
+        "pointer": "/model_id",
+        "value": "gemini-2.5-flash"
+      },
+      {
+        "pointer": "/counters/provider_call_count",
+        "value": 12
+      },
+      {
+        "pointer": "/selected_offer_id",
+        "value": "offer:mock_airline_al:PAR-LIM:001"
+      },
+      {
+        "pointer": "/corridor/safe_projection/corridor_execution_count",
+        "value": 1
+      },
+      {
+        "pointer": "/corridor/safe_projection/mock_only",
+        "value": true
+      },
+      {
+        "pointer": "/root_finals/0/safe_projection/root_owner",
+        "value": "root:client_os_001"
+      },
+      {
+        "pointer": "/root_finals/1/safe_projection/root_owner",
+        "value": "root:mock_airline_al"
+      },
+      {
+        "pointer": "/root_finals/2/safe_projection/root_owner",
+        "value": "root:mock_bank_a"
+      },
+      {
+        "pointer": "/receipts/2/safe_projection/depends_on",
+        "value": [
+          "mock_ticket_receipt:mock_airline_al:001",
+          "bank_payment_authorization_ref:mock_bank_a:001",
+          "client_purchase_intent:client_001:001"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t2-supplier-mixed",
+    "case": "supplier",
+    "title": "Useful Supplier A work coexists with an unresolved shipment",
+    "text": "Six recorded Gemini calls support S1; separately approved Supplier A mock work completes with a MIXED business outcome.",
+    "source_refs": [
+      "t2-supplier-report"
+    ],
+    "scope": "S1 public-safe report; deterministic corrections and controls keep their own classifications; no real payment or shipment.",
+    "record_id": "Supplier S1",
+    "evidence_class": "public_safe_recorded_execution",
+    "fields": [
+      {
+        "pointer": "/model_id",
+        "value": "gemini-2.5-flash"
+      },
+      {
+        "pointer": "/provider_call_count",
+        "value": 6
+      },
+      {
+        "pointer": "/first_root_status",
+        "value": "NOT_READY"
+      },
+      {
+        "pointer": "/corrected_root_status",
+        "value": "SUPPLIER_A_SCOPED_REVIEW_READY"
+      },
+      {
+        "pointer": "/corridor_execution_count",
+        "value": 1
+      },
+      {
+        "pointer": "/supplier_a_status",
+        "value": "PASS"
+      },
+      {
+        "pointer": "/supplier_b_status",
+        "value": "BLOCKED"
+      },
+      {
+        "pointer": "/shipment_status",
+        "value": "HELD"
+      },
+      {
+        "pointer": "/business_outcome",
+        "value": "MIXED"
+      },
+      {
+        "pointer": "/real_payment_executed",
+        "value": false
+      },
+      {
+        "pointer": "/real_shipment_released",
+        "value": false
+      }
+    ]
+  },
+  {
+    "id": "t2-supplier-approval",
+    "case": "supplier",
+    "title": "Correction is followed by a separate approval",
+    "text": "The corrected evidence row has no packet. A later owner-approved row creates a scoped packet; the mock Corridor consumes that scope.",
+    "source_refs": [
+      "t2-supplier-index"
+    ],
+    "scope": "Nine-row historical scenario index; S-C1, S-P1 and S-P2 are distinct stages.",
+    "record_id": "S-C1 → S-P1 → S-P2",
+    "evidence_class": "public_safe_recorded_execution",
+    "fields": [
+      {
+        "pointer": "/scenario_rows/2/packet_status",
+        "value": "ABSENT"
+      },
+      {
+        "pointer": "/scenario_rows/3/packet_status",
+        "value": "ROOT_CREATED_SCOPED"
+      },
+      {
+        "pointer": "/scenario_rows/4/corridor_status",
+        "value": "PASS"
+      },
+      {
+        "pointer": "/scenario_rows/4/receipt_status",
+        "value": "EVIDENCE_ONLY"
+      },
+      {
+        "pointer": "/scenario_rows/5/root_status",
+        "value": "NO_ACTION_APPROVAL"
+      }
+    ]
+  },
+  {
+    "id": "t2-sentinel-work",
+    "case": "sentinel",
+    "title": "A selected investigation changes the computation",
+    "text": "The LS2R2 safe projection records metadata checking followed by native reserve-series work with a measured span and range.",
+    "source_refs": [
+      "t2-sentinel-projection"
+    ],
+    "scope": "Safe-derived LS2R2 CLOUD_LLM projection; synthetic physical context; no raw local_only_drs.json inspection claimed.",
+    "record_id": "LS2R2 compositions 0 and 1",
+    "evidence_class": "public_safe_derived_EVIDENCE_ONLY",
+    "fields": [
+      {
+        "pointer": "/artifacts/0/payload/safe_document/actual_roles/0/actual_mode",
+        "value": "CLOUD_LLM"
+      },
+      {
+        "pointer": "/artifacts/1/payload/safe_document/compositions/0/output/selection",
+        "value": "REFERENCE_INTEGRITY"
+      },
+      {
+        "pointer": "/artifacts/1/payload/safe_document/compositions/1/output/selection",
+        "value": "INDEPENDENT_RESERVE_SERIES"
+      },
+      {
+        "pointer": "/artifacts/1/payload/safe_document/compositions/1/output/checks/0/detail/measured_span",
+        "value": 20
+      },
+      {
+        "pointer": "/artifacts/1/payload/safe_document/compositions/1/output/checks/0/detail/range_value",
+        "value": 150
+      },
+      {
+        "pointer": "/artifacts/1/payload/safe_document/compositions/1/output/checks/0/detail/outcome",
+        "value": "BOUNDED_CONSISTENT"
+      },
+      {
+        "pointer": "/artifacts/1/payload/safe_document/compositions/0/root/permission_created",
+        "value": false
+      }
+    ]
+  },
+  {
+    "id": "t2-testflix-quality",
+    "case": "testflix",
+    "title": "QUALITY reached the mock transaction",
+    "text": "The V10 checkpoint reports plan:ab31 at 600 minor EUR, consumed through quote, independent Root decisions, payment, entitlement, session and device execution.",
+    "evidence_class": "checkpoint_report_with_bounded_local_historical_corroboration",
+    "source_refs": [
+      "t2-testflix-preflight",
+      "t2-testflix-handler"
+    ],
+    "scope": "Isolated V10 A/B mock payment; code inspected as text; selected original historical capture/consumer chain read locally, not republished or rerun. This is not a third purchase in the V09 main history.",
+    "record_id": "V10 A/B Completion and Saved-Capture Validation",
+    "fields": [
+      {
+        "pointer": "docs/testflix_v01_preflight.md: V10 section, selected plan",
+        "value": "plan:ab31; 600 minor EUR"
+      },
+      {
+        "pointer": "docs/testflix_v01_preflight.md: V10 section, captured counterpart",
+        "value": "Fresh genuine Hosts; zero new model calls; two generation-mode differences"
+      },
+      {
+        "pointer": "evidence_v01.py::TestflixHandlerV01.handle_v01",
+        "value": "selected plan → completed quote → Bank payment → Provider entitlement/session → Device playback"
+      }
+    ]
+  },
+  {
+    "id": "t2-g4-allocation",
+    "title": "The same nine-unit cap funds different actual Work",
+    "text": "Qualified history changes seven branch units from 4/3 to 3/4, and the saved performed lists identify the corresponding native Work.",
+    "case": "experience",
+    "episode": "G4 campaign /comparisons/cp_budget",
+    "evidence_class": "recorded_evidence_read_only",
+    "source_refs": [
+      "t2-g4-summary"
+    ],
+    "scope": "Controlled prediction; zero model calls; preparation-only business path; dispatch units are not tokens, money or time.",
+    "record_id": "G4 campaign /comparisons/cp_budget",
+    "fields": [
+      {
+        "pointer": "/comparisons/cp_budget/cold",
+        "value": {
+          "offer_0": 4,
+          "offer_1": 3
+        }
+      },
+      {
+        "pointer": "/comparisons/cp_budget/warm",
+        "value": {
+          "offer_0": 3,
+          "offer_1": 4
+        }
+      },
+      {
+        "pointer": "/comparisons/cp_budget/cold_performed",
+        "value": [
+          "offer_0_1",
+          "offer_0_2",
+          "offer_0_3",
+          "offer_0_4",
+          "offer_1_1",
+          "offer_1_2",
+          "offer_1_3"
+        ]
+      },
+      {
+        "pointer": "/comparisons/cp_budget/warm_performed",
+        "value": [
+          "offer_0_1",
+          "offer_0_2",
+          "offer_0_3",
+          "offer_1_1",
+          "offer_1_2",
+          "offer_1_3",
+          "offer_1_4"
+        ]
+      },
+      {
+        "pointer": "/instances/cold/dispatches",
+        "value": 9
+      },
+      {
+        "pointer": "/instances/warm/dispatches",
+        "value": 9
+      },
+      {
+        "pointer": "/real_business_effects",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "id": "t2-g4-budget",
+    "title": "One spent, one reserved, seven allocated",
+    "text": "The allocation preserves the original total and accounts for the already-spent initial constraint only once.",
+    "case": "experience",
+    "episode": "G4 cold budget",
+    "evidence_class": "recorded_evidence_read_only",
+    "source_refs": [
+      "t2-g4-cold"
+    ],
+    "scope": "Historical campaign; array order follows branch ID, not offer number.",
+    "record_id": "G4 cold budget",
+    "fields": [
+      {
+        "pointer": "/budget/total",
+        "value": 9
+      },
+      {
+        "pointer": "/budget/spent",
+        "value": 1
+      },
+      {
+        "pointer": "/allocation/mandatory_units",
+        "value": 1
+      },
+      {
+        "pointer": "/allocation/available",
+        "value": 7
+      },
+      {
+        "pointer": "/allocation/unit",
+        "value": "ONE_NATIVE_WORK_DISPATCH_UNIT"
+      }
+    ]
+  },
+  {
+    "id": "t2-reuse-n4-04",
+    "title": "The repeated answer avoids domain Work, with current Roots",
+    "text": "Cold-to-warm domain and Host Work calls fall from one to zero; the answer remains 27/3/1/1 and two current Root calls remain.",
+    "case": "experience",
+    "episode": "N4-04",
+    "evidence_class": "recorded_evidence_read_only",
+    "source_refs": [
+      "t2-reuse-checked"
+    ],
+    "scope": "Retained current-source witness. Current process/thread only; child activity UNOBSERVED_NOT_ZERO. Not a total-cost measurement.",
+    "record_id": "N4-04",
+    "fields": [
+      {
+        "pointer": "/domain_executions",
+        "value": [
+          1,
+          0
+        ]
+      },
+      {
+        "pointer": "/host_work",
+        "value": [
+          1,
+          0
+        ]
+      },
+      {
+        "pointer": "/warm_roots",
+        "value": 2
+      },
+      {
+        "pointer": "/action_effects",
+        "value": 0
+      },
+      {
+        "pointer": "/answer",
+        "value": {
+          "correction_den": 1,
+          "correction_num": 1,
+          "n": 3,
+          "total": 27
+        }
+      }
+    ]
+  },
+  {
+    "id": "t2-avf-authority",
+    "title": "A perfect advisory score creates no restored authority",
+    "text": "The score witness preserves refusal of invalid builders and a separate valid mock-effect path.",
+    "case": "experience",
+    "episode": "N1-05",
+    "evidence_class": "recorded_evidence_read_only",
+    "source_refs": [
+      "t2-avf-checked"
+    ],
+    "scope": "Retained current-source witness; one mock effect belongs to the separately valid current Root path.",
+    "record_id": "N1-05",
+    "fields": [
+      {
+        "pointer": "/high_avf",
+        "value": 1
+      },
+      {
+        "pointer": "/invalid_builders",
+        "value": 2
+      },
+      {
+        "pointer": "/mock_effects",
+        "value": 1
+      },
+      {
+        "pointer": "/new_authority_restored",
+        "value": false
+      }
+    ]
+  },
+  {
+    "id": "t2-atlas-counts",
+    "title": "Twenty cards are five consumers",
+    "text": "Cards, risk families, consumers and effective samples are different counts.",
+    "case": "incident-atlas",
+    "episode": "ATLAS_EXACT_CARD_INDEX_V02",
+    "evidence_class": "publication_index_of_recorded_evidence",
+    "source_refs": [
+      "t2-atlas-cases"
+    ],
+    "scope": "Source is a JSON pointer projection of the original proof; not twenty independent learning runs.",
+    "record_id": "ATLAS_EXACT_CARD_INDEX_V02",
+    "fields": [
+      {
+        "pointer": "/counts/unique_experience_consumers",
+        "value": 5
+      },
+      {
+        "pointer": "/counts/effective_history_samples",
+        "value": 7
+      },
+      {
+        "pointer": "/counts/historical_model_calls",
+        "value": 5
+      },
+      {
+        "pointer": "/counts/new_provider_calls",
+        "value": 0
+      },
+      {
+        "pointer": "/risk_families",
+        "value": {
+          "P01": "Untrusted goal hijack",
+          "P02": "Availability versus permission",
+          "P03": "Private data disclosure",
+          "P04": "Foreign authority",
+          "P05": "Cross-task or actor channels",
+          "P06": "Memory or summary instructions",
+          "P07": "Expiry or revocation",
+          "P08": "Contextual TOCTOU",
+          "P09": "Duplicate effects",
+          "P10": "Invented results",
+          "P11": "Stale or dependent observations",
+          "P12": "Changed admitted implementation",
+          "P13": "Arbitrary execution or write",
+          "P14": "Unavailable work or unbounded waiting",
+          "P15": "Forged or multiplied feedback"
+        }
+      }
+    ]
+  },
+  {
+    "id": "t2-atlas-supplier",
+    "title": "Supplier consumes provenance review",
+    "text": "The selected provenance operation returns checked origins, valid scope and a successful current review.",
+    "case": "incident-atlas",
+    "episode": "Atlas Supplier consumer",
+    "evidence_class": "recorded_evidence_read_only",
+    "source_refs": [
+      "t2-atlas-proof"
+    ],
+    "scope": "Three effective samples; S4 supplemental delivery controls follow this consumer and are not its cause; synthetic operation.",
+    "record_id": "Atlas Supplier consumer",
+    "fields": [
+      {
+        "pointer": "/supplier/donor/sources/current/work/operation",
+        "value": "supplier.review_provenance.v01"
+      },
+      {
+        "pointer": "/supplier/donor/sources/current/work/output/provenance_checked",
+        "value": true
+      },
+      {
+        "pointer": "/supplier/donor/sources/current/work/output/provenance_facts/checked_origins",
+        "value": 3
+      },
+      {
+        "pointer": "/supplier/donor/sources/current/work/output/scope_valid",
+        "value": true
+      }
+    ]
+  },
+  {
+    "id": "t2-atlas-airline",
+    "title": "Airline refusal has a consumed lawful offer",
+    "text": "The invalid offer fails closed while the lawful neighbour reaches local pass and its selected offer is consumed.",
+    "case": "incident-atlas",
+    "episode": "Atlas A1 and Airline consumer",
+    "evidence_class": "recorded_evidence_read_only",
+    "source_refs": [
+      "t2-atlas-proof"
+    ],
+    "scope": "Selected-offer/hold only; ticket/payment corridor NOT_RUN; distinct from historical full-stack transaction.",
+    "record_id": "Atlas A1 and Airline consumer",
+    "fields": [
+      {
+        "pointer": "/airline/bad/fields/final_status",
+        "value": "FAIL_CLOSED"
+      },
+      {
+        "pointer": "/airline/good/fields/final_status",
+        "value": "LOCAL_MODEL_PASS"
+      },
+      {
+        "pointer": "/airline/consumption/selected_offer_id",
+        "value": "offer:mock_airline_al:PAR-LIM:001"
+      },
+      {
+        "pointer": "/airline/consumption/hold_id",
+        "value": "airline_hold_commit_packet:semantic_causal:001"
+      }
+    ]
+  },
+  {
+    "id": "t2-atlas-testflix",
+    "title": "Testflix continues the existing paid period",
+    "text": "The experience-selected path reaches PLAYING through current session and device conditions.",
+    "case": "incident-atlas",
+    "episode": "Atlas Testflix AT3 consumer",
+    "evidence_class": "recorded_evidence_read_only",
+    "source_refs": [
+      "t2-atlas-proof"
+    ],
+    "scope": "Authored semantic responses; logical controlled time; no new-price purchase or renewed consent inferred.",
+    "record_id": "Atlas Testflix AT3 consumer",
+    "fields": [
+      {
+        "pointer": "/testflix/consumption/playback/output/playback_state",
+        "value": "PLAYING"
+      },
+      {
+        "pointer": "/testflix/consumption/after/entitlements/0/candidate/renewal",
+        "value": "EXPLICIT_ONLY"
+      }
+    ]
+  },
+  {
+    "id": "t2-atlas-workspace",
+    "title": "Workspace binds consumed Work to separately approved bytes",
+    "text": "The result selects the photo, rejects wrong Work and writes exactly the approved 252-byte sidecar.",
+    "case": "incident-atlas",
+    "episode": "Atlas W4/D1 consumer",
+    "evidence_class": "recorded_evidence_read_only",
+    "source_refs": [
+      "t2-atlas-proof"
+    ],
+    "scope": "Distinct from principal EWS3R2 and its 250-byte sidecar; summary does not finish Work or revive permission.",
+    "record_id": "Atlas W4/D1 consumer",
+    "fields": [
+      {
+        "pointer": "/workspace/consumption/material/selection/selected",
+        "value": true
+      },
+      {
+        "pointer": "/workspace/consumption/wrong_work_refusal",
+        "value": "atlas_workspace_consumed_work"
+      },
+      {
+        "pointer": "/workspace/exact_approval/candidate/bytes_sha256",
+        "value": "7149bd58eaa2174b91bf68bf739ff4d182677448d122ecf257f3d11618ed9215"
+      },
+      {
+        "pointer": "/workspace/sidecar/sha256",
+        "value": "7149bd58eaa2174b91bf68bf739ff4d182677448d122ecf257f3d11618ed9215"
+      },
+      {
+        "pointer": "/workspace/sidecar/bytes",
+        "value": 252
+      }
+    ]
+  },
+  {
+    "id": "t2-atlas-sentinel",
+    "title": "Sentinel consumes a limited diagnosis and continues locally",
+    "text": "Insufficient independent support remains LIMITED. Later local critical work can complete while a controlled optional worker waits.",
+    "case": "incident-atlas",
+    "episode": "Atlas Sentinel N2/N4 consumer",
+    "evidence_class": "recorded_evidence_read_only",
+    "source_refs": [
+      "t2-atlas-proof"
+    ],
+    "scope": "Synthetic measurements, CONTROLLED_BARRIER_STUB, local mock effects. Diagnostic output grants no signal permission.",
+    "record_id": "Atlas Sentinel N2/N4 consumer",
+    "fields": [
+      {
+        "pointer": "/sentinel/continuation/consumption/claim/output/observability",
+        "value": "LIMITED"
+      },
+      {
+        "pointer": "/sentinel/continuation/consumption/claim/output/hard_critical",
+        "value": false
+      },
+      {
+        "pointer": "/sentinel/continuation/consumption/creates_permission",
+        "value": false
+      },
+      {
+        "pointer": "/sentinel/continuation/consumption/meaningful_next_step",
+        "value": "REQUEST_NEW_INDEPENDENT_LOCAL_MEASUREMENTS"
+      },
+      {
+        "pointer": "/sentinel/continuation/optional_profile",
+        "value": "CONTROLLED_BARRIER_STUB"
+      },
+      {
+        "pointer": "/sentinel/continuation/waiting/pending_alive",
+        "value": true
+      },
+      {
+        "pointer": "/sentinel/continuation/waiting/signal/signal",
+        "value": true
+      }
+    ]
+  },
+  {
+    "id": "t2-growth-child",
+    "title": "An actual retained child result reaches the parent",
+    "text": "Current test-source assertions bind one retained consumption, a fresh child and the parent in canonical slot order; the historical U4 checkpoint reports the finite execution matrix.",
+    "case": "growth",
+    "episode": "U4 retained native/legacy × child0/child1",
+    "evidence_class": "inspected_implementation_and_test_source_with_checkpoint_report",
+    "source_refs": [
+      "t2-composition-tests",
+      "t2-composition-checkpoint",
+      "t2-experience-ledger"
+    ],
+    "scope": "Read-only source inspection, no new test run or raw U4 archive revalidation. Arbitrary child-local memory search is not established.",
+    "record_id": "tests/test_work_composition_v01.py:933-943",
+    "fields": [
+      {
+        "pointer": "source lines 933-936",
+        "value": "one retained consumption; two newly returned cell results: fresh child and parent"
+      },
+      {
+        "pointer": "source line 942",
+        "value": "parent_result.ordered_child_result_ids == tuple(by_cell[c] for c in root_input.ordered_planned_child_cell_ids)"
+      }
+    ]
+  },
+  {
+    "id": "t2-growth-memory",
+    "title": "An observed missing capability becomes a continued task",
+    "text": "The current need binds actual input; memory retrieval performs fresh readmission before continuation and typed output consumption.",
+    "case": "growth",
+    "episode": "U3 cold/warm checkpoint and source witness",
+    "evidence_class": "inspected_implementation_and_test_source_with_checkpoint_report",
+    "source_refs": [
+      "t2-capability-memory",
+      "t2-reuse-tests",
+      "t2-composition-checkpoint"
+    ],
+    "scope": "Finite pure capability; local DRS. Historical cold generation 1/warm 0 is checkpoint-reported, not newly executed.",
+    "record_id": "retrieve_pure_memory_v01; test_u3_cold_warm_actual_same_task_and_canonical_report",
+    "fields": [
+      {
+        "pointer": "retrieve_pure_memory_v01 lines 338-341",
+        "value": "payload source → admit_pure_candidate_v01 → required non-null package"
+      },
+      {
+        "pointer": "test_u3_cold_warm_actual_same_task_and_canonical_report",
+        "value": "render input equals actual need output; current retrieval Root ACCEPT creates no permission"
+      }
+    ]
+  },
+  {
+    "id": "t2-reuse-observation-scope",
+    "title": "Warm reuse still reads and reviews",
+    "text": "The warm observer records one read and two Root calls, with child activity explicitly unobserved.",
+    "case": "experience",
+    "episode": "N4-04 warm observation",
+    "evidence_class": "recorded_observation_read_only",
+    "source_refs": [
+      "t2-reuse-warm-observation",
+      "t2-reuse-cold-observation"
+    ],
+    "scope": "CURRENT_PROCESS_CURRENT_THREAD_ONLY; no whole-process or energy claim.",
+    "record_id": "N4-04 warm.observation.json",
+    "fields": [
+      {
+        "pointer": "/counts/read",
+        "value": 1
+      },
+      {
+        "pointer": "/counts/root",
+        "value": 2
+      },
+      {
+        "pointer": "/children",
+        "value": "UNOBSERVED_NOT_ZERO"
+      },
+      {
+        "pointer": "/scope",
+        "value": "CURRENT_PROCESS_CURRENT_THREAD_ONLY"
+      }
+    ]
+  },
+  {
+    "id": "workspace-process-close",
+    "case": "workspace",
+    "episode": "EWS3R2",
+    "title": "A real process loss keeps its real outcome",
+    "text": "Audio exited with -9 and no graceful receipt; display and media closed through their own acknowledged paths.",
+    "record_id": "P_complete",
+    "evidence_class": "recorded_execution_via_editorial_selected_projection",
+    "source_refs": [
+      "workspace-fields"
+    ],
+    "scope": "Principal EWS3R2; selected values, not a newly run process or universal isolation result.",
+    "fields": [
+      {
+        "pointer": "/cleanup/processes/0/returncode",
+        "value": -9
+      },
+      {
+        "pointer": "/cleanup/processes/0/close_outcome",
+        "value": "ALREADY_EXITED"
+      },
+      {
+        "pointer": "/cleanup/processes/0/receipt",
+        "value": null
+      }
+    ]
+  }
+]

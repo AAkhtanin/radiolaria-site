@@ -1,0 +1,13 @@
+---
+import { routeLabels } from '../data/navigation';
+interface Props { route: string }
+const { route } = Astro.props;
+const segments = route.split('/').filter(Boolean);
+const crumbs = segments.map((_, i) => {
+  const href = '/' + segments.slice(0, i + 1).join('/') + '/';
+  return { href, label: routeLabels[href] || segments[i].replaceAll('-', ' ') };
+}).filter((item) => Boolean(routeLabels[item.href]));
+---
+<nav class="breadcrumbs" aria-label="Breadcrumb" data-pagefind-ignore>
+  <ol><li><a href="/">Home</a></li>{crumbs.map(({ href, label }, i) => <li>{i === crumbs.length - 1 ? <span aria-current="page">{label}</span> : <a href={href}>{label}</a>}</li>)}</ol>
+</nav>

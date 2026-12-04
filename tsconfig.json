@@ -1,0 +1,21 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    ".astro/types.d.ts",
+    "**/*"
+  ],
+  "exclude": [
+    "dist",
+    "dist-preview",
+    "node_modules",
+    ".task06-backups",
+    "deliverables",
+    "review/task04-baseline/dist",
+    "review/task06-baseline/dist"
+  ]
+}

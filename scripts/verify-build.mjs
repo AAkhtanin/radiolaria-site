@@ -1,0 +1,794 @@
+import { readFile, readdir, stat, mkdir, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+import { gzipSync, gunzipSync } from 'node:zlib';
+import { execFileSync } from 'node:child_process';
+import { load } from 'cheerio';
+import { createMarkdownProcessor } from '@astrojs/markdown-remark';
+import { getSitePolicy } from '../src/lib/origin.mjs';
+import { validateReaderReferences, validateTopicReaderReferences, validateEmittedClaims } from '../src/lib/reader-references.mjs';
+import { evidenceReadingUrl, githubStatusRoute, sourceAlternatives, sourceForReading } from '../src/lib/source-links.mjs';
+import { documentLinksUrl } from '../src/lib/document-links.mjs';
+import { oneRequestAssetPaths } from '../src/lib/one-request-assets.mjs';
+import { radikAssets, radikAssetPaths, radikRoutes } from '../src/lib/radik-assets.mjs';
+import radikRelease from '../src/data/radik-green-21-2.json' with { type: 'json' };
+import uxImages from '../src/data/site-ux-images.json' with { type: 'json' };
+import fieldPurchase from '../src/data/radik-field-purchase.json' with { type: 'json' };
+import green213 from '../src/data/radik-green-21-3.json' with { type: 'json' };
+import { currentGreen, greenChecksum, greenReleaseMetadata, greenReleases } from '../src/lib/green-releases.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const policy = getSitePolicy();
+const dist = path.join(root, policy.outputDir);
+const origin = policy.origin;
+const reportPrefix = `review/green-21-3-${policy.mode}`;
+const contentRoutes = ['/', '/vision/', '/understand/', '/demonstrations/', '/demonstrations/workspace/', '/build/', '/research/', '/about/', '/read-with-ai/', '/read-with-ai/start/', '/workshop/', '/workshop/work-assistant-handoff/', '/downloads/'];
+contentRoutes.push('/downloads/source-links/');
+contentRoutes.push('/understand/one-request/');
+contentRoutes.push(...radikRoutes);
+contentRoutes.push('/demonstrations/wedding/', '/demonstrations/football/', '/demonstrations/sentinel/', '/demonstrations/testflix/', '/demonstrations/airline/', '/demonstrations/supplier/', '/demonstrations/experience/', '/demonstrations/external-drs/', '/research/incident-atlas/', '/research/geometry/', '/build/football-authorship/', '/understand/growth/', '/understand/one-kernel/');
+const requiredCaseIds = ['workspace','wedding','football','sentinel','testflix','airline','supplier','experience','external-drs','incident-atlas'];
+const readerRoute = '/workshop/work-assistant-handoff/read/';
+const allRoutes = [...contentRoutes, readerRoute, '/search/', '/sitemap/', '/404.html', githubStatusRoute];
+const handoffName = 'RADIOLARIA_PUBLIC_WORK_HANDOFF_EN_V01_20261001.txt';
+const handoffHash = '923094f179625462303dd70d1e84ad4482de257ed97b5375c417516fce4700f7';
+const expectedAssets = ['RADIOLARIA_PRESENTATION.pdf', 'RADIOLARIA_PRESENTATION.pptx', 'RADIOLARIA_WHITEPAPER.pdf', 'RADIOLARIA_ATLAS.pdf', 'READ_RADIOLARIA.xml', 'RADIOLARIA_FULL_SOURCE_BUNDLE.zip', 'RADIOLARIA_FULL_SOURCE.xml', 'RADIOLARIA_REVIEW_BUNDLE.zip', handoffName];
+const checks = [];
+const metrics = {};
+const html = new Map();
+const markdown = new Map();
+const pageByRoute = new Map();
+const renderer = await createMarkdownProcessor({ syntaxHighlight: false, smartypants: false });
+// Platform controls are independently checked by verify-source-links.mjs.
+const normal = value => String(value ?? '').normalize('NFC').replace(/\s*GitHub\s*·\s*GitLab/g, '').replace(/\s+/g, ' ').trim();
+const textOf = ($, selector) => normal($(selector).text());
+const descriptiveLinkText = ($, node) => normal($(node).closest('[data-source-pair]').find('.repository-description').text() || $(node).text());
+const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+const routeFile = route => path.join(dist, route.endsWith('/') ? `${route}index.html` : route);
+const mdFile = route => path.join(dist, `${route}index.md`);
+const readJSON = async file => JSON.parse(await readFile(file, 'utf8'));
+async function authoredRegistry(kind) {
+  const names = (await readdir(path.join(root, 'src/data'))).filter(name => new RegExp(`^task02-.+-${kind}\\.json$`).test(name)).sort();
+  const rows = await readJSON(path.join(root, `src/data/${kind}.json`));
+  for (const name of names) rows.push(...await readJSON(path.join(root, 'src/data', name)));
+  return rows;
+}
+const check = (pass, name, detail = '') => checks.push({ name, pass: Boolean(pass), ...(pass || !detail ? {} : { detail }) });
+async function section(name, fn) {
+  try { await fn(); } catch (error) { check(false, name, error.stack || String(error)); }
+}
+async function inventory(directory) {
+  const files = [];
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const file = path.join(directory, entry.name);
+    if (entry.isDirectory()) files.push(...await inventory(file));
+    else if (entry.isFile()) files.push(file);
+    else check(false, 'Only regular files/directories in public output', path.relative(root, file));
+  }
+  return files;
+}
+function webpDimensions(bytes) {
+  if (bytes.toString('ascii', 0, 4) !== 'RIFF' || bytes.toString('ascii', 8, 12) !== 'WEBP') throw new Error('Expected a WebP RIFF image');
+  for (let offset = 12; offset + 8 <= bytes.length;) {
+    const kind = bytes.toString('ascii', offset, offset + 4);
+    const size = bytes.readUInt32LE(offset + 4);
+    const data = offset + 8;
+    if (data + size > bytes.length) throw new Error('Truncated WebP chunk');
+    if (kind === 'VP8X' && size >= 10) return { width: bytes.readUIntLE(data + 4, 3) + 1, height: bytes.readUIntLE(data + 7, 3) + 1 };
+    if (kind === 'VP8L' && size >= 5 && bytes[data] === 0x2f) {
+      const bits = bytes.readUInt32LE(data + 1);
+      return { width: (bits & 0x3fff) + 1, height: ((bits >>> 14) & 0x3fff) + 1 };
+    }
+    if (kind === 'VP8 ' && size >= 10 && bytes.subarray(data + 3, data + 6).equals(Buffer.from([0x9d, 0x01, 0x2a]))) {
+      return { width: bytes.readUInt16LE(data + 6) & 0x3fff, height: bytes.readUInt16LE(data + 8) & 0x3fff };
+    }
+    offset = data + size + (size % 2);
+  }
+  throw new Error('No supported WebP dimension header');
+}
+const articleBlocks = ($, selector) => $(selector).find('h2,h3,p,li,td,th,pre').toArray().map(el => normal($(el).text())).filter(Boolean);
+function bodyBlocks($) {
+  const metadata = $('p').filter((_, el) => normal($(el).text()).startsWith('Genre: ') && normal($(el).text()).includes(policy.labels.status + ' · Updated ')).first();
+  if (!metadata.length) return [];
+  // Explicit serializer metadata marks the boundary; introductory prose before
+  // the first section heading remains substantive and must also match.
+  const fragment = load(metadata.nextAll().toArray().map(el => $.html(el)).join('\n'));
+  return fragment('h2,h3,p,li,td,th,pre').toArray().map(el => normal(fragment(el).text())).filter(Boolean);
+}
+
+let map;
+let artifacts;
+let registry;
+let claims;
+let sourceClaims;
+let assetManifest;
+await section('Generated source map and source identities', async () => {
+  sourceClaims = await authoredRegistry('claims');
+  const sourceSources = await authoredRegistry('sources');
+  const catalogue = await readJSON(path.join(dist, 'downloads/artifacts.json'));
+  const referenceInput = { claims: sourceClaims, sources: sourceSources, artifacts: catalogue.artifacts, originalPublications: catalogue.original_publications };
+  metrics.reader_reference_validation = validateReaderReferences(referenceInput);
+  metrics.authored_claims_sha256 = digest(Buffer.from(JSON.stringify(sourceClaims)));
+  metrics.authored_sources_sha256 = digest(Buffer.from(JSON.stringify(sourceSources)));
+  check(sourceClaims.length === 37 && sourceSources.length === 125, 'Accepted authored registry retains 37 claims and 125 sources');
+  map = await readJSON(path.join(dist, 'read-with-ai/source-map.json'));
+  const sourceRegistry = await readJSON(path.join(dist,'read-with-ai/sources.json'));
+  map.sources = sourceRegistry.sources;
+  const contextSources = await readJSON(path.join(root, 'src/data/demo-card-sources.json'));
+  check(contextSources.length === 1 && contextSources[0].id === 'demo-v03-wedding-paper' && contextSources[0].url === 'https://arxiv.org/html/2604.10497v3', 'Demo cards add one explicitly identified external research-context source');
+  const licensingSources = await readJSON(path.join(root, 'src/data/licensing-governance-sources.json'));
+  const licensingSourceURLs = {
+    'lg-v01-commercial': 'https://github.com/AAkhtanin/hedgehog-os/blob/main/COMMERCIAL-LICENSING.md',
+    'lg-v01-stewardship': 'https://github.com/AAkhtanin/hedgehog-os/blob/main/docs/showcase/radiolaria_os_v01/STEWARDSHIP_DRAFT.md',
+    'lg-v01-accord': 'https://www.presidency.ucsb.edu/documents/white-house-accord-super-intelligence',
+    'lg-v01-gnu-faq': 'https://www.gnu.org/licenses/gpl-faq.en.html#DoesTheGPLAllowMoney',
+  };
+  check(licensingSources.length === 4 && new Set(licensingSources.map(source => source.id)).size === 4 && licensingSources.every(source => source.url === licensingSourceURLs[source.id]), 'Only four reviewed licensing/governance primary-source records are added');
+  const expectedWebSources = [...sourceSources, ...contextSources, ...licensingSources, ...radikRelease.sources, fieldPurchase.source, ...green213.sources].map(source => sourceForReading({ ...source, url: source.local_route ? new URL(source.local_route, origin).href : source.url, alternatives:sourceAlternatives(source.url) }, origin));
+  check(JSON.stringify(map.sources) === JSON.stringify(expectedWebSources), 'Website preserves source provenance and adds the field checkpoint with active reading links');
+  map.claims = [];
+  for (const page of map.pages) {
+    const topic = await readJSON(path.join(dist,new URL(page.topic_url).pathname));
+    check(topic.page.route === page.route, `Topic route resolves: ${page.id}`);
+    check(topic.artifacts_url === new URL('/downloads/artifacts.json', origin).href, `Topic supplies the artifact resolution URL: ${page.id}`);
+    check(typeof topic.reader_resolution === 'string' && ['artifacts', 'original_publications', 'reader_id', 'XML'].every(term => topic.reader_resolution.includes(term)), `Topic explains reader namespaces and primary format: ${page.id}`);
+    validateTopicReaderReferences(topic, referenceInput);
+    validateEmittedClaims(topic.claims, sourceClaims.filter(claim => claim.case === page.id));
+    check(true, `Topic reader references and authored claims resolve completely: ${page.id}`);
+    Object.assign(page, topic.page);
+    map.claims.push(...topic.claims);
+  }
+  check(map.version === 'radiolaria-site-source-map-v2', 'Normalized v2 source map');
+  check((await readFile(path.join(dist,'read-with-ai/source-map.json'))).length < 32768, 'Root map stays compact');
+  check(map.site_origin === origin, 'Source-map origin matches SITE_ORIGIN');
+  check(map.artifacts_url === new URL('/downloads/artifacts.json', origin).href && ['artifacts_url', 'original_publications', 'reader_id', 'XML'].every(term => map.scope.includes(term)), 'Root map explains reader resolution through both catalog namespaces');
+  check(Array.isArray(map.pages) && map.pages.length === contentRoutes.length, 'Source map has all required content entries');
+  check(Array.isArray(map.sources) && map.sources.length > 0, 'Source registry is nonempty');
+  check(new Set(map.sources.map(s => s.id)).size === map.sources.length, 'Source IDs are unique');
+  for (const source of map.sources) {
+    check(['id', 'origin', 'url', 'path', 'ref', 'source_role', 'source_date', 'checked_at', 'access_state'].every(key => typeof source[key] === 'string' && source[key].length), `Complete source record: ${source.id}`);
+    check(/^https?:\/\//.test(source.url), `Full source URL: ${source.id}`);
+    if (source.local_route) check(source.url === new URL(source.local_route, origin).href, `Local source origin: ${source.id}`);
+  }
+  for (const page of map.pages) {
+    pageByRoute.set(page.route, page);
+    check(page.url === new URL(page.route, origin).href, `Machine page URL: ${page.route}`);
+    check(page.markdown_url === new URL(`${page.route}index.md`, origin).href, `Machine Markdown URL: ${page.route}`);
+    check(Array.isArray(page.sources) && page.sources.length > 0 && page.sources.every(id=>map.sources.some(s=>s.id===id)), `Page sources: ${page.route}`);
+  }
+  check(contentRoutes.every(route => pageByRoute.has(route)), 'Every required content route is represented');
+  claims = await readJSON(path.join(root, 'src/data/site-claims.generated.json'));
+  validateEmittedClaims(claims, sourceClaims);
+  validateEmittedClaims(map.claims, sourceClaims);
+  check(true, 'Generated and emitted machine claims exactly match their authored source aggregate');
+});
+
+await section('Required HTML routes and metadata', async () => {
+  const titles = new Set();
+  for (const route of allRoutes) {
+    const source = await readFile(routeFile(route), 'utf8');
+    const $ = load(source);
+    html.set(route, { source, $ });
+    check($('html').attr('lang') === 'en', `English document language: ${route}`);
+    check($('h1').length === 1 && textOf($, 'h1').length > 0, `One meaningful H1: ${route}`);
+    const title = textOf($, 'title');
+    check(title.length > 0 && !titles.has(title), `Unique title: ${route}`);
+    titles.add(title);
+    check(($('meta[name="description"]').attr('content') || '').length > 20, `Useful description: ${route}`);
+    check($('link[rel="canonical"]').attr('href') === new URL(route, origin).href, `Canonical origin and path: ${route}`);
+    check(($('meta[name="robots"]').attr('content') || null) === policy.robotsMeta(route), `Explicit ${policy.mode} indexing policy: ${route}`);
+    check($('meta[property="og:url"]').attr('content') === new URL(route, origin).href, `Open Graph origin and path: ${route}`);
+    const ids = $('[id]').toArray().map(el => $(el).attr('id'));
+    check(new Set(ids).size === ids.length, `Unique document anchors: ${route}`);
+    check($('a[href="#"],a[href=""]').length === 0, `No empty navigation targets: ${route}`);
+    if (contentRoutes.includes(route)) {
+      check($('[data-pagefind-body]').length === 1, `Content indexing boundary: ${route}`);
+      check($('link[rel="alternate"][type="text/markdown"]').attr('href') === `${route}index.md`, `Discoverable Markdown: ${route}`);
+      check($('link[rel="describedby"]').attr('href') === '/read-with-ai/source-map.json', `Discoverable source map: ${route}`);
+      check(!/\b(?:lorem ipsum|coming soon|image pending|TODO|TBD)\b/i.test(textOf($, 'article .prose')), `No unfinished placeholder prose: ${route}`);
+    }
+  }
+  metrics.html_routes = html.size;
+});
+
+await section('HTML and Markdown content parity', async () => {
+  for (const route of contentRoutes) {
+    const raw = await readFile(mdFile(route), 'utf8');
+    const rendered = await renderer.render(raw);
+    const $md = load(rendered.code);
+    const actual = html.get(route).$;
+    markdown.set(`${route}index.md`, { raw, $: $md });
+    const page = pageByRoute.get(route);
+    check(Buffer.byteLength(raw) > 500, `Nonempty retained Markdown body: ${route}`);
+    check(!raw.includes('<!--'), `No unresolved content marker: ${route}`);
+    check(textOf($md, 'h1') === page.title && textOf(actual, 'h1') === page.title, `Same title in representations: ${route}`);
+    const heroParagraphs = actual('.hero-description p').length ? actual('.hero-description p') : actual('p.hero-description');
+    const shortAnswerText = route === '/' ? heroParagraphs.toArray().map(el => normal(actual(el).text())).join(' ') : textOf(actual, 'article');
+    const markdownShortAnswer = route === '/' ? $md('h1').first().nextAll('p').slice(0, 2).toArray().map(el => normal($md(el).text())).join(' ') : normal(raw);
+    check(markdownShortAnswer.includes(normal(page.short_answer)) && shortAnswerText.includes(normal(page.short_answer)), `Same short answer: ${route}`);
+    check(normal(raw).includes(normal(page.visitor_question)), `Markdown retains visitor question: ${route}`);
+    const expectedHeadings = $md('h2,h3').toArray().map(el => [el.tagName, normal($md(el).text())]);
+    const actualHeadings = actual('article .prose h2,article .prose h3').toArray().map(el => [el.tagName, normal(actual(el).text())]);
+    check(JSON.stringify(actualHeadings) === JSON.stringify(expectedHeadings), `Same substantive headings: ${route}`);
+    const expectedBlocks = bodyBlocks($md);
+    const actualBlocks = articleBlocks(actual, 'article .prose');
+    check(expectedBlocks.length > 5 && JSON.stringify(actualBlocks) === JSON.stringify(expectedBlocks), `Same paragraphs, evidence, limits and sources: ${route}`, `Expected ${expectedBlocks.length} blocks; actual ${actualBlocks.length}. First mismatch ${expectedBlocks.findIndex((value, i) => value !== actualBlocks[i])}.`);
+  }
+  const readerMD = await readFile(mdFile(readerRoute), 'utf8');
+  markdown.set(`${readerRoute}index.md`, { raw: readerMD, $: load((await renderer.render(readerMD)).code) });
+  metrics.markdown_routes = markdown.size;
+});
+
+await section('Complete progressive disclosures retain visible claim scope', async () => {
+  for (const route of contentRoutes) {
+    const $ = html.get(route).$;
+    const page = pageByRoute.get(route);
+    const sources = $('details[data-secondary-disclosure="sources"]');
+    check(sources.length === 1 && sources.is('[open]'), `Complete source disclosure starts open without JavaScript: ${route}`);
+    check(sources.find('li.source-record').length === page.sources.length, `Source disclosure retains every bibliographic record: ${route}`);
+    check($('#sources-and-scope').parents('details').length === 0, `Source heading remains outside disclosure: ${route}`);
+    for (const node of $('details[data-secondary-disclosure]').toArray()) {
+      const detail = $(node);
+      check(detail.is('[open]') && detail.children('summary').length === 1, `Native disclosure has an open server state and one summary: ${route}`);
+    }
+    for (const claim of claims.filter(c => c.case === page.id)) {
+      const heading = $(`[data-evidence-claim="${claim.id}"]`);
+      const siblings = heading.nextUntil('h2,h3');
+      const visible = normal(siblings.not('details').text());
+      const fields = siblings.filter('details[data-secondary-disclosure="fields"]');
+      check(heading.length === 1 && heading.parents('details').length === 0 && heading.text() === claim.title, `Claim title remains outside disclosure: ${claim.id}`);
+      check(visible.includes(normal(claim.text)) && visible.includes(claim.record_id) && visible.includes(normal(claim.scope)) && visible.includes(normal(claim.evidence_class.replaceAll('_', ' '))), `Claim explanation, identity, class and scope remain outside disclosure: ${claim.id}`);
+      check(siblings.not('details').find('a').toArray().some(node => descriptiveLinkText($,node) === `View source — ${claim.record_id}`), `Primary source remains outside disclosure: ${claim.id}`);
+      check(fields.length === 1 && fields.find('li').length === claim.fields.length, `Disclosure retains exactly the recorded field rows: ${claim.id}`);
+    }
+  }
+});
+
+await section('Meaning and entry-route requirements', async () => {
+  const vision = html.get('/vision/').$;
+  for (const id of ['human-ai-symbiosis', 'work-across-devices', 'reusable-capabilities', 'computing-without-repetition', 'build-the-way-it-runs', 'the-next-use']) check(vision(`[id="${id}"]`).length === 1, `Vision anchor: ${id}`);
+  for (const id of ['programming-the-intention','one-pizzeria-a-changing-day']) check(vision(`[id="${id}"]`).length === 1, `Task06 Vision anchor: ${id}`);
+  const visionHeadings = vision('article .prose h2').toArray().map(el => vision(el).attr('id'));
+  const insertion = visionHeadings.indexOf('programming-the-intention');
+  check(insertion > 0 && visionHeadings[insertion-1] === 'human-ai-symbiosis' && visionHeadings[insertion+1] === 'work-across-devices', 'New intention section follows Human AI symbiosis and precedes Work across devices');
+  const imagined = vision('#one-pizzeria-a-changing-day').nextUntil('h2');
+  check(normal(imagined.text()).includes('An imagined application, not a recorded demonstration.') && imagined.find('details').length === 0, 'Pizzeria imagined label is ordinary visible text beside its example');
+  check(normal(imagined.text()).includes('run today’s pizzeria under its owner’s conditions') && normal(imagined.text()).includes('compatible integration and admission before use'), 'Pizzeria continuing intention retains concrete owner conditions and integration limit');
+  check(textOf(vision,'article .prose').includes('Creating a shared capability, integrating and admitting it in an owner’s installation, configuring local data and policy, and executing a particular task are separate kinds of work.'), 'Creation, admission, configuration and execution remain distinct');
+  const start = html.get('/read-with-ai/start/').$;
+  check(start('article .prose a[href="/vision/#programming-the-intention"]').length === 1, 'AI start directly links new continuing-intention section');
+  const headings = start('article .prose h2').toArray().map(el => normal(start(el).text()));
+  const purpose = headings.indexOf('Purpose and horizon');
+  check(purpose >= 0 && headings[purpose + 1] === 'Reference today', 'AI start preserves adjacent purpose/horizon and present-reference sections');
+  for (const route of ['/vision/', '/understand/', '/read-with-ai/start/']) {
+    const text = textOf(html.get(route).$, 'article');
+    check(/within (?:a |one |the )?task|inside (?:a |one |the )?task/i.test(text) && /between tasks|across tasks/i.test(text) && /ecosystem/i.test(text), `Three reuse levels remain visible: ${route}`);
+  }
+  for (const id of ['workspace', 'wedding', 'football', 'sentinel', 'testflix', 'airline', 'supplier', 'experience', 'external-drs']) check(html.get('/demonstrations/').$(`[id="${id}"]`).length === 1, `Demonstration direction: ${id}`);
+  const prompts = await readJSON(path.join(root, 'src/data/prompts.json'));
+  for (const prompt of prompts) {
+    const route = prompt.id === 'handoff' ? '/workshop/work-assistant-handoff/' : '/read-with-ai/';
+    check(textOf(html.get(route).$, 'article').includes(normal(prompt.text)) && normal(markdown.get(`${route}index.md`).raw).includes(normal(prompt.text)), `Visible prompt parity: ${prompt.id}`);
+  }
+  check(html.get('/').$('a[href="/understand/"]').length > 0 && html.get('/understand/').$('a[href="/demonstrations/workspace/"]').length > 0, 'Home → Understand → Workspace path exists');
+  const fieldSource = map.sources.find(s => s.id === 'workspace-fields');
+  check(html.get('/demonstrations/workspace/').$(`a[href="${fieldSource.url}"]`).length > 0, 'Workspace opens exact supporting field file');
+  check(html.get('/research/').$('#reference-today').length === 1, 'Research has a stable current-reference section');
+  for (const claim of claims) {
+    const route = map.pages.find(p=>p.id===claim.case)?.route;
+    if(!route){check(false, `Claim has route: ${claim.id}`);continue;}
+    const content = textOf(html.get(route).$, 'article');
+    const mdText = normal(markdown.get(`${route}index.md`).raw);
+    check(content.includes(claim.record_id) && mdText.includes(claim.record_id), `Evidence record identity in both forms: ${claim.record_id}`);
+    for (const field of claim.fields) {
+      const value = typeof field.value === 'string' ? field.value : JSON.stringify(field.value);
+      check(content.includes(field.pointer) && content.includes(value) && mdText.includes(field.pointer) && mdText.includes(value), `Claim field parity: ${claim.record_id} ${field.pointer}`);
+    }
+  }
+});
+
+await section('Original handoff identity and safe complete reader', async () => {
+  const publicBytes = await readFile(path.join(root, 'public/downloads', handoffName));
+  const distBytes = await readFile(path.join(dist, 'downloads', handoffName));
+  check(publicBytes.length === 201587 && digest(publicBytes) === handoffHash, 'Public handoff matches independently supplied identity');
+  check(distBytes.equals(publicBytes), 'Build preserves original handoff bytes');
+  const reader = html.get(readerRoute).$;
+  const nodes = reader('pre.handoff-text, .handoff-text pre');
+  const text = nodes.toArray().map(el => reader(el).text()).join('');
+  check(nodes.length > 0 && text === publicBytes.toString('utf8'), 'Complete reader text reconstructs original exactly');
+  const $readerMD = markdown.get(`${readerRoute}index.md`).$;
+  const markdownText = $readerMD('pre code').toArray().map(el => $readerMD(el).text()).join('');
+  check(markdownText === publicBytes.toString('utf8'), 'Full reader Markdown preserves every source section');
+  check(nodes.find('script,iframe,object,embed').length === 0, 'Quoted handoff contains no executable DOM');
+  check(reader('[data-pagefind-body]').length === 0 && reader('[data-pagefind-ignore="all"]').length > 0, 'Full handoff reader explicitly excluded from search');
+  check(markdown.get(`${readerRoute}index.md`).raw.includes('longer than the short AI start'), 'Long reader declares its reading scope');
+  const llms = await readFile(path.join(dist, 'llms.txt'));
+  const start = await readFile(mdFile('/read-with-ai/start/'));
+  metrics.llms_utf8_bytes = llms.length;
+  metrics.ai_start_utf8_bytes = start.length;
+  metrics.handoff_bytes = publicBytes.length;
+  metrics.handoff_sha256 = digest(publicBytes);
+  check(llms.length > 100 && llms.length <= 32768, 'llms.txt within 32768 UTF-8 bytes');
+  check(start.length > 100 && start.length <= 32768, 'AI start Markdown within 32768 UTF-8 bytes');
+  for(const [label, bytes] of [['AI start',start],['llms.txt',llms]]) for(const term of ['#quantum','#semantic-changes','Amazon Braket','gpt-6-astra']) check(bytes.toString().includes(term),`${label} retains event anchor or actor: ${term}`);
+  check(llms.toString().includes(origin) && !llms.toString().includes('BEGIN VERBATIM SOURCE'), 'llms.txt is a local map, not the full handoff');
+});
+
+await section('Artifact catalog consistency', async () => {
+  registry = [...await readJSON(path.join(root, 'src/data/artifacts.json')), ...await readJSON(path.join(root, 'src/data/case-readers.generated.json'))];
+  const output = await readJSON(path.join(dist, 'downloads/artifacts.json'));
+  artifacts = Array.isArray(output) ? output : output.artifacts;
+  check(Array.isArray(artifacts) && artifacts.length === 29 && registry.length === 29, 'Twenty focus files, eight release assets and one handoff');
+  check(expectedAssets.every(name => artifacts.some(a => a.filename === name)), 'Required download filenames are present');
+  const downloads = textOf(html.get('/downloads/').$, 'article');
+  const downloadMD = markdown.get('/downloads/index.md').raw;
+  const originals = await readJSON(path.join(root,'src/data/original-publications.json'));
+  check(JSON.stringify(output.original_publications)===JSON.stringify(originals.map(item=>({...item,alternatives:sourceAlternatives(item.original_url),source_links_url:documentLinksUrl(item.id),reading_url:evidenceReadingUrl(item.download_url || item.original_url,origin)}))),'Original publication metadata is preserved with additive navigation');
+  check(originals.length===23 && new Set(originals.map(a=>a.id)).size===23,'23 distinct original publication records');
+  for(const item of originals) {
+    check(item.role==='original_publication' && !item.local_route,'Original is separately linked, not mirrored: '+item.id);
+    check(item.source_ids.length>0 && item.source_ids.every(id=>map.sources.some(s=>s.id===id)),'Original source IDs resolve: '+item.id);
+    check(item.case_ids.every(id=>requiredCaseIds.includes(id)||id==='football-authorship'),'Original case IDs resolve: '+item.id);
+    check(Number.isSafeInteger(item.bytes)&&item.bytes>0,'Original size has a basis: '+item.id);
+    check(item.sha256===null || /^[a-f0-9]{64}$/.test(item.sha256),'Original hash shape: '+item.id);
+    check(downloadMD.includes(item.original_url) && downloads.includes(item.filename),'Original visible in HTML and Markdown: '+item.id);
+  }
+  for (const item of artifacts) {
+    const original = registry.find(a => a.filename === item.filename);
+    check(Boolean(original), `Artifact comes from registry: ${item.filename}`);
+    if (!original) continue;
+    for (const key of ['purpose', 'version', 'bytes', 'media_type', 'sha256', 'hash_basis']) check(item[key] === original[key], `Artifact registry parity: ${item.filename} ${key}`);
+    check(Number.isSafeInteger(item.bytes) && item.bytes > 0 && /^[a-f0-9]{64}$/.test(item.sha256), `Artifact identity shape: ${item.filename}`);
+    const url = item.local_route ? new URL(item.local_route, origin).href : original.original_url;
+    check(item.original_url === url, `Artifact source URL: ${item.filename}`);
+    check(JSON.stringify(item) === JSON.stringify({ ...original, original_url: url, alternatives:sourceAlternatives(original.original_url),source_links_url:documentLinksUrl(original.id),reading_url:evidenceReadingUrl(original.download_url || url,origin) }), `Complete artifact record and compatible navigation: ${item.filename}`);
+    const byteLabel = item.bytes.toLocaleString('en-US');
+    check(downloads.includes(item.filename) && downloads.includes(byteLabel) && downloadMD.includes(item.filename) && downloadMD.includes(byteLabel), `Download names and exact byte counts visible: ${item.filename}`);
+    check(item.hash_basis === (item.local_route ? 'locally_verified_bytes' : 'publisher_release_metadata'), `Honest hash basis: ${item.filename}`);
+  }
+});
+
+const resolvedDocs = new Map();
+async function resolveLocal(url) {
+  let pathname;
+  try { pathname = decodeURIComponent(url.pathname); } catch { return null; }
+  const direct = path.resolve(dist, `.${pathname}`);
+  if (!direct.startsWith(`${dist}${path.sep}`) && direct !== dist) return null;
+  const candidates = pathname.endsWith('/') ? [path.join(direct, 'index.html')] : [direct, path.join(direct, 'index.html'), `${direct}.html`];
+  for (const file of candidates) {
+    try { if ((await stat(file)).isFile()) return file; } catch { /* try the next static-file form */ }
+  }
+  return null;
+}
+async function validateLink(value, from, kind) {
+  if (!value || value === '#') { check(false, `${kind} has a real target`, `${from}: ${value}`); return; }
+  if (/^(?:mailto|tel):/i.test(value)) {
+    if (value.startsWith('mailto:')) check(/^mailto:[^\s@]+@[^\s@]+\.[^\s@]+(?:\?.*)?$/.test(value), 'Valid mailto syntax', `${from}: ${value}`);
+    return;
+  }
+  if (value.startsWith('data:')) return;
+  let url;
+  try { url = new URL(value, new URL(from, origin)); } catch { check(false, 'Parseable link URL', `${from}: ${value}`); return; }
+  check(['http:', 'https:'].includes(url.protocol), 'No executable or unsupported URL scheme', `${from}: ${value}`);
+  if (url.origin !== origin) return;
+  check(!url.pathname.endsWith('.md/'), 'Markdown URLs have no trailing slash', `${from}: ${value}`);
+  const file = await resolveLocal(url);
+  check(Boolean(file), 'Internal target exists', `${from} → ${value}`);
+  if (!file || !url.hash || !/\.(?:html|md)$/.test(file)) return;
+  let $target = resolvedDocs.get(file);
+  if (!$target) {
+    const text = await readFile(file, 'utf8');
+    $target = load(file.endsWith('.md') ? (await renderer.render(text)).code : text);
+    resolvedDocs.set(file, $target);
+  }
+  const anchor = decodeURIComponent(url.hash.slice(1));
+  check($target('[id]').toArray().some(el => $target(el).attr('id') === anchor), 'Internal anchor exists', `${from} → ${value}`);
+}
+
+await section('All HTML and Markdown links, not only navigation', async () => {
+  const files = await inventory(dist);
+  let count = 0;
+  for (const file of files.filter(file => /\.(?:html|md)$/.test(file) && ![...oneRequestAssetPaths, ...radikAssetPaths].includes(path.relative(dist,file)))) {
+    const relative = '/' + path.relative(dist, file).split(path.sep).join('/');
+    const from = relative.endsWith('/index.html') ? relative.slice(0, -10) : relative;
+    const text = await readFile(file, 'utf8');
+    const $ = load(file.endsWith('.md') ? (await renderer.render(text)).code : text);
+    for (const el of $('a[href],link[href],script[src],img[src],source[src],video[src],audio[src]').toArray()) {
+      await validateLink($(el).attr('href') || $(el).attr('src'), from, el.tagName);
+      count++;
+    }
+  }
+  metrics.local_and_external_link_occurrences = count;
+  const sitemap = load(await readFile(path.join(dist, 'sitemap.xml'), 'utf8'), { xmlMode: true });
+  const urls = sitemap('loc').toArray().map(el => sitemap(el).text());
+  check(urls.length >= contentRoutes.length && new Set(urls).size === urls.length, 'XML sitemap is nonempty with unique URLs');
+  for (const value of urls) {
+    const url = new URL(value);
+    check(url.origin === origin && allRoutes.includes(url.pathname) && !['/404.html', '/search/'].includes(url.pathname), 'Sitemap contains only implemented indexable content and sitemap pages', value);
+    await validateLink(value, '/', 'sitemap');
+  }
+  const human = html.get('/sitemap/').$;
+  check(contentRoutes.every(route => human(`main a[href="${route}"]`).length > 0), 'Human sitemap contains every content page');
+});
+
+await section('Prepared image provenance and exact public asset identities', async () => {
+  assetManifest = await readJSON(path.join(root, 'src/data/assets.generated.json'));
+  check(assetManifest.version === 'radiolaria-task03-assets-v1' && assetManifest.source_files_unchanged === true && assetManifest.generated_artwork === false, 'Task03 uses derivatives of unchanged supplied artwork');
+  check(assetManifest.sources.length === 7 && new Set(assetManifest.sources.map(s => s.id)).size === 7, 'Asset manifest preserves seven distinct supplied source identities');
+  check(assetManifest.assets.length > 0 && new Set(assetManifest.assets.map(a => a.id)).size === assetManifest.assets.length && new Set(assetManifest.assets.map(a => a.local_route)).size === assetManifest.assets.length, 'Derivative asset IDs and routes are unique');
+  for (const asset of assetManifest.assets) {
+    check(/^\/assets\/[a-z0-9-]+\.webp$/.test(asset.local_route) && asset.filename === path.basename(asset.local_route), `Only explicitly named WebP derivatives enter public assets: ${asset.id}`);
+    check(assetManifest.sources.some(source => source.id === asset.source_id && source.used), `Derivative points to a used supplied source: ${asset.id}`);
+    const publicBytes = await readFile(path.join(root, 'public', asset.local_route));
+    const distBytes = await readFile(path.join(dist, asset.local_route));
+    const dimensions = webpDimensions(publicBytes);
+    check(publicBytes.length === asset.bytes && digest(publicBytes) === asset.sha256 && distBytes.equals(publicBytes), `Derivative public/build bytes and hash: ${asset.id}`);
+    check(dimensions.width === asset.width && dimensions.height === asset.height && asset.media_type === 'image/webp', `Actual derivative dimensions and media type: ${asset.id}`);
+    check(!assetManifest.sources.some(source => source.sha256 === asset.sha256), `Derivative is not an unprocessed source board: ${asset.id}`);
+  }
+  check(assetManifest.total_derivative_bytes === assetManifest.assets.reduce((sum, asset) => sum + asset.bytes, 0), 'Derivative total byte count is exact');
+  const architectureImage = (route, source) => ['/', '/understand/one-request/'].includes(route) &&
+    oneRequestAssetPaths.includes(source?.slice(1)) && /\.(?:png|svg)$/.test(source);
+  const uxImage = (route, source) => uxImages.assets.find(asset => asset.path === source && asset.routes.includes(route));
+  for (const [route, { $ }] of html) for (const image of $('img').toArray()) {
+    const node = $(image);
+    const asset = assetManifest.assets.find(asset => asset.local_route === node.attr('src'));
+    const radikImage = radikRoutes.includes(route) && radikAssets.find(asset => asset.dimensions && `/${asset.path}` === node.attr('src'));
+    const localIllustration = route === '/' && node.attr('src') === '/radik/assets/21.2/media/03-warehouse-recorded.png';
+    const derivative = uxImage(route, node.attr('src'));
+    check(Boolean(asset || radikImage || derivative || localIllustration) || architectureImage(route, node.attr('src')), `Displayed image is explicitly allowlisted: ${route} ${node.attr('src')}`);
+    const width = Number(node.attr('width')), height = Number(node.attr('height'));
+    check(width > 0 && height > 0 && (!asset || Math.abs(width / height - asset.width / asset.height) < 0.001) && (!radikImage || (width === radikImage.dimensions[0] && height === radikImage.dimensions[1])), `Image reserves its intrinsic aspect ratio: ${route} ${node.attr('src')}`);
+    check(node.attr('alt') !== undefined, `Image has a deliberate text alternative: ${route} ${node.attr('src')}`);
+    if (derivative) check(width === derivative.width && height === derivative.height, `UX derivative has exact intrinsic dimensions: ${node.attr('src')}`);
+    for (const candidate of (node.attr('srcset') || '').split(',').filter(Boolean)) {
+      const source = candidate.trim().split(/\s+/)[0];
+      check(architectureImage(route, source) || uxImage(route, source) || assetManifest.assets.some(asset => asset.local_route === source), `Responsive image candidate is explicitly allowlisted: ${route} ${source}`);
+    }
+  }
+  metrics.derivative_assets = assetManifest.assets.map(({ id, source_id, bytes, width, height, sha256 }) => ({ id, source_id, bytes, width, height, sha256 }));
+});
+
+await section('Publication allowlist and static-search outputs', async () => {
+  const preservedPaths = new Set([...oneRequestAssetPaths, ...radikAssetPaths]);
+  const publicAllowed = new Set(['robots.txt', '_headers', `downloads/${handoffName}`, ...preservedPaths,
+    ...uxImages.assets.map(asset => asset.path.slice(1)),
+    ...registry.filter(a => a.case_id).map(a => a.local_route.slice(1)),
+    ...(assetManifest?.assets || []).map(a => a.local_route.slice(1)),
+  ]);
+  const distAllowed = new Set([...publicAllowed, 'llms.txt', 'sitemap.xml', 'downloads/artifacts.json', 'downloads/source-links/index.json', 'read-with-ai/repository-links.json', 'read-with-ai/source-map.json', 'read-with-ai/sources.json',
+    currentGreen.metadata_url.slice(1), currentGreen.checksums_url.slice(1),
+    ...allRoutes.map(route => path.relative(dist, routeFile(route))),
+    ...[...contentRoutes, readerRoute].map(route => path.relative(dist, mdFile(route))),
+    ...map.pages.map(page => new URL(page.topic_url).pathname.slice(1)),
+  ]);
+  const generatedStaticAsset = name => /^_astro\/[A-Za-z0-9_.-]+\.(?:js|css)$/.test(name) || /^pagefind\/(?:[A-Za-z0-9_.-]+\.(?:js|css|json|pagefind|pf_meta)|(?:index|fragment|filter)\/[A-Za-z0-9_.-]+\.(?:pf_index|pf_fragment|pf_filter))$/.test(name);
+  for (const folder of [path.join(root, 'public'), dist]) {
+    for (const file of await inventory(folder)) {
+      const relative = path.relative(folder, file);
+      check(folder === dist ? distAllowed.has(relative) || generatedStaticAsset(relative) : publicAllowed.has(relative), 'File is on the explicit publication allowlist', relative);
+      check(!/(?:RADIOLARIA_SITE_WORKER_(?:PACKAGE|KICKOFF)|RADIOLARIA_WEBSITE_(?:ARCHITECTURE|EDITORIAL_ADDENDUM)|RADIOLARIA_SITE_CODEX_TASK|PRIVATE.*HANDOFF|MANAGER.*HANDOFF|\.env(?:\.|$)|(?:^|\/)\.git(?:\/|$))/i.test(relative), 'No private or working inputs in public output', relative);
+      check(preservedPaths.has(relative) || (!/\.(?:zip|tar|gz|tgz|pdf|pptx|jpe?g|png)$/i.test(relative) && !/^RADIOLARIA_FULL_SOURCE/i.test(path.basename(file))), 'Only allowlisted binaries, no mirrored release binaries or full source bundles', relative);
+      if (/\.(?:html|md|txt|json|js|css)$/.test(file)) {
+        const text = await readFile(file, 'utf8');
+        check(!/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|\bgh[pousr]_[A-Za-z0-9]{30,}|\bsk-(?:proj-)?[A-Za-z0-9_-]{32,}/.test(text), 'No recognizable private-key/token material', relative);
+      }
+    }
+  }
+  for (const asset of radikAssets) for (const folder of [path.join(root, 'public'), dist]) {
+    const raw = await readFile(path.join(folder, asset.path));
+    check(raw.length === asset.bytes && digest(raw) === asset.sha256, 'Radik approved asset retains its exact bytes', asset.path);
+  }
+  for (const asset of uxImages.assets) for (const folder of [path.join(root, 'public'), dist]) {
+    const raw = await readFile(path.join(folder, asset.path));
+    const size = webpDimensions(raw);
+    check(raw.length === asset.bytes && digest(raw) === asset.sha256 && size.width === asset.width && size.height === asset.height, 'UX image matches its approved derivative manifest', asset.path);
+  }
+  const downloadRegistry = await readJSON(path.join(dist, 'downloads/artifacts.json'));
+  check(JSON.stringify(downloadRegistry.software_releases) === JSON.stringify(greenReleases) && downloadRegistry.current_software_release_id === currentGreen.id, 'Download registry preserves 21.2 and identifies the current 21.3-r05 installer');
+  check(JSON.stringify(await readJSON(path.join(dist, currentGreen.metadata_url))) === JSON.stringify(greenReleaseMetadata), 'Versioned Green metadata is generated from the current release record');
+  check(await readFile(path.join(dist, currentGreen.checksums_url), 'utf8') === greenChecksum, 'Versioned checksum uses the exact current SHA-256 and archive name');
+  const files = await inventory(path.join(dist, 'pagefind'));
+  check(files.some(file => /pagefind\.js$/.test(file)) && files.some(file => /(?:\.wasm|wasm\.[^/]+\.pagefind)$/.test(file)), 'Built Pagefind JavaScript and search engine exist');
+  check(files.some(file => /\.(?:pf_fragment|pf_index|pf_meta)$/.test(file)), 'Built Pagefind index is nonempty');
+  const searchEntry = await readJSON(path.join(dist, 'pagefind/pagefind-entry.json'));
+  check(searchEntry.languages?.en?.page_count === contentRoutes.length, 'Pagefind indexes the substantive English pages');
+  check(html.get('/search/').$('[data-pagefind-body]').length === 0 && html.get('/sitemap/').$('[data-pagefind-body]').length === 0, 'Service pages do not enter content search');
+  const robots = await readFile(path.join(dist, 'robots.txt'), 'utf8');
+  check(robots === policy.robotsText, `Exact deterministic ${policy.mode} robots policy`);
+  const headers = await readFile(path.join(dist, '_headers'), 'utf8');
+  check(headers === policy.headersText, `Exact deterministic ${policy.mode} static response headers`);
+  check(/nosniff/i.test(headers) && /referrer-policy/i.test(headers), 'Security headers remain present');
+  if (policy.mode === 'production') {
+    const globalBlock = headers.split('\n/*\n')[1]?.split(/\n\s*\n/)[0] || '';
+    check(!/X-Robots-Tag:/i.test(globalBlock), 'Production global static headers do not prohibit normal indexing');
+    check(!/^Disallow:\s*\/\s*$/m.test(robots) && robots.includes('Sitemap: https://radiolaria.dev/sitemap.xml'), 'Production origin robots allows public reading with exact sitemap');
+    check(/^Content-Signal: search=yes, ai-input=yes, ai-train=yes$/m.test(robots) && !/^Disallow:/mi.test(robots), 'Production permits search, AI reading and AI training under the owner policy');
+  }
+});
+
+await section('Bounded commercial licensing and governance context', async () => {
+  const about = html.get('/about/').$;
+  const commercial = about('[data-section="commercial-licensing"]');
+  const commercialParagraphs = [
+    'Commercial licensing enquiries: andrii@radiolaria.dev.',
+    'Alternative proprietary, OEM, embedded or enterprise terms can be discussed for rights held by the author. Any licence grant requires a separate written agreement. Existing AGPL-3.0-only licences and third-party terms remain unchanged.',
+    'Technology acquisition with a defined technical handover can also be discussed. Commercial use under AGPL-3.0-only does not require a separate commercial agreement when its conditions are met.',
+    'Commercial licensing basis · Stewardship draft',
+  ];
+  const aboutSections = about('.prose > [data-section]').toArray().map(el => about(el).attr('data-section'));
+  check(commercial.length === 1 && commercial.children('h2#commercial-licensing').text() === 'Commercial licensing' && aboutSections.indexOf('commercial-licensing') === aboutSections.indexOf('authorship-and-rights') + 1 && aboutSections.indexOf('contact') === aboutSections.indexOf('commercial-licensing') + 1, 'Commercial licensing is one ordinary About section between existing rights and Contact');
+  check(JSON.stringify(commercial.children('p').toArray().map(el => normal(about(el).text()))) === JSON.stringify(commercialParagraphs), 'Commercial contact, written-agreement boundary, existing AGPL/third-party terms and permitted commercial use retain the exact approved paragraphs');
+  check(normal(commercial.children('p').first().find('strong').text()) === commercialParagraphs[0] && commercial.find('a[href="mailto:andrii@radiolaria.dev"]').length === 1 && normal(commercial.find('a[href="mailto:andrii@radiolaria.dev"]').text()) === 'andrii@radiolaria.dev', 'The ordinary bold licensing contact has a real selectable mailto address without parameters');
+  for (const [label, original] of [['Commercial licensing basis', 'https://github.com/AAkhtanin/hedgehog-os/blob/main/COMMERCIAL-LICENSING.md'], ['Stewardship draft', 'https://github.com/AAkhtanin/hedgehog-os/blob/main/docs/showcase/radiolaria_os_v01/STEWARDSHIP_DRAFT.md']]) {
+    const github = commercial.find(`[data-source-pair="${original}"] a[href="${githubStatusRoute}"]`);
+    check(github.length === 1 && descriptiveLinkText(about,github) === label, `Compact licensing source link: ${label}`);
+  }
+  const research = html.get('/research/').$;
+  const governance = research('[data-section="governance-context"]');
+  const governanceParagraphs = [
+    'Safety commitments need controls that people can inspect: what may run, who may authorise it, and what evidence shows the outcome. A policy states the obligation; an execution system must make the relevant checks concrete.',
+    'Radiolaria provides a technical basis for that work: local decision authority, scoped action permissions, cryptographic evidence and verification of recorded execution. The Incident-to-Proof Atlas connects defined failure cases to refusal boundaries and useful continuations. Source routes let reviewers inspect the mechanisms and their stated trust assumptions.',
+    'The 29 September 2026 White House Accord on Super Intelligence calls for internal controls, internal review, independent external assessment and board oversight. It is a voluntary commitment, not a certification standard. Radiolaria offers mechanisms and recorded evidence relevant to selected execution controls; it does not replace independent auditors, corporate oversight or a deployment-specific compliance assessment.',
+  ];
+  const researchSections = research('.prose > [data-section]').toArray().map(el => research(el).attr('data-section'));
+  check(governance.length === 1 && governance.children('h2#governance-context').text() === 'From governance commitments to executable controls' && researchSections.indexOf('governance-context') === researchSections.indexOf('a-better-score-cannot-buy-a-forbidden-action') + 1 && researchSections.indexOf('sources-and-scope') === researchSections.indexOf('governance-context') + 1, 'Governance context follows the final technical section and precedes Sources and scope');
+  check(governance.children('p.eyebrow').length === 1 && normal(governance.children('p.eyebrow').text()) === 'Engineering interpretation · 3 October 2026' && governance.find('time[datetime="2026-10-03"]').length === 1 && map.sources.find(source => source.id === 'lg-v01-accord')?.source_date === '2026-09-29', 'Document date and website engineering-interpretation date remain explicitly distinct');
+  check(JSON.stringify(governance.children('p').not('.eyebrow').toArray().map(el => normal(research(el).text()))) === JSON.stringify(governanceParagraphs), 'Research contains exactly the three approved governance paragraphs with voluntary/non-certification and deployment-specific limits');
+  for (const [label, href] of [['Incident-to-Proof Atlas', '/research/incident-atlas/'], ['Source routes', map.sources.find(source => source.id === 'implementation-routes').url], ['White House Accord on Super Intelligence', 'https://www.presidency.ucsb.edu/documents/white-house-accord-super-intelligence']]) check(governance.find(`a[href="${href}"]`).length === 1 && descriptiveLinkText(research,governance.find(`a[href="${href}"]`)) === label, `Governance context links the exact primary/evidence route: ${label}`);
+  for (const [route, sectionNode, paragraphs, requiredSources] of [['/about/', commercial, commercialParagraphs, ['lg-v01-commercial', 'lg-v01-stewardship', 'lg-v01-gnu-faq']], ['/research/', governance, governanceParagraphs, ['lg-v01-accord']]]) {
+    const page = pageByRoute.get(route);
+    const md = markdown.get(`${route}index.md`).$;
+    check(page.updated_at === (route === '/about/' ? '2026-11-09' : '2026-10-03') && requiredSources.every(id => page.sources.includes(id)), `New section has its actual editorial date and bounded source bindings: ${route}`);
+    check(paragraphs.every(text => normal(md.text()).includes(text)), `All licensing/governance wording and limits remain present in Markdown: ${route}`);
+    check(sectionNode.find('details,form,input,button,iframe,script,img').length === 0, `New section is visible ordinary content without forms, hidden text or third-party embeds: ${route}`);
+    check(!/commercial licence granted|automatic AGPL exemption|exclusive ownership of everything|patent-cleared|legally certified|regulator-approved|complete compliance|universal safety|is (?:a law|an executive order)/i.test(sectionNode.text()), `No automatic licence grant, universal compliance or false legal-standard status: ${route}`);
+  }
+  for (const [route, record] of html) for (const [label, href, group] of [['Commercial licensing', '/about/#commercial-licensing', '/about/'], ['Governance context', '/research/#governance-context', '/research/#reference-today']]) {
+    const link = record.$(`footer a[href="${href}"]`);
+    check(link.length === 1 && normal(link.text()) === label && link.parent().find(`a[href="${group}"]`).length === 1, `Exactly one ordinary footer link in its existing navigation group: ${route} ${label}`);
+  }
+});
+
+await section('Task04 shared editorial content and readable event hierarchy', async () => {
+  const editorial = await readJSON(path.join(root, 'src/data/editorial.json'));
+  const home = html.get('/').$;
+  const understand = html.get('/understand/').$;
+  const formula = item => `${item.left} ≠ ${item.right}`;
+  const formulaTexts = ($) => $('[data-formula]').toArray().map(el => normal($(el).text()));
+  check(JSON.stringify(formulaTexts(home)) === JSON.stringify(editorial.home_formula_order.map(i => formula(editorial.formulas[i]))), 'Home uses the four shared formulas in their authored order');
+  check(JSON.stringify(formulaTexts(understand)) === JSON.stringify(editorial.formulas.map(formula)), 'Understand exposes all seven shared formulas in authored order');
+  for (const item of editorial.formulas) check(textOf(understand, '.formula-explanations').includes(item.explanation), 'Formula keeps its human explanation', formula(item));
+  const bridge = home('[data-home-bridge]');
+  const heroIntro = [
+    'Radiolaria OS is a computing architecture with a working execution kernel and runtime. In the Green app, you can try work that continues across models, programs and independent owners.',
+    'The published reference v0.1 includes source code, contracts and recorded demonstrations—a foundation for building domain-specific systems.',
+  ];
+  const heroParagraphs = home('.hero-description p').length ? home('.hero-description p') : home('p.hero-description');
+  check(textOf(home, 'h1') === 'Computing, assembled around intent.' && heroParagraphs.length === 1 && normal(heroParagraphs.text()) === heroIntro[0] && textOf(home, '#what-you-can-examine-today').includes('What you can examine today') && textOf(home, '.home-what-you-can-examine-today').includes(heroIntro[1]), 'Home keeps the headline, one introduction and the separate reference description');
+  check(heroParagraphs.eq(0).find('strong').length === 1 && normal(heroParagraphs.eq(0).find('strong').text()) === 'Radiolaria OS is a computing architecture with a working execution kernel and runtime.', 'Home hero emphasizes only the requested first sentence');
+  const homeMarkdown = markdown.get('/index.md');
+  check(normal(homeMarkdown.$.text()).includes(heroIntro[0]) && homeMarkdown.raw.includes(heroIntro[1]), 'Home Markdown retains the introduction and the separate reference description');
+  const homeSources = map.pages.find(page => page.route === '/')?.sources || [];
+  check(['chapter-time-memory', 'authoring-how', 'architecture-lock', 'airline-showcase', 'chapter-verification', 't2-atlas-readme', 'chapter-compute', 'chapter-experience', 't2-reuse-checked', 't2-experience-ledger'].every(id => homeSources.includes(id)), 'Home V02 machine source map retains all ten reviewed mechanism-source bindings');
+  const bridgeColumns = [
+    { eyebrow: 'CONTINUING WORK', heading: 'Keep context. Continue the work.', body: 'Intent, inputs, results and decisions stay connected. When conditions change, Radiolaria keeps usable results and recomputes affected work. Continue the task instead of rebuilding its context across applications.', link: 'See selective recomputation →', href: '/demonstrations/workspace/' },
+    { eyebrow: 'ZERO TRUST', heading: 'Cryptography. Verifiable replay.', body: 'Reasoning, permission and action stay separate. Protected secrets stay outside LLM context; owners retain independent authority. Digital signatures and hash-linked records provide a cryptographic audit trail. Offline replay checks recorded traces without repeating effects.', link: 'Examine the evidence →', href: '/research/#evidence-and-verification' },
+    { eyebrow: 'COMPUTE CHOICE', heading: 'Replaceable models. Compute collapse.', body: 'Choose a compatible model for the task: smaller, stronger, or none when ordinary code is enough. Compute collapse replaces eligible repeat computation with checked reuse of a still-valid result. Permissions are checked again.', link: 'See computation reused →', href: '/demonstrations/experience/#reuse-avoids-domain-work-and-keeps-current-review' },
+  ];
+  check(home('h2#human-attention-should-not-be-the-glue-between-applications').length === 1 && textOf(home, 'h2#human-attention-should-not-be-the-glue-between-applications') === 'What Radiolaria changes', 'Home V02 uses its new H2 and retains the incoming-link anchor');
+  check(bridge.length === 1 && bridge.children('section').length === 3, 'Home V02 has exactly three distinct mechanism columns');
+  for (const [index, expected] of bridgeColumns.entries()) {
+    const column = bridge.children('section').eq(index);
+    const body = column.children('p').not('.eyebrow').filter((_, el) => home(el).find('a').length === 0);
+    check(column.find('.eyebrow').length === 1 && normal(column.find('.eyebrow').text()) === expected.eyebrow && column.find('h3').length === 1 && normal(column.find('h3').text()) === expected.heading, `Home V02 ordered eyebrow and H3: ${expected.eyebrow}`);
+    // The owner's exact supplied first body has 28 whitespace-delimited words;
+    // the approximate 30–42-word guideline must not cause padding or a rewrite.
+    check(body.length === 1 && normal(body.text()) === expected.body && normal(body.text()).split(/\s+/).length >= 28 && normal(body.text()).split(/\s+/).length <= 42, `Home V02 retains the concise mechanism and permission boundaries: ${expected.eyebrow}`);
+    check(column.find('a').length === 1 && column.find('a').attr('href') === expected.href && normal(column.find('a').text()) === expected.link, `Home V02 exact evidence link: ${expected.eyebrow}`);
+  }
+  check(!bridge.find('.eyebrow').toArray().some(el => ['Before', 'With Radiolaria', 'Outcome'].includes(normal(home(el).text()))), 'Sequential Before/With/Outcome labels are removed only from the Home bridge');
+  const events = home('[data-home-event]');
+  check(events.length === 3 && events.find('h3').length === 3 && events.find('.event-qualifier').length === 3, 'Three main event cards retain an event and essential qualifier');
+  check(events.find('details').length === 0 && ['no claim of quantum advantage', 'live-origin and captured re-execution', 'transaction effects were mock'].every(text => normal(events.text()).includes(text)), 'Strong Home facts keep their essential limits outside disclosures');
+  check(home('[data-authorship-strip]').length === 1 && home('[data-authorship-strip] a[href="/build/football-authorship/"]').length === 1 && textOf(home, '[data-authorship-strip]').includes('separately accepted within a finite scope'), 'External authorship keeps a separate visible entry and acceptance boundary');
+  const demoCards = await readJSON(path.join(root, 'src/data/demo-cards.json'));
+  const demoIds = ['workspace', 'wedding', 'incident-atlas', 'football', 'airline', 'supplier', 'sentinel', 'testflix', 'external-drs'];
+  const demoTitles = ['Ephemeral Computer', 'Wedding Seating', 'Incident-to-Proof Atlas', 'Football', 'Airline', 'Supplier', 'Landslide Sentinel', 'Testflix', 'External DRS'];
+  check(JSON.stringify(demoCards.map(card => card.id)) === JSON.stringify(demoIds) && JSON.stringify(demoCards.map(card => card.title)) === JSON.stringify(demoTitles), 'Demo V03 retains the nine supplied names and order, with Atlas in the first row');
+  const demoIntroLead = 'Different tasks. One kernel. One constitution.';
+  const demoIntroBody = 'Each demonstration uses the Radiolaria kernel under one shared constitution for work, evidence, time and authority. Domain tasks and adapters change; these common rules remain. The examples show recurring problem patterns that can be adapted to similar tasks in other domains.';
+  const demoIntro = home('.home-explore-the-demonstrations .home-section-content > p');
+  check(home('h2#explore-the-demonstrations').length === 1 && textOf(home, 'h2#explore-the-demonstrations') === 'Explore the demonstrations', 'Home retains its accepted demo heading and section anchor');
+  check(normal(demoIntro.eq(0).text()) === demoIntroLead && normal(demoIntro.eq(0).find('strong').text()) === demoIntroLead && normal(demoIntro.eq(1).text()) === demoIntroBody && !textOf(home, '.prose').includes('Follow the task, the work that ran and the evidence it left.'), 'V04 intro is one ordinary bold lead followed by the exact shared-kernel paragraph, replacing the old subtitle');
+  check(homeMarkdown.raw.includes(`**${demoIntroLead}**\n\n${demoIntroBody}`) && ['authoring-how', 'architecture-lock'].every(id => homeSources.includes(id)), 'V04 introduction has exact Markdown parity and existing architecture/authoring sources');
+  check(JSON.stringify(home('.home-demo-grid > article').toArray().map(el => home(el).attr('data-demo-card'))) === JSON.stringify(demoIds) && home('.home-demo-grid #a-resource-disappears-the-work-continues a[href="/demonstrations/workspace/"]').length === 1, 'Nine Home cards retain their ordered IDs and the useful Workspace anchor');
+  const catalogue = html.get('/demonstrations/').$;
+  const cases = await readJSON(path.join(root, 'src/data/cases.generated.json'));
+  check(catalogue('[data-case-card]').length === 10 && JSON.stringify(catalogue('[data-case-card]').toArray().map(el => catalogue(el).attr('data-case-card'))) === JSON.stringify([...demoIds, 'experience']), 'Catalogue keeps all ten case IDs: nine shared cards plus Experience');
+  for (const route of ['/', '/demonstrations/']) {
+    const topic = await readJSON(path.join(dist, new URL(map.pages.find(page => page.route === route).topic_url).pathname));
+    check(JSON.stringify(topic.demonstration_cards) === JSON.stringify(demoCards), `Machine topic retains complete authored card records: ${route}`);
+    check(demoCards.flatMap(card => card.source_ids).every(id => topic.page.sources.includes(id)), `Every card source binding appears in the page metadata: ${route}`);
+  }
+  for (const expected of demoCards) {
+    check(expected.source_ids.length > 0 && expected.source_ids.every(id => map.sources.some(source => source.id === id)), `Demo card resolves its actual evidence/context sources: ${expected.id}`);
+    const bodyWords = normal(expected.body).split(/\s+/).length;
+    // The owner's exact Wedding paragraph has 43 whitespace-separated words;
+    // the 45–60-word guidance is approximate and must not pad approved prose.
+    check(bodyWords >= 43 && bodyWords <= 60, `Demo card retains its substantive supplied body: ${expected.id}`);
+    for (const [route, $, selector, heading] of [['/', home, `[data-demo-card="${expected.id}"]`, 'h3'], ['/demonstrations/', catalogue, `[data-case-card="${expected.id}"]`, 'h2']]) {
+      const card = $(selector);
+      check(card.length === 1 && card.find(heading).length === 1 && normal(card.find(heading).text()) === expected.title, `Demo card visible title and hierarchy: ${route} ${expected.id}`);
+      check(card.find(`${heading} a`).length === 1 && card.find(`${heading} a`).attr('href') === expected.href && card.find('a a').length === 0, `One named primary case link without nested anchors: ${route} ${expected.id}`);
+      for (const field of ['eyebrow', 'lead', 'body', 'scope']) check(card.find(`.demo-card-${field}`).length === 1 && normal(card.find(`.demo-card-${field}`).text()) === expected[field], `Complete visible card ${field}: ${route} ${expected.id}`);
+      check(card.find('details').length === 0 && card.find('a').length === (route === '/' ? 1 : 3), `Card meaning and scope stay visible with only the primary link and catalogue Reader links: ${route} ${expected.id}`);
+      const md = markdown.get(`${route}index.md`).$;
+      const title = md(heading).filter((_, el) => normal(md(el).text()) === expected.title);
+      check(title.length === 1 && title.find('a').attr('href') === expected.href && ['eyebrow', 'lead', 'body', 'scope'].every(field => normal(md.text()).includes(expected[field])), `Machine Markdown retains card title, destination and every text field: ${route} ${expected.id}`);
+    }
+  }
+  for (const c of cases) {
+    const card = catalogue(`[data-case-card="${c.id}"]`);
+    check(card.length === 1 && card.find(`h2#${c.id}`).length === 1, `Catalogue retains stable heading anchor: ${c.id}`);
+    if (!demoIds.includes(c.id)) check(normal(card.find('h2').text()) === c.label && normal(card.find('h3').text()) === c.title, `Existing additional catalogue entry keeps its full hierarchy: ${c.id}`);
+    check(card.find('a a').length === 0 && card.find('a[href$=".xml"]').length === 1 && card.find('a[href$=".txt"]').length === 1, `Independent readable case and Reader links — ${c.id}`);
+  }
+  const introductions = await readJSON(path.join(root, 'src/data/demo-introductions.json'));
+  check(JSON.stringify(Object.keys(introductions).sort()) === JSON.stringify(['workspace', 'wedding', 'sentinel', 'football', 'incident-atlas'].sort()), 'Only five authorized case introductions have web editorial overlays');
+  for (const [id, intro] of Object.entries(introductions)) {
+    const page = map.pages.find(page => page.id === id);
+    check((!intro.title || page.title === intro.title) && (!intro.short_answer || page.short_answer === intro.short_answer) && intro.source_ids.every(source => page.sources.includes(source)), `Web introduction title, lead and source bindings are explicit: ${id}`);
+    for (const paragraph of intro.paragraphs || []) {
+      const text = normal(load((await renderer.render(paragraph)).code).text());
+      check(textOf(html.get(page.route).$, '.prose').includes(text) && normal(markdown.get(`${page.route}index.md`).$.text()).includes(text), `Web introduction paragraph matches HTML and Markdown: ${id}`);
+    }
+  }
+  const workspace = html.get('/demonstrations/workspace/').$;
+  check(textOf(workspace, 'article').includes('Ephemeral Workspace / EWS') && textOf(workspace, 'article').includes('not a bootable replacement for macOS'), 'Ephemeral Computer retains its historical searchable alias and existing-Host boundary');
+  const wedding = html.get('/demonstrations/wedding/').$;
+  check(wedding('.prose a[href="https://arxiv.org/html/2604.10497v3"]').length >= 1 && ['independent 12-guest instance is not a reproduction', 'not a claim of quantum advantage or physical quantum error correction'].every(text => textOf(wedding, '.prose').includes(text)), 'Wedding academic context is attributed and distinct from its independent hardware evidence');
+  const sentinel = html.get('/demonstrations/sentinel/').$;
+  check(sentinel('.prose a').toArray().some(el => descriptiveLinkText(sentinel,el) === 'Research-to-execution map' && sentinel(el).attr('href').endsWith('/research_context_v01.md')), 'Sentinel provides the named direct research-to-execution source route');
+  const football = html.get('/demonstrations/football/').$;
+  check(football('.prose a[href="/build/football-authorship/"]').toArray().filter(el => normal(football(el).text()) === 'Built from HOW + WHAT by an external AI; independently examined and admitted.').length === 1, 'Football has one clear authorship introduction link');
+  const readers = [...artifacts, ...await readJSON(path.join(root, 'src/data/original-publications.json'))];
+  check(editorial.retention.length === 8 && new Set(editorial.retention.map(item => item.id)).size === 8, 'One shared factual index with eight distinct relationships');
+  for (const fact of editorial.retention) {
+    check(fact.source_ids.every(id => map.sources.some(source => source.id === id)) && fact.claim_ids.every(id => claims.some(claim => claim.id === id)) && (!fact.reader_id || readers.some(reader => reader.id === fact.reader_id)), `Editorial index resolves accepted facts and Readers: ${fact.id}`);
+    check((fact.supporting_routes || []).every(link => readers.some(reader => reader.id === link.reader_id && reader.case_id === link.case_id) && map.pages.some(page => page.id === link.case_id && page.route === link.route)), `Supporting editorial case/Reader destinations resolve: ${fact.id}`);
+    for (const route of ['/demonstrations/', '/understand/one-kernel/', '/read-with-ai/start/']) {
+      const $ = html.get(route).$;
+      check(textOf($, '.prose').includes(fact.text) && $('a').toArray().some(el => $(el).attr('href') === fact.route && normal($(el).text()) === fact.label), `Shared factual index text and destination: ${route} ${fact.id}`);
+    }
+  }
+  const search = html.get('/search/').source;
+  check(/<noscript>\s*<style>[^<]*#site-search[^<]*display:\s*none/.test(search), 'No-JS search supplies a browse fallback instead of an inert form');
+  check(!/Decentralised Record System|EST\.\s*2024|quantum refrigerator/i.test(home('article').text()), 'No unsupported concept-image claims enter Home');
+});
+
+await section('Static initial-resource budgets', async () => {
+  const home = html.get('/').$;
+  const queue = [];
+  for (const el of home('script[src],link[rel="stylesheet"],link[rel="preload"],link[rel="modulepreload"],img[src],video[src],audio[src],source[src]').toArray()) queue.push(home(el).attr('src') || home(el).attr('href'));
+  // Count every responsive candidate conservatively; a browser selects one.
+  for (const el of home('[srcset]').toArray()) for (const candidate of home(el).attr('srcset').split(',')) queue.push(candidate.trim().split(/\s+/)[0]);
+  const seen = new Set();
+  const resources = [{ path: '/index.html', bytes: Buffer.byteLength(html.get('/').source), gzip_bytes: gzipSync(html.get('/').source).length, type: 'html' }];
+  while (queue.length) {
+    const value = queue.shift();
+    if (!value || value.startsWith('data:')) continue;
+    const url = new URL(value, origin);
+    check(url.origin === origin, 'Home loads no third-party initial resource', value);
+    if (url.origin !== origin || seen.has(url.pathname)) continue;
+    seen.add(url.pathname);
+    check(!/pagefind|\.(?:pdf|zip|xml|pptx)$/i.test(url.pathname), 'Home does not eagerly load search or documents', url.pathname);
+    const file = await resolveLocal(url);
+    if (!file) { check(false, 'Initial resource exists', url.pathname); continue; }
+    const bytes = await readFile(file);
+    const type = path.extname(file).slice(1);
+    resources.push({ path: url.pathname, bytes: bytes.length, gzip_bytes: gzipSync(bytes).length, type });
+    if (type === 'css') {
+      for (const match of bytes.toString().matchAll(/url\(\s*["']?([^\s"')]+)["']?\s*\)/g)) queue.push(new URL(match[1], url).href);
+    }
+    if (type === 'js') {
+      // Static module imports only; dynamic imports are lazy by definition.
+      for (const match of bytes.toString().matchAll(/(?:\bimport\s*(?:[^;]*?\sfrom\s*)?|\bexport\s+[^;]*?\sfrom\s*)["']([^"']+)["']/g)) queue.push(new URL(match[1], url).href);
+    }
+  }
+  const inlineJS = home('script:not([src]):not([type="application/ld+json"])').toArray().map(el => home(el).text()).join('\n');
+  const jsGzip = resources.filter(r => r.type === 'js').reduce((sum, r) => sum + r.gzip_bytes, 0) + (inlineJS ? gzipSync(inlineJS).length : 0);
+  const totalGzip = resources.reduce((sum, r) => sum + r.gzip_bytes, 0);
+  const totalRaw = resources.reduce((sum, r) => sum + r.bytes, 0);
+  metrics.initial_resources = resources;
+  metrics.main_js_gzip_bytes = jsGzip;
+  metrics.initial_resource_gzip_bytes = totalGzip;
+  metrics.initial_resource_raw_bytes = totalRaw;
+  metrics.budget_method = 'Conservative static HTML resource declarations including every srcset candidate, plus CSS URL and static JS-import closure; gzip level default. Separate from actual HTTP transfer measurements and field Core Web Vitals.';
+  check(jsGzip <= 100 * 1024, 'Main JavaScript <=100 KiB gzip');
+  check(totalGzip <= 1_000_000, 'Initial resources <=1 MB gzip');
+  check(totalRaw <= 1_000_000, 'Initial resources also <=1 MB before compression');
+});
+
+await section('Published website preservation, legacy anchors, facts and case Readers', async () => {
+  const preservation = JSON.parse(execFileSync('python3', ['scripts/verify-one-request.py'], {cwd:root,encoding:'utf8'}));
+  const baseline = await readJSON(path.join(root,'review/task06-baseline-anchors.json'));
+  check(Object.keys(baseline.routes).length === 30, 'Task06 uses the complete actual Task04 30-route anchor baseline');
+  for(const [route, old] of Object.entries(baseline.routes)) for(const id of old.ids) check(html.get(route)?.$(`[id="${id}"]`).length === 1, `Retained Task04 anchor: ${route}#${id}`);
+  metrics.baseline_anchor_comparison = 'PASS: recorded actual Task04 before anchors retained';
+  for(const id of ['semantic-changes','quantum']) check(html.get('/demonstrations/wedding/').$(`[id="${id}"]`).length===1, `Wedding stable anchor ${id}`);
+  for(const [route, value] of html) for(const a of value.$('.table-of-contents a[href^="#"]').toArray()) check(value.$(`[id="${value.$(a).attr('href').slice(1)}"]`).length===1, `TOC target: ${route} ${value.$(a).text()}`);
+  const cases = await readJSON(path.join(root,'src/data/cases.generated.json'));
+  check(preservation.result === 'PASS', 'Immutable accepted evidence, current Reader fields and available before comparison');
+  metrics.task06_preservation = { result: preservation.result, before: preservation.before, completion_status: preservation.completion_status, immutable_files: preservation.immutable_files.length, payloads: preservation.reader_payloads.length, report: `review/green-21-3-${policy.mode}-one-request-preservation.json` };
+  metrics.reader_serialization_delta = preservation.reader_payloads.filter(row => row.changed).map(row => ({id: row.id, before: row.before, after: row.after}));
+  check(JSON.stringify(cases.map(c=>c.id).sort())===JSON.stringify([...requiredCaseIds].sort()),'Exact ten focus case IDs');
+  const expectations = {
+    wedding:['Rigetti','Cepheus-1-108Q','Braket','Gemini','W3','W4','33','42','1000','63','31','local_repair','SR3','USED'],
+    workspace:['EWS3R2','ALREADY_EXITED','-9','16000','SILENT_CONTINUE','250'],
+    football:['30','63','70','OFFER_READY','BOOK','REVOKED'],
+    sentinel:['LS2R2','CONTROLLED_BARRIER_STUB','research','150'],
+    testflix:['V09','V10','renewal','PLAYING'],
+    airline:['12','bank','mock'], supplier:['6','BLOCKED','HELD','MIXED'],
+    experience:['9','4/3','3/4','N4-04'], 'external-drs':['E','B','C','revocation'],
+    'incident-atlas':['20','15','five','seven','consumer']
+  };
+  for(const c of cases) {
+    const document=normal(markdown.get(`${c.route}index.md`).raw);
+    for(const term of expectations[c.id]) check(document.toLowerCase().includes(term.toLowerCase()),`Independent case fact: ${c.id} ${term}`);
+    const readers=artifacts.filter(a=>a.case_id===c.id);
+    check(readers.length===2 && readers.some(a=>a.media_type==='application/xml') && readers.some(a=>a.media_type.startsWith('text/plain')),'XML/TXT pair: '+c.id);
+    for(const a of readers){const bytes=await readFile(path.join(dist,a.local_route));check(bytes.length===a.bytes && digest(bytes)===a.sha256,'Actual focus bytes/hash: '+a.id);check(bytes.equals(await readFile(path.join(root,'public',a.local_route))),'Public/build focus bytes match: '+a.id);}
+  }
+  const parsed=JSON.parse(execFileSync('python3',['scripts/verify-readers.py'],{cwd:root,encoding:'utf8'}));
+  check(parsed.result==='PASS','Real XML parser and XML/TXT semantic parity');
+  metrics.reader_validation=parsed;
+});
+
+await section('Private input markers including Pagefind fragments', async () => {
+  const privateMarkers=['PRIVATE_MISTRAL_DIALOGUE','01_TASK02_MASTER_BRIEF','02_MISTRAL_READING_GENESIS','RADIOLARIA_SITE_CODEX_TASK_02','RADIOLARIA_SITE_TASK02_WALKER','RADIOLARIA_SITE_CODEX_TASK_03','RADIOLARIA_SITE_TASK03_PACKAGE','RADIOLARIA_SITE_CODEX_TASK_04','RADIOLARIA_SITE_CODEX_TASK_06','RADIOLARIA_SITE_WALKER_TASK06','approved-layout.png','749028 bytes','4307 строк','/Users/admin/','/private/tmp/radiolaria-task'];
+  const publicFiles=await inventory(dist);
+  for(const file of publicFiles){
+    let bytes=await readFile(file);
+    if(/\.pf_fragment$/.test(file) && bytes[0]===0x1f && bytes[1]===0x8b)bytes=gunzipSync(bytes);
+    if(/\.(html|md|txt|json|xml|js|pf_fragment)$/.test(file)){
+      const text=bytes.toString('utf8');
+      if (/\.(html|js)$/.test(file)) check(!/\b__VITE_PRELOAD__\b/.test(text), 'No unresolved Vite preload marker: '+path.relative(dist,file));
+      check(!privateMarkers.some(m=>text.includes(m)),'No private markers: '+path.relative(dist,file));
+      if (policy.mode === 'production') {
+        check(!/https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?=[:/\s"'<]|$)/i.test(text), 'No workstation website URLs in production: '+path.relative(dist,file));
+        check(!/Local review draft|Updated local draft|Local editorial candidate/.test(text), 'No obsolete draft status in production: '+path.relative(dist,file));
+      }
+    }
+  }
+});
+
+const failed = checks.filter(check => !check.pass);
+const report = {
+  result: failed.length ? 'FAIL' : 'PASS',
+  site_origin: origin,
+  site_mode: policy.mode,
+  output_dir: policy.outputDir,
+  edition: policy.edition,
+  checked_at: new Date().toISOString(),
+  scope: 'Local static build, content parity, routes, evidence identity and declared-resource inspection. HTTP status, actual search results and visual/keyboard checks are separate browser checks.',
+  totals: { assertions: checks.length, passed: checks.length - failed.length, failed: failed.length },
+  metrics,
+  failures: failed,
+  checks: checks.map(({ name, pass }) => ({ name, pass })),
+  not_run: ['External link bulk validation', 'Runtime/evidence/provider execution', 'Cloudflare response-header application', 'Field Core Web Vitals', 'HTTP/search/visual checks in this script'],
+};
+await mkdir(path.join(root, 'review'), { recursive: true });
+await writeFile(path.join(root, `${reportPrefix}-build-validation.json`), JSON.stringify(report, null, 2) + '\n');
+console.log(`${report.result}: ${checks.length - failed.length}/${checks.length} assertions; ${html.size} HTML routes; ${markdown.size} Markdown routes.`);
+console.log(`AI start ${metrics.ai_start_utf8_bytes ?? '?'} bytes; llms.txt ${metrics.llms_utf8_bytes ?? '?'} bytes; main JS gzip ${metrics.main_js_gzip_bytes ?? '?'} bytes.`);
+for (const failure of failed.slice(0, 25)) console.error(`FAIL ${failure.name}${failure.detail ? ': ' + failure.detail : ''}`);
+if (failed.length > 25) console.error(`${failed.length - 25} more failures in ${reportPrefix}-build-validation.json.`);
+process.exitCode = failed.length ? 1 : 0;
+
+if (!failed.length) {
+  const files = {};
+  for (const file of (await inventory(dist)).sort()) { const bytes=await readFile(file); files[path.relative(dist,file)]={bytes:bytes.length,sha256:digest(bytes)}; }
+  await writeFile(path.join(root,`${reportPrefix}-payload-manifest.json`),JSON.stringify({task:'Task06',mode:policy.mode,origin,output_dir:policy.outputDir,edition:policy.edition,checked_at:new Date().toISOString(),files},null,2)+'\n');
+}

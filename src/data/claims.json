@@ -1,0 +1,143 @@
+[
+  {
+    "id": "workspace-p_events",
+    "title": "Media work continues",
+    "text": "After the audio resource is lost, the recorded media continuation increases the frame count while retaining the PCM sample count and photo work.",
+    "evidence_class": "recorded_execution_via_editorial_selected_projection",
+    "source_refs": [
+      "workspace-fields"
+    ],
+    "scope": "Principal EWS3R2; CONTROLLED_DETERMINISTIC roles and SCRIPTED_BROWSER_TEST actions; EVIDENCE_ONLY projection, not a fresh runtime check.",
+    "case": "workspace",
+    "record_id": "P_events",
+    "fields": [
+      {
+        "pointer": "/payload/safe_document/summary/frames_before",
+        "value": 4,
+        "projection_pointer": "/records/2/fields/0/value/frames_before"
+      },
+      {
+        "pointer": "/payload/safe_document/summary/frames_after",
+        "value": 16,
+        "projection_pointer": "/records/2/fields/0/value/frames_after"
+      },
+      {
+        "pointer": "/payload/safe_document/summary/pcm_before",
+        "value": 16000,
+        "projection_pointer": "/records/2/fields/0/value/pcm_before"
+      },
+      {
+        "pointer": "/payload/safe_document/summary/pcm_after",
+        "value": 16000,
+        "projection_pointer": "/records/2/fields/0/value/pcm_after"
+      },
+      {
+        "pointer": "/payload/safe_document/summary/photo_and_old_authority_unchanged",
+        "value": true,
+        "projection_pointer": "/records/2/fields/0/value/photo_and_old_authority_unchanged"
+      }
+    ]
+  },
+  {
+    "id": "workspace-p_temporal",
+    "title": "Photo work is retained; expired permission stays expired",
+    "text": "The retained and current photo preview hashes match, and the producer count remains unchanged. A stale action packet is separately refused.",
+    "evidence_class": "recorded_execution_via_editorial_selected_projection",
+    "source_refs": [
+      "workspace-fields"
+    ],
+    "scope": "Principal EWS3R2; CONTROLLED_DETERMINISTIC roles and SCRIPTED_BROWSER_TEST actions; EVIDENCE_ONLY projection, not a fresh runtime check.",
+    "case": "workspace",
+    "record_id": "P_temporal",
+    "fields": [
+      {
+        "pointer": "/loss_photo_work/producer_count",
+        "value": 3,
+        "projection_pointer": "/records/23/fields/9/value"
+      },
+      {
+        "pointer": "/current_photo_work/producer_count",
+        "value": 3,
+        "projection_pointer": "/records/23/fields/10/value"
+      },
+      {
+        "pointer": "/loss_photo_work/preview/sha256",
+        "value": "114187f18e0b3773feb36def9751076cf72dcd367a2fa1c3d862be0269dea298",
+        "projection_pointer": "/records/23/fields/7/value"
+      },
+      {
+        "pointer": "/current_photo_work/preview/sha256",
+        "value": "114187f18e0b3773feb36def9751076cf72dcd367a2fa1c3d862be0269dea298",
+        "projection_pointer": "/records/23/fields/8/value"
+      },
+      {
+        "pointer": "/stale_packet_refusal",
+        "value": "host_current_action_not_executable",
+        "projection_pointer": "/records/23/fields/0/value"
+      }
+    ]
+  },
+  {
+    "id": "workspace-p_consumption",
+    "title": "The consumer uses a new result and a preserved result",
+    "text": "The recorded consumer follows SILENT_CONTINUE with no available audio and separately names the recomputed result, preserved result and retained consumption.",
+    "evidence_class": "recorded_execution_via_editorial_selected_projection",
+    "source_refs": [
+      "workspace-fields"
+    ],
+    "scope": "Principal EWS3R2; CONTROLLED_DETERMINISTIC roles and SCRIPTED_BROWSER_TEST actions; EVIDENCE_ONLY projection, not a fresh runtime check.",
+    "case": "workspace",
+    "record_id": "P_consumption",
+    "fields": [
+      {
+        "pointer": "/audio_available",
+        "value": false,
+        "projection_pointer": "/records/20/fields/0/value"
+      },
+      {
+        "pointer": "/audio_policy",
+        "value": "SILENT_CONTINUE",
+        "projection_pointer": "/records/20/fields/1/value"
+      },
+      {
+        "pointer": "/recomputed_result_ref",
+        "value": "frcellresult_v02:82cc84532571e4cacfb67fc827451ef2a8646869912f8e6c0ba00b296af17cf3",
+        "projection_pointer": "/records/20/fields/4/value"
+      },
+      {
+        "pointer": "/preserved_D_result_ref",
+        "value": "frcellresult_v02:4b0ce14619db789bb3afd8823f5b3d6381697d8aa0ee22a49035047e777a7493",
+        "projection_pointer": "/records/20/fields/5/value"
+      },
+      {
+        "pointer": "/retained_consumption_ref",
+        "value": "frretained_consumption:a4df1d7b6bc99b5ba37be9083a984acae53de0d2f993b2268d030bd7be37b912",
+        "projection_pointer": "/records/20/fields/6/value"
+      }
+    ]
+  },
+  {
+    "id": "workspace-p_save_receipt",
+    "title": "A separately approved sidecar is saved",
+    "text": "One recorded save writes a 250-byte selection.json sidecar containing selection and parameters. It does not modify the source photograph.",
+    "evidence_class": "recorded_execution_via_editorial_selected_projection",
+    "source_refs": [
+      "workspace-fields"
+    ],
+    "scope": "Principal EWS3R2; CONTROLLED_DETERMINISTIC roles and SCRIPTED_BROWSER_TEST actions; EVIDENCE_ONLY projection, not a fresh runtime check.",
+    "case": "workspace",
+    "record_id": "P_save_receipt",
+    "fields": [
+      {
+        "pointer": "/payload/safe_document/summary/sidecar_bytes",
+        "value": 250,
+        "projection_pointer": "/records/4/fields/0/value/sidecar_bytes"
+      },
+      {
+        "pointer": "/payload/safe_document/summary/sidecar_writes",
+        "value": 1,
+        "projection_pointer": "/records/4/fields/0/value/sidecar_writes"
+      }
+    ]
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "workspace": {
+    "title": "Ephemeral Computer",
+    "short_answer": "A temporary environment assembles local services, performs photo and media work, adapts when a resource changes, saves only separately approved output and tears down its owned resources. The approved result remains, and a cryptographically anchored safe-derived evidence package can be checked offline.",
+    "paragraphs": [
+      "The historical source name is **Ephemeral Workspace / EWS**. This is a temporary application environment on an existing Host, not a bootable replacement for macOS; offline verification covers the supported safe-derived evidence package, not a replay of the entire original native graph."
+    ],
+    "source_ids": ["chapter-workspace", "workspace-showcase", "workspace-fields"]
+  },
+  "wedding": {
+    "paragraphs": [
+      "**Why this is a research problem.** Wedding seating is an academic optimization problem as well as an everyday one. [Karie A. Nicholas and Vikram Khipple Mulligan](https://arxiv.org/html/2604.10497v3) published seating benchmarks for classical and quantum solvers in 2026. Their work maps placement constraints and preferences to cost-function networks, a formulation also used in protein design. Radiolaria’s independent 12-guest instance is not a reproduction of their benchmark.",
+      "Our reference examines the activity around the solver: changing requirements, actual computation, original-condition checks, consumption and separately approved saving. In its hardware episode, invalid Rigetti candidates were rejected rather than repaired into classical answers. The selected measured plans reached saved outputs with their identities intact. This is a traceable intent-to-result chain, not a claim of quantum advantage or physical quantum error correction."
+    ],
+    "source_ids": ["demo-v03-wedding-paper", "t2-wedding-overview", "t2-wedding-chapter"]
+  },
+  "sentinel": {
+    "title": "Landslide Sentinel",
+    "short_answer": "Software responses to debris-flow monitoring challenges: ten engineering mappings link twelve published context sources to requirements, executable criteria, recorded scenarios and evidence. A changed monitoring note also selects a different investigation and actual native work.",
+    "paragraphs": [
+      "[Research-to-execution map](https://github.com/AAkhtanin/hedgehog-os/blob/62716374021e273b46878a824af39c1a94593cd7/docs/showcase/landslide_sentinel_v01/research_context_v01.md)."
+    ],
+    "source_ids": ["t2-sentinel-research", "t2-sentinel-projection", "t2-sentinel-appendix"]
+  },
+  "football": {
+    "title": "Football",
+    "short_answer": "AI-authored football-pitch booking: one permitted thirty-minute change produced three training slots for EUR 63 under a EUR 70 limit. The requester used the venue’s checked offer; booking remained a separately approved mock action.",
+    "paragraphs": [
+      "[Built from HOW + WHAT by an external AI; independently examined and admitted.](/build/football-authorship/)"
+    ],
+    "source_ids": ["t2-authoring-result", "t2-authoring-reconstruction", "authoring-how", "t2-football-body", "t2-football-consumer"]
+  },
+  "incident-atlas": {
+    "short_answer": "15 risk families, 20 recorded cases and five domains connect published incident reports, security research and operational requirements to concrete runtime checks. A refusal is only half the test: each case also identifies a permitted continuation and its recorded outcome.",
+    "paragraphs": [],
+    "source_ids": ["t2-atlas-readme", "t2-atlas-cases", "t2-atlas-appendix"]
+  }
+}
