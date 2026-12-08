@@ -1,0 +1,750 @@
+{
+  "canonical_site": "https://radiolaria.dev/milestones/",
+  "files": {
+    "README.md": {
+      "sha256": "60bfbe3cdeb0236b2f619195fe64752d45c26a3adf71f0c44bf700e26efdd18a",
+      "size_bytes": 1587,
+      "source": {
+        "kind": "snapshot-documentation"
+      }
+    },
+    "milestones/README.md": {
+      "sha256": "e1fd2851b409317a48a5b09a305ef55cd7f364c770a66bb43ea53c5234047352",
+      "size_bytes": 29232,
+      "source": {
+        "original_source": "src/content/pages/milestones/index.md",
+        "original_source_sha256": "19cb6114fdf1b1ead72a775f5e7087df92674558636726ea165895c8bd93ef26",
+        "public_markdown_sha256": "cf8408a0c9a72f1d9cae53ac5480cf1f25319a92c4f175ac8acc0b35537d06e6",
+        "public_url": "https://radiolaria.dev/milestones/index.md"
+      }
+    },
+    "milestones/airline-independent-owners/README.md": {
+      "sha256": "6278d5d4ad080bf41479d508d277f695b5a657063daa770408d38cdf5c01993a",
+      "size_bytes": 8149,
+      "source": {
+        "original_source": "src/content/pages/milestones/airline-independent-owners.md",
+        "original_source_sha256": "860bc7285c7d598fb392040aa1dfbee9d10dbac989ac44c262be1fc763cd2747",
+        "public_markdown_sha256": "7eb8bfa2668e4397e6b595920ae0ceff506d1fbfefa527eac7ffc852c48c152d",
+        "public_url": "https://radiolaria.dev/milestones/airline-independent-owners/index.md"
+      }
+    },
+    "milestones/compose-and-reuse-work/README.md": {
+      "sha256": "9193c60f03995f098f7cbfdae8c20f0b904f87839265ef062b918808ddfa3512",
+      "size_bytes": 5575,
+      "source": {
+        "original_source": "src/content/pages/milestones/compose-and-reuse-work.md",
+        "original_source_sha256": "5ba37902c9d8876ea1c4bfcbe38fa705395a51b108013d24f51d9c0b25685060",
+        "public_markdown_sha256": "4681664c44438bb6cb3687132fdcae6e702eb047e8f71ead17c71d4aa523f41f",
+        "public_url": "https://radiolaria.dev/milestones/compose-and-reuse-work/index.md"
+      }
+    },
+    "milestones/domain-neutral-kernel/README.md": {
+      "sha256": "7235d837ecd774ea716f044ad202a5e6ed9006cc89fac60f138de8b6c77934ff",
+      "size_bytes": 4359,
+      "source": {
+        "original_source": "src/content/pages/milestones/domain-neutral-kernel.md",
+        "original_source_sha256": "1a05614646326da6c5e94cd5de542eb28cc019150e78a39e5215dea4fb48de0b",
+        "public_markdown_sha256": "df35e700b9634c90a1e78a0dcebb9c12273023c517d2a3c28e637b107dffc220",
+        "public_url": "https://radiolaria.dev/milestones/domain-neutral-kernel/index.md"
+      }
+    },
+    "milestones/experience-changes-next-check/README.md": {
+      "sha256": "7bae29b1d8c666894ca7f63bbc87a0f2e93c66d69a7eb2dd546ffb40bdeda0aa",
+      "size_bytes": 5660,
+      "source": {
+        "original_source": "src/content/pages/milestones/experience-changes-next-check.md",
+        "original_source_sha256": "7a5d26bff1720e7bb9fef8e5ab2b6e5f2c56afc64f8f4e5dc1ea1a3a62ac2247",
+        "public_markdown_sha256": "44557a8ce514b4ff65e2d47ae207b6c71574d54a4b8f7561e056a1c7ab3897af",
+        "public_url": "https://radiolaria.dev/milestones/experience-changes-next-check/index.md"
+      }
+    },
+    "milestones/football-exchange-and-authoring/README.md": {
+      "sha256": "7c7804f62256488a8fb4bc7ef9c87ccaf9c937818d72993a0b5f5431abb00757",
+      "size_bytes": 8359,
+      "source": {
+        "original_source": "src/content/pages/milestones/football-exchange-and-authoring.md",
+        "original_source_sha256": "864b772fd624a117db185edc495012a8c1bf7915827b722503d33f62b3346893",
+        "public_markdown_sha256": "2f071aed503ff06a6c1129d92c07a8914a4c2239d12d6816ed6441df5a3bccdb",
+        "public_url": "https://radiolaria.dev/milestones/football-exchange-and-authoring/index.md"
+      }
+    },
+    "milestones/green-21-2-three-macs/README.md": {
+      "sha256": "7def325c5473ee48fe2cd061f20d786de7a24376063a40fe4fd6428cfccfdaf6",
+      "size_bytes": 12102,
+      "source": {
+        "original_source": "src/content/pages/milestones/green-21-2-three-macs.md",
+        "original_source_sha256": "584acc09923af2ce61bd9acd6cb7308e7eaf0afaa771141f65106e82293bdb89",
+        "public_markdown_sha256": "2952e36ae923754e0a64581e8deabf4f62fbcc4bf5bfe17065f0e0aedf41b254",
+        "public_url": "https://radiolaria.dev/milestones/green-21-2-three-macs/index.md"
+      }
+    },
+    "milestones/green-21-3-live-questions/README.md": {
+      "sha256": "ffbd976195ed9a7c6817b7f9dfeb02b3ae9768043377e20435b1237e6a0e1067",
+      "size_bytes": 10819,
+      "source": {
+        "original_source": "src/content/pages/milestones/green-21-3-live-questions.md",
+        "original_source_sha256": "18bd4630f4ec60e094f090ac553c1431c7e0cebde7afe740e3ea98e3dd7a5d41",
+        "public_markdown_sha256": "a7f906d18020764b53bf0d18473cf7c02059227ef70251940f4bd989251ac3e6",
+        "public_url": "https://radiolaria.dev/milestones/green-21-3-live-questions/index.md"
+      }
+    },
+    "milestones/green-21-3-live-questions/trace/README.md": {
+      "sha256": "443e20afff518357f78169bf0968ca32828021725e41592ff7ed518900bbb00e",
+      "size_bytes": 6572,
+      "source": {
+        "original_source": "src/content/pages/milestones/trace-21-3.md",
+        "original_source_sha256": "cdee6c025d1c119ba7dfc294db0aa82ac188b2644636f4a271da402b72810057",
+        "public_markdown_sha256": "e5acab346f567222a4484b69af9fdd0b4545297a88c65ec74e7772f379320579",
+        "public_url": "https://radiolaria.dev/milestones/green-21-3-live-questions/trace/index.md"
+      }
+    },
+    "milestones/green-guest-rehearsal/README.md": {
+      "sha256": "103dd9f30f74b7d035502adf588b6ba755acc184249a93c9224368d4c81028fc",
+      "size_bytes": 4075,
+      "source": {
+        "original_source": "src/content/pages/milestones/green-guest-rehearsal.md",
+        "original_source_sha256": "504c07ccce64e297e04be459d3bcf69c90d747998f7d294879d91d44c6d3f128",
+        "public_markdown_sha256": "8f95ba4ab02b05ddf996c6f8db4594c157e66536e3da52cf944b95bf32d2438c",
+        "public_url": "https://radiolaria.dev/milestones/green-guest-rehearsal/index.md"
+      }
+    },
+    "milestones/green-live-missing-operation/README.md": {
+      "sha256": "7cca105b5b0466d241ef7efc079c68c7d1fb002cacf52490d9345350d6236f94",
+      "size_bytes": 4167,
+      "source": {
+        "original_source": "src/content/pages/milestones/green-live-missing-operation.md",
+        "original_source_sha256": "459aa2c535b551775d084363e8b36336b6e41a5180ef3da7ef48b6a6f235482d",
+        "public_markdown_sha256": "4ed85a3112bd9e3a9f96ff32e2b7bad66013a75c7b36ad96f89bdc0a2f748706",
+        "public_url": "https://radiolaria.dev/milestones/green-live-missing-operation/index.md"
+      }
+    },
+    "milestones/incident-to-proof-atlas/README.md": {
+      "sha256": "15755eaa74e1f9d5aaf79d6c8ba481e63278ffca30384c72a921b82940a31884",
+      "size_bytes": 5717,
+      "source": {
+        "original_source": "src/content/pages/milestones/incident-to-proof-atlas.md",
+        "original_source_sha256": "7f2e3e4be7bcacd65b4943380d2242d051933e47b6337dc61bfb29e50472d870",
+        "public_markdown_sha256": "e8f30b0552687021d58755bf9ec94bc54e80ff7ae380df9940000476701d15df",
+        "public_url": "https://radiolaria.dev/milestones/incident-to-proof-atlas/index.md"
+      }
+    },
+    "milestones/network19-typed-cart/README.md": {
+      "sha256": "a04729b8cca09bcf45db847cf75ca238fd5e8d0ccb02bd5e0c5d84983b4a7c67",
+      "size_bytes": 4997,
+      "source": {
+        "original_source": "src/content/pages/milestones/network19-typed-cart.md",
+        "original_source_sha256": "ad8cdd68c96788b54ed299a19ff0ba4195419dfe7fabb8a5b7f739ea4a7d404a",
+        "public_markdown_sha256": "2ed084e5f1bea5c23fb86c97b6f11c0cb745fe495b609e3fe05802453dafe594",
+        "public_url": "https://radiolaria.dev/milestones/network19-typed-cart/index.md"
+      }
+    },
+    "milestones/preferences-and-check-budget/README.md": {
+      "sha256": "3e66de0a501d308eb03af6dc425554a1743fb89483161f8c0a1795b704e514f6",
+      "size_bytes": 8169,
+      "source": {
+        "original_source": "src/content/pages/milestones/preferences-and-check-budget.md",
+        "original_source_sha256": "ec2a2013cce01cab3fee84d192f7c985514c4551916c869ccfbc0eadfe61fc18",
+        "public_markdown_sha256": "ec530b595dee165c262eaf9c6e0f3f8c6daad201a9a70575c8e5e7346b972131",
+        "public_url": "https://radiolaria.dev/milestones/preferences-and-check-budget/index.md"
+      }
+    },
+    "milestones/published-reference-corpus/README.md": {
+      "sha256": "7c790a0af9e8a63bcb12e3a131018fed51d5a0f6553126f3735f5b5343a4085e",
+      "size_bytes": 8883,
+      "source": {
+        "original_source": "src/content/pages/milestones/published-reference-corpus.md",
+        "original_source_sha256": "d8f23c93b127691e1a0cb48c803782ec9035103c50658afef85ec1ed5b41cda3",
+        "public_markdown_sha256": "bdfc50a87105b8351b8147887860ba3b68f1ced504a6b9cad1480a9f9082f559",
+        "public_url": "https://radiolaria.dev/milestones/published-reference-corpus/index.md"
+      }
+    },
+    "milestones/radik-bank-authored-tariff/README.md": {
+      "sha256": "d6f0e93d171e485fba2a2dc93b88401b9efbf9157136c68639f76bbf59ec4c70",
+      "size_bytes": 4851,
+      "source": {
+        "original_source": "src/content/pages/milestones/radik-bank-authored-tariff.md",
+        "original_source_sha256": "a7a263098adf956b16ad74c51a96bb4fd9fe4d111f3a22307a7c38520d4b5906",
+        "public_markdown_sha256": "ca3bb4a21f0b4a3b9c1b35bf13bb2a06014392880b2cff0ff1a061635d6877f8",
+        "public_url": "https://radiolaria.dev/milestones/radik-bank-authored-tariff/index.md"
+      }
+    },
+    "milestones/radik-checkout-recovery-and-private-views/README.md": {
+      "sha256": "4ad8fdfca384fe488cee192e36407c9ce507b597ecb0a2f6bac2c05b06e4ea22",
+      "size_bytes": 7116,
+      "source": {
+        "original_source": "src/content/pages/milestones/radik-checkout-recovery-and-private-views.md",
+        "original_source_sha256": "2cab82f273d1bf64bd2ac7d57753f3c8d02dea7729b927798e67eefc84803c40",
+        "public_markdown_sha256": "3e6cc0bec540a378e4dfb2fea1d3da056729371fba3a059ce2f5495acee38d69",
+        "public_url": "https://radiolaria.dev/milestones/radik-checkout-recovery-and-private-views/index.md"
+      }
+    },
+    "milestones/radik-finite-stand/README.md": {
+      "sha256": "ce4df59fc07f814dca99b04148797997fa514e23bcbe554af86acfc4a7c35368",
+      "size_bytes": 6295,
+      "source": {
+        "original_source": "src/content/pages/milestones/radik-finite-stand.md",
+        "original_source_sha256": "1970719f2d13210513475378de586389f635ddc49a93a1407d73d58f25a9dab8",
+        "public_markdown_sha256": "dcc416ba911600ce4747a83eb2226bf02946ede91ae21fdc614cc30e4cff6c1b",
+        "public_url": "https://radiolaria.dev/milestones/radik-finite-stand/index.md"
+      }
+    },
+    "milestones/radik-green-station-preview/README.md": {
+      "sha256": "80de03121436938ff351693ff1cf0f008f6fafb794b9f8653723fab2b76fe008",
+      "size_bytes": 3364,
+      "source": {
+        "original_source": "src/content/pages/milestones/radik-green-station-preview.md",
+        "original_source_sha256": "f2df0f1234732abbc6cae16edea0330c20b1c3482f7c42d8f7c3e02c104a9bb2",
+        "public_markdown_sha256": "197b5b9c3d286108e26ee171452e31475de807f80bd378db1e3bca853f12a281",
+        "public_url": "https://radiolaria.dev/milestones/radik-green-station-preview/index.md"
+      }
+    },
+    "milestones/radik-live-terminal-task/README.md": {
+      "sha256": "1be261a2e29d82cee40958bd00dc5e1ca66f8bde21b1354277f966e561f6f44d",
+      "size_bytes": 3350,
+      "source": {
+        "original_source": "src/content/pages/milestones/radik-live-terminal-task.md",
+        "original_source_sha256": "9c35e6b84d10c4cee2082a28f6a3a01a8bacc847dfbd10272060e6d618c66d01",
+        "public_markdown_sha256": "a583915d243751e3c43522d814ab466cea858b163b42a039d811439120bed641",
+        "public_url": "https://radiolaria.dev/milestones/radik-live-terminal-task/index.md"
+      }
+    },
+    "milestones/radik-mac-pilot/README.md": {
+      "sha256": "858064aa12527c999a830476deb4e29279e17eaf40d036291d99ac2f4dd79a0b",
+      "size_bytes": 3395,
+      "source": {
+        "original_source": "src/content/pages/milestones/radik-mac-pilot.md",
+        "original_source_sha256": "e06a5b4b1c7be0c2abf6a8ca788dcdae37b8b165ef6851e5aadee581fffab6e3",
+        "public_markdown_sha256": "fd4da4d890d70f1e7dc0a9df9a41c89189e961965e7dee3ca692c91f209bfdf6",
+        "public_url": "https://radiolaria.dev/milestones/radik-mac-pilot/index.md"
+      }
+    },
+    "milestones/radik-recipe-to-kitchen-ticket/README.md": {
+      "sha256": "fb8416858d9ef88d44d1306dab1689dc37866b2176f3f84ddac5581d1abd3477",
+      "size_bytes": 4583,
+      "source": {
+        "original_source": "src/content/pages/milestones/radik-recipe-to-kitchen-ticket.md",
+        "original_source_sha256": "be947c9584ddcadc71be99f606b3b94ba3d8fae2c308330a7e4d3b9220f59973",
+        "public_markdown_sha256": "55226bfd7e0d974276af016ab73218b857c1f2853e3c08a91b2e7debb610ca22",
+        "public_url": "https://radiolaria.dev/milestones/radik-recipe-to-kitchen-ticket/index.md"
+      }
+    },
+    "milestones/radik-saved-stock-contribution/README.md": {
+      "sha256": "7bd0780119cd2e1b772b076230b702213a995c09b9913ef38ff211582be5fe4a",
+      "size_bytes": 3480,
+      "source": {
+        "original_source": "src/content/pages/milestones/radik-saved-stock-contribution.md",
+        "original_source_sha256": "f2e0be456c18cad2fc8a06659c465da877affb58b8d4639e43dd200a91709d6f",
+        "public_markdown_sha256": "cb4b0270344f3efee1384a9da8248cdeeb318a1f161afa0b46dfaecf6383fd13",
+        "public_url": "https://radiolaria.dev/milestones/radik-saved-stock-contribution/index.md"
+      }
+    },
+    "milestones/reuse-recheck-and-continue/README.md": {
+      "sha256": "b5919d6d38df88ca0337a2158be3617ebc24fc0fe7fd9b9bafdd20f327c76563",
+      "size_bytes": 10119,
+      "source": {
+        "original_source": "src/content/pages/milestones/reuse-recheck-and-continue.md",
+        "original_source_sha256": "a11a59c407e2af808652a8bca4a7b170f7b555062ac18033c4fba1e2e07ec3c9",
+        "public_markdown_sha256": "b3264e4a65555bbb6bfe79bcffc16675d8f9923f01c06dee0f9ec47b6d50646d",
+        "public_url": "https://radiolaria.dev/milestones/reuse-recheck-and-continue/index.md"
+      }
+    },
+    "milestones/sentinel-local-continuation/README.md": {
+      "sha256": "b7ec330d142682832eb761f58978bc3bd8f1d6dd67506cbf955970205c8d2dc1",
+      "size_bytes": 5082,
+      "source": {
+        "original_source": "src/content/pages/milestones/sentinel-local-continuation.md",
+        "original_source_sha256": "1788024d20e42e6d1369af27aea5e9ffb5add6d1226a1966d6dbf2b116dd66c7",
+        "public_markdown_sha256": "307146b26c8ddb9708860447e87013055df66f011813d38731cc9a6ac73d9ce6",
+        "public_url": "https://radiolaria.dev/milestones/sentinel-local-continuation/index.md"
+      }
+    },
+    "milestones/station-workshop-owner-decision/README.md": {
+      "sha256": "cc5fe77309d9a302671beed3a355aced30f3fd28650e9a91a7e5cca34346b731",
+      "size_bytes": 4930,
+      "source": {
+        "original_source": "src/content/pages/milestones/station-workshop-owner-decision.md",
+        "original_source_sha256": "cdd45be400038138db60a87cf1e5d3e917d07178ddcf4dd0738e6032a50f0b4d",
+        "public_markdown_sha256": "1ba019db03f037e23f7094c73ea2eecab9ed0e70a8072908dcae696c81c21d84",
+        "public_url": "https://radiolaria.dev/milestones/station-workshop-owner-decision/index.md"
+      }
+    },
+    "milestones/supporting-records/README.md": {
+      "sha256": "223c2de410279bf497b23b31e690e4a0e379d2f0f39569a3b8b70dd97b22a90f",
+      "size_bytes": 22152,
+      "source": {
+        "original_source": "src/content/pages/milestones/supporting-records.md",
+        "original_source_sha256": "f0a947101f6ce91c772af217f9feb35dd8e0e2a90e80e78ce3e1c25cd59fb2ba",
+        "public_markdown_sha256": "9ad107d892ca6a3ae33cf5c7fba250ff13af4ecfaed24a2a0bc718f3739a34eb",
+        "public_url": "https://radiolaria.dev/milestones/supporting-records/index.md"
+      }
+    },
+    "milestones/testflix-current-consent/README.md": {
+      "sha256": "b5b78a4f322bb8b02121e65578d71f6089ac98d36ae3e8ff23eb85923a0533e9",
+      "size_bytes": 8233,
+      "source": {
+        "original_source": "src/content/pages/milestones/testflix-current-consent.md",
+        "original_source_sha256": "3f9d3261787a0eafc6ee96674353edb95dd99945ebd0ae334edb338a4800a973",
+        "public_markdown_sha256": "100d4cabd08470acfddd42615efea1b2e0b5c75103d70e8c6fb1f0ed306d3058",
+        "public_url": "https://radiolaria.dev/milestones/testflix-current-consent/index.md"
+      }
+    },
+    "milestones/two-domains-shared-rules/README.md": {
+      "sha256": "2b172dd06f9e4dfa628459e7950db07fef094c9e8936009cb409b3b0e91ae6cb",
+      "size_bytes": 5764,
+      "source": {
+        "original_source": "src/content/pages/milestones/two-domains-shared-rules.md",
+        "original_source_sha256": "afda9aa5cb6d5d30a4a55de00ff885849de8e35957b4ee68a6b1581a033a0314",
+        "public_markdown_sha256": "80e07b8bc8f4eb36686e0c00fd9fd73cf26cc36d6387c07d82ec8cf50051b915",
+        "public_url": "https://radiolaria.dev/milestones/two-domains-shared-rules/index.md"
+      }
+    },
+    "milestones/wedding-computation-and-checks/README.md": {
+      "sha256": "b6aa05264be20bd3929ed2db2ca314cfa04a50fb9d49aba91bd8dec80c35b274",
+      "size_bytes": 5679,
+      "source": {
+        "original_source": "src/content/pages/milestones/wedding-computation-and-checks.md",
+        "original_source_sha256": "679301045cc1c5c7298e54254873bc0e18c26061ad57ba27a55da9bf174a5df2",
+        "public_markdown_sha256": "a6d0a7fbcc00e5fcbb19d72f425c8dd4b477779a79642e176a79b4bd6957672c",
+        "public_url": "https://radiolaria.dev/milestones/wedding-computation-and-checks/index.md"
+      }
+    },
+    "milestones/workspace-survives-audio-loss/README.md": {
+      "sha256": "493596b5123911be8ed77e29c225592a7c7c5b871b94afeb06990fb08f966fb3",
+      "size_bytes": 5676,
+      "source": {
+        "original_source": "src/content/pages/milestones/workspace-survives-audio-loss.md",
+        "original_source_sha256": "67fd302e2d8925ec0858b23aa92eb502ba21786ee34b8e203a601b4067477aea",
+        "public_markdown_sha256": "6d8c9db994fc82517fb486f16213a44282c2045deb2735c1b64999b9d247a9aa",
+        "public_url": "https://radiolaria.dev/milestones/workspace-survives-audio-loss/index.md"
+      }
+    },
+    "public/assets/milestones/green-21-2-three-macs/01-customer-awaiting-bank.png": {
+      "sha256": "12b5f2943bdee599056ed22ffdf4bc09e46d68b325b8b83885cc526e1d96f108",
+      "size_bytes": 312447,
+      "source": {
+        "git_blob": "3dddaeb601cdedd0c0a1f11e58a5ff5556b0feac",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "public/assets/milestones/green-21-2-three-macs/01-customer-awaiting-bank.png",
+        "public_url": "https://radiolaria.dev/assets/milestones/green-21-2-three-macs/01-customer-awaiting-bank.png"
+      }
+    },
+    "public/assets/milestones/green-21-2-three-macs/02-bank-one-debit.png": {
+      "sha256": "176d0ccd4a9de361609c2471fd602b8ca643d22d25a51d675e8ad2a36167cdcf",
+      "size_bytes": 341955,
+      "source": {
+        "git_blob": "ded6baa3569fd1161ff891c789584572a8517c77",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "public/assets/milestones/green-21-2-three-macs/02-bank-one-debit.png",
+        "public_url": "https://radiolaria.dev/assets/milestones/green-21-2-three-macs/02-bank-one-debit.png"
+      }
+    },
+    "public/assets/milestones/green-21-2-three-macs/03-customer-kitchen-ticket.png": {
+      "sha256": "1a21533092c5a00e5921278510d1796df9b58b32af21da32d765bd9b87edf66d",
+      "size_bytes": 413404,
+      "source": {
+        "git_blob": "366bb2ef3f56e4f7ad32eb803a3554ce74edbb12",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "public/assets/milestones/green-21-2-three-macs/03-customer-kitchen-ticket.png",
+        "public_url": "https://radiolaria.dev/assets/milestones/green-21-2-three-macs/03-customer-kitchen-ticket.png"
+      }
+    },
+    "public/assets/milestones/green-21-2-three-macs/04-pizzeria-kitchen-ticket.png": {
+      "sha256": "d2937e8fc55ffc4dd0cfd02909dff187ec9a40bced796e391d2c92b521effcb4",
+      "size_bytes": 408341,
+      "source": {
+        "git_blob": "273a195f599718f89d676e5a86f10d90b8ad31e7",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "public/assets/milestones/green-21-2-three-macs/04-pizzeria-kitchen-ticket.png",
+        "public_url": "https://radiolaria.dev/assets/milestones/green-21-2-three-macs/04-pizzeria-kitchen-ticket.png"
+      }
+    },
+    "public/assets/milestones/green-21-3-live-questions/bank-answer.json": {
+      "sha256": "03f74c14ad8a663869c7ae4e654f7d2ba3376e400fdaf3b7be4c67fdc99c30c6",
+      "size_bytes": 3361,
+      "source": {
+        "git_blob": "414e650eb3958d8717ca7c29c1ef78e79e972391",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "public/assets/milestones/green-21-3-live-questions/bank-answer.json",
+        "public_url": "https://radiolaria.dev/assets/milestones/green-21-3-live-questions/bank-answer.json"
+      }
+    },
+    "public/assets/milestones/green-21-3-live-questions/customer-answer.json": {
+      "sha256": "4241f59c67a7c7e55629abcdfe8409aab4337a01222bc5da727836de1e325ccd",
+      "size_bytes": 3027,
+      "source": {
+        "git_blob": "7922aae20e054a7208e1996f6de2f388babe1996",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "public/assets/milestones/green-21-3-live-questions/customer-answer.json",
+        "public_url": "https://radiolaria.dev/assets/milestones/green-21-3-live-questions/customer-answer.json"
+      }
+    },
+    "public/assets/milestones/green-21-3-live-questions/pizzeria-answer.json": {
+      "sha256": "a732e755c18c6d2c723517774df329bce1ee2bd276508dee92cf52e2463facc2",
+      "size_bytes": 3132,
+      "source": {
+        "git_blob": "26f21422ae75cc9a6fe5beae798d493b635c654e",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "public/assets/milestones/green-21-3-live-questions/pizzeria-answer.json",
+        "public_url": "https://radiolaria.dev/assets/milestones/green-21-3-live-questions/pizzeria-answer.json"
+      }
+    },
+    "public/assets/milestones/green-21-3-live-questions/purchase-after_restart.otlp.json": {
+      "sha256": "da006b3d8d36d3f37508c7040ae9dbfad8971043e139be50c3aab51967dce753",
+      "size_bytes": 8612,
+      "source": {
+        "git_blob": "576a98b2a8637e946e495a011367368756d87ab8",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "public/assets/milestones/green-21-3-live-questions/purchase-after_restart.otlp.json",
+        "public_url": "https://radiolaria.dev/assets/milestones/green-21-3-live-questions/purchase-after_restart.otlp.json"
+      }
+    },
+    "public/assets/milestones/green-21-3-live-questions/purchase-original.otlp.json": {
+      "sha256": "da006b3d8d36d3f37508c7040ae9dbfad8971043e139be50c3aab51967dce753",
+      "size_bytes": 8612,
+      "source": {
+        "git_blob": "576a98b2a8637e946e495a011367368756d87ab8",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "public/assets/milestones/green-21-3-live-questions/purchase-original.otlp.json",
+        "public_url": "https://radiolaria.dev/assets/milestones/green-21-3-live-questions/purchase-original.otlp.json"
+      }
+    },
+    "public/assets/milestones/testflix-current-consent/testflix_showcase_v11.pdf": {
+      "sha256": "ac608e8becbbcf88f9ebe5fca8deb7d5d2e2414781161bc17ce292bd34e25006",
+      "size_bytes": 405675,
+      "source": {
+        "git_blob": "83ab7141b026fbb7c10d24407839d2971fb68a12",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "public/assets/milestones/testflix-current-consent/testflix_showcase_v11.pdf",
+        "public_url": "https://radiolaria.dev/assets/milestones/testflix-current-consent/testflix_showcase_v11.pdf"
+      }
+    },
+    "public/assets/milestones/testflix-current-consent/testflix_showcase_v11.pptx": {
+      "sha256": "643464e002e1be666bbe2b4a1acdf888ea099190020677f73a031623a842b134",
+      "size_bytes": 1786314,
+      "source": {
+        "git_blob": "afbfe9d26adb6a96174cb0c04b904598e4f84727",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "public/assets/milestones/testflix-current-consent/testflix_showcase_v11.pptx",
+        "public_url": "https://radiolaria.dev/assets/milestones/testflix-current-consent/testflix_showcase_v11.pptx"
+      }
+    },
+    "src/content/pages/milestones/airline-independent-owners.md": {
+      "sha256": "860bc7285c7d598fb392040aa1dfbee9d10dbac989ac44c262be1fc763cd2747",
+      "size_bytes": 2430,
+      "source": {
+        "git_blob": "a4244e5b779690dee91a99092f669fb2f3dfebc5",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "src/content/pages/milestones/airline-independent-owners.md",
+        "public_url": "https://radiolaria.dev/milestones/airline-independent-owners/"
+      }
+    },
+    "src/content/pages/milestones/compose-and-reuse-work.md": {
+      "sha256": "5ba37902c9d8876ea1c4bfcbe38fa705395a51b108013d24f51d9c0b25685060",
+      "size_bytes": 2461,
+      "source": {
+        "git_blob": "5ceaaf831192af91912c5b5e6d609ec508a6cc4d",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "src/content/pages/milestones/compose-and-reuse-work.md",
+        "public_url": "https://radiolaria.dev/milestones/compose-and-reuse-work/"
+      }
+    },
+    "src/content/pages/milestones/domain-neutral-kernel.md": {
+      "sha256": "1a05614646326da6c5e94cd5de542eb28cc019150e78a39e5215dea4fb48de0b",
+      "size_bytes": 2259,
+      "source": {
+        "git_blob": "9f0ec8ee64c6abc7eb1751ba25fd312cd7b5d36e",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "src/content/pages/milestones/domain-neutral-kernel.md",
+        "public_url": "https://radiolaria.dev/milestones/domain-neutral-kernel/"
+      }
+    },
+    "src/content/pages/milestones/experience-changes-next-check.md": {
+      "sha256": "7a5d26bff1720e7bb9fef8e5ab2b6e5f2c56afc64f8f4e5dc1ea1a3a62ac2247",
+      "size_bytes": 2494,
+      "source": {
+        "git_blob": "f1f13d24ac49c0b63f950ac9ae45710d674e5b0f",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "src/content/pages/milestones/experience-changes-next-check.md",
+        "public_url": "https://radiolaria.dev/milestones/experience-changes-next-check/"
+      }
+    },
+    "src/content/pages/milestones/football-exchange-and-authoring.md": {
+      "sha256": "864b772fd624a117db185edc495012a8c1bf7915827b722503d33f62b3346893",
+      "size_bytes": 2817,
+      "source": {
+        "git_blob": "71a1e3e74a0e152f08ca85ef94308af9c4bdcdb9",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "src/content/pages/milestones/football-exchange-and-authoring.md",
+        "public_url": "https://radiolaria.dev/milestones/football-exchange-and-authoring/"
+      }
+    },
+    "src/content/pages/milestones/green-21-2-three-macs.md": {
+      "sha256": "584acc09923af2ce61bd9acd6cb7308e7eaf0afaa771141f65106e82293bdb89",
+      "size_bytes": 3163,
+      "source": {
+        "git_blob": "68dbe132378324806e19192e43754f87bda998ab",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "src/content/pages/milestones/green-21-2-three-macs.md",
+        "public_url": "https://radiolaria.dev/milestones/green-21-2-three-macs/"
+      }
+    },
+    "src/content/pages/milestones/green-21-3-live-questions.md": {
+      "sha256": "18bd4630f4ec60e094f090ac553c1431c7e0cebde7afe740e3ea98e3dd7a5d41",
+      "size_bytes": 3551,
+      "source": {
+        "git_blob": "49e940988dfdcff8a1fdbb69981105f6b247d5fb",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "src/content/pages/milestones/green-21-3-live-questions.md",
+        "public_url": "https://radiolaria.dev/milestones/green-21-3-live-questions/"
+      }
+    },
+    "src/content/pages/milestones/green-guest-rehearsal.md": {
+      "sha256": "504c07ccce64e297e04be459d3bcf69c90d747998f7d294879d91d44c6d3f128",
+      "size_bytes": 2028,
+      "source": {
+        "git_blob": "ef50c4ad713924434ad04d8fe823aeaa122377d2",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "src/content/pages/milestones/green-guest-rehearsal.md",
+        "public_url": "https://radiolaria.dev/milestones/green-guest-rehearsal/"
+      }
+    },
+    "src/content/pages/milestones/green-live-missing-operation.md": {
+      "sha256": "459aa2c535b551775d084363e8b36336b6e41a5180ef3da7ef48b6a6f235482d",
+      "size_bytes": 2321,
+      "source": {
+        "git_blob": "f7e4b202b1961cbf1ffa2a48cc3c7cfaeaa7e381",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "src/content/pages/milestones/green-live-missing-operation.md",
+        "public_url": "https://radiolaria.dev/milestones/green-live-missing-operation/"
+      }
+    },
+    "src/content/pages/milestones/incident-to-proof-atlas.md": {
+      "sha256": "7f2e3e4be7bcacd65b4943380d2242d051933e47b6337dc61bfb29e50472d870",
+      "size_bytes": 2427,
+      "source": {
+        "git_blob": "60931715b42315b7c4f39058e76fa85ee64b536c",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "src/content/pages/milestones/incident-to-proof-atlas.md",
+        "public_url": "https://radiolaria.dev/milestones/incident-to-proof-atlas/"
+      }
+    },
+    "src/content/pages/milestones/index.md": {
+      "sha256": "19cb6114fdf1b1ead72a775f5e7087df92674558636726ea165895c8bd93ef26",
+      "size_bytes": 360,
+      "source": {
+        "git_blob": "17f99543dda4b40ae9c3637df58bff354f41bbe0",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "src/content/pages/milestones/index.md",
+        "public_url": "https://radiolaria.dev/milestones/"
+      }
+    },
+    "src/content/pages/milestones/network19-typed-cart.md": {
+      "sha256": "ad8cdd68c96788b54ed299a19ff0ba4195419dfe7fabb8a5b7f739ea4a7d404a",
+      "size_bytes": 2548,
+      "source": {
+        "git_blob": "48637eaade7c6ff0fd65d1fb62788fa156555e21",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "src/content/pages/milestones/network19-typed-cart.md",
+        "public_url": "https://radiolaria.dev/milestones/network19-typed-cart/"
+      }
+    },
+    "src/content/pages/milestones/preferences-and-check-budget.md": {
+      "sha256": "ec2a2013cce01cab3fee84d192f7c985514c4551916c869ccfbc0eadfe61fc18",
+      "size_bytes": 2603,
+      "source": {
+        "git_blob": "a1aff29f71a826de446dc5fd30fae98ebe3cdc74",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "src/content/pages/milestones/preferences-and-check-budget.md",
+        "public_url": "https://radiolaria.dev/milestones/preferences-and-check-budget/"
+      }
+    },
+    "src/content/pages/milestones/published-reference-corpus.md": {
+      "sha256": "d8f23c93b127691e1a0cb48c803782ec9035103c50658afef85ec1ed5b41cda3",
+      "size_bytes": 2738,
+      "source": {
+        "git_blob": "1a89dc1ff77194c26145d60f41c30a4ee19f301a",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "src/content/pages/milestones/published-reference-corpus.md",
+        "public_url": "https://radiolaria.dev/milestones/published-reference-corpus/"
+      }
+    },
+    "src/content/pages/milestones/radik-bank-authored-tariff.md": {
+      "sha256": "a7a263098adf956b16ad74c51a96bb4fd9fe4d111f3a22307a7c38520d4b5906",
+      "size_bytes": 2296,
+      "source": {
+        "git_blob": "1d985a4b50c330d60f6ec2610f3443f0fe096d84",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "src/content/pages/milestones/radik-bank-authored-tariff.md",
+        "public_url": "https://radiolaria.dev/milestones/radik-bank-authored-tariff/"
+      }
+    },
+    "src/content/pages/milestones/radik-checkout-recovery-and-private-views.md": {
+      "sha256": "2cab82f273d1bf64bd2ac7d57753f3c8d02dea7729b927798e67eefc84803c40",
+      "size_bytes": 2527,
+      "source": {
+        "git_blob": "44cdce68c2a4ba055e8195d9e7a03d9ed6495182",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "src/content/pages/milestones/radik-checkout-recovery-and-private-views.md",
+        "public_url": "https://radiolaria.dev/milestones/radik-checkout-recovery-and-private-views/"
+      }
+    },
+    "src/content/pages/milestones/radik-finite-stand.md": {
+      "sha256": "1970719f2d13210513475378de586389f635ddc49a93a1407d73d58f25a9dab8",
+      "size_bytes": 2369,
+      "source": {
+        "git_blob": "e4bf9f5aec8314f4dfd2d3e2b9291408025637ba",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "src/content/pages/milestones/radik-finite-stand.md",
+        "public_url": "https://radiolaria.dev/milestones/radik-finite-stand/"
+      }
+    },
+    "src/content/pages/milestones/radik-green-station-preview.md": {
+      "sha256": "f2df0f1234732abbc6cae16edea0330c20b1c3482f7c42d8f7c3e02c104a9bb2",
+      "size_bytes": 2242,
+      "source": {
+        "git_blob": "b50805b94f3db357c88da828b73ae402bd6a3904",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "src/content/pages/milestones/radik-green-station-preview.md",
+        "public_url": "https://radiolaria.dev/milestones/radik-green-station-preview/"
+      }
+    },
+    "src/content/pages/milestones/radik-live-terminal-task.md": {
+      "sha256": "9c35e6b84d10c4cee2082a28f6a3a01a8bacc847dfbd10272060e6d618c66d01",
+      "size_bytes": 2131,
+      "source": {
+        "git_blob": "52ba4ef439449bd735cc355c12b10b0f0114cb9a",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "src/content/pages/milestones/radik-live-terminal-task.md",
+        "public_url": "https://radiolaria.dev/milestones/radik-live-terminal-task/"
+      }
+    },
+    "src/content/pages/milestones/radik-mac-pilot.md": {
+      "sha256": "e06a5b4b1c7be0c2abf6a8ca788dcdae37b8b165ef6851e5aadee581fffab6e3",
+      "size_bytes": 2181,
+      "source": {
+        "git_blob": "27610ff5e790f7fa9717ee115e99d918b783b4e1",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "src/content/pages/milestones/radik-mac-pilot.md",
+        "public_url": "https://radiolaria.dev/milestones/radik-mac-pilot/"
+      }
+    },
+    "src/content/pages/milestones/radik-recipe-to-kitchen-ticket.md": {
+      "sha256": "be947c9584ddcadc71be99f606b3b94ba3d8fae2c308330a7e4d3b9220f59973",
+      "size_bytes": 2205,
+      "source": {
+        "git_blob": "ba82ba4931ea41f888b18a43b8d76db85af3fa7b",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "src/content/pages/milestones/radik-recipe-to-kitchen-ticket.md",
+        "public_url": "https://radiolaria.dev/milestones/radik-recipe-to-kitchen-ticket/"
+      }
+    },
+    "src/content/pages/milestones/radik-saved-stock-contribution.md": {
+      "sha256": "f2e0be456c18cad2fc8a06659c465da877affb58b8d4639e43dd200a91709d6f",
+      "size_bytes": 2170,
+      "source": {
+        "git_blob": "6422125c274ae2b485f23ce28f545513e956c54d",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "src/content/pages/milestones/radik-saved-stock-contribution.md",
+        "public_url": "https://radiolaria.dev/milestones/radik-saved-stock-contribution/"
+      }
+    },
+    "src/content/pages/milestones/reuse-recheck-and-continue.md": {
+      "sha256": "a11a59c407e2af808652a8bca4a7b170f7b555062ac18033c4fba1e2e07ec3c9",
+      "size_bytes": 2681,
+      "source": {
+        "git_blob": "0f127ef75fc72cf975ca55cd28953b0432829fe6",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "src/content/pages/milestones/reuse-recheck-and-continue.md",
+        "public_url": "https://radiolaria.dev/milestones/reuse-recheck-and-continue/"
+      }
+    },
+    "src/content/pages/milestones/sentinel-local-continuation.md": {
+      "sha256": "1788024d20e42e6d1369af27aea5e9ffb5add6d1226a1966d6dbf2b116dd66c7",
+      "size_bytes": 2587,
+      "source": {
+        "git_blob": "37449b1853a819b7e34168790483a44573b419a7",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "src/content/pages/milestones/sentinel-local-continuation.md",
+        "public_url": "https://radiolaria.dev/milestones/sentinel-local-continuation/"
+      }
+    },
+    "src/content/pages/milestones/station-workshop-owner-decision.md": {
+      "sha256": "cdd45be400038138db60a87cf1e5d3e917d07178ddcf4dd0738e6032a50f0b4d",
+      "size_bytes": 2421,
+      "source": {
+        "git_blob": "7662a9f5c588fa8bf55f7b3ba816ea15bf690e4a",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "src/content/pages/milestones/station-workshop-owner-decision.md",
+        "public_url": "https://radiolaria.dev/milestones/station-workshop-owner-decision/"
+      }
+    },
+    "src/content/pages/milestones/supporting-records.md": {
+      "sha256": "f0a947101f6ce91c772af217f9feb35dd8e0e2a90e80e78ce3e1c25cd59fb2ba",
+      "size_bytes": 1847,
+      "source": {
+        "git_blob": "592d7bc2b73966b8786667a8adfa5a159aec10d4",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "src/content/pages/milestones/supporting-records.md",
+        "public_url": "https://radiolaria.dev/milestones/supporting-records/"
+      }
+    },
+    "src/content/pages/milestones/testflix-current-consent.md": {
+      "sha256": "3f9d3261787a0eafc6ee96674353edb95dd99945ebd0ae334edb338a4800a973",
+      "size_bytes": 2895,
+      "source": {
+        "git_blob": "6cbb06353f039d0c45844ccfebd6f398033fe665",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "src/content/pages/milestones/testflix-current-consent.md",
+        "public_url": "https://radiolaria.dev/milestones/testflix-current-consent/"
+      }
+    },
+    "src/content/pages/milestones/trace-21-3.md": {
+      "sha256": "cdee6c025d1c119ba7dfc294db0aa82ac188b2644636f4a271da402b72810057",
+      "size_bytes": 497,
+      "source": {
+        "git_blob": "5c25df046fa5d4bf70824a6013d591e096497a42",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "src/content/pages/milestones/trace-21-3.md",
+        "public_url": "https://radiolaria.dev/milestones/green-21-3-live-questions/trace/"
+      }
+    },
+    "src/content/pages/milestones/two-domains-shared-rules.md": {
+      "sha256": "afda9aa5cb6d5d30a4a55de00ff885849de8e35957b4ee68a6b1581a033a0314",
+      "size_bytes": 2366,
+      "source": {
+        "git_blob": "4ac3d6c5b021a3b2f1f8855e01e7169dc0f1cfd8",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "src/content/pages/milestones/two-domains-shared-rules.md",
+        "public_url": "https://radiolaria.dev/milestones/two-domains-shared-rules/"
+      }
+    },
+    "src/content/pages/milestones/wedding-computation-and-checks.md": {
+      "sha256": "679301045cc1c5c7298e54254873bc0e18c26061ad57ba27a55da9bf174a5df2",
+      "size_bytes": 2579,
+      "source": {
+        "git_blob": "c3453ad75d8c9a1f48923edf1b3ea3b3bf964d2a",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "src/content/pages/milestones/wedding-computation-and-checks.md",
+        "public_url": "https://radiolaria.dev/milestones/wedding-computation-and-checks/"
+      }
+    },
+    "src/content/pages/milestones/workspace-survives-audio-loss.md": {
+      "sha256": "67fd302e2d8925ec0858b23aa92eb502ba21786ee34b8e203a601b4067477aea",
+      "size_bytes": 2526,
+      "source": {
+        "git_blob": "021be572b07a3e90eae2b36464ec3e32866300f7",
+        "git_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+        "git_path": "src/content/pages/milestones/workspace-survives-audio-loss.md",
+        "public_url": "https://radiolaria.dev/milestones/workspace-survives-audio-loss/"
+      }
+    }
+  },
+  "public_assets": 11,
+  "reader_pages": 31,
+  "schema": "radiolaria.milestones.public_snapshot.v1",
+  "source_bundle_sha256": "aa539513329338b9ea4aaddbfcd9d32b296488e39ba99f217ba300e2eacbfa9c",
+  "source_catalogue_sha256": "5d08879663206329871b61a39722ab3fee96d4bdfcf056890b066a42e9e6eb2c",
+  "source_commit": "30c91d14f6ee9615218956473c35faf509d90142",
+  "stories": 28,
+  "supporting_records": 33
+}
