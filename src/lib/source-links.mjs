@@ -1,5 +1,6 @@
 import registry from '../data/source-link-mappings.json' with { type: 'json' };
 import artifacts from '../data/artifacts.json' with { type: 'json' };
+import { currentGreen } from './green-releases.mjs';
 import { load } from 'cheerio';
 import { unified } from 'unified';
 import remarkParse from 'remark-parse';
@@ -59,13 +60,17 @@ export function splitRepositoryRef(encodedPath, refs) {
 }
 const escape = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const labels = label => ({ 'GitHub':'', 'GitLab':'', 'GitLab mirror':'', 'GitHub ↗':'', 'GitLab ↗':'', 'Source on GitLab':'Source code', 'Source on GitLab ↗':'Source code', 'View on GitLab ↗':'View source', 'View on GitLab':'View source' })[label.trim()] ?? label;
-export function pairMarkup(url, label, labelHtml = null) {
+const greenReleaseMirrorLabel = 'GitLab release page';
+
+export function pairMarkup(url, label, labelHtml = null, isGreenRelease = false) {
   const pair = sourcePair(url);
   if (!pair) return null;
   const description = labels(label);
   const display = description === label && labelHtml !== null ? labelHtml : escape(description);
   const accessible = description || (pair.kind === 'project' ? 'Radiolaria OS source code' : 'Radiolaria source');
-  return `<span class="repository-reference" data-source-pair="${escape(pair.github_url)}">${display ? `<span class="repository-description">${display}</span> ` : ''}<span class="repository-links"><a href="${escape(githubNavigationHref(pair.github_url))}" aria-label="${escape(accessible)} — GitHub">GitHub</a><span aria-hidden="true"> · </span><a href="${escape(pair.gitlab_url)}" aria-label="${escape(accessible)} — GitLab mirror">GitLab mirror</a></span></span>`;
+  const mirrorLabel = isGreenRelease ? greenReleaseMirrorLabel : 'GitLab mirror';
+  const mirrorName = isGreenRelease ? mirrorLabel : `${accessible} — ${mirrorLabel}`;
+  return `<span class="repository-reference" data-source-pair="${escape(pair.github_url)}">${display ? `<span class="repository-description">${display}</span> ` : ''}<span class="repository-links"><a href="${escape(githubNavigationHref(pair.github_url))}" aria-label="${escape(accessible)} — GitHub">GitHub</a><span aria-hidden="true"> · </span><a href="${escape(pair.gitlab_url)}" aria-label="${escape(mirrorName)}">${escape(mirrorLabel)}</a></span></span>`;
 }
 export function pairHtmlLinks(html, fragment = false) {
   const $ = load(html, null, !fragment);
@@ -77,7 +82,8 @@ export function pairHtmlLinks(html, fragment = false) {
       return;
     }
     const url = a.attr('href');
-    const replacement = a.closest('pre,code').length ? null : pairMarkup(url, a.text().trim(), a.html());
+    const isGreenRelease = a.is('[data-green-release-pair]') && url === currentGreen.release_url;
+    const replacement = pairMarkup(url, a.text().trim(), a.html(), isGreenRelease);
     if (replacement) {
       a.replaceWith(replacement);
     } else if (githubNavigationHref(url) !== url) {

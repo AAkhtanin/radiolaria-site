@@ -11,7 +11,7 @@ const download = `<a class="button button-primary" data-green-download href="${g
 export const greenFirstLaunch = `<a class="text-link" href="${launch}">First launch</a>`;
 export const greenActions = `<div class="guide-actions">${download}${greenFirstLaunch}</div>`;
 export const homeGreenActions = `<div class="hero-actions">${download}<a class="button button-secondary" href="#try-the-work-yourself">See it in action</a></div>`;
-export const greenInstallDetails = `[GitHub release](${green.release_url}) · [GitLab mirror](${green.mirror_download_url}) · [Pinned mirror file](${green.pinned_download_url}) · [SHA-256 file](${green.checksums_url}) · [Release metadata (JSON)](${green.metadata_url}) · [Publisher checksums](${release.published_checksum_url})
+export const greenInstallDetails = `<a data-green-release-pair href="${green.release_url}">GitHub release</a> · [Download from GitLab](${green.mirror_download_url}) · [Pinned mirror file](${green.pinned_download_url}) · [SHA-256 file](${green.checksums_url}) · [Release metadata (JSON)](${green.metadata_url}) · [Publisher checksums](${release.published_checksum_url})
 
 | Release detail | Value |
 | --- | --- |

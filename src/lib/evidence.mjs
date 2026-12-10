@@ -21,6 +21,7 @@ export const round2Milestone = {
   operatorUrl: round2.sources[0].url,
 };
 export const evidenceBrief = round2.brief;
+export const evidenceBriefs = [round2.brief, round2.previous_brief];
 
 export const evidenceSources = [...new Map([...data.records, data.verify].flatMap(record => [
   ...record.sources,
@@ -42,8 +43,10 @@ function recordDates(record) {
 
 function reproducibility(record) {
   const sources = record.sources.slice(1);
+  const update = record.operator_update;
   const details = [
     ...sources.map(source => `<li>${sourceLink(source)}</li>`),
+    ...(update ? [`<li data-operator-update>${escape(update.label)}<br>Archive SHA-256 ${code(update.digests['bitgrit-aaif-round2-evidence.tar.gz'])}<br>Manifest SHA-256 ${code(update.digests['MANIFEST.sha256'])}</li>`] : []),
     ...((record.releases || []).map(release=>`<li>${escape(release.version)} · ${time(release.date)}</li>`)),
     ...((record.revisions || []).map(revision=>`<li>${escape(revision.role)} · ${escape(revision.repository)} · ${code(revision.commit)}</li>`)),
     ...(record.head ? [`<li>Pull request head · ${code(record.head)}</li>`] : []),
@@ -51,7 +54,7 @@ function reproducibility(record) {
     ...((record.artifacts || []).map(artifact => `<li>${artifact.url ? link(artifact.url, artifact.path) : escape(artifact.path)} · ${link(artifact.receipt,'Receipt')}<br>SHA-256 ${code(artifact.sha256)}</li>`)),
   ];
   const archive = record.operator_archive;
-  if (archive) details.push(`<li>Operator archive revision ${archive.revision} · ${time(archive.at)}<br>Archive SHA-256 ${code(archive.archive_sha256)}<br>Manifest SHA-256 ${code(archive.manifest_sha256)}</li>`);
+  if (archive) details.push(`<li data-operator-history>Historical snapshot · Rev ${archive.revision} · ${time(archive.at.slice(0,10))}<br>Archive SHA-256 ${code(archive.archive_sha256)}<br>Manifest SHA-256 ${code(archive.manifest_sha256)}</li>`);
   return `<details class="evidence-details"><summary>Sources and reproducibility</summary>
 ${record.details ? `<p>${escape(record.details)}</p>` : ''}
 ${recordDates(record)}

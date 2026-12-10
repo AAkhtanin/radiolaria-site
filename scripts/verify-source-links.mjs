@@ -29,7 +29,7 @@ const milestonePins = new Set(milestoneData.sources.map(source => source.url).fi
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const mode = process.env.SITE_MODE === 'preview' ? 'preview' : 'production';
 const dist = path.join(root, mode === 'preview' ? 'dist-preview' : 'dist');
-const out = path.join(root, 'deliverables/evidence-20261210-a1', mode);
+const out = path.join(root, 'deliverables/evidence-20261210-a2', mode);
 const before = path.join(root, 'deliverables/github-gitlab-links-20261109/before/dist');
 const supplied = load(await readFile(path.join(root, 'src/fragments/one-request/ONE_REQUEST_CONTENT.html'), 'utf8'));
 const suppliedGitLab = new Set(supplied('a[href^="https://gitlab.com/"]').toArray().map(node=>supplied(node).attr('href')));
@@ -107,11 +107,14 @@ function inspectPairs($, selector, location) {
     if (!row) return;
     keys.push(key);
     check(isDeepStrictEqual(links.map(a=>$(a).attr('href')),[githubNavigationHref(row.github_url),row.gitlab_url]), 'Pair uses direct GitHub first and the exact GitLab mirror', {key,...location});
-    check(isDeepStrictEqual(links.map(a=>normal($(a).text())),['GitHub','GitLab mirror']), 'Platform labels are clear', {key,...location});
+    const usesReleaseLabel = location.page === '/radik/download/' && key === green213.software_release.release_url;
+    const mirrorLabel = usesReleaseLabel ? 'GitLab release page' : 'GitLab mirror';
+    check(isDeepStrictEqual(links.map(a=>normal($(a).text())),['GitHub',mirrorLabel]), 'Platform labels are clear', {key,...location});
     const label = normal(pair.children('.repository-description').text());
     for (const [i,a] of links.entries()) {
-      const link=$(a), platform=i===0?'GitHub':'GitLab mirror', accessible=normal(link.attr('aria-label'));
-      check(accessible.endsWith(' — '+platform) && accessible.length > platform.length + 3 && (!label || accessible.startsWith(label+' — ')), 'Source links retain descriptive accessible names', {key,platform,accessible,...location});
+      const link=$(a), platform=i===0?'GitHub':mirrorLabel, accessible=normal(link.attr('aria-label'));
+      const expectedName = usesReleaseLabel && i === 1 ? platform : `${label} — ${platform}`;
+      check(usesReleaseLabel && i === 1 ? accessible === expectedName : accessible.endsWith(' — '+platform) && accessible.length > platform.length + 3 && (!label || accessible === expectedName), 'Source links retain descriptive accessible names', {key,platform,accessible,...location});
       check(!link.is('[hidden],[disabled],[onclick],[tabindex="-1"]') && !link.closest('[hidden]').length, 'Source links remain ordinary keyboard-reachable anchors', {key,platform,...location});
     }
     occurrence(row,{...location,occurrence:index+1,description:label});

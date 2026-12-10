@@ -21,13 +21,13 @@ import { currentGreen, greenChecksum, greenReleaseMetadata, greenReleases } from
 import milestoneData from '../src/data/milestones.json' with { type: 'json' };
 import { milestoneRoutes, milestoneSources, milestoneAssetPaths } from '../src/lib/milestones.mjs';
 
-import { evidenceSources, evidencePublic, evidenceBrief, round2Milestone } from '../src/lib/evidence.mjs';
+import { evidenceSources, evidencePublic, evidenceBriefs, round2Milestone } from '../src/lib/evidence.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const policy = getSitePolicy();
 const dist = path.join(root, policy.outputDir);
 const origin = policy.origin;
-const reportPrefix = `review/evidence-a1-${policy.mode}`;
+const reportPrefix = `review/evidence-a2-${policy.mode}`;
 const contentRoutes = ['/', '/vision/', '/understand/', '/demonstrations/', '/demonstrations/workspace/', '/build/', '/research/', '/about/', '/read-with-ai/', '/read-with-ai/start/', '/workshop/', '/workshop/work-assistant-handoff/', '/downloads/'];
 contentRoutes.push('/downloads/source-links/');
 contentRoutes.push('/understand/one-request/');
@@ -482,7 +482,7 @@ await section('Prepared image provenance and exact public asset identities', asy
 });
 
 await section('Publication allowlist and static-search outputs', async () => {
-  const preservedPaths = new Set([...oneRequestAssetPaths, ...radikAssetPaths, ...milestoneAssetPaths, evidenceBrief.href.slice(1)]);
+  const preservedPaths = new Set([...oneRequestAssetPaths, ...radikAssetPaths, ...milestoneAssetPaths, ...evidenceBriefs.map(brief => brief.href.slice(1))]);
   const publicAllowed = new Set(['robots.txt', '_headers', `downloads/${handoffName}`, ...preservedPaths,
     ...uxImages.assets.map(asset => asset.path.slice(1)),
     ...registry.filter(a => a.case_id).map(a => a.local_route.slice(1)),
@@ -546,18 +546,54 @@ await section('Publication allowlist and static-search outputs', async () => {
 await section('Evidence, publisher sources, and Workspace verification', async () => {
   const route = '/evidence/';
   const $ = html.get(route).$;
-  const pdf = await readFile(path.join(dist,evidenceBrief.href));
-  check(pdf.length === evidenceBrief.bytes && digest(pdf) === evidenceBrief.sha256 && pdf.subarray(0,5).toString()==='%PDF-','Exact Evidence brief bytes');
+  for (const brief of evidenceBriefs) for (const folder of [path.join(root,'public'),dist]) {
+    const pdf = await readFile(path.join(folder,brief.href));
+    check(pdf.length === brief.bytes && digest(pdf) === brief.sha256 && pdf.subarray(0,5).toString()==='%PDF-','Exact Evidence brief bytes',brief.href);
+  }
   const catalogue = html.get('/milestones/').$;
   check(catalogue('#month-2026-12 .milestone-card').first().attr('id') === round2Milestone.id && catalogue(`#${round2Milestone.id} h3 a`).attr('href') === round2Milestone.evidenceUrl && catalogue(`#${round2Milestone.id} a[href="${round2Milestone.operatorUrl}"]`).length===1, 'Round 2 leads December and links the canonical evidence and operator report');
   for (const [name,count] of [['All',29],['Radik',14],['Core',15]]) check(catalogue(`button[data-filter="${name}"] span`).text()===String(count),`Milestone count: ${name}`);
-  check($(`#aaif-round2-reference-replay`).closest('article').find(`a[href="${evidenceBrief.href}"]`).length===1,'Round 2 links the technical brief');
   const $md = markdown.get(route+'index.md').$;
   for (const view of [$,$md]) {
     check(view('.evidence-record').length === evidencePublic.records.length, 'Ten Evidence records rendered');
     for (const record of evidencePublic.records) {
       const card=view(`h3[id="${record.id}"]`).closest('.evidence-record');
       check(card.length===1 && card.find('summary').text()==='Sources and reproducibility' && card.find('a.evidence-action').attr('href')===record.sources[0].url,`Evidence card and primary destination: ${record.id}`);
+    }
+  }
+  const round2 = evidencePublic.records.find(record => record.id === 'aaif-round2-reference-replay');
+  for (const view of [$,$md]) {
+    const card = view('#aaif-round2-reference-replay').closest('article');
+    check(card.find(`a[href="${round2.brief.href}"]`).text() === round2.brief.label &&
+      !card.find(`a[href="${round2.previous_brief.href}"]`).length, 'Round 2 links the current brief in both formats');
+    const details = card.find('details');
+    check(details.find('p').first().text() === round2.details, 'Updated Round 2 account is rendered verbatim');
+    const [correction, manifest] = round2.sources.slice(-2);
+    for (const source of [correction, manifest]) {
+      check(details.find(`a[href="${source.url}"]`).text() === source.label, 'Dated correction and live manifest link are distinct', source.label);
+    }
+    const update = details.find('[data-operator-update]');
+    const liveDigests = round2.operator_update.digests;
+    check(update.text().startsWith(round2.operator_update.label) &&
+      isDeepEqualJSON(update.find('code').toArray().map(node => view(node).text()),
+        [liveDigests['bitgrit-aaif-round2-evidence.tar.gz'],liveDigests['MANIFEST.sha256']]),
+      'Dated operator update includes both complete SHA-256 values');
+    const history = details.find('[data-operator-history]');
+    check(history.text().startsWith('Historical snapshot · Rev 4 · 2026-12-09') &&
+      history.text().includes(round2.operator_archive.archive_sha256) &&
+      history.text().includes(round2.operator_archive.manifest_sha256),
+      'Previous digests are explicitly dated as historical');
+  }
+  const downloadRoute = '/radik/download/';
+  for (const view of [html.get(downloadRoute).$,markdown.get(downloadRoute+'index.md').$]) {
+    for (const [url,label] of [
+      [currentGreen.mirror_release_url,'GitLab release page'],
+      [currentGreen.mirror_download_url,'Download from GitLab'],
+      [currentGreen.pinned_download_url,'Pinned mirror file'],
+    ]) {
+      const anchor = view(`a[href="${url}"]`).filter((_,node) => view(node).text() === label);
+      check(anchor.length === 1 && (anchor.attr('aria-label') ?? anchor.text()) === label,
+        'Green release and installer destinations have distinct visible and accessible labels', label);
     }
   }
   check(isDeepEqualJSON((await readJSON(path.join(dist,'read-with-ai/source-maps/evidence.json'))).public_evidence,evidencePublic),'Public Evidence dataset is discoverable in its AI topic');
@@ -786,7 +822,7 @@ await section('Published website preservation, legacy anchors, facts and case Re
   for(const [route, value] of html) for(const a of value.$('.table-of-contents a[href^="#"]').toArray()) check(value.$(`[id="${value.$(a).attr('href').slice(1)}"]`).length===1, `TOC target: ${route} ${value.$(a).text()}`);
   const cases = await readJSON(path.join(root,'src/data/cases.generated.json'));
   check(preservation.result === 'PASS', 'Immutable accepted evidence, current Reader fields and available before comparison');
-  metrics.task06_preservation = { result: preservation.result, before: preservation.before, completion_status: preservation.completion_status, immutable_files: preservation.immutable_files.length, payloads: preservation.reader_payloads.length, report: `review/evidence-a1-${policy.mode}-one-request-preservation.json` };
+  metrics.task06_preservation = { result: preservation.result, before: preservation.before, completion_status: preservation.completion_status, immutable_files: preservation.immutable_files.length, payloads: preservation.reader_payloads.length, report: `review/evidence-a2-${policy.mode}-one-request-preservation.json` };
   metrics.reader_serialization_delta = preservation.reader_payloads.filter(row => row.changed).map(row => ({id: row.id, before: row.before, after: row.after}));
   check(JSON.stringify(cases.map(c=>c.id).sort())===JSON.stringify([...requiredCaseIds].sort()),'Exact ten focus case IDs');
   const expectations = {

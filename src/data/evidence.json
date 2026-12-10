@@ -49,7 +49,7 @@
           "url": "https://github.com/aaif/wg-identity-and-trust/issues/13#issuecomment-7521269872"
         },
         {
-          "label": "Revision history",
+          "label": "9 Dec 2026 · Rev 4 history",
           "url": "https://github.com/aaif/wg-identity-and-trust/issues/13#issuecomment-7546797623"
         },
         {
@@ -61,7 +61,11 @@
           "url": "https://aaif-direct.bitgrit.net/round2/comparison_matrix_round2.csv"
         },
         {
-          "label": "Archive manifest (SHA-256)",
+          "label": "10 Dec 2026 · Operator correction and digests",
+          "url": "https://github.com/aaif/wg-identity-and-trust/issues/13#issuecomment-7586269255"
+        },
+        {
+          "label": "Live archive manifest (SHA-256)",
           "url": "https://aaif-direct.bitgrit.net/round2/MANIFEST.sha256"
         }
       ],
@@ -80,7 +84,7 @@
           "commit": "17f066010894ed53bf0f349717e17c260f5e02d2"
         }
       ],
-      "details": "The demos cover action commitment, action packet portability and the audit hash chain. All 534 tests came from test_action_commit_packet_lifecycle_g2_a_v01.py. The four file receipts cover the three outputs and that test log. The November case records retain the author_operated label. Bitgrit published revision 4 of the archive on 9 December.",
+      "details": "The demos cover action commitment, action packet portability and the audit hash chain. All 534 tests came from test_action_commit_packet_lifecycle_g2_a_v01.py. The four file receipts cover the three outputs and that test log. On 10 December, Bitgrit updated the case records and comparison matrix. Cases 1, 3 and 5a retain the author_operated label. The three outputs and the test log are unchanged.",
       "artifacts": [
         {
           "path": "acp-lifecycle-g2-a5.json",
@@ -114,16 +118,33 @@
         "archive_sha256": "de8f493b509197604f4356126e14985d59305d121750c0165195edc0af74753c"
       },
       "brief": {
-        "href": "/assets/evidence/radiolaria-round2-replay-2026-12-10.pdf",
+        "href": "/assets/evidence/radiolaria-round2-replay-2026-12-10-v2.pdf",
         "label": "Technical brief (PDF, 3 pages)",
-        "bytes": 49344,
-        "sha256": "85a2f00a07ad14d5e14105fdf3311570ebbe9c84c30e59d837fc2f3e3410511a"
+        "bytes": 49731,
+        "sha256": "5d6aae092a1e511b06e63250702e17dd7e216f3bdaffefd3772871354a96a42e"
       },
       "milestone": {
         "id": "round2-reference-replay",
         "title": "Three reference demos match on an independent run",
         "summary": "Bitgrit matched the three published outputs byte for byte. Its test log records 534 passes in one lifecycle test file.",
         "context": "Radiolaria OS · Reference release · Local run with mock effects"
+      },
+      "operator_update": {
+        "label": "Operator update · 10 Dec 2026",
+        "digests": {
+          "MANIFEST.sha256": "60e47eb6df3b73a54559514716ae5d4c217e99809eda6d2f89458714ad8804f2",
+          "bitgrit-aaif-round2-evidence.tar.gz": "b3a8ec2a550ce702b37035cd83e0d6b590a0c5e6e8a3656522421871b535ad45",
+          "comparison_matrix_round2.csv": "3fcde335fd0194f3622962acef66ba7324b4b6dd672800fba4d964bbe5d87e5c",
+          "records/radiolaria_os-case-1.json": "1dbc44aff0a5c6f89302f991a59f85ede873e95cf1c0f0fc6da2b09ba7d201dd",
+          "records/radiolaria_os-case-3.json": "c9ffa25f9e76b81cdbeff6fe4a0817737ef202fbad910d2425d29e77d20b42b0",
+          "records/radiolaria_os-case-5a.json": "c12db2f72a712c13eb0978c24de73db9cb9847f2c7c105d3021490748272eea9"
+        }
+      },
+      "previous_brief": {
+        "href": "/assets/evidence/radiolaria-round2-replay-2026-12-10.pdf",
+        "label": "Technical brief (PDF, 3 pages)",
+        "bytes": 49344,
+        "sha256": "85a2f00a07ad14d5e14105fdf3311570ebbe9c84c30e59d837fc2f3e3410511a"
       }
     },
     {
