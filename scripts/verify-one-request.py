@@ -26,7 +26,7 @@ edited = {
     "src/lib/static-policy.mjs", "src/data/repository-links.json", "src/data/source-link-mappings.json", "src/lib/document-links.mjs",
     "src/lib/source-links.mjs",
     "src/pages/read-with-ai/sources.json.ts", "src/pages/downloads/source-links/index.json.ts",
-    "tests/source-links.test.mjs",
+    "tests/source-links.test.mjs", "tests/local-review.spec.ts",
     "AGENTS.md", "README.md", "SITE_STATE.md",
 }
 

@@ -10,6 +10,7 @@ import { radikAssetPaths, radikGitLabUrls } from '../src/lib/radik-assets.mjs';
 import radikRelease from '../src/data/radik-green-21-2.json' with { type: 'json' };
 import fieldPurchase from '../src/data/radik-field-purchase.json' with { type: 'json' };
 import green213 from '../src/data/radik-green-21-3.json' with { type: 'json' };
+import repositoryLinks from '../src/data/repository-links.json' with { type: 'json' };
 
 import milestoneData from '../src/data/milestones.json' with { type: 'json' };
 
@@ -107,14 +108,16 @@ function inspectPairs($, selector, location) {
     if (!row) return;
     keys.push(key);
     check(isDeepStrictEqual(links.map(a=>$(a).attr('href')),[githubNavigationHref(row.github_url),row.gitlab_url]), 'Pair uses direct GitHub first and the exact GitLab mirror', {key,...location});
+    const isProjectNavigation = key === repositoryLinks.project && pair.is('.project-links') && pair.closest('.site-header,.site-footer').length === 1;
     const usesReleaseLabel = location.page === '/radik/download/' && key === green213.software_release.release_url;
-    const mirrorLabel = usesReleaseLabel ? 'GitLab release page' : 'GitLab mirror';
+    const mirrorLabel = isProjectNavigation ? 'GitLab' : usesReleaseLabel ? 'GitLab release page' : 'GitLab mirror';
     check(isDeepStrictEqual(links.map(a=>normal($(a).text())),['GitHub',mirrorLabel]), 'Platform labels are clear', {key,...location});
     const label = normal(pair.children('.repository-description').text());
     for (const [i,a] of links.entries()) {
       const link=$(a), platform=i===0?'GitHub':mirrorLabel, accessible=normal(link.attr('aria-label'));
-      const expectedName = usesReleaseLabel && i === 1 ? platform : `${label} — ${platform}`;
-      check(usesReleaseLabel && i === 1 ? accessible === expectedName : accessible.endsWith(' — '+platform) && accessible.length > platform.length + 3 && (!label || accessible === expectedName), 'Source links retain descriptive accessible names', {key,platform,accessible,...location});
+      const usesPlatformName = isProjectNavigation || (usesReleaseLabel && i === 1);
+      const name = accessible || normal(link.text());
+      check(usesPlatformName ? name === platform : name.endsWith(' — '+platform) && name.length > platform.length + 3 && (!label || name === `${label} — ${platform}`), 'Source links retain descriptive accessible names', {key,platform,name,...location});
       check(!link.is('[hidden],[disabled],[onclick],[tabindex="-1"]') && !link.closest('[hidden]').length, 'Source links remain ordinary keyboard-reachable anchors', {key,platform,...location});
     }
     occurrence(row,{...location,occurrence:index+1,description:label});

@@ -1,4 +1,3 @@
-import repositoryLinks from './repository-links.json';
 import { milestoneBreadcrumbs } from '../lib/milestones.mjs';
 
 export const primaryNavigation = [
@@ -9,12 +8,6 @@ export const primaryNavigation = [
   { label: 'Build', href: '/build/' },
   { label: 'Research', href: '/research/' },
   { label: 'About', href: '/about/' },
-] as const;
-
-export const utilityNavigation = [
-  { label: 'Read with AI', href: '/read-with-ai/' },
-  { label: 'GitHub', href: repositoryLinks.project },
-  { label: 'Search', href: '/search/' },
 ] as const;
 
 export const routeLabels: Record<string, string> = {

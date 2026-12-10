@@ -1,6 +1,6 @@
 ---
 import BrandMark from './BrandMark.astro';
-import repositoryLinks from '../data/repository-links.json';
+import ProjectRepositoryLinks from './ProjectRepositoryLinks.astro';
 import { getSitePolicy } from '../lib/origin.mjs';
 interface Props { home?: boolean }
 const { home = false } = Astro.props;
@@ -15,7 +15,7 @@ const policy = getSitePolicy();
     <nav class="footer-navigation" aria-label="Further reading">
       <div><span class="eyebrow">Explore</span><a href="/vision/">Vision</a><a href="/demonstrations/">Demonstrations</a><a href="/milestones/">Milestones</a><a href="/evidence/">Evidence</a><a href="/workshop/">Workshop</a><a href="/build/">Build</a></div>
       <div><span class="eyebrow">Take a closer look</span><a href="/read-with-ai/">Read with AI</a><a href="/downloads/">Downloads</a><a href="/research/#reference-today">Reference today</a><a href="/research/#governance-context">Governance context</a></div>
-      <div><span class="eyebrow">Continue</span><a href="/about/">About</a><a href="/about/#commercial-licensing">Commercial licensing</a><a href="mailto:andrii@radiolaria.dev">andrii@radiolaria.dev</a><a data-direct-source href={repositoryLinks.project}>Source on GitHub ↗</a><a href="/sitemap/">Sitemap</a></div>
+      <div><span class="eyebrow">Continue</span><a href="/about/">About</a><a href="/about/#commercial-licensing">Commercial licensing</a><a href="mailto:andrii@radiolaria.dev">andrii@radiolaria.dev</a><ProjectRepositoryLinks /><a href="https://doi.org/10.5281/zenodo.23054590">Radiolaria OS on Zenodo</a><a href="/sitemap/">Sitemap</a></div>
     </nav>
   </div>
   <p class="repository-help">Source links lead to GitHub and include verified GitLab mirrors where available. <a href="/downloads/source-links/">Links for unchanged documents</a>.</p>

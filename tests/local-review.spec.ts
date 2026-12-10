@@ -581,23 +581,20 @@ test('native browser 200% zoom is verified or explicitly left unestablished', as
   await page.keyboard.press(`${modifier}+0`);
 });
 
-test('keyboard navigation and mobile menu have visible focus and Escape recovery', async ({ page }) => {
+test('keyboard navigation has visible focus on mobile', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 900 });
   await page.goto('/');
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('#main-content')).toBeFocused();
-  const toggle = page.getByRole('button', { name: /Menu/ });
-  await toggle.focus(); await page.keyboard.press('Enter');
-  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  const header = page.locator('.site-header');
+  await expect(header.getByRole('button', { name: 'Menu' })).toHaveCount(0);
+  await header.getByRole('link', { name: 'Radiolaria home', exact: true }).focus();
   await page.keyboard.press('Tab');
   const first = page.locator('.primary-navigation a').first();
   await expect(first).toBeFocused();
   expect(await first.evaluate(el => getComputedStyle(el).outlineStyle)).not.toBe('none');
-  await page.keyboard.press('Escape');
-  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-  await expect(toggle).toBeFocused();
   await page.goto('/demonstrations/wedding/');
   const mobileTOC = page.locator('details[data-mobile-toc]');
   if (await mobileTOC.count() && !await mobileTOC.evaluate(el => (el as HTMLDetailsElement).open)) {
@@ -623,7 +620,7 @@ test('keyboard navigation and mobile menu have visible focus and Escape recovery
   const quantumResult = page.locator('#search-results a[href="/demonstrations/wedding/#quantum"]').first();
   await expect(quantumResult).toBeVisible(); await quantumResult.focus(); await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/demonstrations\/wedding\/#quantum$/);
-  save('keyboard', { viewport: { width: 320, height: 900 }, checks: ['skip-link to main', 'native menu open and Escape focus recovery', 'mobile native TOC anchor', 'CTA Enter', 'proof-card Enter with visible focus', 'Reader XML to TXT Tab and actual TXT HTTP Enter', 'search form Enter and result Enter'] });
+  save('keyboard', { viewport: { width: 320, height: 900 }, checks: ['skip-link to main', 'Tab reaches the first persistent navigation link', 'mobile native TOC anchor', 'CTA Enter', 'proof-card Enter with visible focus', 'Reader XML to TXT Tab and actual TXT HTTP Enter', 'search form Enter and result Enter'] });
 });
 
 test('clipboard works and denial retains visible, selectable fallback text', async ({ page, context, browser }) => {

@@ -27,6 +27,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const policy = getSitePolicy();
 const dist = path.join(root, policy.outputDir);
 const origin = policy.origin;
+const zenodoDoi = 'https://doi.org/10.5281/zenodo.23054590';
 const reportPrefix = `review/evidence-a2-${policy.mode}`;
 const contentRoutes = ['/', '/vision/', '/understand/', '/demonstrations/', '/demonstrations/workspace/', '/build/', '/research/', '/about/', '/read-with-ai/', '/read-with-ai/start/', '/workshop/', '/workshop/work-assistant-handoff/', '/downloads/'];
 contentRoutes.push('/downloads/source-links/');
@@ -202,6 +203,13 @@ await section('Required HTML routes and metadata', async () => {
     const ids = $('[id]').toArray().map(el => $(el).attr('id'));
     check(new Set(ids).size === ids.length, `Unique document anchors: ${route}`);
     check($('a[href="#"],a[href=""]').length === 0, `No empty navigation targets: ${route}`);
+    const navigation = $('.site-header .site-navigation');
+    check(navigation.length === 1 && !navigation.is('[hidden]') &&
+      !$('.site-header .menu-toggle,.site-header [aria-controls="site-navigation"]').length &&
+      navigation.find('a[href="/read-with-ai/"]').length === 1 &&
+      navigation.find('a[href="/downloads/"]').length === 1, `Static header shows both primary actions: ${route}`);
+    check($('.site-header .project-links').length === 1 && $('.site-footer .project-links').length === 1 &&
+      textOf($, `.site-footer a[href="${zenodoDoi}"]`) === 'Radiolaria OS on Zenodo', `Project repositories and DOI in shared navigation: ${route}`);
     if (contentRoutes.includes(route)) {
       check($('[data-pagefind-body]').length === 1, `Content indexing boundary: ${route}`);
       check($('link[rel="alternate"][type="text/markdown"]').attr('href') === `${route}index.md`, `Discoverable Markdown: ${route}`);
@@ -482,6 +490,9 @@ await section('Prepared image provenance and exact public asset identities', asy
 });
 
 await section('Publication allowlist and static-search outputs', async () => {
+  for (const [view,scope] of [[html.get('/downloads/').$,'main '],[markdown.get('/downloads/index.md').$,'']]) {
+    check(textOf(view, `${scope}a[href="${zenodoDoi}"]`) === 'Radiolaria OS on Zenodo', 'Downloads identifies the existing Zenodo record by name');
+  }
   const preservedPaths = new Set([...oneRequestAssetPaths, ...radikAssetPaths, ...milestoneAssetPaths, ...evidenceBriefs.map(brief => brief.href.slice(1))]);
   const publicAllowed = new Set(['robots.txt', '_headers', `downloads/${handoffName}`, ...preservedPaths,
     ...uxImages.assets.map(asset => asset.path.slice(1)),

@@ -14,7 +14,7 @@ updated_at: '2026-11-09'
 
 ## Reference source & technical documents
 
-<a data-direct-source href="https://github.com/AAkhtanin/hedgehog-os">Source on GitHub</a> · [Release & documents](https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01) · [Archived release record](https://zenodo.org/records/23054590).
+<a data-direct-source href="https://github.com/AAkhtanin/hedgehog-os">Source on GitHub</a> · [Release & documents](https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01) · [Radiolaria OS on Zenodo](https://doi.org/10.5281/zenodo.23054590).
 
 <details>
 <summary>Release details, sizes and archived records</summary>
