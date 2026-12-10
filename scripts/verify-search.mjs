@@ -44,6 +44,7 @@ const queries = [
   ['Station Workshop','/radik/checkpoints/'], ['Warehouse','/radik/local/'],
   ...fieldQueries.map(query => [query, '/radik/checkpoints/']),
   [rehearsalQuery,'/radik/checkpoints/'], ['One purchase across independent owners','/radik/field-and-live/'],
+  ['Bitgrit','/evidence/'], ['AP2 local controls','/evidence/'], ['Verify on Linux','/demonstrations/workspace/'],
   ['Radiolaria','/'],['Hedgehog','/read-with-ai/start/'],
   ['Work','/understand/'],['Root','/understand/'],['memory','/understand/']
 ];
@@ -88,7 +89,7 @@ for(const query of ['PRIVATE_MISTRAL_DIALOGUE','TASK02_MASTER_BRIEF','749028','4
 }
 await pf.destroy();
 const result=checks.every(c=>c.pass)&&privacy.every(c=>c.pass)&&disclosureChecks.every(c=>c.pass)?'PASS':'FAIL';
-await writeFile(`review/milestones-${policy.mode}-offline-search.json`,JSON.stringify({result,site_mode:policy.mode,site_origin:policy.origin,checked_at:new Date().toISOString(),scope:'Actual Pagefind WASM and built index, loaded from filesystem using a file-only fetch adapter; shared UI section selection points to existing server-open disclosures. No HTTP, browser UI, keyboard or rendering claim.',checks,disclosureChecks,privacy},null,2)+'\n');
+await writeFile(`review/evidence-${policy.mode}-offline-search.json`,JSON.stringify({result,site_mode:policy.mode,site_origin:policy.origin,checked_at:new Date().toISOString(),scope:'Actual Pagefind WASM and built index, loaded from filesystem using a file-only fetch adapter; shared UI section selection points to existing server-open disclosures. No HTTP, browser UI, keyboard or rendering claim.',checks,disclosureChecks,privacy},null,2)+'\n');
 console.log(`${result}: ${checks.length} Pagefind queries over built bytes; disclosure targets ${disclosureChecks.length}; privacy queries ${privacy.length}.`);
 for(const c of checks.filter(c=>!c.pass))console.log(c);
 if(result!=='PASS')process.exitCode=1;

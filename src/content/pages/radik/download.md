@@ -36,6 +36,8 @@ updated_at: "2026-12-03"
 
 <!-- green-install-details -->
 
+[First-launch instructions on GitHub](https://github.com/AAkhtanin/radiolaria-radik/blob/9612f3a02ddf6bdffc51a33bb940a77b365d2ae2/docs/public/online-pizzeria-21-3/README.md) · [Published 21.3 report](https://github.com/AAkhtanin/radiolaria-radik/blob/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/REPORT.xml)
+
 </details>
 
 ## Connection requirements
@@ -56,3 +58,5 @@ The ordinary training purchase requires no model sign-in. A fresh model question
 <!-- green-rehearsal-overview -->
 
 The [earlier one-Mac rehearsal report](/radik/assets/21.2/downloads/FIELD_REPORT_21_2.xml) remains separate. A guest’s first launch on a new Mac, a new guest network and a separate owner account remain specific field checks.
+
+<!-- commercial-contact -->

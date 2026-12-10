@@ -66,9 +66,8 @@ test('unsupported resources and other projects never receive invented counterpar
     assert.equal(sourcePair(url), null, url);
     assert.equal(sourceAlternatives(url), null, url);
     const md = `[Original record](${url})`;
-    const expected = isGitHubUrl(url) ? githubStatusRoute : url;
-    if (isGitHubUrl(url)) assert.equal(load(pairMarkdownLinks(md))('a').attr('href'), expected);
-    else assert.equal(pairMarkdownLinks(md), md);
+    const expected = url;
+    assert.equal(pairMarkdownLinks(md), md);
     const $ = load(pairHtmlLinks(`<p><a href="${url}">Original record</a></p>`, true));
     assert.equal($('[data-source-pair]').length, 0);
     assert.equal($('a').attr('href'), expected);
@@ -88,16 +87,16 @@ test('the exact release asset counterpart is a direct download, and raw links st
   assert.equal(sourcePair(raw.gitlab_url).github_url, raw.github_url);
 });
 
-test('paired HTML preserves the label, the GitHub status action and the direct GitLab link', () => {
+test('paired HTML preserves the label, direct GitHub and the GitLab mirror', () => {
   const output = pairHtmlLinks(`<p>Inspect <a href="${wedding}"><strong>Wedding</strong> mathematics</a>.</p>`, true);
   const $ = load(output, null, false);
   assert.equal($('[data-source-pair]').length, 1);
   assert.equal($('.repository-description').text(), 'Wedding mathematics');
   assert.equal($('.repository-description strong').text(), 'Wedding');
   const links = $('.repository-links a').toArray();
-  assert.deepEqual(links.map(a=>$(a).text()), ['GitHub', 'GitLab']);
-  assert.deepEqual(links.map(a=>$(a).attr('href')), [githubStatusRoute, weddingGitLab]);
-  assert.deepEqual(links.map(a=>$(a).attr('aria-label')), ['Wedding mathematics — GitHub', 'Wedding mathematics — GitLab']);
+  assert.deepEqual(links.map(a=>$(a).text()), ['GitHub', 'GitLab mirror']);
+  assert.deepEqual(links.map(a=>$(a).attr('href')), [wedding, weddingGitLab]);
+  assert.deepEqual(links.map(a=>$(a).attr('aria-label')), ['Wedding mathematics — GitHub', 'Wedding mathematics — GitLab mirror']);
   assert.equal($('script,button,a[onclick],a[href="#"],a[tabindex="-1"]').length, 0);
   assert.equal($('.repository-links [aria-hidden="true"]').text(), ' · ');
   assert.equal($('a a').length, 0);
@@ -107,7 +106,7 @@ test('existing GitLab links receive the original GitHub equivalent once', () => 
   const output = pairHtmlLinks(`<p><a href="${weddingGitLab}">Wedding mathematics</a></p>`, true);
   const $ = load(output, null, false);
   assert.equal($('[data-source-pair]').length, 1);
-  assert.equal($(`a[href="${githubStatusRoute}"]`).length, 1);
+  assert.equal($(`a[href="${wedding}"]`).length, 1);
   assert.equal($(`a[href="${weddingGitLab}"]`).length, 1);
   assert.equal(pairHtmlLinks(output, true), output);
 });
@@ -121,7 +120,7 @@ test('Markdown inline and reference-style source links have the same pair and re
     const $ = load(output, null, false);
     assert.equal($('[data-source-pair]').length, 1);
     assert.equal($('.repository-description').text(), 'Wedding mathematics');
-    assert.deepEqual($('.repository-links a').toArray().map(a=>$(a).attr('href')), [githubStatusRoute, weddingGitLab]);
+    assert.deepEqual($('.repository-links a').toArray().map(a=>$(a).attr('href')), [wedding, weddingGitLab]);
     assert.ok(output.startsWith('Before '));
     assert.ok(output.includes(' after.'));
     assert.equal(pairMarkdownLinks(output), output);
@@ -153,11 +152,10 @@ test('host parsing routes raw GitHub downloads and keeps unrelated addresses dir
   const raw = 'https://raw.githubusercontent.com/some/project/main/docs.txt';
   const input = `Raw address: ${raw}\n\n[Elsewhere](https://example.org/github.com/notes)`;
   const result = pairMarkdownLinks(input);
-  assert.equal(load(result)('a').attr('href'), githubStatusRoute);
-  assert.equal(load(result)('a').attr('data-github-origin'), raw);
+  assert.equal(result, input);
   assert.match(result, /\[Elsewhere\]\(https:\/\/example\.org\/github\.com\/notes\)/);
-  assert.equal(evidenceReadingUrl(wedding, 'https://radiolaria.dev'), weddingGitLab);
-  assert.equal(evidenceReadingUrl(raw, 'https://radiolaria.dev'), 'https://radiolaria.dev/github-status/');
+  assert.equal(evidenceReadingUrl(wedding), wedding);
+  assert.equal(evidenceReadingUrl(raw), raw);
 });
 
 test('repeated editorial transformation cannot multiply existing pairs', () => {

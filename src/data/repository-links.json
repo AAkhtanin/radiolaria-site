@@ -1,6 +1,6 @@
 {
-  "project": "https://gitlab.com/radiolaria/radiolaria-os",
-  "release": "https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01",
+  "project": "https://github.com/AAkhtanin/hedgehog-os",
+  "release": "https://github.com/AAkhtanin/hedgehog-os/releases/tag/radiolaria-os-reference-g6b6f-v01",
   "source_routes": {
     "https://github.com/AAkhtanin/hedgehog-os": "https://gitlab.com/radiolaria/radiolaria-os",
     "https://github.com/AAkhtanin/hedgehog-os/releases/tag/radiolaria-os-reference-g6b6f-v01": "https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01",
@@ -22,5 +22,8 @@
     "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/radiolaria_os_v01/atlas/OVERVIEW.md": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/radiolaria_os_v01/atlas/OVERVIEW.md",
     "https://github.com/AAkhtanin/hedgehog-os/blob/62716374021e273b46878a824af39c1a94593cd7/specs/current_architecture_lock_v01.md": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/62716374021e273b46878a824af39c1a94593cd7/specs/current_architecture_lock_v01.md",
     "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/incident_to_proof_atlas_v01/README.md": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/incident_to_proof_atlas_v01/README.md"
-  }
+  },
+  "project_mirror": "https://gitlab.com/radiolaria/radiolaria-os",
+  "release_mirror": "https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01",
+  "wiki": "https://github.com/AAkhtanin/hedgehog-os/wiki/Home"
 }

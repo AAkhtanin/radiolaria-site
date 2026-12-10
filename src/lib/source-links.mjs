@@ -1,6 +1,5 @@
 import registry from '../data/source-link-mappings.json' with { type: 'json' };
 import artifacts from '../data/artifacts.json' with { type: 'json' };
-import repositories from '../data/repository-links.json' with { type: 'json' };
 import { load } from 'cheerio';
 import { unified } from 'unified';
 import remarkParse from 'remark-parse';
@@ -16,7 +15,7 @@ for (const row of registry.mappings) {
 }
 export const sourcePair = url => lookup.get(url) || null;
 export const githubStatusRoute = '/github-status/';
-const githubUnavailable = true;
+export const historicalSource = url => url ? registry.exceptions.find(row => row.historical_destination && [row.original_url, row.github_url].includes(url)) : undefined;
 
 export function isGitHubUrl(url) {
   try {
@@ -29,22 +28,20 @@ export function isGitHubUrl(url) {
   }
 }
 
-export const githubNavigationHref = url => githubUnavailable && isGitHubUrl(url) ? githubStatusRoute : url;
+export const githubNavigationHref = url => historicalSource(url)?.historical_destination || url;
 
-export function evidenceReadingUrl(url, origin) {
-  if (githubNavigationHref(url) === url) return url;
-  return sourcePair(url)?.gitlab_url || new URL(githubStatusRoute, origin).href;
+export function evidenceReadingUrl(url) {
+  return sourcePair(url)?.github_url || githubNavigationHref(url);
 }
 
-export function sourceForReading(source, origin) {
-  const url = evidenceReadingUrl(source.url, origin);
+export function sourceForReading(source) {
+  const url = evidenceReadingUrl(source.url);
   return url === source.url ? source : { ...source, original_url: source.url, url };
 }
 const presentationDownload = artifacts.find(item => item.id === 'release-1').download_url;
 // The catalogue has one direct action for the verified PDF. Bibliographic
 // occurrences of the same release asset still receive both source links.
-export const isDirectPresentationAction = link => link.attr('data-release-open') === 'presentation' && link.attr('href') === presentationDownload;
-export const isGitHubStatusProjectAction = link => link.attr('data-status-project') === 'gitlab' && [repositories.project, 'https://gitlab.com/radiolaria/radik'].includes(link.attr('href'));
+export const isDirectPresentationAction = link => link.attr('data-release-open') === 'presentation' && [presentationDownload, evidenceReadingUrl(presentationDownload)].includes(link.attr('href'));
 export const sourceAlternatives = url => {
   const row = sourcePair(url);
   return row ? { github: row.github_url, gitlab: row.gitlab_url, status: row.status,
@@ -61,26 +58,30 @@ export function splitRepositoryRef(encodedPath, refs) {
   return null;
 }
 const escape = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const labels = label => ({ 'GitHub':'', 'GitLab':'', 'GitHub ↗':'', 'GitLab ↗':'', 'Source on GitLab':'Source code', 'Source on GitLab ↗':'Source code', 'View on GitLab ↗':'View source', 'View on GitLab':'View source' })[label.trim()] ?? label;
+const labels = label => ({ 'GitHub':'', 'GitLab':'', 'GitLab mirror':'', 'GitHub ↗':'', 'GitLab ↗':'', 'Source on GitLab':'Source code', 'Source on GitLab ↗':'Source code', 'View on GitLab ↗':'View source', 'View on GitLab':'View source' })[label.trim()] ?? label;
 export function pairMarkup(url, label, labelHtml = null) {
   const pair = sourcePair(url);
   if (!pair) return null;
   const description = labels(label);
   const display = description === label && labelHtml !== null ? labelHtml : escape(description);
   const accessible = description || (pair.kind === 'project' ? 'Radiolaria OS source code' : 'Radiolaria source');
-  return `<span class="repository-reference" data-source-pair="${escape(pair.github_url)}">${display ? `<span class="repository-description">${display}</span> ` : ''}<span class="repository-links"><a href="${escape(githubNavigationHref(pair.github_url))}" aria-label="${escape(accessible)} — GitHub">GitHub</a><span aria-hidden="true"> · </span><a href="${escape(pair.gitlab_url)}" aria-label="${escape(accessible)} — GitLab">GitLab</a></span></span>`;
+  return `<span class="repository-reference" data-source-pair="${escape(pair.github_url)}">${display ? `<span class="repository-description">${display}</span> ` : ''}<span class="repository-links"><a href="${escape(githubNavigationHref(pair.github_url))}" aria-label="${escape(accessible)} — GitHub">GitHub</a><span aria-hidden="true"> · </span><a href="${escape(pair.gitlab_url)}" aria-label="${escape(accessible)} — GitLab mirror">GitLab mirror</a></span></span>`;
 }
 export function pairHtmlLinks(html, fragment = false) {
   const $ = load(html, null, !fragment);
   $('a[href]').each((_, node) => {
     const a = $(node);
-    if (a.closest('[data-source-pair]').length || isDirectPresentationAction(a) || isGitHubStatusProjectAction(a)) return;
+    if (a.closest('[data-source-pair]').length || a.closest('pre,code').length) return;
+    if (a.is('[data-direct-source]') || isDirectPresentationAction(a)) {
+      a.attr('href', evidenceReadingUrl(a.attr('href')));
+      return;
+    }
     const url = a.attr('href');
     const replacement = a.closest('pre,code').length ? null : pairMarkup(url, a.text().trim(), a.html());
     if (replacement) {
       a.replaceWith(replacement);
     } else if (githubNavigationHref(url) !== url) {
-      a.attr('href', githubStatusRoute).attr('data-github-origin', url);
+      a.attr('href', githubNavigationHref(url));
     }
   });
   return $.html();
@@ -106,7 +107,7 @@ export function pairMarkdownLinks(markdown) {
       const url = node.url || definitions.get(node.identifier.toLowerCase());
       const label = toString(node);
       const replacement = pairMarkup(url, label) || (githubNavigationHref(url) !== url
-        ? `<a href="${githubStatusRoute}" data-github-origin="${escape(url)}">${escape(label)}</a>`
+        ? `<a href="${escape(githubNavigationHref(url))}">${escape(label)}</a>`
         : null);
       if (replacement) changes.push({start,end,replacement});
       return;

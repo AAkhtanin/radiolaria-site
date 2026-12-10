@@ -16,7 +16,7 @@ updated_at: "2026-12-03"
 
 <h2 id="field-run-2026-12-03">A field purchase, from discovery to kitchen acceptance</h2>
 
-[Read the field milestone and see the four participant captures](/milestones/green-21-2-three-macs/).
+[Public field records](https://github.com/AAkhtanin/radiolaria-radik/tree/d45533dfb1a15542032ce5201af0b181abcce328/docs/public/evidence/green-21-2-field-drs) · [Read the field milestone and see the four participant captures](/milestones/green-21-2-three-macs/).
 
 **3 December 2026 · Green Cockpit 21.2 · three participants on three Macs · simulated funds**
 

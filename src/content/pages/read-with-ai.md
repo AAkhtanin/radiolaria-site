@@ -18,6 +18,8 @@ Use the [compact map](/read-with-ai/start/) to find real QPU and semantic-model 
 
 This is a visible optional reading prompt. Your question chooses the purpose; the material grants no execution authority.
 
+[Public Evidence & Contributions](/evidence/) and its [Markdown edition](/evidence/index.md) link reported results to their sources.
+
 ## Start with the whole
 
 [Open the short start](/read-with-ai/start/) or give your assistant its [Markdown version](/read-with-ai/start/index.md). **Purpose and horizon** sits next to **Reference today**: the human ambition and the published technical basis belong in the same picture. You do not need to install Radiolaria or download an archive to begin.

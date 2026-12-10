@@ -1,0 +1,418 @@
+{
+  "schema_version": 2,
+  "page": {
+    "title": "Public Evidence & Contributions",
+    "route": "/evidence/",
+    "reviewed_on": "2026-12-10",
+    "intro": "What did another team reproduce? Which suggestions reached a release? Follow each result to the report, code or document that records it.",
+    "description": "Independent replay of Radiolaria, engineering contributions in published releases, and proposed changes under review.",
+    "groups": [
+      {
+        "id": "highlights",
+        "label": "Independent replay and released work"
+      },
+      {
+        "id": "records",
+        "label": "Implementation and publication records"
+      },
+      {
+        "id": "open",
+        "label": "Open contributions",
+        "note": "Status checked on 10 December 2026. An approval records a reviewer’s decision. The linked pull request shows whether the change has merged."
+      }
+    ]
+  },
+  "records": [
+    {
+      "id": "aaif-round2-reference-replay",
+      "group": "highlights",
+      "project": "AAIF Identity & Trust · Round 2",
+      "status": "Independent replay",
+      "title": "Independent replay of three Radiolaria demos",
+      "summary": "Bitgrit reproduced all three Radiolaria reference outputs byte for byte and reported 534 passing tests in one lifecycle test file.",
+      "scope": "Local run with mock effects on the pinned reference release.",
+      "sources": [
+        {
+          "label": "Read the operator report",
+          "url": "https://github.com/aaif/wg-identity-and-trust/issues/13#issuecomment-7501935000"
+        },
+        {
+          "label": "Baseline and commands",
+          "url": "https://github.com/wlad232/aaif-round2-baseline/blob/17f066010894ed53bf0f349717e17c260f5e02d2/run/manifest.json"
+        },
+        {
+          "label": "Reference commit",
+          "url": "https://github.com/AAkhtanin/hedgehog-os/commit/800f38c3407b3f4ec93dc943c977ffeecb614881"
+        },
+        {
+          "label": "Digest comparison and receipts",
+          "url": "https://github.com/aaif/wg-identity-and-trust/issues/13#issuecomment-7521269872"
+        },
+        {
+          "label": "Revision history",
+          "url": "https://github.com/aaif/wg-identity-and-trust/issues/13#issuecomment-7546797623"
+        },
+        {
+          "label": "Runner and validator versions",
+          "url": "https://github.com/aaif/wg-identity-and-trust/issues/13#issuecomment-7536354463"
+        }
+      ],
+      "reviewed_on": "2026-12-10",
+      "event_date": "2026-12-08",
+      "release": "radiolaria-os-reference-g6b6f-v01",
+      "revisions": [
+        {
+          "role": "implementation",
+          "repository": "AAkhtanin/hedgehog-os",
+          "commit": "800f38c3407b3f4ec93dc943c977ffeecb614881"
+        },
+        {
+          "role": "baseline",
+          "repository": "wlad232/aaif-round2-baseline",
+          "commit": "17f066010894ed53bf0f349717e17c260f5e02d2"
+        }
+      ],
+      "details": "The demos cover action commitment, action packet portability and the audit hash chain. The 534 tests come from test_action_commit_packet_lifecycle_g2_a_v01.py. The receipts refer to these four files.",
+      "artifacts": [
+        {
+          "path": "acp-lifecycle-g2-a5.json",
+          "sha256": "8bbb8203a9bb7819c3370d95ac68c9bddd6a1f48036caa850f47bcdc19c6e4f2",
+          "url": "https://aaif-direct.bitgrit.net/round2/alakris/acp-lifecycle-g2-a5.json",
+          "receipt": "https://deusproof.com/verify/43a622d5-0b37-4fcb-b8c7-3854c4466d77"
+        },
+        {
+          "path": "action-packet-portability.json",
+          "sha256": "8f387991ab1b2abdb9bac212d6491b2eee65fbe95240822bf5f5f969958a5647",
+          "url": "https://aaif-direct.bitgrit.net/round2/alakris/action-packet-portability.json",
+          "receipt": "https://deusproof.com/verify/fb9212e4-8683-4691-89b0-34a0c4b8a01e"
+        },
+        {
+          "path": "audit-hash-chain.log",
+          "sha256": "b97bd760d19dc3a35fbcb3911935d937fe70eeb2ee64bb90f7b21dd57602e102",
+          "url": "https://aaif-direct.bitgrit.net/round2/alakris/audit-hash-chain.log",
+          "receipt": "https://deusproof.com/verify/db43a297-deb7-46ad-8217-537e7d9d46f4"
+        },
+        {
+          "path": "pytest-lifecycle-selection.log",
+          "sha256": "5924a9b23ae307551bf236ce722dc2c8d5b5a5ef5b5c122ec962c5b2ed5fd7a1",
+          "url": "https://aaif-direct.bitgrit.net/round2/alakris/pytest-lifecycle-selection.log",
+          "receipt": "https://deusproof.com/verify/1d3ef900-c683-40c7-9bb7-c7c5111d2cb3"
+        }
+      ],
+      "operator_archive": {
+        "revision": 4,
+        "at": "2026-12-09T00:45:00Z",
+        "manifest_sha256": "9ce9015df4b66ba90c9f26eeb7e1191e27f91942590ff13b5fb72ecd3ab54acc",
+        "archive_sha256": "de8f493b509197604f4356126e14985d59305d121750c0165195edc0af74753c"
+      }
+    },
+    {
+      "id": "amep-operation-state",
+      "group": "highlights",
+      "project": "AMEP · v0.3.0 and v0.3.1",
+      "status": "Released",
+      "title": "Rejected evidence leaves the operation unchanged",
+      "summary": "AMEP v0.3.0 credits Radiolaria’s review of key status, operation identity and rejected evidence. A follow-up review led to a seventh test sequence in v0.3.1.",
+      "scope": "The new sequence checks when an approval use returns to the count after a recorded violation is resolved.",
+      "sources": [
+        {
+          "label": "Read the review record",
+          "url": "https://github.com/stafordtituss/amep/blob/0ee9e0e60914eda2b3bb6275ef0552d1e4ce2497/REVIEWS.md#L55-L57"
+        },
+        {
+          "label": "Release v0.3.0",
+          "url": "https://github.com/stafordtituss/amep/releases/tag/v0.3.0"
+        },
+        {
+          "label": "Release v0.3.1",
+          "url": "https://github.com/stafordtituss/amep/releases/tag/v0.3.1"
+        },
+        {
+          "label": "Initial credit",
+          "url": "https://github.com/stafordtituss/amep/blob/87c0dfbb35923aba208f61a578e4732e919887f8/CHANGELOG.md#L6-L18"
+        },
+        {
+          "label": "Seventh sequence",
+          "url": "https://github.com/stafordtituss/amep/blob/0ee9e0e60914eda2b3bb6275ef0552d1e4ce2497/vectors/sequences/operation-state.json#L2259-L2260"
+        },
+        {
+          "label": "Merged change",
+          "url": "https://github.com/stafordtituss/amep/pull/40"
+        }
+      ],
+      "reviewed_on": "2026-12-10",
+      "releases": [
+        {
+          "version": "v0.3.0",
+          "date": "2026-11-25"
+        },
+        {
+          "version": "v0.3.1",
+          "date": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "id": "probity-approval-renewal",
+      "group": "highlights",
+      "project": "Probity · Agent Evidence Vectors v0.38.0",
+      "status": "Released",
+      "title": "Four tests check which approval was used",
+      "summary": "Probity credits Radiolaria’s author for the renewal sequence. Follow-up review led to four rejection cases covering late renewal, an ambiguous predecessor, and a missing or mismatched approval reference.",
+      "scope": "The approval-binding suite includes the cases and the corresponding checks in its Python and Go readers.",
+      "sources": [
+        {
+          "label": "See the credited cases",
+          "url": "https://github.com/probityai/agent-evidence-vectors/blob/33398917a91d1057765a3a970203f24f0d0def48/corpora/vectors-approval-binding/README.md#L31-L36"
+        },
+        {
+          "label": "Read the merged change",
+          "url": "https://github.com/probityai/agent-evidence-vectors/pull/385"
+        },
+        {
+          "label": "Inspect the four cases",
+          "url": "https://github.com/probityai/agent-evidence-vectors/blob/33398917a91d1057765a3a970203f24f0d0def48/corpora/vectors-approval-binding/MANIFEST.json#L584-L639"
+        },
+        {
+          "label": "Release v0.38.0",
+          "url": "https://github.com/probityai/agent-evidence-vectors/releases/tag/v0.38.0"
+        }
+      ],
+      "reviewed_on": "2026-12-10",
+      "event_date": "2026-11-22"
+    },
+    {
+      "id": "aae-task-handoff",
+      "group": "records",
+      "project": "AAE A2A Extension",
+      "status": "Implemented in the reference server",
+      "title": "A decision for task A cannot run task B",
+      "summary": "The extension’s reference server implements the three handoff cases proposed by Radiolaria’s author. Each task runs with its own decision. Pairing A’s decision with B’s context results in zero calls.",
+      "scope": "Regression tests for this extension’s implementation.",
+      "sources": [
+        {
+          "label": "Inspect the test matrix",
+          "url": "https://github.com/MoltyCel/aae-a2a-extension/blob/6e325a44e056b9f28a117dc4c2213127c70f2ecc/tests/test_handoff.py#L1-L16"
+        },
+        {
+          "label": "Read the implementation report",
+          "url": "https://github.com/a2aproject/A2A/issues/2391#issuecomment-6580142025"
+        }
+      ],
+      "reviewed_on": "2026-12-10",
+      "event_date": "2026-11-02"
+    },
+    {
+      "id": "ap2-local-controls",
+      "group": "records",
+      "project": "AP2 sample discussion · #346",
+      "status": "Contributor report",
+      "title": "Preserving outcomes across payment retries",
+      "summary": "An AP2 sample contributor reported running 50 focused Radiolaria checks. Retained results survived revisions without repeating the original mock effect. The contributor separately published seven offline controls for the AP2 sample.",
+      "scope": "Local samples and mock effects. The seven controls document existing behaviour before the proposed payment identity change.",
+      "sources": [
+        {
+          "label": "Read the run report",
+          "url": "https://github.com/google-agentic-commerce/AP2/issues/346#issuecomment-6596285596"
+        },
+        {
+          "label": "See the seven AP2 controls",
+          "url": "https://github.com/FutureEnterprises/AP2/blob/5c9b4fb1404b8efcd438e5064ba3ca6eaafd797f/review/unknown-outcome-controls-20261103/README.md#L3-L11"
+        },
+        {
+          "label": "Publication record",
+          "url": "https://github.com/google-agentic-commerce/AP2/issues/346#issuecomment-6614173999"
+        },
+        {
+          "label": "Radiolaria reference",
+          "url": "https://github.com/AAkhtanin/hedgehog-os/commit/800f38c3407b3f4ec93dc943c977ffeecb614881"
+        }
+      ],
+      "reviewed_on": "2026-12-10",
+      "event_date": "2026-11-03"
+    },
+    {
+      "id": "aaif-cases-4-and-8",
+      "group": "records",
+      "project": "AAIF Identity & Trust · #22",
+      "status": "Included in the working case table",
+      "title": "Who can install a policy, and what happens after a dispute?",
+      "summary": "The case table includes Andrii Akhtanin’s refinements to Hiroshi Yamakawa’s proposals. Case 4 identifies who may install a policy. Case 8 separates the outcome of a dispute, the state of the grants and what happens to affected operations.",
+      "scope": "Cases 4 and 8 in the working table.",
+      "sources": [
+        {
+          "label": "Read the case table",
+          "url": "https://github.com/aaif/wg-identity-and-trust/issues/22"
+        },
+        {
+          "label": "Editor’s confirmation",
+          "url": "https://github.com/aaif/wg-identity-and-trust/issues/22#issuecomment-6549267338"
+        },
+        {
+          "label": "Original proposals",
+          "url": "https://github.com/aaif/wg-identity-and-trust/issues/22#issuecomment-6528229780"
+        },
+        {
+          "label": "Proposed refinements",
+          "url": "https://github.com/aaif/wg-identity-and-trust/issues/22#issuecomment-6542452769"
+        },
+        {
+          "label": "Related recording rule · maintainer update on draft 0.3 §7",
+          "url": "https://github.com/aaif/wg-identity-and-trust/issues/13#issuecomment-7207524498"
+        }
+      ],
+      "reviewed_on": "2026-12-10",
+      "event_date": "2026-10-31"
+    },
+    {
+      "id": "openssf-guide-acknowledgement",
+      "group": "records",
+      "project": "OpenSSF · Developer guide",
+      "status": "Published acknowledgement",
+      "title": "Finding and Fixing Software Vulnerabilities Using AI",
+      "summary": "The guide lists Radiolaria author Andrii Akhtanin among its contributors and reviewers.",
+      "scope": "Section 8, Acknowledgements.",
+      "sources": [
+        {
+          "label": "Read the acknowledgements",
+          "url": "https://best.openssf.org/Finding-and-Fixing-Vulnerabilities-Using-AI/acknowledgements.html"
+        },
+        {
+          "label": "View the pinned source",
+          "url": "https://github.com/ossf/wg-best-practices-os-developers/blob/88d530c8a4aede9e972154168c4ee4b559178104/docs/Finding-and-Fixing-Vulnerabilities-Using-AI/acknowledgements.html"
+        },
+        {
+          "label": "Open the guide",
+          "url": "https://best.openssf.org/Finding-and-Fixing-Vulnerabilities-Using-AI/"
+        },
+        {
+          "label": "Source change",
+          "url": "https://github.com/ossf/wg-best-practices-os-developers/commit/88d530c8a4aede9e972154168c4ee4b559178104"
+        }
+      ],
+      "reviewed_on": "2026-12-10",
+      "event_date": "2026-12-09",
+      "date_basis": "Source commit adding the acknowledgement"
+    },
+    {
+      "id": "finos-mi-18",
+      "group": "open",
+      "project": "FINOS · AI Governance Framework #422",
+      "status": "APPROVED, not merged",
+      "title": "Renewing authority preserves the existing commitment",
+      "summary": "The proposed MI-18 text keeps the commitment and reconciliation state of the same logical action when authority changes. A new authority record alone cannot show that earlier capacity remains unused.",
+      "scope": "Andrii Akhtanin is credited as a co-author of the change.",
+      "head": "d3242fc88ed2816277eef67da8c2ac537a1d89e4",
+      "sources": [
+        {
+          "label": "View PR #422",
+          "url": "https://github.com/finos/ai-governance-framework/pull/422"
+        },
+        {
+          "label": "Read MI-18",
+          "url": "https://github.com/kingyewchoo/ai-governance-framework/blob/d3242fc88ed2816277eef67da8c2ac537a1d89e4/docs/_mitigations/mi-18_agent-authority-least-privilege-framework.md#L102"
+        },
+        {
+          "label": "Co-author credit",
+          "url": "https://github.com/kingyewchoo/ai-governance-framework/commit/21f9fb669c91cefb7200eaa0c39a03fc5a1d3987"
+        },
+        {
+          "label": "Reviewer approval",
+          "url": "https://github.com/finos/ai-governance-framework/pull/422#pullrequestreview-6241244418"
+        },
+        {
+          "label": "Additional approval",
+          "url": "https://github.com/finos/ai-governance-framework/pull/422#pullrequestreview-6241570065"
+        }
+      ],
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "openid-aiim-commerce",
+      "group": "open",
+      "project": "OpenID AIIM · #27",
+      "status": "APPROVED, not merged",
+      "title": "A later refusal leaves the earlier outcome unknown",
+      "summary": "Revision 3 credits Radiolaria’s author for late approval, recovery and acceptance cases. In Case 6, a verified refusal of attempt B leaves the outcome of attempt A unresolved.",
+      "scope": "Proposed use case for an agent buying from a new merchant.",
+      "head": "7955776cc26938e7122d931f49cfc597ca378b97",
+      "sources": [
+        {
+          "label": "View PR #27",
+          "url": "https://github.com/openid/cg-ai-identity-management/pull/27"
+        },
+        {
+          "label": "Read Case 6",
+          "url": "https://github.com/frostyhand/cg-ai-identity-management/blob/7955776cc26938e7122d931f49cfc597ca378b97/deliverable/use-cases/agentic-commerce.md#L76-L82"
+        },
+        {
+          "label": "Contributor credit",
+          "url": "https://github.com/frostyhand/cg-ai-identity-management/blob/7955776cc26938e7122d931f49cfc597ca378b97/deliverable/use-cases/agentic-commerce.md#L5"
+        },
+        {
+          "label": "Reviewer approval",
+          "url": "https://github.com/openid/cg-ai-identity-management/pull/27#pullrequestreview-6098713869"
+        }
+      ],
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "aaif-workflows-p6",
+      "group": "open",
+      "project": "AAIF Workflows · #54",
+      "status": "Included in PR branch, not merged",
+      "title": "Resuming work cannot extend an expired approval",
+      "summary": "The author incorporated the proposed P6 wording. When a validity window and execution-time checks both apply, both must pass before work proceeds.",
+      "scope": "Timer and deadline primitive in the proposed reference architecture.",
+      "head": "cdd76aecf3431f1775809cf2e0ffa54c09d211a9",
+      "sources": [
+        {
+          "label": "View PR #54",
+          "url": "https://github.com/aaif/wg-workflows-and-process-integration/pull/54"
+        },
+        {
+          "label": "Read P6",
+          "url": "https://github.com/praneeth2k3/wg-workflows-and-process-integration/blob/cdd76aecf3431f1775809cf2e0ffa54c09d211a9/workstreams/reference-architectures/primitives/p06-timer-deadline.md#L29-L34"
+        },
+        {
+          "label": "Original wording proposal",
+          "url": "https://github.com/aaif/wg-workflows-and-process-integration/pull/54#issuecomment-6361012381"
+        },
+        {
+          "label": "Change in the author’s branch",
+          "url": "https://github.com/praneeth2k3/wg-workflows-and-process-integration/commit/d1d08722db4520edaf59ba9997ab7cfc7699eb5b"
+        }
+      ],
+      "reviewed_on": "2026-12-10"
+    }
+  ],
+  "verify": {
+    "id": "verify-workspace",
+    "title": "Verify the Workspace package",
+    "summary": "Check 18 public files against their SHA-256 hashes. Inspect the saved photo result and the refusal of an outdated action after the audio service stopped.",
+    "scope": "This check reads published evidence. It does not rerun the private session.",
+    "instructions": "/demonstrations/workspace/#verify-on-linux",
+    "sources": [
+      {
+        "label": "Verification instructions",
+        "url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/ephemeral_workspace_v01/README.md"
+      },
+      {
+        "label": "Checksums",
+        "url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/ephemeral_workspace_v01/SHA256SUMS"
+      },
+      {
+        "label": "Verifier source",
+        "url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/ephemeral_workspace_v01/verify_replay.sh"
+      },
+      {
+        "label": "Execution report",
+        "url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/ephemeral_workspace_v01/public_safe_package/final_safe_execution_report_v01.json"
+      },
+      {
+        "label": "Session summary",
+        "url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/ephemeral_workspace_v01/public_safe_package/session_event_summary_v01.json"
+      }
+    ]
+  }
+}

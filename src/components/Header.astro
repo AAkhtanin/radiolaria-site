@@ -17,7 +17,7 @@ const isCurrent = (href: string) => route === href || (href !== '/' && route.sta
         {primaryNavigation.map(({ label, href }) => <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>{label}</a>)}
       </nav>
       <nav class="utility-navigation" aria-label="Reading tools">
-        {utilityNavigation.map(({ label, href }) => <a class:list={{ 'ai-link': label === 'Read with AI', 'desktop-search': label === 'Search' }} href={href} aria-current={route === href ? 'page' : undefined}>{label}{label === 'GitLab' && <span aria-hidden="true"> ↗</span>}</a>)}
+        {utilityNavigation.map(({ label, href }) => <a class:list={{ 'ai-link': label === 'Read with AI', 'desktop-search': label === 'Search' }} data-direct-source={label === 'GitHub' ? 'true' : undefined} href={href} aria-current={route === href ? 'page' : undefined}>{label}{label === 'GitHub' && <span aria-hidden="true"> ↗</span>}</a>)}
         <a class="button button-primary header-download desktop-download" href="/downloads/" aria-current={route === '/downloads/' ? 'page' : undefined}>Download</a>
       </nav>
     </div>

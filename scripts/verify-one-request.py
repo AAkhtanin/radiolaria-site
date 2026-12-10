@@ -22,6 +22,8 @@ edited = {
     "src/content/pages/build.md", "src/content/pages/demonstrations.md",
     "src/content/pages/downloads.md", "src/pages/downloads/artifacts.json.ts",
     "src/components/Header.astro", "src/components/Footer.astro", "src/content/pages/research.md", "src/components/HeroVisualSlot.astro",
+    "src/components/PageTools.astro", "src/components/CopyEnhancement.astro", "src/content/pages/about.md", "src/content/pages/read-with-ai.md",
+    "src/lib/static-policy.mjs", "src/data/repository-links.json", "src/data/source-link-mappings.json", "src/lib/document-links.mjs",
     "src/lib/source-links.mjs",
     "src/pages/read-with-ai/sources.json.ts", "src/pages/downloads/source-links/index.json.ts",
     "tests/source-links.test.mjs",
@@ -77,7 +79,7 @@ report = {
     "reader_payloads": readers, "assets": assets, "integrated_route": route,
     "failures": failures,
 }
-report_path = ROOT / "review" / f"milestones-{MODE}-one-request-preservation.json"
+report_path = ROOT / "review" / f"evidence-{MODE}-one-request-preservation.json"
 report_path.write_text(json.dumps(report, indent=2) + "\n")
 print(json.dumps(report))
 sys.exit(bool(failures))

@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "verified_on": "2026-11-09",
+  "verified_on": "2026-12-10",
   "project": {
     "github": "https://github.com/AAkhtanin/hedgehog-os",
     "gitlab": "https://gitlab.com/radiolaria/radiolaria-os"
   },
-  "verification_scope": "Exact repository objects and local source anchors verified in the accepted anonymous GitLab clone; release addresses, sizes and hashes from the accepted migration handoff. Object evidence is separate from current anonymous HTTP access and remote viewer behavior. Frozen documents remain unchanged.",
+  "verification_scope": "Reviewed exact GitHub/GitLab counterparts. Historical GitLab sources with no confirmed direct GitHub alternative are documented under exceptions.",
   "refs": {
     "main": "cf4840cfde1d64db1a208502c21aa3e8bfbfa716",
     "history/testflix-v09-2026-09-12": "268f22a7940068fd58e00e6f96dc2d13a7d71890",
@@ -625,24 +625,6 @@
       "reachable_from_published_refs": true
     },
     {
-      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/2e965ecb18e545e428380eb8e9aa5a7037a388be/docs/showcase/incident_to_proof_atlas_v01/evidence/atlas_package.json",
-      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/2e965ecb18e545e428380eb8e9aa5a7037a388be/docs/showcase/incident_to_proof_atlas_v01/evidence/atlas_package.json",
-      "kind": "blob",
-      "ref": "2e965ecb18e545e428380eb8e9aa5a7037a388be",
-      "path": "docs/showcase/incident_to_proof_atlas_v01/evidence/atlas_package.json",
-      "fragment": "",
-      "gitlab_fragment": "",
-      "status": "CONFIRMED_LOCAL_OBJECT",
-      "resolved_commit": "2e965ecb18e545e428380eb8e9aa5a7037a388be",
-      "git_object_type": "blob",
-      "git_object_oid": "9c9b78aeef5ff640ecc889eb8bffa7ec1f709a3d",
-      "basis": [
-        "Exact Git object in the accepted anonymous full GitLab clone",
-        "Same original ref and exact decoded repository path"
-      ],
-      "reachable_from_published_refs": true
-    },
-    {
       "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/2e965ecb18e545e428380eb8e9aa5a7037a388be/docs/showcase/incident_to_proof_atlas_v01/evidence/review/AT5_INDEPENDENT_REVIEW.json",
       "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/2e965ecb18e545e428380eb8e9aa5a7037a388be/docs/showcase/incident_to_proof_atlas_v01/evidence/review/AT5_INDEPENDENT_REVIEW.json",
       "kind": "blob",
@@ -762,24 +744,6 @@
       "resolved_commit": "2e965ecb18e545e428380eb8e9aa5a7037a388be",
       "git_object_type": "blob",
       "git_object_oid": "549a9e73ad2bf360bf410da2ad5f8e0ca3a22529",
-      "basis": [
-        "Exact Git object in the accepted anonymous full GitLab clone",
-        "Same original ref and exact decoded repository path"
-      ],
-      "reachable_from_published_refs": true
-    },
-    {
-      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/2e965ecb18e545e428380eb8e9aa5a7037a388be/docs/showcase/wedding_seating_v01/evidence/portable/w4/native/KEEP_FAMILIAR_V01/consume.json",
-      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/2e965ecb18e545e428380eb8e9aa5a7037a388be/docs/showcase/wedding_seating_v01/evidence/portable/w4/native/KEEP_FAMILIAR_V01/consume.json",
-      "kind": "blob",
-      "ref": "2e965ecb18e545e428380eb8e9aa5a7037a388be",
-      "path": "docs/showcase/wedding_seating_v01/evidence/portable/w4/native/KEEP_FAMILIAR_V01/consume.json",
-      "fragment": "",
-      "gitlab_fragment": "",
-      "status": "CONFIRMED_LOCAL_OBJECT",
-      "resolved_commit": "2e965ecb18e545e428380eb8e9aa5a7037a388be",
-      "git_object_type": "blob",
-      "git_object_oid": "86c4b0559588107f94b8894ab24e861b3468ccf3",
       "basis": [
         "Exact Git object in the accepted anonymous full GitLab clone",
         "Same original ref and exact decoded repository path"
@@ -5611,24 +5575,6 @@
       "reachable_from_published_refs": true
     },
     {
-      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/ephemeral_workspace_v01/LLM_READER_EPHEMERAL_WORKSPACE_V01.xml",
-      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/ephemeral_workspace_v01/LLM_READER_EPHEMERAL_WORKSPACE_V01.xml",
-      "kind": "blob",
-      "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
-      "path": "docs/showcase/ephemeral_workspace_v01/LLM_READER_EPHEMERAL_WORKSPACE_V01.xml",
-      "fragment": "",
-      "gitlab_fragment": "",
-      "status": "CONFIRMED_LOCAL_OBJECT",
-      "resolved_commit": "800f38c3407b3f4ec93dc943c977ffeecb614881",
-      "git_object_type": "blob",
-      "git_object_oid": "b03f36575fda2a9a060f76f4af0b1fe4d9ebfcef",
-      "basis": [
-        "Exact Git object in the accepted anonymous full GitLab clone",
-        "Same original ref and exact decoded repository path"
-      ],
-      "reachable_from_published_refs": true
-    },
-    {
       "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/ephemeral_workspace_v01/README.md",
       "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/ephemeral_workspace_v01/README.md",
       "kind": "blob",
@@ -5712,24 +5658,6 @@
       "resolved_commit": "800f38c3407b3f4ec93dc943c977ffeecb614881",
       "git_object_type": "blob",
       "git_object_oid": "0a6f65b157152420d2231ffffc824dfd1ffae86a",
-      "basis": [
-        "Exact Git object in the accepted anonymous full GitLab clone",
-        "Same original ref and exact decoded repository path"
-      ],
-      "reachable_from_published_refs": true
-    },
-    {
-      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/gate4_reference_v01/LLM_READER_GATE4_REFERENCE_V01.xml",
-      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/gate4_reference_v01/LLM_READER_GATE4_REFERENCE_V01.xml",
-      "kind": "blob",
-      "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
-      "path": "docs/showcase/gate4_reference_v01/LLM_READER_GATE4_REFERENCE_V01.xml",
-      "fragment": "",
-      "gitlab_fragment": "",
-      "status": "CONFIRMED_LOCAL_OBJECT",
-      "resolved_commit": "800f38c3407b3f4ec93dc943c977ffeecb614881",
-      "git_object_type": "blob",
-      "git_object_oid": "3558fc2e0f6d4f31ed392bdc26fedc3c30e13d35",
       "basis": [
         "Exact Git object in the accepted anonymous full GitLab clone",
         "Same original ref and exact decoded repository path"
@@ -6225,24 +6153,6 @@
       "reachable_from_published_refs": true
     },
     {
-      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/incident_to_proof_atlas_v01/LLM_READER_INCIDENT_TO_PROOF_ATLAS_V02_20260923.xml",
-      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/incident_to_proof_atlas_v01/LLM_READER_INCIDENT_TO_PROOF_ATLAS_V02_20260923.xml",
-      "kind": "blob",
-      "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
-      "path": "docs/showcase/incident_to_proof_atlas_v01/LLM_READER_INCIDENT_TO_PROOF_ATLAS_V02_20260923.xml",
-      "fragment": "",
-      "gitlab_fragment": "",
-      "status": "CONFIRMED_LOCAL_OBJECT",
-      "resolved_commit": "800f38c3407b3f4ec93dc943c977ffeecb614881",
-      "git_object_type": "blob",
-      "git_object_oid": "682c8a87452afafda964378b93e64fe06c799bfe",
-      "basis": [
-        "Exact Git object in the accepted anonymous full GitLab clone",
-        "Same original ref and exact decoded repository path"
-      ],
-      "reachable_from_published_refs": true
-    },
-    {
       "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/incident_to_proof_atlas_v01/README.md",
       "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/incident_to_proof_atlas_v01/README.md",
       "kind": "blob",
@@ -6254,24 +6164,6 @@
       "resolved_commit": "800f38c3407b3f4ec93dc943c977ffeecb614881",
       "git_object_type": "blob",
       "git_object_oid": "c259f669090b5bfd25ce040807193c04892a1a07",
-      "basis": [
-        "Exact Git object in the accepted anonymous full GitLab clone",
-        "Same original ref and exact decoded repository path"
-      ],
-      "reachable_from_published_refs": true
-    },
-    {
-      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/incident_to_proof_atlas_v01/evidence/atlas_package.json",
-      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/incident_to_proof_atlas_v01/evidence/atlas_package.json",
-      "kind": "blob",
-      "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
-      "path": "docs/showcase/incident_to_proof_atlas_v01/evidence/atlas_package.json",
-      "fragment": "",
-      "gitlab_fragment": "",
-      "status": "CONFIRMED_LOCAL_OBJECT",
-      "resolved_commit": "800f38c3407b3f4ec93dc943c977ffeecb614881",
-      "git_object_type": "blob",
-      "git_object_oid": "9c9b78aeef5ff640ecc889eb8bffa7ec1f709a3d",
       "basis": [
         "Exact Git object in the accepted anonymous full GitLab clone",
         "Same original ref and exact decoded repository path"
@@ -10009,25 +9901,6 @@
       "reachable_from_published_refs": true
     },
     {
-      "github_url": "https://github.com/AAkhtanin/hedgehog-os/raw/refs/heads/main/docs/showcase/incident_to_proof_atlas_v01/LLM_READER_INCIDENT_TO_PROOF_ATLAS_V02_20260923.xml",
-      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/raw/main/docs/showcase/incident_to_proof_atlas_v01/LLM_READER_INCIDENT_TO_PROOF_ATLAS_V02_20260923.xml",
-      "kind": "raw",
-      "ref": "main",
-      "path": "docs/showcase/incident_to_proof_atlas_v01/LLM_READER_INCIDENT_TO_PROOF_ATLAS_V02_20260923.xml",
-      "fragment": "",
-      "gitlab_fragment": "",
-      "status": "CONFIRMED_LOCAL_OBJECT",
-      "resolved_commit": "cf4840cfde1d64db1a208502c21aa3e8bfbfa716",
-      "git_object_type": "blob",
-      "git_object_oid": "682c8a87452afafda964378b93e64fe06c799bfe",
-      "source_ref_namespace": "refs/heads",
-      "basis": [
-        "Exact Git object in the accepted anonymous full GitLab clone",
-        "Same original ref and exact decoded repository path"
-      ],
-      "reachable_from_published_refs": true
-    },
-    {
       "github_url": "https://github.com/AAkhtanin/hedgehog-os/releases/download/radiolaria-os-reference-g6b6f-v01/RADIOLARIA_ATLAS.pdf",
       "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01/downloads/RADIOLARIA_ATLAS.pdf",
       "kind": "release-asset",
@@ -10038,36 +9911,6 @@
       "status": "CONFIRMED_HANDOFF",
       "bytes": 36663,
       "sha256": "835acce5837b8c8138e07ae3657d011ab454d0446a708fbdc2a1d164c8aaa9b6",
-      "basis": [
-        "Accepted exact canonical release download; anonymous full-byte/hash receipt"
-      ]
-    },
-    {
-      "github_url": "https://github.com/AAkhtanin/hedgehog-os/releases/download/radiolaria-os-reference-g6b6f-v01/RADIOLARIA_FULL_SOURCE.xml",
-      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01/downloads/RADIOLARIA_FULL_SOURCE.xml",
-      "kind": "release-asset",
-      "ref": "radiolaria-os-reference-g6b6f-v01",
-      "path": "RADIOLARIA_FULL_SOURCE.xml",
-      "fragment": "",
-      "gitlab_fragment": "",
-      "status": "CONFIRMED_HANDOFF",
-      "bytes": 807537837,
-      "sha256": "01c19c93ee6d2707ac43db62b3e0868ce009c18225adb0602acda59990b04bb9",
-      "basis": [
-        "Accepted exact canonical release download; anonymous full-byte/hash receipt"
-      ]
-    },
-    {
-      "github_url": "https://github.com/AAkhtanin/hedgehog-os/releases/download/radiolaria-os-reference-g6b6f-v01/RADIOLARIA_FULL_SOURCE_BUNDLE.zip",
-      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01/downloads/RADIOLARIA_FULL_SOURCE_BUNDLE.zip",
-      "kind": "release-asset",
-      "ref": "radiolaria-os-reference-g6b6f-v01",
-      "path": "RADIOLARIA_FULL_SOURCE_BUNDLE.zip",
-      "fragment": "",
-      "gitlab_fragment": "",
-      "status": "CONFIRMED_HANDOFF",
-      "bytes": 339347838,
-      "sha256": "6a176f910cdb9737f8417128911f80a6d0590397f806cfc6fc189ae400135f7c",
       "basis": [
         "Accepted exact canonical release download; anonymous full-byte/hash receipt"
       ]
@@ -10303,6 +10146,2814 @@
         "Same original ref and exact decoded repository path"
       ],
       "reachable_from_published_refs": true
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/ephemeral_workspace_v01/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/ephemeral_workspace_v01/README.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/ephemeral_workspace_v01/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/9120bd9f11681d6d18b78dd8b9d956e894f6b8d1/docs/public/evidence/network-19-typed-cart/EVIDENCE_MAP.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/9120bd9f11681d6d18b78dd8b9d956e894f6b8d1/docs/public/evidence/network-19-typed-cart/EVIDENCE_MAP.md",
+      "kind": "blob",
+      "ref": "9120bd9f11681d6d18b78dd8b9d956e894f6b8d1",
+      "path": "docs/public/evidence/network-19-typed-cart/EVIDENCE_MAP.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/REPORT.xml",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/raw/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/REPORT.xml",
+      "kind": "raw",
+      "ref": "3f3b8ba9d322313d555171f071d7787d49132c90",
+      "path": "docs/public/online-pizzeria-21-3/REPORT.xml",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/network-pizzeria-live-proposal-14/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/network-pizzeria-live-proposal-14/README.md",
+      "kind": "blob",
+      "ref": "64da091d791f82318c9885bad68688dc2041d857",
+      "path": "docs/public/evidence/network-pizzeria-live-proposal-14/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/f2f93b07a3b0cdcd9c0d982e3d726af2be5fa905/docs/public/evidence/network-20-1-guest-rehearsal/SHA256SUMS",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/f2f93b07a3b0cdcd9c0d982e3d726af2be5fa905/docs/public/evidence/network-20-1-guest-rehearsal/SHA256SUMS",
+      "kind": "blob",
+      "ref": "f2f93b07a3b0cdcd9c0d982e3d726af2be5fa905",
+      "path": "docs/public/evidence/network-20-1-guest-rehearsal/SHA256SUMS",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/gate3_outcome_feedback_checkpoint_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/gate3_outcome_feedback_checkpoint_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/gate3_outcome_feedback_checkpoint_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/landslide_sentinel_v01/EVIDENCE.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/landslide_sentinel_v01/EVIDENCE.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/landslide_sentinel_v01/EVIDENCE.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/commit/3b785edbe0150e39b31f47da25ca6a6507880d16",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/commit/3b785edbe0150e39b31f47da25ca6a6507880d16",
+      "kind": "commit",
+      "ref": "3b785edbe0150e39b31f47da25ca6a6507880d16",
+      "path": "",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/two_domain_all_real_sealed_evidence_program_v01_r1_checkpoint.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/two_domain_all_real_sealed_evidence_program_v01_r1_checkpoint.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/two_domain_all_real_sealed_evidence_program_v01_r1_checkpoint.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/e518aed71c71874515d256046ed2f31e6870a74f/docs/public/evidence/green-revision-live-20261127/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/e518aed71c71874515d256046ed2f31e6870a74f/docs/public/evidence/green-revision-live-20261127/README.md",
+      "kind": "blob",
+      "ref": "e518aed71c71874515d256046ed2f31e6870a74f",
+      "path": "docs/public/evidence/green-revision-live-20261127/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/five-window-quote-wallet-checkpoint/live/FIVE_WINDOW_GAME.xml",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/five-window-quote-wallet-checkpoint/live/FIVE_WINDOW_GAME.xml",
+      "kind": "blob",
+      "ref": "64da091d791f82318c9885bad68688dc2041d857",
+      "path": "docs/public/evidence/five-window-quote-wallet-checkpoint/live/FIVE_WINDOW_GAME.xml",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/hedgehog/context_packets.py",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/hedgehog/context_packets.py",
+      "kind": "blob",
+      "ref": "cf4840cfde1d64db1a208502c21aa3e8bfbfa716",
+      "path": "hedgehog/context_packets.py",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/c575eed0095cbaf72bee5914a492c1429df4d010/pilot/mac/app/dynamic_native.py#L268",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/c575eed0095cbaf72bee5914a492c1429df4d010/pilot/mac/app/dynamic_native.py#L268",
+      "kind": "blob",
+      "ref": "c575eed0095cbaf72bee5914a492c1429df4d010",
+      "path": "pilot/mac/app/dynamic_native.py",
+      "fragment": "L268",
+      "gitlab_fragment": "L268",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/network-14r-merchant-handoff/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/network-14r-merchant-handoff/README.md",
+      "kind": "blob",
+      "ref": "64da091d791f82318c9885bad68688dc2041d857",
+      "path": "docs/public/evidence/network-14r-merchant-handoff/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/common_action_and_dynamic_composition_checkpoint_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/common_action_and_dynamic_composition_checkpoint_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/common_action_and_dynamic_composition_checkpoint_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/gate3_closure_v01/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/gate3_closure_v01/README.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/gate3_closure_v01/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/incident_to_proof_atlas_v01/reader/CASE_ROUTES.json",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/incident_to_proof_atlas_v01/reader/CASE_ROUTES.json",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/incident_to_proof_atlas_v01/reader/CASE_ROUTES.json",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/airline_all_real_full_stack_human_story_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/airline_all_real_full_stack_human_story_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/airline_all_real_full_stack_human_story_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/airline_transaction_artifact_ledger_checkpoint_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/airline_transaction_artifact_ledger_checkpoint_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/airline_transaction_artifact_ledger_checkpoint_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/stage06_external_drs_passage/v01/actual_acceptance_01/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/stage06_external_drs_passage/v01/actual_acceptance_01/README.md",
+      "kind": "blob",
+      "ref": "5ab152aff5417f159b93a2bd6edb70b63fc072d9",
+      "path": "review/stage06_external_drs_passage/v01/actual_acceptance_01/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/audit_reports/auditor_domain_neutral_reference_kernel_gate1_v01.log",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/audit_reports/auditor_domain_neutral_reference_kernel_gate1_v01.log",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/audit_reports/auditor_domain_neutral_reference_kernel_gate1_v01.log",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/semantic_reasoning_adapter_core_extraction_checkpoint_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/semantic_reasoning_adapter_core_extraction_checkpoint_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/semantic_reasoning_adapter_core_extraction_checkpoint_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/c575eed0095cbaf72bee5914a492c1429df4d010/pilot/mac/app/task_store.py#L516",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/c575eed0095cbaf72bee5914a492c1429df4d010/pilot/mac/app/task_store.py#L516",
+      "kind": "blob",
+      "ref": "c575eed0095cbaf72bee5914a492c1429df4d010",
+      "path": "pilot/mac/app/task_store.py",
+      "fragment": "L516",
+      "gitlab_fragment": "L516",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/gate4_reference_v01/publication_status_v01.json",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/gate4_reference_v01/publication_status_v01.json",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/gate4_reference_v01/publication_status_v01.json",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/clean_clone_licensing_release_spine_reconciliation_r_h1_checkpoint_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/clean_clone_licensing_release_spine_reconciliation_r_h1_checkpoint_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/clean_clone_licensing_release_spine_reconciliation_r_h1_checkpoint_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/ephemeral_workspace_v01/technical_appendix_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/ephemeral_workspace_v01/technical_appendix_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/ephemeral_workspace_v01/technical_appendix_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/commit/3f3b8ba9d322313d555171f071d7787d49132c90",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/commit/3f3b8ba9d322313d555171f071d7787d49132c90",
+      "kind": "commit",
+      "ref": "3f3b8ba9d322313d555171f071d7787d49132c90",
+      "path": "",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/drs-network-discovery-05/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/drs-network-discovery-05/README.md",
+      "kind": "blob",
+      "ref": "64da091d791f82318c9885bad68688dc2041d857",
+      "path": "docs/public/evidence/drs-network-discovery-05/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/SHA256SUMS",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/raw/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/SHA256SUMS",
+      "kind": "raw",
+      "ref": "3f3b8ba9d322313d555171f071d7787d49132c90",
+      "path": "docs/public/online-pizzeria-21-3/SHA256SUMS",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/specs/current_architecture_lock_v01.md#L237",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/specs/current_architecture_lock_v01.md#L237",
+      "kind": "blob",
+      "ref": "cf4840cfde1d64db1a208502c21aa3e8bfbfa716",
+      "path": "specs/current_architecture_lock_v01.md",
+      "fragment": "L237",
+      "gitlab_fragment": "L237",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/ONLINE_GAME_EN.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/ONLINE_GAME_EN.md",
+      "kind": "blob",
+      "ref": "3f3b8ba9d322313d555171f071d7787d49132c90",
+      "path": "docs/public/online-pizzeria-21-3/ONLINE_GAME_EN.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/d45533dfb1a15542032ce5201af0b181abcce328/docs/public/evidence/green-field-and-live/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/d45533dfb1a15542032ce5201af0b181abcce328/docs/public/evidence/green-field-and-live/README.md",
+      "kind": "blob",
+      "ref": "d45533dfb1a15542032ce5201af0b181abcce328",
+      "path": "docs/public/evidence/green-field-and-live/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/g2e_successor_passage/publication_drafts/stage04_examination_v01/READ_RADIK_STAGE04.xml",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/g2e_successor_passage/publication_drafts/stage04_examination_v01/READ_RADIK_STAGE04.xml",
+      "kind": "blob",
+      "ref": "5ab152aff5417f159b93a2bd6edb70b63fc072d9",
+      "path": "review/g2e_successor_passage/publication_drafts/stage04_examination_v01/READ_RADIK_STAGE04.xml",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/tests/test_testflix_contracts_v01.py",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/tests/test_testflix_contracts_v01.py",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "tests/test_testflix_contracts_v01.py",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/evidence/two_domain_all_real_sealed_evidence_program_v01/cross_domain_evidence_index_v01.json",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/evidence/two_domain_all_real_sealed_evidence_program_v01/cross_domain_evidence_index_v01.json",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/evidence/two_domain_all_real_sealed_evidence_program_v01/cross_domain_evidence_index_v01.json",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/wedding_seating_v01/content_manifest.json",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/wedding_seating_v01/content_manifest.json",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/wedding_seating_v01/content_manifest.json",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/3f3b8ba9d322313d555171f071d7787d49132c90/source/online-pizzeria-21-3/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/3f3b8ba9d322313d555171f071d7787d49132c90/source/online-pizzeria-21-3/README.md",
+      "kind": "blob",
+      "ref": "3f3b8ba9d322313d555171f071d7787d49132c90",
+      "path": "source/online-pizzeria-21-3/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/fractal_runtime_v0_2_g2_d_proof_based_whole_run_correction_checkpoint_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/fractal_runtime_v0_2_g2_d_proof_based_whole_run_correction_checkpoint_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/fractal_runtime_v0_2_g2_d_proof_based_whole_run_correction_checkpoint_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/c575eed0095cbaf72bee5914a492c1429df4d010/docs/public/evidence/bank-authored-tariff-settlement/PRESENTATION.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/c575eed0095cbaf72bee5914a492c1429df4d010/docs/public/evidence/bank-authored-tariff-settlement/PRESENTATION.md",
+      "kind": "blob",
+      "ref": "c575eed0095cbaf72bee5914a492c1429df4d010",
+      "path": "docs/public/evidence/bank-authored-tariff-settlement/PRESENTATION.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/gate3_closure_v01/audit/GATE3_INDEPENDENT_CLOSURE_REVIEW_V01_20260922.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/gate3_closure_v01/audit/GATE3_INDEPENDENT_CLOSURE_REVIEW_V01_20260922.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/gate3_closure_v01/audit/GATE3_INDEPENDENT_CLOSURE_REVIEW_V01_20260922.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/g54b1_authoring_case_v01/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/g54b1_authoring_case_v01/README.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/g54b1_authoring_case_v01/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/docs/showcase/radiolaria_os_v01/chapters/02_geometry.md#L21",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/docs/showcase/radiolaria_os_v01/chapters/02_geometry.md#L21",
+      "kind": "blob",
+      "ref": "cf4840cfde1d64db1a208502c21aa3e8bfbfa716",
+      "path": "docs/showcase/radiolaria_os_v01/chapters/02_geometry.md",
+      "fragment": "L21",
+      "gitlab_fragment": "L21",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/gate5_reference_v01/dossiers/D.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/gate5_reference_v01/dossiers/D.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/gate5_reference_v01/dossiers/D.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/fractal_runtime_v0_2_g2_d_t12_revise_no_progress_correction_checkpoint_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/fractal_runtime_v0_2_g2_d_t12_revise_no_progress_correction_checkpoint_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/fractal_runtime_v0_2_g2_d_t12_revise_no_progress_correction_checkpoint_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/network-16-integrated-live-game/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/network-16-integrated-live-game/README.md",
+      "kind": "blob",
+      "ref": "64da091d791f82318c9885bad68688dc2041d857",
+      "path": "docs/public/evidence/network-16-integrated-live-game/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/hedgehog/kernel/root_decision_v01.py",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/hedgehog/kernel/root_decision_v01.py",
+      "kind": "blob",
+      "ref": "cf4840cfde1d64db1a208502c21aa3e8bfbfa716",
+      "path": "hedgehog/kernel/root_decision_v01.py",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/network-pizzeria-live-publication-14r/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/network-pizzeria-live-publication-14r/README.md",
+      "kind": "blob",
+      "ref": "64da091d791f82318c9885bad68688dc2041d857",
+      "path": "docs/public/evidence/network-pizzeria-live-publication-14r/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/external-drs-loopback-01/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/external-drs-loopback-01/README.md",
+      "kind": "blob",
+      "ref": "64da091d791f82318c9885bad68688dc2041d857",
+      "path": "docs/public/evidence/external-drs-loopback-01/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/ca60adc7f17873283ef847044708a6ea6ceea4a6/docs/public/evidence/green-u3-workshop/REPORT.xml",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/ca60adc7f17873283ef847044708a6ea6ceea4a6/docs/public/evidence/green-u3-workshop/REPORT.xml",
+      "kind": "blob",
+      "ref": "ca60adc7f17873283ef847044708a6ea6ceea4a6",
+      "path": "docs/public/evidence/green-u3-workshop/REPORT.xml",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/drs-network-kitchen-08/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/drs-network-kitchen-08/README.md",
+      "kind": "blob",
+      "ref": "64da091d791f82318c9885bad68688dc2041d857",
+      "path": "docs/public/evidence/drs-network-kitchen-08/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/013b4737c26151d6f2f3f2d77c71e6b7dcfca663/docs/public/online-pizzeria-21-2/REPORT.xml",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/013b4737c26151d6f2f3f2d77c71e6b7dcfca663/docs/public/online-pizzeria-21-2/REPORT.xml",
+      "kind": "blob",
+      "ref": "013b4737c26151d6f2f3f2d77c71e6b7dcfca663",
+      "path": "docs/public/online-pizzeria-21-2/REPORT.xml",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/gate3_closure_v01/CLAIM_TO_EVIDENCE.json",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/gate3_closure_v01/CLAIM_TO_EVIDENCE.json",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/gate3_closure_v01/CLAIM_TO_EVIDENCE.json",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/PUBLICATION_UPDATE_LOCAL_PREVIEW_01.json",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/PUBLICATION_UPDATE_LOCAL_PREVIEW_01.json",
+      "kind": "blob",
+      "ref": "e8537504264f5ea8fa5d38d5895e6cad533c64cd",
+      "path": "PUBLICATION_UPDATE_LOCAL_PREVIEW_01.json",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/wedding_seating_v01_checkpoint.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/wedding_seating_v01_checkpoint.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/wedding_seating_v01_checkpoint.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/commit/9b9ecd32d175da7c30d6ce7e42184f4b41828a10",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/commit/9b9ecd32d175da7c30d6ce7e42184f4b41828a10",
+      "kind": "commit",
+      "ref": "9b9ecd32d175da7c30d6ce7e42184f4b41828a10",
+      "path": "",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/tests/test_testflix_lifecycle_v01.py",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/tests/test_testflix_lifecycle_v01.py",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "tests/test_testflix_lifecycle_v01.py",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/consolidated_gate2_gauntlet_g2_f_checkpoint_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/consolidated_gate2_gauntlet_g2_f_checkpoint_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/consolidated_gate2_gauntlet_g2_f_checkpoint_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/airline_sealed_trace_replay_checkpoint_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/airline_sealed_trace_replay_checkpoint_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/airline_sealed_trace_replay_checkpoint_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/ephemeral_workspace_v01/EVIDENCE.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/ephemeral_workspace_v01/EVIDENCE.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/ephemeral_workspace_v01/EVIDENCE.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/e5de896206c72b68a985009ad43a6b15c438df20/docs/public/evidence/green-21-2-field-drs/verify.mjs",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/e5de896206c72b68a985009ad43a6b15c438df20/docs/public/evidence/green-21-2-field-drs/verify.mjs",
+      "kind": "blob",
+      "ref": "e5de896206c72b68a985009ad43a6b15c438df20",
+      "path": "docs/public/evidence/green-21-2-field-drs/verify.mjs",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/five-window-quote-wallet-checkpoint/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/five-window-quote-wallet-checkpoint/README.md",
+      "kind": "blob",
+      "ref": "64da091d791f82318c9885bad68688dc2041d857",
+      "path": "docs/public/evidence/five-window-quote-wallet-checkpoint/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/gate3_closure_v01/CLOSURE_ACCEPTANCE.json",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/gate3_closure_v01/CLOSURE_ACCEPTANCE.json",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/gate3_closure_v01/CLOSURE_ACCEPTANCE.json",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/9842ca5f930a864c8fdb49733fd389b9ced826e8/source/network-19/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/9842ca5f930a864c8fdb49733fd389b9ced826e8/source/network-19/README.md",
+      "kind": "blob",
+      "ref": "9842ca5f930a864c8fdb49733fd389b9ced826e8",
+      "path": "source/network-19/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/9b9ecd32d175da7c30d6ce7e42184f4b41828a10/docs/public/evidence/station-workshop-live-u3/experiment.xml",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/9b9ecd32d175da7c30d6ce7e42184f4b41828a10/docs/public/evidence/station-workshop-live-u3/experiment.xml",
+      "kind": "blob",
+      "ref": "9b9ecd32d175da7c30d6ce7e42184f4b41828a10",
+      "path": "docs/public/evidence/station-workshop-live-u3/experiment.xml",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/hedgehog/kernel/semantic_work_v01.py",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/hedgehog/kernel/semantic_work_v01.py",
+      "kind": "blob",
+      "ref": "cf4840cfde1d64db1a208502c21aa3e8bfbfa716",
+      "path": "hedgehog/kernel/semantic_work_v01.py",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/incident_to_proof_atlas_v01/technical_appendix_INCIDENT_ATLAS_V02_20260923.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/incident_to_proof_atlas_v01/technical_appendix_INCIDENT_ATLAS_V02_20260923.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/incident_to_proof_atlas_v01/technical_appendix_INCIDENT_ATLAS_V02_20260923.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/drs-game-bank-02/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/drs-game-bank-02/README.md",
+      "kind": "blob",
+      "ref": "64da091d791f82318c9885bad68688dc2041d857",
+      "path": "docs/public/evidence/drs-game-bank-02/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/hedgehog/kernel/integrity_replay_v01.py",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/hedgehog/kernel/integrity_replay_v01.py",
+      "kind": "blob",
+      "ref": "cf4840cfde1d64db1a208502c21aa3e8bfbfa716",
+      "path": "hedgehog/kernel/integrity_replay_v01.py",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/013b4737c26151d6f2f3f2d77c71e6b7dcfca663/docs/public/online-pizzeria-21-2/ONLINE_GAME_EN.md#try-the-local-entries",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/013b4737c26151d6f2f3f2d77c71e6b7dcfca663/docs/public/online-pizzeria-21-2/ONLINE_GAME_EN.md#try-the-local-entries",
+      "kind": "blob",
+      "ref": "013b4737c26151d6f2f3f2d77c71e6b7dcfca663",
+      "path": "docs/public/online-pizzeria-21-2/ONLINE_GAME_EN.md",
+      "fragment": "try-the-local-entries",
+      "gitlab_fragment": "try-the-local-entries",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/gate5_reference_v01/dossiers/A.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/gate5_reference_v01/dossiers/A.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/gate5_reference_v01/dossiers/A.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/demo/run_testflix_v01.py",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/demo/run_testflix_v01.py",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "demo/run_testflix_v01.py",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/commit/74f90e6fed7a63a055a4d0cb18b84014e3f68964",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/commit/74f90e6fed7a63a055a4d0cb18b84014e3f68964",
+      "kind": "commit",
+      "ref": "74f90e6fed7a63a055a4d0cb18b84014e3f68964",
+      "path": "",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/incident_to_proof_atlas_v01/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/incident_to_proof_atlas_v01/README.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/incident_to_proof_atlas_v01/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/ONLINE_GAME_EN.md#try-the-local-entries",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/ONLINE_GAME_EN.md#try-the-local-entries",
+      "kind": "blob",
+      "ref": "3f3b8ba9d322313d555171f071d7787d49132c90",
+      "path": "docs/public/online-pizzeria-21-3/ONLINE_GAME_EN.md",
+      "fragment": "try-the-local-entries",
+      "gitlab_fragment": "try-the-local-entries",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/wedding_seating_v01/evidence/SOURCE_MAP.json",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/wedding_seating_v01/evidence/SOURCE_MAP.json",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/wedding_seating_v01/evidence/SOURCE_MAP.json",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/bank-authored-tariff-settlement/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/bank-authored-tariff-settlement/README.md",
+      "kind": "blob",
+      "ref": "64da091d791f82318c9885bad68688dc2041d857",
+      "path": "docs/public/evidence/bank-authored-tariff-settlement/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/gate6_reference_v01/BOUNDARY_AND_FINDINGS.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/gate6_reference_v01/BOUNDARY_AND_FINDINGS.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/gate6_reference_v01/BOUNDARY_AND_FINDINGS.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/landslide_sentinel_v01/claim_evidence_map_v01.json",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/landslide_sentinel_v01/claim_evidence_map_v01.json",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/landslide_sentinel_v01/claim_evidence_map_v01.json",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://raw.githubusercontent.com/AAkhtanin/hedgehog-os/b4aa8b7d39ccf71ec5122e0b02053481171cda9f/docs/showcase/testflix_v11/testflix_showcase_v11.pptx",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/raw/b4aa8b7d39ccf71ec5122e0b02053481171cda9f/docs/showcase/testflix_v11/testflix_showcase_v11.pptx",
+      "kind": "raw",
+      "ref": "b4aa8b7d39ccf71ec5122e0b02053481171cda9f",
+      "path": "docs/showcase/testflix_v11/testflix_showcase_v11.pptx",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/docs/local_interactive_preview.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/docs/local_interactive_preview.md",
+      "kind": "blob",
+      "ref": "e8537504264f5ea8fa5d38d5895e6cad533c64cd",
+      "path": "docs/local_interactive_preview.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/g54b1_authoring_case_v01/SOURCES.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/g54b1_authoring_case_v01/SOURCES.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/g54b1_authoring_case_v01/SOURCES.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/drs_semantic_address_space_reuse_certificate_g2_b_checkpoint_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/drs_semantic_address_space_reuse_certificate_g2_b_checkpoint_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/drs_semantic_address_space_reuse_certificate_g2_b_checkpoint_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/e5de896206c72b68a985009ad43a6b15c438df20/docs/public/evidence/green-21-2-field-drs/participants/customer/SHA256SUMS.txt",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/e5de896206c72b68a985009ad43a6b15c438df20/docs/public/evidence/green-21-2-field-drs/participants/customer/SHA256SUMS.txt",
+      "kind": "blob",
+      "ref": "e5de896206c72b68a985009ad43a6b15c438df20",
+      "path": "docs/public/evidence/green-21-2-field-drs/participants/customer/SHA256SUMS.txt",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/README.md",
+      "kind": "blob",
+      "ref": "3f3b8ba9d322313d555171f071d7787d49132c90",
+      "path": "docs/public/online-pizzeria-21-3/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://raw.githubusercontent.com/AAkhtanin/hedgehog-os/b4aa8b7d39ccf71ec5122e0b02053481171cda9f/docs/showcase/testflix_v11/testflix_showcase_v11.pdf",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/raw/b4aa8b7d39ccf71ec5122e0b02053481171cda9f/docs/showcase/testflix_v11/testflix_showcase_v11.pdf",
+      "kind": "raw",
+      "ref": "b4aa8b7d39ccf71ec5122e0b02053481171cda9f",
+      "path": "docs/showcase/testflix_v11/testflix_showcase_v11.pdf",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/checkout-privacy/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/checkout-privacy/README.md",
+      "kind": "blob",
+      "ref": "64da091d791f82318c9885bad68688dc2041d857",
+      "path": "docs/public/evidence/checkout-privacy/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/stage08_full_minimal_stand_passage/v01/actual_acceptance_01/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/stage08_full_minimal_stand_passage/v01/actual_acceptance_01/README.md",
+      "kind": "blob",
+      "ref": "5ab152aff5417f159b93a2bd6edb70b63fc072d9",
+      "path": "review/stage08_full_minimal_stand_passage/v01/actual_acceptance_01/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/fractal_runtime_v0_2_g2_d_profile_d_t12_revise_projection_correction_checkpoint_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/fractal_runtime_v0_2_g2_d_profile_d_t12_revise_projection_correction_checkpoint_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/fractal_runtime_v0_2_g2_d_profile_d_t12_revise_projection_correction_checkpoint_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/airline_crypto_artifact_seal_checkpoint_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/airline_crypto_artifact_seal_checkpoint_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/airline_crypto_artifact_seal_checkpoint_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/c575eed0095cbaf72bee5914a492c1429df4d010/pilot/mac/app/dynamic_roles.py#L619",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/c575eed0095cbaf72bee5914a492c1429df4d010/pilot/mac/app/dynamic_roles.py#L619",
+      "kind": "blob",
+      "ref": "c575eed0095cbaf72bee5914a492c1429df4d010",
+      "path": "pilot/mac/app/dynamic_roles.py",
+      "fragment": "L619",
+      "gitlab_fragment": "L619",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/commit/455434cdc52ffb17036c6a1012ab96a4460162ef",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/commit/455434cdc52ffb17036c6a1012ab96a4460162ef",
+      "kind": "commit",
+      "ref": "455434cdc52ffb17036c6a1012ab96a4460162ef",
+      "path": "",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/station-w13/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/station-w13/README.md",
+      "kind": "blob",
+      "ref": "64da091d791f82318c9885bad68688dc2041d857",
+      "path": "docs/public/evidence/station-w13/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/gitlab_migration_v01/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/gitlab_migration_v01/README.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/gitlab_migration_v01/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/hedgehog/avf_v02.py#L355",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/hedgehog/avf_v02.py#L355",
+      "kind": "blob",
+      "ref": "cf4840cfde1d64db1a208502c21aa3e8bfbfa716",
+      "path": "hedgehog/avf_v02.py",
+      "fragment": "L355",
+      "gitlab_fragment": "L355",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/core_extraction_checkpoint_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/core_extraction_checkpoint_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/core_extraction_checkpoint_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/884f2841528f53c9cd751b4de03a0f9f8a7d20c5/docs/public/evidence/station-workshop-live-u3/presentation/PRESENTATION.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/884f2841528f53c9cd751b4de03a0f9f8a7d20c5/docs/public/evidence/station-workshop-live-u3/presentation/PRESENTATION.md",
+      "kind": "blob",
+      "ref": "884f2841528f53c9cd751b4de03a0f9f8a7d20c5",
+      "path": "docs/public/evidence/station-workshop-live-u3/presentation/PRESENTATION.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/REPORT.xml",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/REPORT.xml",
+      "kind": "blob",
+      "ref": "3f3b8ba9d322313d555171f071d7787d49132c90",
+      "path": "docs/public/online-pizzeria-21-3/REPORT.xml",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/domain_neutral_reference_kernel_gate1_checkpoint_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/domain_neutral_reference_kernel_gate1_checkpoint_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/domain_neutral_reference_kernel_gate1_checkpoint_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/network-second-order-11/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/network-second-order-11/README.md",
+      "kind": "blob",
+      "ref": "64da091d791f82318c9885bad68688dc2041d857",
+      "path": "docs/public/evidence/network-second-order-11/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/gate6_reference_v01/FINITE_COMPLETION.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/gate6_reference_v01/FINITE_COMPLETION.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/gate6_reference_v01/FINITE_COMPLETION.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/audit_reports/auditor_bounded_semantic_evidence_real_gemini_slice_d_004_v01.log",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/audit_reports/auditor_bounded_semantic_evidence_real_gemini_slice_d_004_v01.log",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/audit_reports/auditor_bounded_semantic_evidence_real_gemini_slice_d_004_v01.log",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/audit_reports/auditor_two_domain_all_real_sealed_evidence_program_v01.log",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/audit_reports/auditor_two_domain_all_real_sealed_evidence_program_v01.log",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/audit_reports/auditor_two_domain_all_real_sealed_evidence_program_v01.log",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/airline_all_real_full_stack_v01/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/airline_all_real_full_stack_v01/README.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/airline_all_real_full_stack_v01/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/hedgehog/kernel/work_composition_v01.py#L201",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/hedgehog/kernel/work_composition_v01.py#L201",
+      "kind": "blob",
+      "ref": "cf4840cfde1d64db1a208502c21aa3e8bfbfa716",
+      "path": "hedgehog/kernel/work_composition_v01.py",
+      "fragment": "L201",
+      "gitlab_fragment": "L201",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/green-revision-live-20261127/green-revision.xml",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/green-revision-live-20261127/green-revision.xml",
+      "kind": "blob",
+      "ref": "64da091d791f82318c9885bad68688dc2041d857",
+      "path": "docs/public/evidence/green-revision-live-20261127/green-revision.xml",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/gate4_reference_native_checkpoint_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/gate4_reference_native_checkpoint_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/gate4_reference_native_checkpoint_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/checkout-privacy/checkout-privacy.xml",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/checkout-privacy/checkout-privacy.xml",
+      "kind": "blob",
+      "ref": "64da091d791f82318c9885bad68688dc2041d857",
+      "path": "docs/public/evidence/checkout-privacy/checkout-privacy.xml",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/c575eed0095cbaf72bee5914a492c1429df4d010/docs/public/evidence/bank-authored-tariff-settlement/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/c575eed0095cbaf72bee5914a492c1429df4d010/docs/public/evidence/bank-authored-tariff-settlement/README.md",
+      "kind": "blob",
+      "ref": "c575eed0095cbaf72bee5914a492c1429df4d010",
+      "path": "docs/public/evidence/bank-authored-tariff-settlement/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/hedgehog/external_drs/gate5_contracts_v01.py",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/hedgehog/external_drs/gate5_contracts_v01.py",
+      "kind": "blob",
+      "ref": "cf4840cfde1d64db1a208502c21aa3e8bfbfa716",
+      "path": "hedgehog/external_drs/gate5_contracts_v01.py",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/continuous_delta_runtime_v0_1_g2_e_checkpoint_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/continuous_delta_runtime_v0_1_g2_e_checkpoint_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/continuous_delta_runtime_v0_1_g2_e_checkpoint_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/network-14r-connected-wait-offline/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/network-14r-connected-wait-offline/README.md",
+      "kind": "blob",
+      "ref": "64da091d791f82318c9885bad68688dc2041d857",
+      "path": "docs/public/evidence/network-14r-connected-wait-offline/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/gate5_reference_v01/claims_evidence.json",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/gate5_reference_v01/claims_evidence.json",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/gate5_reference_v01/claims_evidence.json",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/drs-network-bank-07/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/drs-network-bank-07/README.md",
+      "kind": "blob",
+      "ref": "64da091d791f82318c9885bad68688dc2041d857",
+      "path": "docs/public/evidence/drs-network-bank-07/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/tests/test_work_composition_v01.py",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/tests/test_work_composition_v01.py",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "tests/test_work_composition_v01.py",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/commit/013b4737c26151d6f2f3f2d77c71e6b7dcfca663",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/commit/013b4737c26151d6f2f3f2d77c71e6b7dcfca663",
+      "kind": "commit",
+      "ref": "013b4737c26151d6f2f3f2d77c71e6b7dcfca663",
+      "path": "",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/9b9ecd32d175da7c30d6ce7e42184f4b41828a10/docs/public/evidence/station-workshop-live-u3/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/9b9ecd32d175da7c30d6ce7e42184f4b41828a10/docs/public/evidence/station-workshop-live-u3/README.md",
+      "kind": "blob",
+      "ref": "9b9ecd32d175da7c30d6ce7e42184f4b41828a10",
+      "path": "docs/public/evidence/station-workshop-live-u3/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/013b4737c26151d6f2f3f2d77c71e6b7dcfca663/docs/public/online-pizzeria-21-2/ONLINE_GAME_EN.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/013b4737c26151d6f2f3f2d77c71e6b7dcfca663/docs/public/online-pizzeria-21-2/ONLINE_GAME_EN.md",
+      "kind": "blob",
+      "ref": "013b4737c26151d6f2f3f2d77c71e6b7dcfca663",
+      "path": "docs/public/online-pizzeria-21-2/ONLINE_GAME_EN.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/README.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/hedgehog/kernel/effect_firewall_v01.py",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/hedgehog/kernel/effect_firewall_v01.py",
+      "kind": "blob",
+      "ref": "cf4840cfde1d64db1a208502c21aa3e8bfbfa716",
+      "path": "hedgehog/kernel/effect_firewall_v01.py",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/fractal_runtime_v0_2_g2_d_observed_work_correction_checkpoint_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/fractal_runtime_v0_2_g2_d_observed_work_correction_checkpoint_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/fractal_runtime_v0_2_g2_d_observed_work_correction_checkpoint_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/gate6_reference_v01/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/gate6_reference_v01/README.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/gate6_reference_v01/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/g54b1_authoring_case_v01/evidence/trial_ledger.json",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/g54b1_authoring_case_v01/evidence/trial_ledger.json",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/g54b1_authoring_case_v01/evidence/trial_ledger.json",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/hedgehog/work_execution_host_v01.py",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/hedgehog/work_execution_host_v01.py",
+      "kind": "blob",
+      "ref": "cf4840cfde1d64db1a208502c21aa3e8bfbfa716",
+      "path": "hedgehog/work_execution_host_v01.py",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/network-14r-live-acceptance/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/network-14r-live-acceptance/README.md",
+      "kind": "blob",
+      "ref": "64da091d791f82318c9885bad68688dc2041d857",
+      "path": "docs/public/evidence/network-14r-live-acceptance/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/f2f93b07a3b0cdcd9c0d982e3d726af2be5fa905/docs/public/evidence/network-20-1-guest-rehearsal/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/f2f93b07a3b0cdcd9c0d982e3d726af2be5fa905/docs/public/evidence/network-20-1-guest-rehearsal/README.md",
+      "kind": "blob",
+      "ref": "f2f93b07a3b0cdcd9c0d982e3d726af2be5fa905",
+      "path": "docs/public/evidence/network-20-1-guest-rehearsal/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/drs-world-lifecycle-04/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/drs-world-lifecycle-04/README.md",
+      "kind": "blob",
+      "ref": "64da091d791f82318c9885bad68688dc2041d857",
+      "path": "docs/public/evidence/drs-world-lifecycle-04/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/radiolaria_os_v01/release/DOWNLOADS.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/radiolaria_os_v01/release/DOWNLOADS.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/radiolaria_os_v01/release/DOWNLOADS.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/hedgehog/capability_admission_v01.py",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/hedgehog/capability_admission_v01.py",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "hedgehog/capability_admission_v01.py",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/audit_reports/auditor_consolidated_gate2_gauntlet_g2_f_v01.log",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/audit_reports/auditor_consolidated_gate2_gauntlet_g2_f_v01.log",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/audit_reports/auditor_consolidated_gate2_gauntlet_g2_f_v01.log",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/e5de896206c72b68a985009ad43a6b15c438df20/docs/public/evidence/green-21-2-field-drs/participants/customer/verify.mjs",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/e5de896206c72b68a985009ad43a6b15c438df20/docs/public/evidence/green-21-2-field-drs/participants/customer/verify.mjs",
+      "kind": "blob",
+      "ref": "e5de896206c72b68a985009ad43a6b15c438df20",
+      "path": "docs/public/evidence/green-21-2-field-drs/participants/customer/verify.mjs",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/execution_mode_router_g2_c_checkpoint_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/execution_mode_router_g2_c_checkpoint_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/execution_mode_router_g2_c_checkpoint_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/landslide_sentinel_v01/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/landslide_sentinel_v01/README.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/landslide_sentinel_v01/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/e5de896206c72b68a985009ad43a6b15c438df20/docs/public/evidence/green-21-2-field-drs/NETWORKS.json",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/e5de896206c72b68a985009ad43a6b15c438df20/docs/public/evidence/green-21-2-field-drs/NETWORKS.json",
+      "kind": "blob",
+      "ref": "e5de896206c72b68a985009ad43a6b15c438df20",
+      "path": "docs/public/evidence/green-21-2-field-drs/NETWORKS.json",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/two_domain_master_v01/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/two_domain_master_v01/README.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/two_domain_master_v01/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/hedgehog/kernel/fractal_runtime_v02.py#L10689",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/hedgehog/kernel/fractal_runtime_v02.py#L10689",
+      "kind": "blob",
+      "ref": "cf4840cfde1d64db1a208502c21aa3e8bfbfa716",
+      "path": "hedgehog/kernel/fractal_runtime_v02.py",
+      "fragment": "L10689",
+      "gitlab_fragment": "L10689",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/bounded_semantic_evidence_packet_real_gemini_checkpoint_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/bounded_semantic_evidence_packet_real_gemini_checkpoint_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/bounded_semantic_evidence_packet_real_gemini_checkpoint_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/airline_all_real_full_stack_v01/claim_evidence_matrix_v01.json",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/airline_all_real_full_stack_v01/claim_evidence_matrix_v01.json",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/airline_all_real_full_stack_v01/claim_evidence_matrix_v01.json",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/d45533dfb1a15542032ce5201af0b181abcce328/docs/public/evidence/green-field-and-live/downloads/Green_Field_and_Live_EN.zip",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/raw/d45533dfb1a15542032ce5201af0b181abcce328/docs/public/evidence/green-field-and-live/downloads/Green_Field_and_Live_EN.zip?inline=false",
+      "kind": "raw",
+      "ref": "d45533dfb1a15542032ce5201af0b181abcce328",
+      "path": "docs/public/evidence/green-field-and-live/downloads/Green_Field_and_Live_EN.zip",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/airline_all_real_evidence_showcase_checkpoint_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/airline_all_real_evidence_showcase_checkpoint_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/airline_all_real_evidence_showcase_checkpoint_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/hedgehog/kernel/multiroot_v01.py",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/hedgehog/kernel/multiroot_v01.py",
+      "kind": "blob",
+      "ref": "cf4840cfde1d64db1a208502c21aa3e8bfbfa716",
+      "path": "hedgehog/kernel/multiroot_v01.py",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/drs-portable-peers-06/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/drs-portable-peers-06/README.md",
+      "kind": "blob",
+      "ref": "64da091d791f82318c9885bad68688dc2041d857",
+      "path": "docs/public/evidence/drs-portable-peers-06/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/772c61f72d2fe0d1c6f1df4ab149e32d8f2a8793/pilot/mac/PILOT_ACCEPTANCE.json",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/772c61f72d2fe0d1c6f1df4ab149e32d8f2a8793/pilot/mac/PILOT_ACCEPTANCE.json",
+      "kind": "blob",
+      "ref": "772c61f72d2fe0d1c6f1df4ab149e32d8f2a8793",
+      "path": "pilot/mac/PILOT_ACCEPTANCE.json",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/ephemeral_workspace_v01/assets/mobile_controls.jpg",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/ephemeral_workspace_v01/assets/mobile_controls.jpg",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/ephemeral_workspace_v01/assets/mobile_controls.jpg",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/gate5_lifecycle_restart_checkpoint_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/gate5_lifecycle_restart_checkpoint_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/gate5_lifecycle_restart_checkpoint_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/gate4_reference_v01/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/gate4_reference_v01/README.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/gate4_reference_v01/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/fractal_runtime_v0_2_g2_d_checkpoint_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/fractal_runtime_v0_2_g2_d_checkpoint_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/fractal_runtime_v0_2_g2_d_checkpoint_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/e5de896206c72b68a985009ad43a6b15c438df20/docs/public/evidence/green-21-2-field-drs/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/e5de896206c72b68a985009ad43a6b15c438df20/docs/public/evidence/green-21-2-field-drs/README.md",
+      "kind": "blob",
+      "ref": "e5de896206c72b68a985009ad43a6b15c438df20",
+      "path": "docs/public/evidence/green-21-2-field-drs/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/airline_all_real_full_stack_crypto_anchor_v01.json",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/airline_all_real_full_stack_crypto_anchor_v01.json",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/airline_all_real_full_stack_crypto_anchor_v01.json",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/stage05_qualified_experience_passage/v10_actual_acceptance/stage05_acceptance.json",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/stage05_qualified_experience_passage/v10_actual_acceptance/stage05_acceptance.json",
+      "kind": "blob",
+      "ref": "5ab152aff5417f159b93a2bd6edb70b63fc072d9",
+      "path": "review/stage05_qualified_experience_passage/v10_actual_acceptance/stage05_acceptance.json",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/tests/test_testflix_causal_runtime_v01.py",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/tests/test_testflix_causal_runtime_v01.py",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "tests/test_testflix_causal_runtime_v01.py",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/wedding_seating_v01/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/wedding_seating_v01/README.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/wedding_seating_v01/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/radiolaria_os_v01/release/B5_ACCEPTANCE.json",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/radiolaria_os_v01/release/B5_ACCEPTANCE.json",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/radiolaria_os_v01/release/B5_ACCEPTANCE.json",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/1d8823275ef146501055b08aec58a8b7fe3f5a5b/docs/public/MAC_PILOT_OWNER_RUN_20261118.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/1d8823275ef146501055b08aec58a8b7fe3f5a5b/docs/public/MAC_PILOT_OWNER_RUN_20261118.md",
+      "kind": "blob",
+      "ref": "1d8823275ef146501055b08aec58a8b7fe3f5a5b",
+      "path": "docs/public/MAC_PILOT_OWNER_RUN_20261118.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/specs/current_architecture_lock_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/specs/current_architecture_lock_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "specs/current_architecture_lock_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/9120bd9f11681d6d18b78dd8b9d956e894f6b8d1/docs/public/evidence/network-19-typed-cart/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/9120bd9f11681d6d18b78dd8b9d956e894f6b8d1/docs/public/evidence/network-19-typed-cart/README.md",
+      "kind": "blob",
+      "ref": "9120bd9f11681d6d18b78dd8b9d956e894f6b8d1",
+      "path": "docs/public/evidence/network-19-typed-cart/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/network-customer-live-09/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/network-customer-live-09/README.md",
+      "kind": "blob",
+      "ref": "64da091d791f82318c9885bad68688dc2041d857",
+      "path": "docs/public/evidence/network-customer-live-09/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/d45533dfb1a15542032ce5201af0b181abcce328/docs/public/evidence/green-field-and-live/observations.json",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/d45533dfb1a15542032ce5201af0b181abcce328/docs/public/evidence/green-field-and-live/observations.json",
+      "kind": "blob",
+      "ref": "d45533dfb1a15542032ce5201af0b181abcce328",
+      "path": "docs/public/evidence/green-field-and-live/observations.json",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/hedgehog/capability_memory_binding_v01.py",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/hedgehog/capability_memory_binding_v01.py",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "hedgehog/capability_memory_binding_v01.py",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/checkout-privacy-hop1/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/checkout-privacy-hop1/README.md",
+      "kind": "blob",
+      "ref": "64da091d791f82318c9885bad68688dc2041d857",
+      "path": "docs/public/evidence/checkout-privacy-hop1/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/gate4_reference_checkpoint_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/gate4_reference_checkpoint_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/gate4_reference_checkpoint_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/c575eed0095cbaf72bee5914a492c1429df4d010/docs/public/evidence/bank-authored-tariff-settlement/authoring.json",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/c575eed0095cbaf72bee5914a492c1429df4d010/docs/public/evidence/bank-authored-tariff-settlement/authoring.json",
+      "kind": "blob",
+      "ref": "c575eed0095cbaf72bee5914a492c1429df4d010",
+      "path": "docs/public/evidence/bank-authored-tariff-settlement/authoring.json",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/network-pizzeria-menu-10/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/network-pizzeria-menu-10/README.md",
+      "kind": "blob",
+      "ref": "64da091d791f82318c9885bad68688dc2041d857",
+      "path": "docs/public/evidence/network-pizzeria-menu-10/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/c575eed0095cbaf72bee5914a492c1429df4d010/docs/public/evidence/bank-authored-tariff-settlement/verify.py",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/c575eed0095cbaf72bee5914a492c1429df4d010/docs/public/evidence/bank-authored-tariff-settlement/verify.py",
+      "kind": "blob",
+      "ref": "c575eed0095cbaf72bee5914a492c1429df4d010",
+      "path": "docs/public/evidence/bank-authored-tariff-settlement/verify.py",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/5acff8196504ed0b5a6aaa8f4692cd8779696456/review/stage08_full_minimal_stand_passage/v01/perf_carrier_full03_acceptance_01/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/5acff8196504ed0b5a6aaa8f4692cd8779696456/review/stage08_full_minimal_stand_passage/v01/perf_carrier_full03_acceptance_01/README.md",
+      "kind": "blob",
+      "ref": "5acff8196504ed0b5a6aaa8f4692cd8779696456",
+      "path": "review/stage08_full_minimal_stand_passage/v01/perf_carrier_full03_acceptance_01/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/commit/884f2841528f53c9cd751b4de03a0f9f8a7d20c5",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/commit/884f2841528f53c9cd751b4de03a0f9f8a7d20c5",
+      "kind": "commit",
+      "ref": "884f2841528f53c9cd751b4de03a0f9f8a7d20c5",
+      "path": "",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/gate5_calibration_exchange_checkpoint_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/gate5_calibration_exchange_checkpoint_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/gate5_calibration_exchange_checkpoint_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/g54b1_authoring_case_v01/evidence/CLAIMS_MAP.tsv",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/g54b1_authoring_case_v01/evidence/CLAIMS_MAP.tsv",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/g54b1_authoring_case_v01/evidence/CLAIMS_MAP.tsv",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/2224d1b76d1ba13c151ab587f0cdc99f0ce93171/docs/public/online-pizzeria-field/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/2224d1b76d1ba13c151ab587f0cdc99f0ce93171/docs/public/online-pizzeria-field/README.md",
+      "kind": "blob",
+      "ref": "2224d1b76d1ba13c151ab587f0cdc99f0ce93171",
+      "path": "docs/public/online-pizzeria-field/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/drs-network-kitchen-08/network-kitchen.xml",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/drs-network-kitchen-08/network-kitchen.xml",
+      "kind": "blob",
+      "ref": "64da091d791f82318c9885bad68688dc2041d857",
+      "path": "docs/public/evidence/drs-network-kitchen-08/network-kitchen.xml",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/gate5_reference_v01/publication_status_v01.json",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/gate5_reference_v01/publication_status_v01.json",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/gate5_reference_v01/publication_status_v01.json",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/incident_to_proof_atlas_v01/reader/CONSUMER_ROUTES.json",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/incident_to_proof_atlas_v01/reader/CONSUMER_ROUTES.json",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/incident_to_proof_atlas_v01/reader/CONSUMER_ROUTES.json",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/c575eed0095cbaf72bee5914a492c1429df4d010/docs/public/evidence/bank-authored-tariff-settlement/checks/wasm_domain_check.cjs",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/c575eed0095cbaf72bee5914a492c1429df4d010/docs/public/evidence/bank-authored-tariff-settlement/checks/wasm_domain_check.cjs",
+      "kind": "blob",
+      "ref": "c575eed0095cbaf72bee5914a492c1429df4d010",
+      "path": "docs/public/evidence/bank-authored-tariff-settlement/checks/wasm_domain_check.cjs",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/common_action_and_dynamic_composition_contract_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/common_action_and_dynamic_composition_contract_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/common_action_and_dynamic_composition_contract_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/radiolaria_os_v01/release/B6_STATUS.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/radiolaria_os_v01/release/B6_STATUS.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/radiolaria_os_v01/release/B6_STATUS.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/e5de896206c72b68a985009ad43a6b15c438df20/docs/public/evidence/green-21-2-field-drs/downloads/RADIK_21_2_FIELD_DRS_TRACE_20261203_V2.zip",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/raw/e5de896206c72b68a985009ad43a6b15c438df20/docs/public/evidence/green-21-2-field-drs/downloads/RADIK_21_2_FIELD_DRS_TRACE_20261203_V2.zip?inline=false",
+      "kind": "raw",
+      "ref": "e5de896206c72b68a985009ad43a6b15c438df20",
+      "path": "docs/public/evidence/green-21-2-field-drs/downloads/RADIK_21_2_FIELD_DRS_TRACE_20261203_V2.zip",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/013b4737c26151d6f2f3f2d77c71e6b7dcfca663/source/online-pizzeria-21-2/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/013b4737c26151d6f2f3f2d77c71e6b7dcfca663/source/online-pizzeria-21-2/README.md",
+      "kind": "blob",
+      "ref": "013b4737c26151d6f2f3f2d77c71e6b7dcfca663",
+      "path": "source/online-pizzeria-21-2/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/gate6_reference_v01/acceptance_matrix.json",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/gate6_reference_v01/acceptance_matrix.json",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/gate6_reference_v01/acceptance_matrix.json",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/c575eed0095cbaf72bee5914a492c1429df4d010/pilot/mac/app/openai_plan_transport.py#L2368",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/c575eed0095cbaf72bee5914a492c1429df4d010/pilot/mac/app/openai_plan_transport.py#L2368",
+      "kind": "blob",
+      "ref": "c575eed0095cbaf72bee5914a492c1429df4d010",
+      "path": "pilot/mac/app/openai_plan_transport.py",
+      "fragment": "L2368",
+      "gitlab_fragment": "L2368",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/gate5_reference_v01/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/gate5_reference_v01/README.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/gate5_reference_v01/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/landslide_sentinel_v01/technical_appendix_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/landslide_sentinel_v01/technical_appendix_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/landslide_sentinel_v01/technical_appendix_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/gate5_reference_v01/dossiers/F.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/gate5_reference_v01/dossiers/F.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/gate5_reference_v01/dossiers/F.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/stage07_pure_capability_passage/v01/actual_acceptance_01/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/stage07_pure_capability_passage/v01/actual_acceptance_01/README.md",
+      "kind": "blob",
+      "ref": "5ab152aff5417f159b93a2bd6edb70b63fc072d9",
+      "path": "review/stage07_pure_capability_passage/v01/actual_acceptance_01/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/actionpacket_lifecycle_kill_switch_g2_a_checkpoint_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/actionpacket_lifecycle_kill_switch_g2_a_checkpoint_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/actionpacket_lifecycle_kill_switch_g2_a_checkpoint_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/network-kitchen-progress-12/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/network-kitchen-progress-12/README.md",
+      "kind": "blob",
+      "ref": "64da091d791f82318c9885bad68688dc2041d857",
+      "path": "docs/public/evidence/network-kitchen-progress-12/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/7f93756b129e97df4a9affeef870e7aac095239a/docs/public/online-pizzeria/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/7f93756b129e97df4a9affeef870e7aac095239a/docs/public/online-pizzeria/README.md",
+      "kind": "blob",
+      "ref": "7f93756b129e97df4a9affeef870e7aac095239a",
+      "path": "docs/public/online-pizzeria/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/c575eed0095cbaf72bee5914a492c1429df4d010/docs/public/evidence/drs-portable-peers-06/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/c575eed0095cbaf72bee5914a492c1429df4d010/docs/public/evidence/drs-portable-peers-06/README.md",
+      "kind": "blob",
+      "ref": "c575eed0095cbaf72bee5914a492c1429df4d010",
+      "path": "docs/public/evidence/drs-portable-peers-06/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/c575eed0095cbaf72bee5914a492c1429df4d010/docs/public/evidence/bank-authored-tariff-settlement/records.json",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/c575eed0095cbaf72bee5914a492c1429df4d010/docs/public/evidence/bank-authored-tariff-settlement/records.json",
+      "kind": "blob",
+      "ref": "c575eed0095cbaf72bee5914a492c1429df4d010",
+      "path": "docs/public/evidence/bank-authored-tariff-settlement/records.json",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/radiolaria_os_v01/RIGHTS.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/radiolaria_os_v01/RIGHTS.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/radiolaria_os_v01/RIGHTS.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/commit/0d918448987663f5c0c07ab911d4cab357c19b43",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/commit/0d918448987663f5c0c07ab911d4cab357c19b43",
+      "kind": "commit",
+      "ref": "0d918448987663f5c0c07ab911d4cab357c19b43",
+      "path": "",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/8622a8b0cd17d65a7615db559a37fa9a557577e1/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/8622a8b0cd17d65a7615db559a37fa9a557577e1/README.md",
+      "kind": "blob",
+      "ref": "8622a8b0cd17d65a7615db559a37fa9a557577e1",
+      "path": "README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/ca60adc7f17873283ef847044708a6ea6ceea4a6/docs/public/evidence/green-u3-workshop/verify.py",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/ca60adc7f17873283ef847044708a6ea6ceea4a6/docs/public/evidence/green-u3-workshop/verify.py",
+      "kind": "blob",
+      "ref": "ca60adc7f17873283ef847044708a6ea6ceea4a6",
+      "path": "docs/public/evidence/green-u3-workshop/verify.py",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/ephemeral_workspace_v01/assets/desktop_workspace.jpg",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/ephemeral_workspace_v01/assets/desktop_workspace.jpg",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/ephemeral_workspace_v01/assets/desktop_workspace.jpg",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/wedding_seating_v01/technical_appendix_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/wedding_seating_v01/technical_appendix_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/wedding_seating_v01/technical_appendix_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/network-live-order-readiness-13/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/network-live-order-readiness-13/README.md",
+      "kind": "blob",
+      "ref": "64da091d791f82318c9885bad68688dc2041d857",
+      "path": "docs/public/evidence/network-live-order-readiness-13/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/9b9ecd32d175da7c30d6ce7e42184f4b41828a10/docs/public/evidence/station-workshop-live-u3/verify.mjs",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/9b9ecd32d175da7c30d6ce7e42184f4b41828a10/docs/public/evidence/station-workshop-live-u3/verify.mjs",
+      "kind": "blob",
+      "ref": "9b9ecd32d175da7c30d6ce7e42184f4b41828a10",
+      "path": "docs/public/evidence/station-workshop-live-u3/verify.mjs",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/gate4_reference_v01/technical_appendix_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/gate4_reference_v01/technical_appendix_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/gate4_reference_v01/technical_appendix_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/hedgehog/kernel/fractal_runtime_v02.py#L18683",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/hedgehog/kernel/fractal_runtime_v02.py#L18683",
+      "kind": "blob",
+      "ref": "cf4840cfde1d64db1a208502c21aa3e8bfbfa716",
+      "path": "hedgehog/kernel/fractal_runtime_v02.py",
+      "fragment": "L18683",
+      "gitlab_fragment": "L18683",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/hedgehog/local_drs_v02.py",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/hedgehog/local_drs_v02.py",
+      "kind": "blob",
+      "ref": "cf4840cfde1d64db1a208502c21aa3e8bfbfa716",
+      "path": "hedgehog/local_drs_v02.py",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/testflix_v01_preflight.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/testflix_v01_preflight.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/testflix_v01_preflight.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/gate4_reference_math_checkpoint_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/gate4_reference_math_checkpoint_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/gate4_reference_math_checkpoint_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/ca60adc7f17873283ef847044708a6ea6ceea4a6/docs/public/evidence/green-u3-workshop/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/ca60adc7f17873283ef847044708a6ea6ceea4a6/docs/public/evidence/green-u3-workshop/README.md",
+      "kind": "blob",
+      "ref": "ca60adc7f17873283ef847044708a6ea6ceea4a6",
+      "path": "docs/public/evidence/green-u3-workshop/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/airline_all_real_full_stack_replay_report_v01.json",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/airline_all_real_full_stack_replay_report_v01.json",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/airline_all_real_full_stack_replay_report_v01.json",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/9120bd9f11681d6d18b78dd8b9d956e894f6b8d1/docs/public/evidence/network-19-typed-cart/PUBLICATION.json",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/9120bd9f11681d6d18b78dd8b9d956e894f6b8d1/docs/public/evidence/network-19-typed-cart/PUBLICATION.json",
+      "kind": "blob",
+      "ref": "9120bd9f11681d6d18b78dd8b9d956e894f6b8d1",
+      "path": "docs/public/evidence/network-19-typed-cart/PUBLICATION.json",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/f2f93b07a3b0cdcd9c0d982e3d726af2be5fa905/docs/public/evidence/network-20-1-guest-rehearsal/REPORT.xml",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/f2f93b07a3b0cdcd9c0d982e3d726af2be5fa905/docs/public/evidence/network-20-1-guest-rehearsal/REPORT.xml",
+      "kind": "blob",
+      "ref": "f2f93b07a3b0cdcd9c0d982e3d726af2be5fa905",
+      "path": "docs/public/evidence/network-20-1-guest-rehearsal/REPORT.xml",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/gate4_reference_evidence_checkpoint_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/gate4_reference_evidence_checkpoint_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/gate4_reference_evidence_checkpoint_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/gate4_reference_v01/presentation/claim_evidence_matrix_v01.json",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/gate4_reference_v01/presentation/claim_evidence_matrix_v01.json",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/gate4_reference_v01/presentation/claim_evidence_matrix_v01.json",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/c575eed0095cbaf72bee5914a492c1429df4d010/docs/public/evidence/drs-network-bank-07/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/c575eed0095cbaf72bee5914a492c1429df4d010/docs/public/evidence/drs-network-bank-07/README.md",
+      "kind": "blob",
+      "ref": "c575eed0095cbaf72bee5914a492c1429df4d010",
+      "path": "docs/public/evidence/drs-network-bank-07/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/network-15-bank-five-windows/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/network-15-bank-five-windows/README.md",
+      "kind": "blob",
+      "ref": "64da091d791f82318c9885bad68688dc2041d857",
+      "path": "docs/public/evidence/network-15-bank-five-windows/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/gate4_reference_release_checkpoint_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/gate4_reference_release_checkpoint_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/gate4_reference_release_checkpoint_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/incident_to_proof_atlas_v01/reader/CLAIM_ROUTES.json",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/incident_to_proof_atlas_v01/reader/CLAIM_ROUTES.json",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/showcase/incident_to_proof_atlas_v01/reader/CLAIM_ROUTES.json",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/drs-pizzeria-fulfillment-03/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/drs-pizzeria-fulfillment-03/README.md",
+      "kind": "blob",
+      "ref": "64da091d791f82318c9885bad68688dc2041d857",
+      "path": "docs/public/evidence/drs-pizzeria-fulfillment-03/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/two_domain_all_real_sealed_evidence_program_v01_checkpoint.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/two_domain_all_real_sealed_evidence_program_v01_checkpoint.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/two_domain_all_real_sealed_evidence_program_v01_checkpoint.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/gate5_reference_checkpoint_v01.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/gate5_reference_checkpoint_v01.md",
+      "kind": "blob",
+      "ref": "0012aa19568e852d68498813a90a1f8854e09fb2",
+      "path": "docs/gate5_reference_checkpoint_v01.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/013b4737c26151d6f2f3f2d77c71e6b7dcfca663/docs/public/online-pizzeria-21-2/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/013b4737c26151d6f2f3f2d77c71e6b7dcfca663/docs/public/online-pizzeria-21-2/README.md",
+      "kind": "blob",
+      "ref": "013b4737c26151d6f2f3f2d77c71e6b7dcfca663",
+      "path": "docs/public/online-pizzeria-21-2/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik",
+      "kind": "project",
+      "ref": null,
+      "path": null,
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/releases/tag/online-pizzeria-21.3",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/releases/online-pizzeria-21.3",
+      "kind": "release",
+      "ref": "online-pizzeria-21.3",
+      "path": null,
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_PUBLIC_20261210",
+      "basis": [
+        "Exact repository path and ref; anonymous read with matching publication bytes for files."
+      ]
     }
   ],
   "exceptions": [
@@ -10366,6 +13017,139 @@
       "ref": "62716374021e273b46878a824af39c1a94593cd7",
       "path": "",
       "fragment": ""
+    },
+    {
+      "original_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/2e965ecb18e545e428380eb8e9aa5a7037a388be/docs/showcase/incident_to_proof_atlas_v01/evidence/atlas_package.json",
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/2e965ecb18e545e428380eb8e9aa5a7037a388be/docs/showcase/incident_to_proof_atlas_v01/evidence/atlas_package.json",
+      "historical_destination": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/2e965ecb18e545e428380eb8e9aa5a7037a388be/docs/showcase/incident_to_proof_atlas_v01/evidence/atlas_package.json",
+      "kind": "blob",
+      "ref": "2e965ecb18e545e428380eb8e9aa5a7037a388be",
+      "path": "docs/showcase/incident_to_proof_atlas_v01/evidence/atlas_package.json",
+      "fragment": "",
+      "reason": "GitHub responded for the pinned object, but its full content could not be verified within the anonymous transfer limit.",
+      "status": "GITLAB_RETAINED"
+    },
+    {
+      "original_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/2e965ecb18e545e428380eb8e9aa5a7037a388be/docs/showcase/wedding_seating_v01/evidence/portable/w4/native/KEEP_FAMILIAR_V01/consume.json",
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/2e965ecb18e545e428380eb8e9aa5a7037a388be/docs/showcase/wedding_seating_v01/evidence/portable/w4/native/KEEP_FAMILIAR_V01/consume.json",
+      "historical_destination": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/2e965ecb18e545e428380eb8e9aa5a7037a388be/docs/showcase/wedding_seating_v01/evidence/portable/w4/native/KEEP_FAMILIAR_V01/consume.json",
+      "kind": "blob",
+      "ref": "2e965ecb18e545e428380eb8e9aa5a7037a388be",
+      "path": "docs/showcase/wedding_seating_v01/evidence/portable/w4/native/KEEP_FAMILIAR_V01/consume.json",
+      "fragment": "",
+      "reason": "GitHub responded for the pinned object, but its full content could not be verified within the anonymous transfer limit.",
+      "status": "GITLAB_RETAINED"
+    },
+    {
+      "original_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/ephemeral_workspace_v01/LLM_READER_EPHEMERAL_WORKSPACE_V01.xml",
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/ephemeral_workspace_v01/LLM_READER_EPHEMERAL_WORKSPACE_V01.xml",
+      "historical_destination": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/ephemeral_workspace_v01/LLM_READER_EPHEMERAL_WORKSPACE_V01.xml",
+      "kind": "blob",
+      "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+      "path": "docs/showcase/ephemeral_workspace_v01/LLM_READER_EPHEMERAL_WORKSPACE_V01.xml",
+      "fragment": "",
+      "reason": "GitHub responded for the pinned object, but its full content could not be verified within the anonymous transfer limit.",
+      "status": "GITLAB_RETAINED"
+    },
+    {
+      "original_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/gate4_reference_v01/LLM_READER_GATE4_REFERENCE_V01.xml",
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/gate4_reference_v01/LLM_READER_GATE4_REFERENCE_V01.xml",
+      "historical_destination": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/gate4_reference_v01/LLM_READER_GATE4_REFERENCE_V01.xml",
+      "kind": "blob",
+      "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+      "path": "docs/showcase/gate4_reference_v01/LLM_READER_GATE4_REFERENCE_V01.xml",
+      "fragment": "",
+      "reason": "GitHub responded for the pinned object, but its full content could not be verified within the anonymous transfer limit.",
+      "status": "GITLAB_RETAINED"
+    },
+    {
+      "original_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/incident_to_proof_atlas_v01/LLM_READER_INCIDENT_TO_PROOF_ATLAS_V02_20260923.xml",
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/incident_to_proof_atlas_v01/LLM_READER_INCIDENT_TO_PROOF_ATLAS_V02_20260923.xml",
+      "historical_destination": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/incident_to_proof_atlas_v01/LLM_READER_INCIDENT_TO_PROOF_ATLAS_V02_20260923.xml",
+      "kind": "blob",
+      "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+      "path": "docs/showcase/incident_to_proof_atlas_v01/LLM_READER_INCIDENT_TO_PROOF_ATLAS_V02_20260923.xml",
+      "fragment": "",
+      "reason": "GitHub responded for the pinned object, but its full content could not be verified within the anonymous transfer limit.",
+      "status": "GITLAB_RETAINED"
+    },
+    {
+      "original_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/incident_to_proof_atlas_v01/evidence/atlas_package.json",
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/incident_to_proof_atlas_v01/evidence/atlas_package.json",
+      "historical_destination": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/incident_to_proof_atlas_v01/evidence/atlas_package.json",
+      "kind": "blob",
+      "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+      "path": "docs/showcase/incident_to_proof_atlas_v01/evidence/atlas_package.json",
+      "fragment": "",
+      "reason": "GitHub responded for the pinned object, but its full content could not be verified within the anonymous transfer limit.",
+      "status": "GITLAB_RETAINED"
+    },
+    {
+      "original_url": "https://gitlab.com/radiolaria/radiolaria-os/-/raw/main/docs/showcase/incident_to_proof_atlas_v01/LLM_READER_INCIDENT_TO_PROOF_ATLAS_V02_20260923.xml",
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/raw/refs/heads/main/docs/showcase/incident_to_proof_atlas_v01/LLM_READER_INCIDENT_TO_PROOF_ATLAS_V02_20260923.xml",
+      "historical_destination": "https://gitlab.com/radiolaria/radiolaria-os/-/raw/main/docs/showcase/incident_to_proof_atlas_v01/LLM_READER_INCIDENT_TO_PROOF_ATLAS_V02_20260923.xml",
+      "kind": "raw",
+      "ref": "main",
+      "path": "docs/showcase/incident_to_proof_atlas_v01/LLM_READER_INCIDENT_TO_PROOF_ATLAS_V02_20260923.xml",
+      "fragment": "",
+      "reason": "GitHub responded for the pinned object, but its full content could not be verified within the anonymous transfer limit.",
+      "status": "GITLAB_RETAINED"
+    },
+    {
+      "original_url": "https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01/downloads/RADIOLARIA_FULL_SOURCE.xml",
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/releases/download/radiolaria-os-reference-g6b6f-v01/RADIOLARIA_FULL_SOURCE.xml",
+      "historical_destination": "https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01/downloads/RADIOLARIA_FULL_SOURCE.xml",
+      "kind": "release-asset",
+      "ref": "radiolaria-os-reference-g6b6f-v01",
+      "path": "RADIOLARIA_FULL_SOURCE.xml",
+      "fragment": "",
+      "reason": "GitHub returned the named asset, but its full SHA-256 could not be independently confirmed.",
+      "status": "GITLAB_RETAINED"
+    },
+    {
+      "original_url": "https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01/downloads/RADIOLARIA_FULL_SOURCE_BUNDLE.zip",
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/releases/download/radiolaria-os-reference-g6b6f-v01/RADIOLARIA_FULL_SOURCE_BUNDLE.zip",
+      "historical_destination": "https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01/downloads/RADIOLARIA_FULL_SOURCE_BUNDLE.zip",
+      "kind": "release-asset",
+      "ref": "radiolaria-os-reference-g6b6f-v01",
+      "path": "RADIOLARIA_FULL_SOURCE_BUNDLE.zip",
+      "fragment": "",
+      "reason": "GitHub returned the named asset, but its full SHA-256 could not be independently confirmed.",
+      "status": "GITLAB_RETAINED"
+    },
+    {
+      "original_url": "https://gitlab.com/radiolaria/radik/-/raw/74f90e6fed7a63a055a4d0cb18b84014e3f68964/docs/public/downloads/Radik_Online_Pizzeria_21.2_Mac_arm64.tar.gz?inline=false",
+      "github_url": "https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/74f90e6fed7a63a055a4d0cb18b84014e3f68964/docs/public/downloads/Radik_Online_Pizzeria_21.2_Mac_arm64.tar.gz",
+      "historical_destination": "https://gitlab.com/radiolaria/radik/-/raw/74f90e6fed7a63a055a4d0cb18b84014e3f68964/docs/public/downloads/Radik_Online_Pizzeria_21.2_Mac_arm64.tar.gz?inline=false",
+      "status": "GITLAB_RETAINED",
+      "reason": "No verified GitHub raw file at this exact pin. This is a historical source or explicit mirror."
+    },
+    {
+      "original_url": "https://gitlab.com/radiolaria/radik/-/raw/0d918448987663f5c0c07ab911d4cab357c19b43/docs/public/downloads/Radik_Online_Pizzeria_21.3-r05_Mac_arm64.tar.gz?inline=false",
+      "github_url": "https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/0d918448987663f5c0c07ab911d4cab357c19b43/docs/public/downloads/Radik_Online_Pizzeria_21.3-r05_Mac_arm64.tar.gz",
+      "historical_destination": "https://gitlab.com/radiolaria/radik/-/raw/0d918448987663f5c0c07ab911d4cab357c19b43/docs/public/downloads/Radik_Online_Pizzeria_21.3-r05_Mac_arm64.tar.gz?inline=false",
+      "status": "GITLAB_RETAINED",
+      "reason": "No verified GitHub raw file at this exact pin. This is a historical source or explicit mirror."
+    },
+    {
+      "original_url": "https://gitlab.com/radiolaria/radik/-/releases/mac-green-station-preview-20261122",
+      "status": "GITLAB_RETAINED",
+      "reason": "Historical or GitLab-specific destination. No exact GitHub counterpart verified."
+    },
+    {
+      "original_url": "https://gitlab.com/radiolaria/radik/-/releases/online-pizzeria-21.2",
+      "status": "GITLAB_RETAINED",
+      "reason": "Historical or GitLab-specific destination. No exact GitHub counterpart verified."
+    },
+    {
+      "original_url": "https://gitlab.com/radiolaria/radik/-/releases/online-pizzeria-21.2/downloads/Radik_Online_Pizzeria_21.2_Mac_arm64.tar.gz",
+      "status": "GITLAB_RETAINED",
+      "reason": "Historical or GitLab-specific destination. No exact GitHub counterpart verified."
+    },
+    {
+      "original_url": "https://gitlab.com/radiolaria/radik/-/releases/online-pizzeria-21.3/downloads/Radik_Online_Pizzeria_21.3-r05_Mac_arm64.tar.gz",
+      "status": "GITLAB_RETAINED",
+      "reason": "Historical or GitLab-specific destination. No exact GitHub counterpart verified."
     }
   ]
 }

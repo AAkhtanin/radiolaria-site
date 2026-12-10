@@ -71,11 +71,12 @@
   .brand-mark { display: inline-block; flex: 0 0 auto; color: var(--ink); text-decoration: none; }
   .brand-mark img { width: 180px; height: auto; }
   .brand-mark-compact img { width: 150px; }
-  .site-navigation { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(20px, 2.3vw, 35px); }
+  .site-navigation { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(17px, 1.65vw, 24px); }
   .primary-navigation, .utility-navigation { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
   .site-navigation a { color: var(--ink); font-size: .84rem; text-decoration: none; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }
   .site-navigation a:hover, .site-navigation a[aria-current='page'] { color: var(--accent); text-decoration: underline; text-underline-offset: 7px; }
-  .utility-navigation { gap: 19px; }
+  .primary-navigation { gap: 16px; }
+  .utility-navigation { gap: 17px; }
   .utility-navigation .ai-link { border: 1px solid #d9d1ed; background: var(--accent-soft); padding: 0 15px; color: var(--accent-deep); }
   .header-download { min-height: 44px; padding: 8px 14px; }
   .site-navigation .header-download { color: white; }

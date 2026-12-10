@@ -4,7 +4,9 @@
     button.type = 'button';
     button.textContent = 'Copy email';
     button.dataset.copyText = link.href.replace('mailto:', '');
-    link.insertAdjacentElement('afterend', button);
+    const punctuation = link.nextSibling;
+    if (punctuation instanceof Text && /^[.!?]\s*$/.test(punctuation.data)) punctuation.after(button);
+    else link.insertAdjacentElement('afterend', button);
   });
   document.querySelectorAll<HTMLElement>('.copy-block').forEach((block) => {
     if (block.querySelector('button')) return;

@@ -14,16 +14,16 @@ updated_at: '2026-11-09'
 
 ## Reference source & technical documents
 
-[Source on GitLab](https://gitlab.com/radiolaria/radiolaria-os) · [Release & documents](https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01) · [Archived release record](https://zenodo.org/records/23054590).
+<a data-direct-source href="https://github.com/AAkhtanin/hedgehog-os">Source on GitHub</a> · [Release & documents](https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01) · [Archived release record](https://zenodo.org/records/23054590).
 
 <details>
 <summary>Release details, sizes and archived records</summary>
 
-The eight original release files below are available on [GitLab Release](https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01), with an [archived release record](https://zenodo.org/records/23054590). Their original sizes and hashes are preserved; the completed repository migration verified all eight files. This website update does not regenerate those files. The separately supplied public handoff has been checked locally.
+The eight original release files below are available from the [Reference release](https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01), with an [archived release record](https://zenodo.org/records/23054590). Their original sizes and hashes are preserved; the completed repository migration verified all eight files. This website update does not regenerate those files. The separately supplied public handoff has been checked locally.
 
 **MB means 1,000,000 bytes; MiB means 1,048,576 bytes.** Both describe the same file. Large source exports need file search and bounded extraction. No file is fetched in the background when you open this page.
 
-[Source links for unchanged documents](/downloads/source-links/) provides GitLab alternatives with document locations and explicit coverage. Links inside downloaded originals remain unchanged.
+[Source links for unchanged documents](/downloads/source-links/) provides direct source links and verified mirrors with document locations and explicit coverage. Links inside downloaded originals remain unchanged.
 
 </details>
 
@@ -36,3 +36,5 @@ Code is **AGPL-3.0-only**, with terms in the repository LICENSE. The publication
 The Geometry Atlas describes seven views of one architecture. The [Incident-to-Proof Atlas](/research/#incident-to-proof-atlas) is a separate body of finite risk/control material. The historical review bundle preserves its original reader-study inputs; it is not the default introductory Reader.
 
 [Read the download registry](/downloads/artifacts.json) for exact filenames, bytes, versions, original URLs, SHA-256 values and hash provenance. [Reference today](/research/#reference-today) explains publication and source identities.
+
+<!-- commercial-contact -->

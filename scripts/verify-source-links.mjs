@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import { load } from 'cheerio';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
-import { sourcePair, sourceAlternatives, sourceLinkRegistry, pairHtmlLinks, pairMarkdownLinks, isDirectPresentationAction, isGitHubStatusProjectAction, githubStatusRoute, isGitHubUrl, githubNavigationHref, evidenceReadingUrl, sourceForReading } from '../src/lib/source-links.mjs';
+import { sourcePair, sourceAlternatives, sourceLinkRegistry, pairHtmlLinks, pairMarkdownLinks, isDirectPresentationAction, githubStatusRoute, githubNavigationHref, evidenceReadingUrl, sourceForReading } from '../src/lib/source-links.mjs';
 import { oneRequestAssetPaths } from '../src/lib/one-request-assets.mjs';
 import { radikAssetPaths, radikGitLabUrls } from '../src/lib/radik-assets.mjs';
 import radikRelease from '../src/data/radik-green-21-2.json' with { type: 'json' };
@@ -13,11 +13,22 @@ import green213 from '../src/data/radik-green-21-3.json' with { type: 'json' };
 
 import milestoneData from '../src/data/milestones.json' with { type: 'json' };
 
+import { evidenceSources } from '../src/lib/evidence.mjs';
+const evidencePins = new Set(evidenceSources.map(source=>source.url));
+const approvedNavigation = new Set([
+  'https://github.com/AAkhtanin/hedgehog-os/wiki/Home', 'https://github.com/AAkhtanin/radiolaria-radik/wiki/Home',
+  'https://github.com/AAkhtanin/hedgehog-os/wiki/verify-workspace-linux',
+  'https://github.com/AAkhtanin/hedgehog-os/tree/800f38c3407b3f4ec93dc943c977ffeecb614881',
+  'https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/ephemeral_workspace_v01/anchor_verification_v01.json',
+  green213.software_release.download_url, green213.software_release.documentation_url, green213.published_checksum_url,
+  'https://github.com/AAkhtanin/radiolaria-radik/tree/d45533dfb1a15542032ce5201af0b181abcce328/docs/public/evidence/green-21-2-field-drs',
+  'https://github.com/AAkhtanin/radiolaria-radik/blob/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/REPORT.xml',
+]);
 const milestonePins = new Set(milestoneData.sources.map(source => source.url).filter(url => url.startsWith('https://gitlab.com/')));
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const mode = process.env.SITE_MODE === 'preview' ? 'preview' : 'production';
 const dist = path.join(root, mode === 'preview' ? 'dist-preview' : 'dist');
-const out = path.join(root, 'deliverables/milestones-20261204', mode);
+const out = path.join(root, 'deliverables/evidence-20261210', mode);
 const before = path.join(root, 'deliverables/github-gitlab-links-20261109/before/dist');
 const supplied = load(await readFile(path.join(root, 'src/fragments/one-request/ONE_REQUEST_CONTENT.html'), 'utf8'));
 const suppliedGitLab = new Set(supplied('a[href^="https://gitlab.com/"]').toArray().map(node=>supplied(node).attr('href')));
@@ -47,7 +58,7 @@ const routeFor = file => {
 };
 const multiset = values => [...values.reduce((counts, value)=>counts.set(value,(counts.get(value)||0)+1),new Map())].sort(([a],[b])=>a.localeCompare(b));
 const isRepositoryHost = url => { try {return ['github.com','raw.githubusercontent.com','gitlab.com'].includes(new URL(url).hostname);} catch {return false;} };
-const exceptionFor = url => sourceLinkRegistry.exceptions.find(row=>row.original_url===url);
+const exceptionFor = url => sourceLinkRegistry.exceptions.find(row=>row.original_url===url || row.github_url===url);
 const strip = (value, keys) => Object.fromEntries(Object.entries(value).filter(([key])=>!keys.includes(key)));
 const renderer = await createMarkdownProcessor({syntaxHighlight:false,smartypants:false});
 const allFiles = await filesBelow(dist);
@@ -67,6 +78,7 @@ function occurrence(row, location) {
     fragment:row.fragment, gitlab_fragment:row.gitlab_fragment, basis:row.basis, status:row.status });
 }
 function exception(url, location) {
+  if (evidencePins.has(url) || approvedNavigation.has(url)) return;
   if (radikGitLabUrls.has(url) || fieldUrls.has(url)) {
     exclusions.push({...location, original_url:url, reason:'Exact Radik GitLab destination in the accepted Green handoff. This publication has no historical GitHub counterpart.', status:'RADIK_GITLAB_ONLY'});
     return;
@@ -93,11 +105,11 @@ function inspectPairs($, selector, location) {
     check(links.length===2, 'Each source occurrence has exactly two direct links', {key,count:links.length,...location});
     if (!row) return;
     keys.push(key);
-    check(isDeepStrictEqual(links.map(a=>$(a).attr('href')),[githubNavigationHref(row.github_url),row.gitlab_url]), 'Pair uses the website status route and the exact GitLab destination', {key,...location});
-    check(isDeepStrictEqual(links.map(a=>normal($(a).text())),['GitHub','GitLab']), 'Platform labels are clear', {key,...location});
+    check(isDeepStrictEqual(links.map(a=>$(a).attr('href')),[githubNavigationHref(row.github_url),row.gitlab_url]), 'Pair uses direct GitHub first and the exact GitLab mirror', {key,...location});
+    check(isDeepStrictEqual(links.map(a=>normal($(a).text())),['GitHub','GitLab mirror']), 'Platform labels are clear', {key,...location});
     const label = normal(pair.children('.repository-description').text());
     for (const [i,a] of links.entries()) {
-      const link=$(a), platform=i===0?'GitHub':'GitLab', accessible=normal(link.attr('aria-label'));
+      const link=$(a), platform=i===0?'GitHub':'GitLab mirror', accessible=normal(link.attr('aria-label'));
       check(accessible.endsWith(' — '+platform) && accessible.length > platform.length + 3 && (!label || accessible.startsWith(label+' — ')), 'Source links retain descriptive accessible names', {key,platform,accessible,...location});
       check(!link.is('[hidden],[disabled],[onclick],[tabindex="-1"]') && !link.closest('[hidden]').length, 'Source links remain ordinary keyboard-reachable anchors', {key,platform,...location});
     }
@@ -123,10 +135,10 @@ await section('Complete HTML navigation and Markdown parity', async()=> {
     let applicableAnchors=0,unpaired=0;
     $('a[href]').each((_,node)=> {
       const a=$(node),url=a.attr('href');
-      check(!isGitHubUrl(url), 'No direct GitHub href in served HTML', {page:route,url});
+      check(url!==githubStatusRoute, 'No obsolete status href in served HTML', {page:route,url});
       if (a.closest('pre,code').length) return;
       if (route === '/downloads/' && isDirectPresentationAction(a)) return;
-      if (route === githubStatusRoute && isGitHubStatusProjectAction(a)) return;
+      if (a.is('[data-direct-source]')) { check(evidenceReadingUrl(url)===url,'Direct action points to its verified reading URL',{page:route,url}); return; }
       if (a.attr('data-github-origin')) exception(a.attr('data-github-origin'),{page:route,format:'html',label:normal(a.text())});
       if (sourcePair(url) || (url===githubStatusRoute && a.parents('[data-source-pair]').length)) {
         applicableAnchors++;
@@ -153,10 +165,10 @@ await section('Complete HTML navigation and Markdown parity', async()=> {
     check(isDeepStrictEqual(multiset(keys),multiset(bodyKeys)),'HTML prose and Markdown have the same source-pair multiset',{page:route,html_pairs:bodyKeys.length,markdown_pairs:keys.length});
     $.root().find('a[href]').each((_,node)=> {
       const a=$(node),url=a.attr('href');
-      check(!isGitHubUrl(url), 'No direct GitHub href in rendered editorial Markdown', {page:route,url});
+      check(url!==githubStatusRoute, 'No obsolete status href in rendered editorial Markdown', {page:route,url});
       if (a.closest('pre,code').length) return;
       if (route === '/downloads/' && isDirectPresentationAction(a)) return;
-      if (a.attr('data-github-origin')) exception(a.attr('data-github-origin'),{page:route,format:'markdown',label:normal(a.text())});
+      if (a.is('[data-direct-source]')) { check(evidenceReadingUrl(url)===url,'Direct Markdown action points to its verified reading URL',{page:route,url}); return; }
       if (sourcePair(url)) check(a.parents('[data-source-pair]').length===1,'Every applicable rendered Markdown anchor is paired',{page:route,url});
       else if (isRepositoryHost(url)) exception(url,{page:route,format:'markdown',label:normal(a.text())});
     });
@@ -171,8 +183,8 @@ await section('Complete HTML navigation and Markdown parity', async()=> {
 await section('Compatible source identities and machine navigation',async()=> {
   const old=(await json(path.join(before,'read-with-ai/sources.json'))).sources;
   const sourceMap=await json(path.join(dist,'read-with-ai/source-map.json'));
-  const addedSources = [...radikRelease.sources,fieldPurchase.source,...green213.sources,...milestoneData.sources]
-    .map(source => source.local_route ? { ...source, url: new URL(source.local_route, sourceMap.site_origin).href } : source);
+  const addedSources = [...radikRelease.sources,fieldPurchase.source,...green213.sources,...milestoneData.sources,...evidenceSources]
+    .map(source => sourceForReading(source.local_route ? { ...source, url: new URL(source.local_route, sourceMap.site_origin).href } : source));
   check(isDeepStrictEqual(sources.filter(s=>!old.some(p=>p.id===s.id)).map(s=>strip(s,['alternatives'])),addedSources),'Only the declared Radik and Milestones source records are added',sources.length);
   for (const previous of old) {
     const current=sources.find(s=>s.id===previous.id);
@@ -223,7 +235,7 @@ await section('Unchanged-document pointers and declared coverage',async()=> {
       check(link.url === evidenceReadingUrl(original,mapOrigin),'Document link exposes its effective reading URL',original);
       check(isDeepStrictEqual(link.alternatives,expected),'Document alternative matches its exact original source',`${doc.id}:${i}`);
       if (expected) occurrence(sourcePair(original),{document:doc.id,format:'document-index-json',occurrence:i+1,locations:link.locations,association_basis:link.basis});
-      else {check(link.exception===exceptionFor(original)?.reason,'Unmapped document link gives the exact exception reason',`${doc.id}:${i}`);exception(original,{document:doc.id,format:'document-index-json'});}
+      else {check(link.exception===(exceptionFor(original)?.reason || 'No verified GitLab equivalent; original URL retained.'),'Unmapped document link gives the exact exception reason',`${doc.id}:${i}`);exception(original,{document:doc.id,format:'document-index-json'});}
     }
   }
   for (const file of ['read-with-ai/repository-links.json','downloads/source-links/index.json']) {

@@ -36,6 +36,8 @@ Radiolaria assembles AI models, programs, solvers, services and devices around a
 <article data-home-event><p class="eyebrow">Independent owners</p><h3>Three owners. No SuperRoot.</h3><p class="event-sequence">Client · Airline · Bank</p><p>Airline coordinated a bounded mock transaction across client, airline and bank. Each retained its own decision; checked evidence connected their work.</p><p class="event-qualifier">Recorded semantic participation; transaction effects were mock.</p><p><a href="/demonstrations/airline/">Follow the independent decisions ↗</a></p></article>
 </div>
 
+Bitgrit reproduced three Radiolaria demo outputs byte for byte. See the [independent replay and published contributions](/evidence/).
+
 <aside class="authorship-strip" data-authorship-strip><h3>An outside AI built the domain. It could not admit itself.</h3><p>Football was created from HOW and WHAT, examined, corrected and separately accepted within a finite scope. <a href="/build/football-authorship/">Read the authorship history ↗</a></p></aside>
 
 These are distinct recorded episodes with their own sources and limits. Reading the record starts no new model or hardware task.
@@ -80,10 +82,12 @@ This is the horizon: reusable capabilities with local data, policy and decisions
 
 The published reference v0.1 includes source code, contracts and recorded demonstrations—a foundation for building domain-specific systems. The demonstrations state their limits. Follow a claim to its source, inspect an offline Reader, or explore the presentation, whitepaper and seven Geometry Atlas views.
 
-[Find evidence and status →](/research/) · [Choose a download →](/downloads/) · [Read with your assistant →](/read-with-ai/) · <a id="github-access-temporarily-unavailable" href="/github-status/">GitHub status</a>
+[Find evidence and status →](/research/) · [Choose a download →](/downloads/) · [Read with your assistant →](/read-with-ai/) · <a id="github-access-temporarily-unavailable" data-direct-source href="https://github.com/AAkhtanin/hedgehog-os">Source on GitHub</a>
 
 <h2 id="the-next-use-may-be-yours-to-imagine">More room for judgement, imagination and authorship.</h2>
 
 A researcher, engineer, artist or domain specialist can see tasks the author has not anticipated. Examine what exists, bring a concrete intention and make the next result something others can review and build on.
 
-[Build](/build/) · [Vision](/vision/) · [Workshop](/workshop/) · [About](/about/) · [andrii@radiolaria.dev](mailto:andrii@radiolaria.dev)
+[Build](/build/) · [Vision](/vision/) · [Workshop](/workshop/) · [About](/about/)
+
+<!-- commercial-contact -->

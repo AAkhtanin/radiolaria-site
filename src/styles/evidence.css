@@ -1,0 +1,19 @@
+.evidence-page .reading-header { margin-bottom: 1.55rem; }
+.evidence-page .reading-content { max-width: 940px; }
+.evidence-group { margin-block: 2.2rem; }
+.evidence-page .evidence-group h2 { margin-top: 0; }
+.evidence-record { border-top: 1px solid var(--rule); padding-block: 1.25rem; }
+.evidence-page .evidence-record > h3 { margin-block: .35rem .55rem; }
+.evidence-page .evidence-record > p { max-width: 76ch; margin-block: .35rem .6rem; }
+.evidence-context { display: flex; flex-wrap: wrap; gap: .2rem .8rem; font-size: .91rem; font-weight: 600; }
+.evidence-context span { color: var(--accent-deep); }
+.evidence-scope, .evidence-dates { color: var(--muted); }
+.evidence-dates { font-size: .84rem; }
+.evidence-details { margin-top: .65rem; max-width: 76ch; }
+.evidence-details > summary { width: fit-content; padding-block: .45rem; color: var(--accent-deep); cursor: pointer; font-size: .88rem; }
+.evidence-details code, .evidence-details li { overflow-wrap: anywhere; }
+.evidence-details code { white-space: normal; }
+.evidence-action { font-weight: 650; }
+@media print {
+  .evidence-details:not([open])::details-content { content-visibility: visible; }
+}

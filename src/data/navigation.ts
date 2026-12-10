@@ -5,6 +5,7 @@ export const primaryNavigation = [
   { label: 'Understand', href: '/understand/' },
   { label: 'Demonstrations', href: '/demonstrations/' },
   { label: 'Milestones', href: '/milestones/' },
+  { label: 'Evidence', href: '/evidence/' },
   { label: 'Build', href: '/build/' },
   { label: 'Research', href: '/research/' },
   { label: 'About', href: '/about/' },
@@ -12,7 +13,7 @@ export const primaryNavigation = [
 
 export const utilityNavigation = [
   { label: 'Read with AI', href: '/read-with-ai/' },
-  { label: 'GitLab', href: repositoryLinks.project },
+  { label: 'GitHub', href: repositoryLinks.project },
   { label: 'Search', href: '/search/' },
 ] as const;
 
@@ -37,6 +38,7 @@ export const routeLabels: Record<string, string> = {
   '/understand/one-kernel/': 'One kernel',
   '/understand/one-request/': 'One request',
   '/build/football-authorship/': 'Football authorship',
+  '/evidence/': 'Evidence',
   '/build/': 'Build',
   '/research/': 'Research',
   '/about/': 'About',

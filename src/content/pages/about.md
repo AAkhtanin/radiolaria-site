@@ -7,7 +7,7 @@ short_answer: "Radiolaria is a technology and reference implementation by Akhtan
 genre: "About"
 sources: [chapter-identity, release, zenodo, rights, source-handoff, lg-v01-commercial, lg-v01-stewardship, lg-v01-gnu-faq]
 related_pages: [/vision/, /build/, /research/, /downloads/]
-updated_at: '2026-11-09'
+updated_at: '2026-12-10'
 ---
 
 ## The purpose
@@ -20,7 +20,7 @@ The human ambition is to make more people’s knowledge and imagination actionab
 
 Reference v0.1 provides an inspectable implementation and a publication corpus: source, contracts, demonstrations, evidence routes, presentation, whitepaper and Geometry Atlas. The source is available on [GitLab](https://gitlab.com/radiolaria/radiolaria-os). The historical GitHub repository is named `hedgehog-os`; Radiolaria is the public project name.
 
-The [Release on GitLab](https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01) identifies the published files, with an [archived record on Zenodo](https://zenodo.org/records/23054590). The [current reference map](/research/#reference-today) separates technical acceptance, the publication snapshot, later navigation and future work.
+The [Reference release](https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01) identifies the published files, with an [archived record on Zenodo](https://zenodo.org/records/23054590). The [current reference map](/research/#reference-today) separates technical acceptance, the publication snapshot, later navigation and future work.
 
 ## What can continue
 
@@ -38,7 +38,11 @@ This website’s explanations help readers navigate the published basis. They do
 
 ## Commercial licensing
 
-**Commercial licensing enquiries: [andrii@radiolaria.dev](mailto:andrii@radiolaria.dev).**
+Andrii Akhtanin retains the rights to his original work on the Radiolaria core and its underlying technology (Background IP).
+
+The public packages support independent verification under their published licences.
+
+For commercial licensing, pilot integrations or R&D collaboration, contact [andrii@radiolaria.dev](mailto:andrii@radiolaria.dev).
 
 Alternative proprietary, OEM, embedded or enterprise terms can be discussed for rights held by the author. Any licence grant requires a separate written agreement. Existing AGPL-3.0-only licences and third-party terms remain unchanged.
 

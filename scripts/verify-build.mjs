@@ -21,15 +21,17 @@ import { currentGreen, greenChecksum, greenReleaseMetadata, greenReleases } from
 import milestoneData from '../src/data/milestones.json' with { type: 'json' };
 import { milestoneRoutes, milestoneSources, milestoneAssetPaths } from '../src/lib/milestones.mjs';
 
+import { evidenceSources, evidencePublic } from '../src/lib/evidence.mjs';
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const policy = getSitePolicy();
 const dist = path.join(root, policy.outputDir);
 const origin = policy.origin;
-const reportPrefix = `review/milestones-${policy.mode}`;
+const reportPrefix = `review/evidence-${policy.mode}`;
 const contentRoutes = ['/', '/vision/', '/understand/', '/demonstrations/', '/demonstrations/workspace/', '/build/', '/research/', '/about/', '/read-with-ai/', '/read-with-ai/start/', '/workshop/', '/workshop/work-assistant-handoff/', '/downloads/'];
 contentRoutes.push('/downloads/source-links/');
 contentRoutes.push('/understand/one-request/');
-contentRoutes.push(...radikRoutes, ...milestoneRoutes);
+contentRoutes.push(...radikRoutes, ...milestoneRoutes, '/evidence/');
 contentRoutes.push('/demonstrations/wedding/', '/demonstrations/football/', '/demonstrations/sentinel/', '/demonstrations/testflix/', '/demonstrations/airline/', '/demonstrations/supplier/', '/demonstrations/experience/', '/demonstrations/external-drs/', '/research/incident-atlas/', '/research/geometry/', '/build/football-authorship/', '/understand/growth/', '/understand/one-kernel/');
 const requiredCaseIds = ['workspace','wedding','football','sentinel','testflix','airline','supplier','experience','external-drs','incident-atlas'];
 const readerRoute = '/workshop/work-assistant-handoff/read/';
@@ -90,6 +92,11 @@ function webpDimensions(bytes) {
   }
   throw new Error('No supported WebP dimension header');
 }
+function editorialText(value) {
+  const $ = load(value || '', null, false);
+  $('.repository-links').remove();
+  return normal($.root().text()).replace(/\s+([.,;])/g, '$1');
+}
 const articleBlocks = ($, selector) => $(selector).find('h2,h3,p,li,td,th,pre').toArray().map(el => normal($(el).text())).filter(Boolean);
 function bodyBlocks($) {
   const metadata = $('p').filter((_, el) => normal($(el).text()).startsWith('Genre: ') && normal($(el).text()).includes(policy.labels.status + ' · Updated ')).first();
@@ -128,7 +135,7 @@ await section('Generated source map and source identities', async () => {
     'lg-v01-gnu-faq': 'https://www.gnu.org/licenses/gpl-faq.en.html#DoesTheGPLAllowMoney',
   };
   check(licensingSources.length === 4 && new Set(licensingSources.map(source => source.id)).size === 4 && licensingSources.every(source => source.url === licensingSourceURLs[source.id]), 'Only four reviewed licensing/governance primary-source records are added');
-  const expectedWebSources = [...sourceSources, ...contextSources, ...licensingSources, ...radikRelease.sources, fieldPurchase.source, ...green213.sources, ...milestoneSources].map(source => sourceForReading({ ...source, url: source.local_route ? new URL(source.local_route, origin).href : source.url, alternatives:sourceAlternatives(source.url) }, origin));
+  const expectedWebSources = [...sourceSources, ...contextSources, ...licensingSources, ...radikRelease.sources, fieldPurchase.source, ...green213.sources, ...milestoneSources, ...evidenceSources].map(source => sourceForReading({ ...source, url: source.local_route ? new URL(source.local_route, origin).href : source.url, alternatives:sourceAlternatives(source.url) }, origin));
   check(JSON.stringify(map.sources) === JSON.stringify(expectedWebSources), 'Website preserves source provenance and adds the field checkpoint with active reading links');
   map.claims = [];
   for (const page of map.pages) {
@@ -150,7 +157,7 @@ await section('Generated source map and source identities', async () => {
   check(Array.isArray(map.sources) && map.sources.length > 0, 'Source registry is nonempty');
   check(new Set(map.sources.map(s => s.id)).size === map.sources.length, 'Source IDs are unique');
   for (const source of map.sources) {
-    if (milestoneSources.some(record => record.id === source.id)) {
+    if ([...milestoneSources,...evidenceSources].some(record => record.id === source.id)) {
       check(['id', 'origin', 'url', 'source_role', 'access_state'].every(key => typeof source[key] === 'string' && source[key].length), `Complete milestone source: ${source.id}`);
       if (source.ref) check(/^[0-9a-f]{40}$/.test(source.ref) && source.path, `Full pin and source path: ${source.id}`);
       if (source.local_route) check(/^[0-9a-f]{64}$/.test(source.sha256) && source.bytes > 0, `Supplied file identity: ${source.id}`);
@@ -179,6 +186,10 @@ await section('Required HTML routes and metadata', async () => {
     const source = await readFile(routeFile(route), 'utf8');
     const $ = load(source);
     html.set(route, { source, $ });
+    if (route === githubStatusRoute) {
+      check($('meta[http-equiv="refresh"]').attr('content')?.includes('/downloads/source-links/'), 'Static legacy source redirect has the exact target');
+      continue;
+    }
     check($('html').attr('lang') === 'en', `English document language: ${route}`);
     check($('h1').length === 1 && textOf($, 'h1').length > 0, `One meaningful H1: ${route}`);
     const title = textOf($, 'title');
@@ -233,6 +244,7 @@ await section('Complete progressive disclosures retain visible claim scope', asy
   for (const route of contentRoutes) {
     const $ = html.get(route).$;
     const page = pageByRoute.get(route);
+    if (route === '/evidence/') continue;
     if (milestoneRoutes.includes(route)) {
       const visible = new Set($('article a[href]').toArray().map(node => $(node).attr('href')));
       check(page.sources.every(id => {
@@ -349,7 +361,7 @@ await section('Artifact catalog consistency', async () => {
     check(item.case_ids.every(id=>requiredCaseIds.includes(id)||id==='football-authorship'),'Original case IDs resolve: '+item.id);
     check(Number.isSafeInteger(item.bytes)&&item.bytes>0,'Original size has a basis: '+item.id);
     check(item.sha256===null || /^[a-f0-9]{64}$/.test(item.sha256),'Original hash shape: '+item.id);
-    check(downloadMD.includes(item.original_url) && downloads.includes(item.filename),'Original visible in HTML and Markdown: '+item.id);
+    check(downloadMD.includes(evidenceReadingUrl(item.original_url)) && downloads.includes(item.filename),'Original visible in HTML and Markdown: '+item.id);
   }
   for (const item of artifacts) {
     const original = registry.find(a => a.filename === item.filename);
@@ -476,7 +488,7 @@ await section('Publication allowlist and static-search outputs', async () => {
     ...registry.filter(a => a.case_id).map(a => a.local_route.slice(1)),
     ...(assetManifest?.assets || []).map(a => a.local_route.slice(1)),
   ]);
-  const distAllowed = new Set([...publicAllowed, 'llms.txt', 'sitemap.xml', 'downloads/artifacts.json', 'downloads/source-links/index.json', 'read-with-ai/repository-links.json', 'read-with-ai/source-map.json', 'read-with-ai/sources.json',
+  const distAllowed = new Set([...publicAllowed, 'llms.txt', 'sitemap.xml', '_redirects', 'downloads/artifacts.json', 'downloads/source-links/index.json', 'read-with-ai/repository-links.json', 'read-with-ai/source-map.json', 'read-with-ai/sources.json',
     currentGreen.metadata_url.slice(1), currentGreen.checksums_url.slice(1),
     ...allRoutes.map(route => path.relative(dist, routeFile(route))),
     ...[...contentRoutes, readerRoute].map(route => path.relative(dist, mdFile(route))),
@@ -531,21 +543,45 @@ await section('Publication allowlist and static-search outputs', async () => {
   }
 });
 
+await section('Evidence, publisher sources, and Workspace verification', async () => {
+  const route = '/evidence/';
+  const $ = html.get(route).$;
+  const $md = markdown.get(route+'index.md').$;
+  for (const view of [$,$md]) {
+    check(view('.evidence-record').length === evidencePublic.records.length, 'Ten Evidence records rendered');
+    for (const record of evidencePublic.records) {
+      const card=view(`h3[id="${record.id}"]`).closest('.evidence-record');
+      check(card.length===1 && card.find('summary').text()==='Sources and reproducibility' && card.find('a.evidence-action').attr('href')===record.sources[0].url,`Evidence card and primary destination: ${record.id}`);
+    }
+  }
+  check(isDeepEqualJSON((await readJSON(path.join(dist,'read-with-ai/source-maps/evidence.json'))).public_evidence,evidencePublic),'Public Evidence dataset is discoverable in its AI topic');
+  check((await readFile(path.join(dist,'_redirects'),'utf8'))==='/github-status/ /downloads/source-links/ 301\n','Legacy URL is one permanent redirect to the source catalogue');
+  check(html.get('/').$('#github-access-temporarily-unavailable').attr('href')==='https://github.com/AAkhtanin/hedgehog-os','Old Home anchor now opens the project');
+  const web=html.get('/demonstrations/workspace/').$;
+  check(web('#verify-on-linux').length===1 && web('a[href="https://github.com/AAkhtanin/hedgehog-os/wiki/verify-workspace-linux"]').length===1,'Linux instructions and Wiki are accessible');
+  for (const route of ['/', '/downloads/', '/radik/', '/radik/download/', '/radik/play/']) {
+    const $=html.get(route).$;
+    check($('[data-green-download]').length === 1 && $('[data-green-download]').attr('href')===currentGreen.download_url,`Current installer on ${route}`);
+  }
+});
+function isDeepEqualJSON(a,b) {return JSON.stringify(a)===JSON.stringify(b);}
 await section('Bounded commercial licensing and governance context', async () => {
   const about = html.get('/about/').$;
   const commercial = about('[data-section="commercial-licensing"]');
   const commercialParagraphs = [
-    'Commercial licensing enquiries: andrii@radiolaria.dev.',
+    'Andrii Akhtanin retains the rights to his original work on the Radiolaria core and its underlying technology (Background IP).',
+    'The public packages support independent verification under their published licences.',
+    'For commercial licensing, pilot integrations or R&D collaboration, contact andrii@radiolaria.dev.',
     'Alternative proprietary, OEM, embedded or enterprise terms can be discussed for rights held by the author. Any licence grant requires a separate written agreement. Existing AGPL-3.0-only licences and third-party terms remain unchanged.',
     'Technology acquisition with a defined technical handover can also be discussed. Commercial use under AGPL-3.0-only does not require a separate commercial agreement when its conditions are met.',
     'Commercial licensing basis · Stewardship draft',
   ];
   const aboutSections = about('.prose > [data-section]').toArray().map(el => about(el).attr('data-section'));
   check(commercial.length === 1 && commercial.children('h2#commercial-licensing').text() === 'Commercial licensing' && aboutSections.indexOf('commercial-licensing') === aboutSections.indexOf('authorship-and-rights') + 1 && aboutSections.indexOf('contact') === aboutSections.indexOf('commercial-licensing') + 1, 'Commercial licensing is one ordinary About section between existing rights and Contact');
-  check(JSON.stringify(commercial.children('p').toArray().map(el => normal(about(el).text()))) === JSON.stringify(commercialParagraphs), 'Commercial contact, written-agreement boundary, existing AGPL/third-party terms and permitted commercial use retain the exact approved paragraphs');
-  check(normal(commercial.children('p').first().find('strong').text()) === commercialParagraphs[0] && commercial.find('a[href="mailto:andrii@radiolaria.dev"]').length === 1 && normal(commercial.find('a[href="mailto:andrii@radiolaria.dev"]').text()) === 'andrii@radiolaria.dev', 'The ordinary bold licensing contact has a real selectable mailto address without parameters');
+  check(JSON.stringify(commercial.children('p').toArray().map(el => editorialText(about.html(el)))) === JSON.stringify(commercialParagraphs), 'Commercial contact, written-agreement boundary, existing AGPL/third-party terms and permitted commercial use retain the exact approved paragraphs');
+  check(commercial.find('a[href="mailto:andrii@radiolaria.dev"]').length === 1 && normal(commercial.find('a[href="mailto:andrii@radiolaria.dev"]').text()) === 'andrii@radiolaria.dev', 'The licensing contact has a real selectable mailto address without parameters');
   for (const [label, original] of [['Commercial licensing basis', 'https://github.com/AAkhtanin/hedgehog-os/blob/main/COMMERCIAL-LICENSING.md'], ['Stewardship draft', 'https://github.com/AAkhtanin/hedgehog-os/blob/main/docs/showcase/radiolaria_os_v01/STEWARDSHIP_DRAFT.md']]) {
-    const github = commercial.find(`[data-source-pair="${original}"] a[href="${githubStatusRoute}"]`);
+    const github = commercial.find(`[data-source-pair="${original}"] a[href="${original}"]`);
     check(github.length === 1 && descriptiveLinkText(about,github) === label, `Compact licensing source link: ${label}`);
   }
   const research = html.get('/research/').$;
@@ -558,17 +594,17 @@ await section('Bounded commercial licensing and governance context', async () =>
   const researchSections = research('.prose > [data-section]').toArray().map(el => research(el).attr('data-section'));
   check(governance.length === 1 && governance.children('h2#governance-context').text() === 'From governance commitments to executable controls' && researchSections.indexOf('governance-context') === researchSections.indexOf('a-better-score-cannot-buy-a-forbidden-action') + 1 && researchSections.indexOf('sources-and-scope') === researchSections.indexOf('governance-context') + 1, 'Governance context follows the final technical section and precedes Sources and scope');
   check(governance.children('p.eyebrow').length === 1 && normal(governance.children('p.eyebrow').text()) === 'Engineering interpretation · 3 October 2026' && governance.find('time[datetime="2026-10-03"]').length === 1 && map.sources.find(source => source.id === 'lg-v01-accord')?.source_date === '2026-09-29', 'Document date and website engineering-interpretation date remain explicitly distinct');
-  check(JSON.stringify(governance.children('p').not('.eyebrow').toArray().map(el => normal(research(el).text()))) === JSON.stringify(governanceParagraphs), 'Research contains exactly the three approved governance paragraphs with voluntary/non-certification and deployment-specific limits');
+  check(JSON.stringify(governance.children('p').not('.eyebrow').toArray().map(el => editorialText(research.html(el)))) === JSON.stringify(governanceParagraphs), 'Research contains exactly the three approved governance paragraphs with voluntary/non-certification and deployment-specific limits');
   for (const [label, href] of [['Incident-to-Proof Atlas', '/research/incident-atlas/'], ['Source routes', map.sources.find(source => source.id === 'implementation-routes').url], ['White House Accord on Super Intelligence', 'https://www.presidency.ucsb.edu/documents/white-house-accord-super-intelligence']]) check(governance.find(`a[href="${href}"]`).length === 1 && descriptiveLinkText(research,governance.find(`a[href="${href}"]`)) === label, `Governance context links the exact primary/evidence route: ${label}`);
   for (const [route, sectionNode, paragraphs, requiredSources] of [['/about/', commercial, commercialParagraphs, ['lg-v01-commercial', 'lg-v01-stewardship', 'lg-v01-gnu-faq']], ['/research/', governance, governanceParagraphs, ['lg-v01-accord']]]) {
     const page = pageByRoute.get(route);
     const md = markdown.get(`${route}index.md`).$;
-    check(page.updated_at === (route === '/about/' ? '2026-11-09' : '2026-10-03') && requiredSources.every(id => page.sources.includes(id)), `New section has its actual editorial date and bounded source bindings: ${route}`);
-    check(paragraphs.every(text => normal(md.text()).includes(text)), `All licensing/governance wording and limits remain present in Markdown: ${route}`);
+    check(page.updated_at === '2026-12-10' && requiredSources.every(id => page.sources.includes(id)), `New section has its actual editorial date and bounded source bindings: ${route}`);
+    check(paragraphs.every(text => editorialText(md.root().html()).includes(text)), `All licensing/governance wording and limits remain present in Markdown: ${route}`);
     check(sectionNode.find('details,form,input,button,iframe,script,img').length === 0, `New section is visible ordinary content without forms, hidden text or third-party embeds: ${route}`);
     check(!/commercial licence granted|automatic AGPL exemption|exclusive ownership of everything|patent-cleared|legally certified|regulator-approved|complete compliance|universal safety|is (?:a law|an executive order)/i.test(sectionNode.text()), `No automatic licence grant, universal compliance or false legal-standard status: ${route}`);
   }
-  for (const [route, record] of html) for (const [label, href, group] of [['Commercial licensing', '/about/#commercial-licensing', '/about/'], ['Governance context', '/research/#governance-context', '/research/#reference-today']]) {
+  for (const [route, record] of html) if (route !== githubStatusRoute) for (const [label, href, group] of [['Commercial licensing', '/about/#commercial-licensing', '/about/'], ['Governance context', '/research/#governance-context', '/research/#reference-today']]) {
     const link = record.$(`footer a[href="${href}"]`);
     check(link.length === 1 && normal(link.text()) === label && link.parent().find(`a[href="${group}"]`).length === 1, `Exactly one ordinary footer link in its existing navigation group: ${route} ${label}`);
   }
@@ -665,7 +701,7 @@ await section('Task04 shared editorial content and readable event hierarchy', as
     check((!intro.title || page.title === intro.title) && (!intro.short_answer || page.short_answer === intro.short_answer) && intro.source_ids.every(source => page.sources.includes(source)), `Web introduction title, lead and source bindings are explicit: ${id}`);
     for (const paragraph of intro.paragraphs || []) {
       const text = normal(load((await renderer.render(paragraph)).code).text());
-      check(textOf(html.get(page.route).$, '.prose').includes(text) && normal(markdown.get(`${page.route}index.md`).$.text()).includes(text), `Web introduction paragraph matches HTML and Markdown: ${id}`);
+      check(editorialText(html.get(page.route).$('.prose').html()).includes(text) && editorialText(markdown.get(`${page.route}index.md`).$.root().html()).includes(text), `Web introduction paragraph matches HTML and Markdown: ${id}`);
     }
   }
   const workspace = html.get('/demonstrations/workspace/').$;
@@ -744,7 +780,7 @@ await section('Published website preservation, legacy anchors, facts and case Re
   for(const [route, value] of html) for(const a of value.$('.table-of-contents a[href^="#"]').toArray()) check(value.$(`[id="${value.$(a).attr('href').slice(1)}"]`).length===1, `TOC target: ${route} ${value.$(a).text()}`);
   const cases = await readJSON(path.join(root,'src/data/cases.generated.json'));
   check(preservation.result === 'PASS', 'Immutable accepted evidence, current Reader fields and available before comparison');
-  metrics.task06_preservation = { result: preservation.result, before: preservation.before, completion_status: preservation.completion_status, immutable_files: preservation.immutable_files.length, payloads: preservation.reader_payloads.length, report: `review/milestones-${policy.mode}-one-request-preservation.json` };
+  metrics.task06_preservation = { result: preservation.result, before: preservation.before, completion_status: preservation.completion_status, immutable_files: preservation.immutable_files.length, payloads: preservation.reader_payloads.length, report: `review/evidence-${policy.mode}-one-request-preservation.json` };
   metrics.reader_serialization_delta = preservation.reader_payloads.filter(row => row.changed).map(row => ({id: row.id, before: row.before, after: row.after}));
   check(JSON.stringify(cases.map(c=>c.id).sort())===JSON.stringify([...requiredCaseIds].sort()),'Exact ten focus case IDs');
   const expectations = {

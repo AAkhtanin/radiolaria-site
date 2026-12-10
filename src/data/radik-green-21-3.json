@@ -9,16 +9,18 @@
     "media_type": "application/gzip",
     "platform": "macOS on Apple Silicon (arm64)",
     "guide_route": "/radik/download/",
-    "download_url": "https://gitlab.com/radiolaria/radik/-/releases/online-pizzeria-21.3/downloads/Radik_Online_Pizzeria_21.3-r05_Mac_arm64.tar.gz",
+    "download_url": "https://github.com/AAkhtanin/radiolaria-radik/releases/download/online-pizzeria-21.3/Radik_Online_Pizzeria_21.3-r05_Mac_arm64.tar.gz",
     "pinned_download_url": "https://gitlab.com/radiolaria/radik/-/raw/0d918448987663f5c0c07ab911d4cab357c19b43/docs/public/downloads/Radik_Online_Pizzeria_21.3-r05_Mac_arm64.tar.gz?inline=false",
-    "release_url": "https://gitlab.com/radiolaria/radik/-/releases/online-pizzeria-21.3",
-    "documentation_url": "https://gitlab.com/radiolaria/radik/-/blob/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/README.md",
-    "docs_commit": "3f3b8ba9d322313d555171f071d7787d49132c90",
+    "release_url": "https://github.com/AAkhtanin/radiolaria-radik/releases/tag/online-pizzeria-21.3",
+    "documentation_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/9612f3a02ddf6bdffc51a33bb940a77b365d2ae2/docs/public/online-pizzeria-21-3/README.md",
+    "docs_commit": "9612f3a02ddf6bdffc51a33bb940a77b365d2ae2",
     "installer_commit": "0d918448987663f5c0c07ab911d4cab357c19b43",
     "release_commit": "3f3b8ba9d322313d555171f071d7787d49132c90",
     "application_source_commit": "455434cdc52ffb17036c6a1012ab96a4460162ef",
     "checksums_url": "/radik/assets/21.3/downloads/RELEASE_SHA256SUMS.txt",
-    "metadata_url": "/radik/assets/21.3/downloads/GREEN_21_3_RELEASE.json"
+    "metadata_url": "/radik/assets/21.3/downloads/GREEN_21_3_RELEASE.json",
+    "mirror_download_url": "https://gitlab.com/radiolaria/radik/-/releases/online-pizzeria-21.3/downloads/Radik_Online_Pizzeria_21.3-r05_Mac_arm64.tar.gz",
+    "mirror_release_url": "https://gitlab.com/radiolaria/radik/-/releases/online-pizzeria-21.3"
   },
   "sources": [
     {
@@ -58,7 +60,7 @@
       "access_state": "Pinned public publication supplied in the accepted handoff"
     }
   ],
-  "published_checksum_url": "https://gitlab.com/radiolaria/radik/-/raw/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/SHA256SUMS",
+  "published_checksum_url": "https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/SHA256SUMS",
   "published_source_map_url": "https://gitlab.com/radiolaria/radik/-/blob/3f3b8ba9d322313d555171f071d7787d49132c90/source/online-pizzeria-21-3/README.md",
   "rehearsal": {
     "site_section": "/radik/checkpoints/#green-21-3-rehearsal",

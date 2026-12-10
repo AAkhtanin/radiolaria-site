@@ -24,6 +24,8 @@ Take a seat as customer, bank or pizzeria. Agree the terms, place a training ord
 
 One player shares the room code with two friends. Ordinary purchases work without a model account. Pizzeria, Bank and Customer can each ask an optional question with their own session and allowance. The original order and its trace can be reopened from history after restart. You can also [investigate Oil Station](/radik/local/#investigate-oil-station) or [prepare a new task](/radik/local/#ask-your-own-question-with-new-task). A fresh model task requires your own session and allowance.
 
+[Radik on GitHub](https://github.com/AAkhtanin/radiolaria-radik) · [Radik Wiki](https://github.com/AAkhtanin/radiolaria-radik/wiki/Home)
+
 [Explore the Milestones](/milestones/) for the recorded development of Radik and Green Cockpit.
 
 ## Three roles, one shared order
