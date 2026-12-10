@@ -28,9 +28,9 @@
       "group": "highlights",
       "project": "AAIF Identity & Trust · Round 2",
       "status": "Independent replay",
-      "title": "Independent replay of three Radiolaria demos",
-      "summary": "Bitgrit reproduced all three Radiolaria reference outputs byte for byte and reported 534 passing tests in one lifecycle test file.",
-      "scope": "Local run with mock effects on the pinned reference release.",
+      "title": "Three reference demos reproduced byte for byte",
+      "summary": "Bitgrit reproduced the outputs of three Radiolaria OS demos and reported 534 passing tests in one lifecycle test file.",
+      "scope": "The operator ran the pinned release locally with mock effects.",
       "sources": [
         {
           "label": "Read the operator report",
@@ -53,8 +53,16 @@
           "url": "https://github.com/aaif/wg-identity-and-trust/issues/13#issuecomment-7546797623"
         },
         {
-          "label": "Runner and validator versions",
+          "label": "Shared Runner versions for the Round 2 report",
           "url": "https://github.com/aaif/wg-identity-and-trust/issues/13#issuecomment-7536354463"
+        },
+        {
+          "label": "Comparison matrix and operator labels",
+          "url": "https://aaif-direct.bitgrit.net/round2/comparison_matrix_round2.csv"
+        },
+        {
+          "label": "Archive manifest (SHA-256)",
+          "url": "https://aaif-direct.bitgrit.net/round2/MANIFEST.sha256"
         }
       ],
       "reviewed_on": "2026-12-10",
@@ -72,7 +80,7 @@
           "commit": "17f066010894ed53bf0f349717e17c260f5e02d2"
         }
       ],
-      "details": "The demos cover action commitment, action packet portability and the audit hash chain. The 534 tests come from test_action_commit_packet_lifecycle_g2_a_v01.py. The receipts refer to these four files.",
+      "details": "The demos cover action commitment, action packet portability and the audit hash chain. All 534 tests came from test_action_commit_packet_lifecycle_g2_a_v01.py. The four file receipts cover the three outputs and that test log. The November case records retain the author_operated label. Bitgrit published revision 4 of the archive on 9 December.",
       "artifacts": [
         {
           "path": "acp-lifecycle-g2-a5.json",
@@ -104,6 +112,18 @@
         "at": "2026-12-09T00:45:00Z",
         "manifest_sha256": "9ce9015df4b66ba90c9f26eeb7e1191e27f91942590ff13b5fb72ecd3ab54acc",
         "archive_sha256": "de8f493b509197604f4356126e14985d59305d121750c0165195edc0af74753c"
+      },
+      "brief": {
+        "href": "/assets/evidence/radiolaria-round2-replay-2026-12-10.pdf",
+        "label": "Technical brief (PDF, 3 pages)",
+        "bytes": 49344,
+        "sha256": "85a2f00a07ad14d5e14105fdf3311570ebbe9c84c30e59d837fc2f3e3410511a"
+      },
+      "milestone": {
+        "id": "round2-reference-replay",
+        "title": "Three reference demos match on an independent run",
+        "summary": "Bitgrit matched the three published outputs byte for byte. Its test log records 534 passes in one lifecycle test file.",
+        "context": "Radiolaria OS · Reference release · Local run with mock effects"
       }
     },
     {
@@ -112,8 +132,8 @@
       "project": "AMEP · v0.3.0 and v0.3.1",
       "status": "Released",
       "title": "Rejected evidence leaves the operation unchanged",
-      "summary": "AMEP v0.3.0 credits Radiolaria’s review of key status, operation identity and rejected evidence. A follow-up review led to a seventh test sequence in v0.3.1.",
-      "scope": "The new sequence checks when an approval use returns to the count after a recorded violation is resolved.",
+      "summary": "A follow-up review of AMEP v0.3.0 identified a missing transition. Package v0.3.1 added a seventh sequence to test it.",
+      "scope": "When a later packet resolves a violation, the earlier call counts against the approval again.",
       "sources": [
         {
           "label": "Read the review record",
@@ -138,6 +158,10 @@
         {
           "label": "Merged change",
           "url": "https://github.com/stafordtituss/amep/pull/40"
+        },
+        {
+          "label": "Why a seventh sequence was added",
+          "url": "https://github.com/stafordtituss/amep/blob/0ee9e0e60914eda2b3bb6275ef0552d1e4ce2497/CHANGELOG.md#L26-L28"
         }
       ],
       "reviewed_on": "2026-12-10",
@@ -150,16 +174,17 @@
           "version": "v0.3.1",
           "date": "2026-11-26"
         }
-      ]
+      ],
+      "details": "AMEP credits Andrii Akhtanin (Radiolaria) for reviewing key status, operation identity and rejected evidence, then rerunning the six original sequences. Package v0.3.0 ships suite v0.3.2. Package v0.3.1 ships suite v0.3.3."
     },
     {
       "id": "probity-approval-renewal",
       "group": "highlights",
-      "project": "Probity · Agent Evidence Vectors v0.38.0",
+      "project": "Probity · Agent Evidence Vectors",
       "status": "Released",
       "title": "Four tests check which approval was used",
-      "summary": "Probity credits Radiolaria’s author for the renewal sequence. Follow-up review led to four rejection cases covering late renewal, an ambiguous predecessor, and a missing or mismatched approval reference.",
-      "scope": "The approval-binding suite includes the cases and the corresponding checks in its Python and Go readers.",
+      "summary": "The tests reject a late renewal, an ambiguous predecessor, a reference to the previous approval and a missing approval reference.",
+      "scope": "PR #385 updated the Python and Go readers. All four cases appear in v0.31.1 and remain in v0.38.0.",
       "sources": [
         {
           "label": "See the credited cases",
@@ -170,16 +195,22 @@
           "url": "https://github.com/probityai/agent-evidence-vectors/pull/385"
         },
         {
-          "label": "Inspect the four cases",
+          "label": "Check the same cases in v0.38.0",
           "url": "https://github.com/probityai/agent-evidence-vectors/blob/33398917a91d1057765a3a970203f24f0d0def48/corpora/vectors-approval-binding/MANIFEST.json#L584-L639"
         },
         {
           "label": "Release v0.38.0",
           "url": "https://github.com/probityai/agent-evidence-vectors/releases/tag/v0.38.0"
+        },
+        {
+          "label": "Inspect all four cases in v0.31.1",
+          "url": "https://github.com/probityai/agent-evidence-vectors/blob/b6743cfcaf71394d539ff81c0c07103f85c95395/vectors-approval-binding/MANIFEST.json#L430-L484"
         }
       ],
       "reviewed_on": "2026-12-10",
-      "event_date": "2026-11-22"
+      "event_date": "2026-11-01",
+      "date_basis": "Merge of PR #385",
+      "details": "The corpus credits AAkhtanin for the renewal sequence. PR #385 links three follow-up findings to these four cases. The v0.38.0 release on 22 November is a later snapshot."
     },
     {
       "id": "aae-task-handoff",
@@ -187,8 +218,8 @@
       "project": "AAE A2A Extension",
       "status": "Implemented in the reference server",
       "title": "A decision for task A cannot run task B",
-      "summary": "The extension’s reference server implements the three handoff cases proposed by Radiolaria’s author. Each task runs with its own decision. Pairing A’s decision with B’s context results in zero calls.",
-      "scope": "Regression tests for this extension’s implementation.",
+      "summary": "The reference server tests three handoff cases proposed by Radiolaria’s author. Each task runs with its own decision. Pairing the decision for A with the context for B produces zero skill calls.",
+      "scope": "The test changes only the pairing between the decision and the receiving task.",
       "sources": [
         {
           "label": "Inspect the test matrix",
@@ -197,10 +228,15 @@
         {
           "label": "Read the implementation report",
           "url": "https://github.com/a2aproject/A2A/issues/2391#issuecomment-6580142025"
+        },
+        {
+          "label": "Maintainer’s account of the local rerun · 26 Nov 2026",
+          "url": "https://github.com/w3c-cg/aikr/issues/34#issuecomment-7194600685"
         }
       ],
       "reviewed_on": "2026-12-10",
-      "event_date": "2026-11-02"
+      "event_date": "2026-11-02",
+      "details": "Separately, Radiolaria’s author reran the extension’s own suite on 26 November. All 141 tests passed, including 41 cases from the external vector set. The run used local fixtures and in-process ASGI. Interoperability between separate deployments remains untested by this run."
     },
     {
       "id": "ap2-local-controls",
@@ -236,8 +272,8 @@
       "group": "records",
       "project": "AAIF Identity & Trust · #22",
       "status": "Included in the working case table",
-      "title": "Who can install a policy, and what happens after a dispute?",
-      "summary": "The case table includes Andrii Akhtanin’s refinements to Hiroshi Yamakawa’s proposals. Case 4 identifies who may install a policy. Case 8 separates the outcome of a dispute, the state of the grants and what happens to affected operations.",
+      "title": "Who set the policy, and what happens after a dispute?",
+      "summary": "The case table includes Andrii Akhtanin’s refinements to Hiroshi Yamakawa’s proposals. Case 4 records who set the policy and its content or version. A policy cannot authorize its own installation. Case 8 separates the dispute outcome, the state of grants and the consequences for affected operations.",
       "scope": "Cases 4 and 8 in the working table.",
       "sources": [
         {
@@ -352,9 +388,14 @@
         {
           "label": "Reviewer approval",
           "url": "https://github.com/openid/cg-ai-identity-management/pull/27#pullrequestreview-6098713869"
+        },
+        {
+          "label": "Compare the seven proposed cases in revision 4",
+          "url": "https://github.com/npgovintarajan/cg-ai-identity-management/blob/47fb442075f141a147c317ca43af68132a43076f/deliverable/use-cases/agentic-commerce-revision-4.md#L708-L714"
         }
       ],
-      "reviewed_on": "2026-12-10"
+      "reviewed_on": "2026-12-10",
+      "details": "The seven cases in revision 3 also appear in the proposed revision 4. In case 6, attempt B is refused before dispatch. The outcome of attempt A is still unknown. Each revision has its own review history."
     },
     {
       "id": "aaif-workflows-p6",

@@ -10,6 +10,17 @@ const time = value => `<time datetime="${escape(value)}">${escape(value)}</time>
 export const contactLine = '[Commercial licensing, pilot integrations and R&D collaboration](/about/#commercial-licensing) · [andrii@radiolaria.dev](mailto:andrii@radiolaria.dev)';
 export const evidencePage = data.page;
 export const evidencePublic = data;
+const round2 = data.records.find(record => record.id === 'aaif-round2-reference-replay');
+export const round2Milestone = {
+  ...round2.milestone,
+  date: round2.event_date,
+  date_label: round2.status,
+  track: 'Core',
+  scope: round2.milestone.context,
+  evidenceUrl: data.page.route + '#' + round2.id,
+  operatorUrl: round2.sources[0].url,
+};
+export const evidenceBrief = round2.brief;
 
 export const evidenceSources = [...new Map([...data.records, data.verify].flatMap(record => [
   ...record.sources,
@@ -25,6 +36,10 @@ export const evidenceSources = [...new Map([...data.records, data.verify].flatMa
   access_state:'See cited publication',...(source.sha256 ? {sha256:source.sha256} : {}),
 }])).values()];
 
+function recordDates(record) {
+  return `<p class="evidence-dates">${record.event_date ? `${escape(record.date_basis || 'Event')} · ${time(record.event_date)} <span aria-hidden="true">·</span> ` : ''}Sources checked · ${time(record.reviewed_on)}</p>`;
+}
+
 function reproducibility(record) {
   const sources = record.sources.slice(1);
   const details = [
@@ -39,6 +54,7 @@ function reproducibility(record) {
   if (archive) details.push(`<li>Operator archive revision ${archive.revision} · ${time(archive.at)}<br>Archive SHA-256 ${code(archive.archive_sha256)}<br>Manifest SHA-256 ${code(archive.manifest_sha256)}</li>`);
   return `<details class="evidence-details"><summary>Sources and reproducibility</summary>
 ${record.details ? `<p>${escape(record.details)}</p>` : ''}
+${recordDates(record)}
 <ul>${details.join('\n')}</ul>
 </details>`;
 }
@@ -49,15 +65,14 @@ function recordMarkup(record) {
 <h3 id="${record.id}">${escape(record.title)}</h3>
 <p>${escape(record.summary)}</p>
 <p class="evidence-scope">${escape(record.scope)}</p>
-<p class="evidence-dates">${record.event_date ? `${escape(record.date_basis || 'Event')} · ${time(record.event_date)} <span aria-hidden="true">·</span> ` : ''}Sources checked · ${time(record.reviewed_on)}</p>
-<p><a class="evidence-action" href="${escape(record.sources[0].url)}">${escape(record.sources[0].label)}</a></p>
+<p><a class="evidence-action" href="${escape(record.sources[0].url)}">${escape(record.sources[0].label)}</a>${record.brief ? ` · ${link(record.brief.href, record.brief.label)}` : ''}</p>
 ${reproducibility(record)}
 </article>`;
 }
 
 export function evidenceBody() {
   const verify = data.verify;
-  return [...data.page.groups.map(group => `<section class="evidence-group">
+  return [...data.page.groups.map(group => `<section class="evidence-group evidence-group-${group.id}">
 <h2 id="${group.id}">${escape(group.label)}</h2>
 ${group.note ? `<p class="evidence-scope">${escape(group.note)}</p>` : ''}
 <div class="evidence-records">${data.records.filter(record=>record.group===group.id).map(recordMarkup).join('\n')}</div>

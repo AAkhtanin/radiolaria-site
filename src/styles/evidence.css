@@ -17,3 +17,6 @@
 @media print {
   .evidence-details:not([open])::details-content { content-visibility: visible; }
 }
+.evidence-record > h3[id], #round2-reference-replay { scroll-margin-top: 2rem; }
+.evidence-group-records .evidence-record, .evidence-group-open .evidence-record { padding-block: 1rem; }
+.evidence-details p { overflow-wrap: anywhere; }

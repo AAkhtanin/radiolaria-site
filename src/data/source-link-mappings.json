@@ -12954,6 +12954,195 @@
       "basis": [
         "Exact repository path and ref; anonymous read with matching publication bytes for files."
       ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/2e965ecb18e545e428380eb8e9aa5a7037a388be/docs/showcase/incident_to_proof_atlas_v01/evidence/atlas_package.json",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/2e965ecb18e545e428380eb8e9aa5a7037a388be/docs/showcase/incident_to_proof_atlas_v01/evidence/atlas_package.json",
+      "kind": "blob",
+      "ref": "2e965ecb18e545e428380eb8e9aa5a7037a388be",
+      "path": "docs/showcase/incident_to_proof_atlas_v01/evidence/atlas_package.json",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_LOCAL_OBJECT",
+      "resolved_commit": "2e965ecb18e545e428380eb8e9aa5a7037a388be",
+      "git_object_type": "blob",
+      "git_object_oid": "9c9b78aeef5ff640ecc889eb8bffa7ec1f709a3d",
+      "basis": [
+        "Exact Git object in the accepted anonymous full GitLab clone",
+        "Same original ref and exact decoded repository path",
+        "Additional independent full download at the exact URLs, matching anonymous SHA-256 and MIME"
+      ],
+      "reachable_from_published_refs": true,
+      "bytes_verified_on": "2026-12-10",
+      "bytes": 68250583,
+      "sha256": "5947e1f270ca0a33214ed517e56ed88807efdaf7f1fdcb0da66d6b04d00acf24"
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/2e965ecb18e545e428380eb8e9aa5a7037a388be/docs/showcase/wedding_seating_v01/evidence/portable/w4/native/KEEP_FAMILIAR_V01/consume.json",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/2e965ecb18e545e428380eb8e9aa5a7037a388be/docs/showcase/wedding_seating_v01/evidence/portable/w4/native/KEEP_FAMILIAR_V01/consume.json",
+      "kind": "blob",
+      "ref": "2e965ecb18e545e428380eb8e9aa5a7037a388be",
+      "path": "docs/showcase/wedding_seating_v01/evidence/portable/w4/native/KEEP_FAMILIAR_V01/consume.json",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_LOCAL_OBJECT",
+      "resolved_commit": "2e965ecb18e545e428380eb8e9aa5a7037a388be",
+      "git_object_type": "blob",
+      "git_object_oid": "86c4b0559588107f94b8894ab24e861b3468ccf3",
+      "basis": [
+        "Exact Git object in the accepted anonymous full GitLab clone",
+        "Same original ref and exact decoded repository path",
+        "Additional independent full download at the exact URLs, matching anonymous SHA-256 and MIME"
+      ],
+      "reachable_from_published_refs": true,
+      "bytes_verified_on": "2026-12-10",
+      "bytes": 9151470,
+      "sha256": "4b98e74ed4d3e50b125cd1a34b8b385e962052ba6b4f9cd3eab06cc0ed4d03f9"
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/ephemeral_workspace_v01/LLM_READER_EPHEMERAL_WORKSPACE_V01.xml",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/ephemeral_workspace_v01/LLM_READER_EPHEMERAL_WORKSPACE_V01.xml",
+      "kind": "blob",
+      "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+      "path": "docs/showcase/ephemeral_workspace_v01/LLM_READER_EPHEMERAL_WORKSPACE_V01.xml",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_LOCAL_OBJECT",
+      "resolved_commit": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+      "git_object_type": "blob",
+      "git_object_oid": "b03f36575fda2a9a060f76f4af0b1fe4d9ebfcef",
+      "basis": [
+        "Exact Git object in the accepted anonymous full GitLab clone",
+        "Same original ref and exact decoded repository path",
+        "Exact URL pair, supplied full SHA-256 for both files, matching anonymous byte range and length"
+      ],
+      "reachable_from_published_refs": true,
+      "bytes_verified_on": "2026-12-10",
+      "bytes": 3644456,
+      "sha256": "9a80273fb97a96d61e2f987d7f8d82a7d6163296d6a3730aad92c799425c0a46"
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/gate4_reference_v01/LLM_READER_GATE4_REFERENCE_V01.xml",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/gate4_reference_v01/LLM_READER_GATE4_REFERENCE_V01.xml",
+      "kind": "blob",
+      "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+      "path": "docs/showcase/gate4_reference_v01/LLM_READER_GATE4_REFERENCE_V01.xml",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_LOCAL_OBJECT",
+      "resolved_commit": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+      "git_object_type": "blob",
+      "git_object_oid": "3558fc2e0f6d4f31ed392bdc26fedc3c30e13d35",
+      "basis": [
+        "Exact Git object in the accepted anonymous full GitLab clone",
+        "Same original ref and exact decoded repository path",
+        "Exact URL pair, supplied full SHA-256 for both files, matching anonymous byte range and length"
+      ],
+      "reachable_from_published_refs": true,
+      "bytes_verified_on": "2026-12-10",
+      "bytes": 74672258,
+      "sha256": "e6bc869dedec6ffe3b9ec354c0ee6c25044b4dfc1ed48e62084c3f2620ecd621"
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/incident_to_proof_atlas_v01/LLM_READER_INCIDENT_TO_PROOF_ATLAS_V02_20260923.xml",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/incident_to_proof_atlas_v01/LLM_READER_INCIDENT_TO_PROOF_ATLAS_V02_20260923.xml",
+      "kind": "blob",
+      "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+      "path": "docs/showcase/incident_to_proof_atlas_v01/LLM_READER_INCIDENT_TO_PROOF_ATLAS_V02_20260923.xml",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_LOCAL_OBJECT",
+      "resolved_commit": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+      "git_object_type": "blob",
+      "git_object_oid": "682c8a87452afafda964378b93e64fe06c799bfe",
+      "basis": [
+        "Exact Git object in the accepted anonymous full GitLab clone",
+        "Same original ref and exact decoded repository path",
+        "Exact URL pair, supplied full SHA-256 for both files, matching anonymous byte range and length"
+      ],
+      "reachable_from_published_refs": true,
+      "bytes_verified_on": "2026-12-10",
+      "bytes": 75890185,
+      "sha256": "48c4b979aacec80182af827a4a26e420fe98a1b4f611d2f0fe8b38154823b8da"
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/incident_to_proof_atlas_v01/evidence/atlas_package.json",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/incident_to_proof_atlas_v01/evidence/atlas_package.json",
+      "kind": "blob",
+      "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+      "path": "docs/showcase/incident_to_proof_atlas_v01/evidence/atlas_package.json",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_LOCAL_OBJECT",
+      "resolved_commit": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+      "git_object_type": "blob",
+      "git_object_oid": "9c9b78aeef5ff640ecc889eb8bffa7ec1f709a3d",
+      "basis": [
+        "Exact Git object in the accepted anonymous full GitLab clone",
+        "Same original ref and exact decoded repository path",
+        "Additional independent full download at the exact URLs, matching anonymous SHA-256 and MIME"
+      ],
+      "reachable_from_published_refs": true,
+      "bytes_verified_on": "2026-12-10",
+      "bytes": 68250583,
+      "sha256": "5947e1f270ca0a33214ed517e56ed88807efdaf7f1fdcb0da66d6b04d00acf24"
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/raw/refs/heads/main/docs/showcase/incident_to_proof_atlas_v01/LLM_READER_INCIDENT_TO_PROOF_ATLAS_V02_20260923.xml",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/raw/main/docs/showcase/incident_to_proof_atlas_v01/LLM_READER_INCIDENT_TO_PROOF_ATLAS_V02_20260923.xml",
+      "kind": "raw",
+      "ref": "main",
+      "path": "docs/showcase/incident_to_proof_atlas_v01/LLM_READER_INCIDENT_TO_PROOF_ATLAS_V02_20260923.xml",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_LOCAL_OBJECT",
+      "resolved_commit": "cf4840cfde1d64db1a208502c21aa3e8bfbfa716",
+      "git_object_type": "blob",
+      "git_object_oid": "682c8a87452afafda964378b93e64fe06c799bfe",
+      "source_ref_namespace": "refs/heads",
+      "basis": [
+        "Exact Git object in the accepted anonymous full GitLab clone",
+        "Same original ref and exact decoded repository path",
+        "Additional independent full download at the exact URLs, matching anonymous SHA-256 and MIME"
+      ],
+      "reachable_from_published_refs": true,
+      "bytes_verified_on": "2026-12-10",
+      "bytes": 75890185,
+      "sha256": "48c4b979aacec80182af827a4a26e420fe98a1b4f611d2f0fe8b38154823b8da"
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/releases/download/radiolaria-os-reference-g6b6f-v01/RADIOLARIA_FULL_SOURCE.xml",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01/downloads/RADIOLARIA_FULL_SOURCE.xml",
+      "kind": "release-asset",
+      "ref": "radiolaria-os-reference-g6b6f-v01",
+      "path": "RADIOLARIA_FULL_SOURCE.xml",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_HANDOFF",
+      "bytes": 807537837,
+      "sha256": "01c19c93ee6d2707ac43db62b3e0868ce009c18225adb0602acda59990b04bb9",
+      "basis": [
+        "Accepted exact canonical release download; anonymous full-byte/hash receipt",
+        "Exact URL pair, supplied full SHA-256 for both files, matching anonymous byte range and length"
+      ],
+      "bytes_verified_on": "2026-12-10"
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/hedgehog-os/releases/download/radiolaria-os-reference-g6b6f-v01/RADIOLARIA_FULL_SOURCE_BUNDLE.zip",
+      "gitlab_url": "https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01/downloads/RADIOLARIA_FULL_SOURCE_BUNDLE.zip",
+      "kind": "release-asset",
+      "ref": "radiolaria-os-reference-g6b6f-v01",
+      "path": "RADIOLARIA_FULL_SOURCE_BUNDLE.zip",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "status": "CONFIRMED_HANDOFF",
+      "bytes": 339347838,
+      "sha256": "6a176f910cdb9737f8417128911f80a6d0590397f806cfc6fc189ae400135f7c",
+      "basis": [
+        "Accepted exact canonical release download; anonymous full-byte/hash receipt",
+        "Exact URL pair, supplied full SHA-256 for both files, matching anonymous byte range and length"
+      ],
+      "bytes_verified_on": "2026-12-10"
     }
   ],
   "exceptions": [
@@ -13017,105 +13206,6 @@
       "ref": "62716374021e273b46878a824af39c1a94593cd7",
       "path": "",
       "fragment": ""
-    },
-    {
-      "original_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/2e965ecb18e545e428380eb8e9aa5a7037a388be/docs/showcase/incident_to_proof_atlas_v01/evidence/atlas_package.json",
-      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/2e965ecb18e545e428380eb8e9aa5a7037a388be/docs/showcase/incident_to_proof_atlas_v01/evidence/atlas_package.json",
-      "historical_destination": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/2e965ecb18e545e428380eb8e9aa5a7037a388be/docs/showcase/incident_to_proof_atlas_v01/evidence/atlas_package.json",
-      "kind": "blob",
-      "ref": "2e965ecb18e545e428380eb8e9aa5a7037a388be",
-      "path": "docs/showcase/incident_to_proof_atlas_v01/evidence/atlas_package.json",
-      "fragment": "",
-      "reason": "GitHub responded for the pinned object, but its full content could not be verified within the anonymous transfer limit.",
-      "status": "GITLAB_RETAINED"
-    },
-    {
-      "original_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/2e965ecb18e545e428380eb8e9aa5a7037a388be/docs/showcase/wedding_seating_v01/evidence/portable/w4/native/KEEP_FAMILIAR_V01/consume.json",
-      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/2e965ecb18e545e428380eb8e9aa5a7037a388be/docs/showcase/wedding_seating_v01/evidence/portable/w4/native/KEEP_FAMILIAR_V01/consume.json",
-      "historical_destination": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/2e965ecb18e545e428380eb8e9aa5a7037a388be/docs/showcase/wedding_seating_v01/evidence/portable/w4/native/KEEP_FAMILIAR_V01/consume.json",
-      "kind": "blob",
-      "ref": "2e965ecb18e545e428380eb8e9aa5a7037a388be",
-      "path": "docs/showcase/wedding_seating_v01/evidence/portable/w4/native/KEEP_FAMILIAR_V01/consume.json",
-      "fragment": "",
-      "reason": "GitHub responded for the pinned object, but its full content could not be verified within the anonymous transfer limit.",
-      "status": "GITLAB_RETAINED"
-    },
-    {
-      "original_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/ephemeral_workspace_v01/LLM_READER_EPHEMERAL_WORKSPACE_V01.xml",
-      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/ephemeral_workspace_v01/LLM_READER_EPHEMERAL_WORKSPACE_V01.xml",
-      "historical_destination": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/ephemeral_workspace_v01/LLM_READER_EPHEMERAL_WORKSPACE_V01.xml",
-      "kind": "blob",
-      "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
-      "path": "docs/showcase/ephemeral_workspace_v01/LLM_READER_EPHEMERAL_WORKSPACE_V01.xml",
-      "fragment": "",
-      "reason": "GitHub responded for the pinned object, but its full content could not be verified within the anonymous transfer limit.",
-      "status": "GITLAB_RETAINED"
-    },
-    {
-      "original_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/gate4_reference_v01/LLM_READER_GATE4_REFERENCE_V01.xml",
-      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/gate4_reference_v01/LLM_READER_GATE4_REFERENCE_V01.xml",
-      "historical_destination": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/gate4_reference_v01/LLM_READER_GATE4_REFERENCE_V01.xml",
-      "kind": "blob",
-      "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
-      "path": "docs/showcase/gate4_reference_v01/LLM_READER_GATE4_REFERENCE_V01.xml",
-      "fragment": "",
-      "reason": "GitHub responded for the pinned object, but its full content could not be verified within the anonymous transfer limit.",
-      "status": "GITLAB_RETAINED"
-    },
-    {
-      "original_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/incident_to_proof_atlas_v01/LLM_READER_INCIDENT_TO_PROOF_ATLAS_V02_20260923.xml",
-      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/incident_to_proof_atlas_v01/LLM_READER_INCIDENT_TO_PROOF_ATLAS_V02_20260923.xml",
-      "historical_destination": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/incident_to_proof_atlas_v01/LLM_READER_INCIDENT_TO_PROOF_ATLAS_V02_20260923.xml",
-      "kind": "blob",
-      "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
-      "path": "docs/showcase/incident_to_proof_atlas_v01/LLM_READER_INCIDENT_TO_PROOF_ATLAS_V02_20260923.xml",
-      "fragment": "",
-      "reason": "GitHub responded for the pinned object, but its full content could not be verified within the anonymous transfer limit.",
-      "status": "GITLAB_RETAINED"
-    },
-    {
-      "original_url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/incident_to_proof_atlas_v01/evidence/atlas_package.json",
-      "github_url": "https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/incident_to_proof_atlas_v01/evidence/atlas_package.json",
-      "historical_destination": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/incident_to_proof_atlas_v01/evidence/atlas_package.json",
-      "kind": "blob",
-      "ref": "800f38c3407b3f4ec93dc943c977ffeecb614881",
-      "path": "docs/showcase/incident_to_proof_atlas_v01/evidence/atlas_package.json",
-      "fragment": "",
-      "reason": "GitHub responded for the pinned object, but its full content could not be verified within the anonymous transfer limit.",
-      "status": "GITLAB_RETAINED"
-    },
-    {
-      "original_url": "https://gitlab.com/radiolaria/radiolaria-os/-/raw/main/docs/showcase/incident_to_proof_atlas_v01/LLM_READER_INCIDENT_TO_PROOF_ATLAS_V02_20260923.xml",
-      "github_url": "https://github.com/AAkhtanin/hedgehog-os/raw/refs/heads/main/docs/showcase/incident_to_proof_atlas_v01/LLM_READER_INCIDENT_TO_PROOF_ATLAS_V02_20260923.xml",
-      "historical_destination": "https://gitlab.com/radiolaria/radiolaria-os/-/raw/main/docs/showcase/incident_to_proof_atlas_v01/LLM_READER_INCIDENT_TO_PROOF_ATLAS_V02_20260923.xml",
-      "kind": "raw",
-      "ref": "main",
-      "path": "docs/showcase/incident_to_proof_atlas_v01/LLM_READER_INCIDENT_TO_PROOF_ATLAS_V02_20260923.xml",
-      "fragment": "",
-      "reason": "GitHub responded for the pinned object, but its full content could not be verified within the anonymous transfer limit.",
-      "status": "GITLAB_RETAINED"
-    },
-    {
-      "original_url": "https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01/downloads/RADIOLARIA_FULL_SOURCE.xml",
-      "github_url": "https://github.com/AAkhtanin/hedgehog-os/releases/download/radiolaria-os-reference-g6b6f-v01/RADIOLARIA_FULL_SOURCE.xml",
-      "historical_destination": "https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01/downloads/RADIOLARIA_FULL_SOURCE.xml",
-      "kind": "release-asset",
-      "ref": "radiolaria-os-reference-g6b6f-v01",
-      "path": "RADIOLARIA_FULL_SOURCE.xml",
-      "fragment": "",
-      "reason": "GitHub returned the named asset, but its full SHA-256 could not be independently confirmed.",
-      "status": "GITLAB_RETAINED"
-    },
-    {
-      "original_url": "https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01/downloads/RADIOLARIA_FULL_SOURCE_BUNDLE.zip",
-      "github_url": "https://github.com/AAkhtanin/hedgehog-os/releases/download/radiolaria-os-reference-g6b6f-v01/RADIOLARIA_FULL_SOURCE_BUNDLE.zip",
-      "historical_destination": "https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01/downloads/RADIOLARIA_FULL_SOURCE_BUNDLE.zip",
-      "kind": "release-asset",
-      "ref": "radiolaria-os-reference-g6b6f-v01",
-      "path": "RADIOLARIA_FULL_SOURCE_BUNDLE.zip",
-      "fragment": "",
-      "reason": "GitHub returned the named asset, but its full SHA-256 could not be independently confirmed.",
-      "status": "GITLAB_RETAINED"
     },
     {
       "original_url": "https://gitlab.com/radiolaria/radik/-/raw/74f90e6fed7a63a055a4d0cb18b84014e3f68964/docs/public/downloads/Radik_Online_Pizzeria_21.2_Mac_arm64.tar.gz?inline=false",

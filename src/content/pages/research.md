@@ -46,6 +46,14 @@ Start with a concrete claim in [Workspace](/demonstrations/workspace/#recorded-e
 
 Reading sources, checking saved artifacts, starting a new deterministic run, making a new live provider call, and independently admitting code are different activities. The [verification chapter](https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/radiolaria_os_v01/chapters/13_verification.md) describes those routes. This website performs no runtime campaign, and opening it authorises none.
 
+### Does the confirmation apply to this order?
+
+Two orders can contain the same items and cost the same amount. Before issuing a kitchen ticket for order B, the service checks which order the confirmation covers. A receipt for A proves a mismatch. An unavailable confirmation leaves the question open. Both can put the ticket on hold while the outcome of an earlier payment remains unresolved.
+
+This example was proposed for Section 10.4 in the WIMSE discussion.
+
+[Proposed example and revisions](https://mailarchive.ietf.org/arch/msg/wimse/V4EINSEDU3AeIrxWdW_Cm1o2xGE/) · [Technical review and sources](https://github.com/0-draft/identity-deep-dive/blob/16adae435828a13f861557d9479e8d061df27af3/tracks/ietf-wimse/deep-dives/draft-ietf-wimse-aims/README.md#L47)
+
 [Public evidence and contributions](/evidence/) links to independent runs, released changes and open proposals. [Radiolaria OS Wiki](https://github.com/AAkhtanin/hedgehog-os/wiki/Home) collects source and verification guides.
 
 ## Incident-to-Proof Atlas

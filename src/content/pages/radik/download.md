@@ -3,7 +3,7 @@ id: "radik-download"
 route: "/radik/download/"
 title: "Download Green Cockpit for Mac"
 visitor_question: "How do I download and launch Green Cockpit 21.3-r05?"
-short_answer: "Get Green Cockpit for Apple Silicon and open the local app from Finder."
+short_answer: "Extract the archive, open Mac_client and double-click Open Green.command."
 genre: "Application guide"
 sources: ["radik-green-21-3-guide", "radik-green-21-3-rehearsal", "radik-green-21-2-guide"]
 related_pages: ["/radik/play/", "/radik/host/"]

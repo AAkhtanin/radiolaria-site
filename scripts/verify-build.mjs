@@ -21,13 +21,13 @@ import { currentGreen, greenChecksum, greenReleaseMetadata, greenReleases } from
 import milestoneData from '../src/data/milestones.json' with { type: 'json' };
 import { milestoneRoutes, milestoneSources, milestoneAssetPaths } from '../src/lib/milestones.mjs';
 
-import { evidenceSources, evidencePublic } from '../src/lib/evidence.mjs';
+import { evidenceSources, evidencePublic, evidenceBrief, round2Milestone } from '../src/lib/evidence.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const policy = getSitePolicy();
 const dist = path.join(root, policy.outputDir);
 const origin = policy.origin;
-const reportPrefix = `review/evidence-${policy.mode}`;
+const reportPrefix = `review/evidence-a1-${policy.mode}`;
 const contentRoutes = ['/', '/vision/', '/understand/', '/demonstrations/', '/demonstrations/workspace/', '/build/', '/research/', '/about/', '/read-with-ai/', '/read-with-ai/start/', '/workshop/', '/workshop/work-assistant-handoff/', '/downloads/'];
 contentRoutes.push('/downloads/source-links/');
 contentRoutes.push('/understand/one-request/');
@@ -248,7 +248,7 @@ await section('Complete progressive disclosures retain visible claim scope', asy
     if (milestoneRoutes.includes(route)) {
       const visible = new Set($('article a[href]').toArray().map(node => $(node).attr('href')));
       check(page.sources.every(id => {
-        const source = milestoneSources.find(source => source.id === id);
+        const source = [...milestoneSources, ...evidenceSources].find(source => source.id === id);
         return source && (visible.has(source.url) || visible.has(evidenceReadingUrl(source.url)));
       }), `Milestone references are accessible in the server HTML: ${route}`);
       continue;
@@ -482,7 +482,7 @@ await section('Prepared image provenance and exact public asset identities', asy
 });
 
 await section('Publication allowlist and static-search outputs', async () => {
-  const preservedPaths = new Set([...oneRequestAssetPaths, ...radikAssetPaths, ...milestoneAssetPaths]);
+  const preservedPaths = new Set([...oneRequestAssetPaths, ...radikAssetPaths, ...milestoneAssetPaths, evidenceBrief.href.slice(1)]);
   const publicAllowed = new Set(['robots.txt', '_headers', `downloads/${handoffName}`, ...preservedPaths,
     ...uxImages.assets.map(asset => asset.path.slice(1)),
     ...registry.filter(a => a.case_id).map(a => a.local_route.slice(1)),
@@ -546,6 +546,12 @@ await section('Publication allowlist and static-search outputs', async () => {
 await section('Evidence, publisher sources, and Workspace verification', async () => {
   const route = '/evidence/';
   const $ = html.get(route).$;
+  const pdf = await readFile(path.join(dist,evidenceBrief.href));
+  check(pdf.length === evidenceBrief.bytes && digest(pdf) === evidenceBrief.sha256 && pdf.subarray(0,5).toString()==='%PDF-','Exact Evidence brief bytes');
+  const catalogue = html.get('/milestones/').$;
+  check(catalogue('#month-2026-12 .milestone-card').first().attr('id') === round2Milestone.id && catalogue(`#${round2Milestone.id} h3 a`).attr('href') === round2Milestone.evidenceUrl && catalogue(`#${round2Milestone.id} a[href="${round2Milestone.operatorUrl}"]`).length===1, 'Round 2 leads December and links the canonical evidence and operator report');
+  for (const [name,count] of [['All',29],['Radik',14],['Core',15]]) check(catalogue(`button[data-filter="${name}"] span`).text()===String(count),`Milestone count: ${name}`);
+  check($(`#aaif-round2-reference-replay`).closest('article').find(`a[href="${evidenceBrief.href}"]`).length===1,'Round 2 links the technical brief');
   const $md = markdown.get(route+'index.md').$;
   for (const view of [$,$md]) {
     check(view('.evidence-record').length === evidencePublic.records.length, 'Ten Evidence records rendered');
@@ -780,7 +786,7 @@ await section('Published website preservation, legacy anchors, facts and case Re
   for(const [route, value] of html) for(const a of value.$('.table-of-contents a[href^="#"]').toArray()) check(value.$(`[id="${value.$(a).attr('href').slice(1)}"]`).length===1, `TOC target: ${route} ${value.$(a).text()}`);
   const cases = await readJSON(path.join(root,'src/data/cases.generated.json'));
   check(preservation.result === 'PASS', 'Immutable accepted evidence, current Reader fields and available before comparison');
-  metrics.task06_preservation = { result: preservation.result, before: preservation.before, completion_status: preservation.completion_status, immutable_files: preservation.immutable_files.length, payloads: preservation.reader_payloads.length, report: `review/evidence-${policy.mode}-one-request-preservation.json` };
+  metrics.task06_preservation = { result: preservation.result, before: preservation.before, completion_status: preservation.completion_status, immutable_files: preservation.immutable_files.length, payloads: preservation.reader_payloads.length, report: `review/evidence-a1-${policy.mode}-one-request-preservation.json` };
   metrics.reader_serialization_delta = preservation.reader_payloads.filter(row => row.changed).map(row => ({id: row.id, before: row.before, after: row.after}));
   check(JSON.stringify(cases.map(c=>c.id).sort())===JSON.stringify([...requiredCaseIds].sort()),'Exact ten focus case IDs');
   const expectations = {

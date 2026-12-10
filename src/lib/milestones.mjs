@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import data from '../data/milestones.json' with { type: 'json' };
+import { round2Milestone } from './evidence.mjs';
 
 const catalogueRoute = '/milestones/';
 const liveRoute = '/milestones/green-21-3-live-questions/';
@@ -30,23 +31,26 @@ function figure(frame, headingLevel) {
 }
 
 function catalogueBody() {
-  const months = Map.groupBy(data.catalogue, item => item.date.slice(0, 7));
+  const entries = [...data.catalogue, round2Milestone].sort((a,b) => b.date.localeCompare(a.date));
+  const months = Map.groupBy(entries, item => item.date.slice(0, 7));
   const preview = data.gallery.frames[0];
-  const options = [['All', data.catalogue.length], ...['Radik', 'Core'].map(track => [track, data.catalogue.filter(item => item.track === track).length])];
+  const options = [['All', entries.length], ...['Radik', 'Core'].map(track => [track, entries.filter(item => item.track === track).length])];
   return `<p><a href="${supportingRoute}">Supporting records</a> cover earlier trials, corrections and releases connected to these stories.</p>
 
 ${filters(options, 'milestones')}
 
 ${[...months].map(([month, items]) => `<div class="milestone-month" data-filter-group id="month-${month}">
 <h2>${monthLabel.format(date(month + '-01'))}</h2>
-${items.map(item => `<article class="milestone-card" data-filter-item="${item.track}">
+${items.map(item => `<article class="milestone-card" data-filter-item="${item.track}"${item.evidenceUrl ? ` id="${item.id}"` : ''}>
 <p class="milestone-date">${dateMark(item)}</p>
 <div>
 <p class="milestone-device">${item.track} · ${escape(item.scope)}</p>
-<h3><a href="${route(item)}">${escape(item.title)}</a></h3>
+<h3><a href="${item.evidenceUrl || route(item)}">${escape(item.title)}</a></h3>
 <p>${escape(item.summary)}</p>
 ${item.id === 'green-21-2-three-macs' ? `<a href="${route(item)}#participant-views" class="milestone-card-image"><img src="${preview.site_path}" alt="${escape(preview.alt_en)}" width="${preview.width}" height="${preview.height}" loading="lazy" decoding="async"></a>` : ''}
-<p class="milestone-actions"><a href="${route(item)}" aria-label="Read the milestone: ${escape(item.title)}">Read the milestone</a> ${sourceLink(sources.get(item.sources[0]), 'Inspect the evidence')}</p>
+<p class="milestone-actions">${item.evidenceUrl
+  ? `<a href="${item.evidenceUrl}">Inspect the evidence</a> ${sourceLink({url:item.operatorUrl}, 'Operator report')}`
+  : `<a href="${route(item)}" aria-label="Read the milestone: ${escape(item.title)}">Read the milestone</a> ${sourceLink(sources.get(item.sources[0]), 'Inspect the evidence')}`}</p>
 </div>
 </article>`).join('\n')}
 </div>`).join('\n\n')}`;

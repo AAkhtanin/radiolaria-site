@@ -23,7 +23,7 @@ import cardContextSources from '../data/demo-card-sources.json';
 import licensingGovernanceSources from '../data/licensing-governance-sources.json';
 import radikRelease from '../data/radik-green-21-2.json';
 import { sourceAlternatives, evidenceReadingUrl } from './source-links.mjs';
-import { evidenceBody, evidencePage, evidencePublic, evidenceSources, contactLine } from './evidence.mjs';
+import { evidenceBody, evidencePage, evidencePublic, evidenceSources, contactLine, round2Milestone } from './evidence.mjs';
 import workspaceLinux from '../content/editorial/workspace-linux.md?raw';
 import { documentLinksUrl, documentLinksMarkdown, documentIndexMarkdown } from './document-links.mjs';
 import { oneRequestPageMarkup, oneRequestHomeMarkup, oneRequestUnderstandMarkup } from './one-request.mjs';
@@ -58,6 +58,7 @@ export const displayCaseLabel = (id: string, fallback: string) => demoCards.find
 
 function websiteEntry<T extends SiteEntry>(entry: T): T {
   if (entry.data.id === 'evidence') return { ...entry, data: { ...entry.data, title: evidencePage.title, short_answer: evidencePage.intro, sources: evidenceSources.map(source => source.id), updated_at: evidencePage.reviewed_on } };
+  if (entry.data.id === 'milestones') return { ...entry, data: { ...entry.data, updated_at: evidencePage.reviewed_on, sources: [evidenceSources.find(source => source.url === round2Milestone.operatorUrl)!.id, ...entry.data.sources] } };
   const intro = webIntroductions[entry.data.id];
   const cardSources = ['home', 'demonstrations'].includes(entry.data.id) ? demoCards.flatMap(card => card.source_ids) : [];
   return { ...entry, data: { ...entry.data,
@@ -167,7 +168,7 @@ export async function contentBody(entry: SiteEntry) {
   body = body.replace('<!-- artifact-catalog -->', artifactMarkdown());
   body = body.replace('<!-- download-choices -->', downloadChoices(artifacts.find(item => item.id === 'release-1')!.download_url!));
   body = body.replaceAll('<!-- green-actions -->', greenActions);
-  body = body.replaceAll('<!-- green-metadata -->', greenMetadata);
+  body = body.replaceAll('<!-- green-metadata -->', entry.data.id === 'radik-download' ? greenMetadata.replace('Apple Silicon','Mac with Apple silicon') : greenMetadata);
   body = body.replace('<!-- green-install-details -->', greenInstallDetails);
   body = body.replace('<!-- green-owner-question -->', greenOwnerQuestion);
   body = body.replace('<!-- green-copy-order -->', greenCopyOrder);

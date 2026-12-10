@@ -16,6 +16,7 @@ import milestoneData from '../src/data/milestones.json' with { type: 'json' };
 import { evidenceSources } from '../src/lib/evidence.mjs';
 const evidencePins = new Set(evidenceSources.map(source=>source.url));
 const approvedNavigation = new Set([
+  'https://github.com/0-draft/identity-deep-dive/blob/16adae435828a13f861557d9479e8d061df27af3/tracks/ietf-wimse/deep-dives/draft-ietf-wimse-aims/README.md#L47',
   'https://github.com/AAkhtanin/hedgehog-os/wiki/Home', 'https://github.com/AAkhtanin/radiolaria-radik/wiki/Home',
   'https://github.com/AAkhtanin/hedgehog-os/wiki/verify-workspace-linux',
   'https://github.com/AAkhtanin/hedgehog-os/tree/800f38c3407b3f4ec93dc943c977ffeecb614881',
@@ -28,7 +29,7 @@ const milestonePins = new Set(milestoneData.sources.map(source => source.url).fi
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const mode = process.env.SITE_MODE === 'preview' ? 'preview' : 'production';
 const dist = path.join(root, mode === 'preview' ? 'dist-preview' : 'dist');
-const out = path.join(root, 'deliverables/evidence-20261210', mode);
+const out = path.join(root, 'deliverables/evidence-20261210-a1', mode);
 const before = path.join(root, 'deliverables/github-gitlab-links-20261109/before/dist');
 const supplied = load(await readFile(path.join(root, 'src/fragments/one-request/ONE_REQUEST_CONTENT.html'), 'utf8'));
 const suppliedGitLab = new Set(supplied('a[href^="https://gitlab.com/"]').toArray().map(node=>supplied(node).attr('href')));

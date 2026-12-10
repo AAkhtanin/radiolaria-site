@@ -1,6 +1,6 @@
 ## Verify on Linux
 
-The published package records what happened when the audio service stopped. Check that the photo result survived and that the old action was refused. Follow the [Workspace Wiki instructions](https://github.com/AAkhtanin/hedgehog-os/wiki/verify-workspace-linux) or return to [Public Evidence & Contributions](/evidence/).
+Verify the 18 published files, run the verifier and inspect two recorded values. The saved photo survived. The earlier action was refused. Expect `ANCHORED_PASS`. This checks the published evidence package. The original session stays private. [Linux instructions on GitHub](https://github.com/AAkhtanin/hedgehog-os/wiki/verify-workspace-linux) or return to [Public Evidence & Contributions](/evidence/).
 
 The Linux check uses the package at `0012aa19568e852d68498813a90a1f8854e09fb2`. The AAIF reference replay uses [the reference at `800f38c3`](https://github.com/AAkhtanin/hedgehog-os/tree/800f38c3407b3f4ec93dc943c977ffeecb614881). The older `DATA_ONLY` inspection below has its own scope.
 
@@ -21,7 +21,7 @@ d=docs/showcase/ephemeral_workspace_v01
 )
 ```
 
-Expect 18 lines ending in `OK`. Stop on a mismatch. The full checksum list also includes the surrounding documentation.
+Expect 18 lines ending in `OK`. Stop on a mismatch. The full checksum list contains 54 entries, including the 18 public files and surrounding documentation.
 
 ### 2. Run the anchored verifier
 
@@ -43,6 +43,9 @@ sh "$d/verify_replay.sh" \
 
 Expected result — `ANCHORED_PASS` and exit code 0. The last argument is the reviewed publication ID. Keep it fixed. This verifies the published evidence package without rerunning the private session.
 
+<details>
+<summary>Compare the exact recorded output</summary>
+
 For an exact comparison, capture the verifier’s unmodified output and check it against the published [verification record](https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/ephemeral_workspace_v01/anchor_verification_v01.json). This is an optional second run. From the same directory, run the block as a single command.
 
 ```sh
@@ -57,6 +60,8 @@ For an exact comparison, capture the verifier’s unmodified output and check it
 ```
 
 Expected output size is 37,950 bytes. The comparison uses `raw_stdout_sha256` inside the record. The record itself is a different file.
+
+</details>
 
 ### 3. Inspect the recorded decision
 
@@ -88,3 +93,5 @@ PY
 ```
 
 [Read the package instructions](https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/ephemeral_workspace_v01/README.md) · [Inspect SHA256SUMS](https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/ephemeral_workspace_v01/SHA256SUMS) · [Read the verifier](https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/ephemeral_workspace_v01/verify_replay.sh)
+
+A clean Linux run of `0012aa19` matched all 54 listed files. The historical hashes of `demo/run_living_gauntlet_v01.py` and `tools/check_active_architecture_authority_v01.py` differ at that commit. Both are outside the 18-file replay scope.
