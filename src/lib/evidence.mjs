@@ -42,7 +42,7 @@ function recordDates(record) {
 }
 
 function reproducibility(record) {
-  const sources = record.sources.slice(1);
+  const sources = record.sources.slice(1).filter(source => !source.placement);
   const update = record.operator_update;
   const details = [
     ...sources.map(source => `<li>${sourceLink(source)}</li>`),
@@ -63,12 +63,14 @@ ${recordDates(record)}
 }
 
 function recordMarkup(record) {
+  const exampleSource = record.sources.find(source => source.placement === 'example');
+  const actions = record.sources.filter(source => source.placement === 'action');
   return `<article class="evidence-record">
 <p class="evidence-context">${escape(record.project)} <span>${escape(record.status)}</span></p>
 <h3 id="${record.id}">${escape(record.title)}</h3>
-<p>${escape(record.summary)}</p>
+<p>${escape(record.summary)}</p>${record.example ? `\n<p>${escape(record.example)}${exampleSource ? ` ${sourceLink(exampleSource)}` : ''}</p>` : ''}
 <p class="evidence-scope">${escape(record.scope)}</p>
-<p><a class="evidence-action" href="${escape(record.sources[0].url)}">${escape(record.sources[0].label)}</a>${record.brief ? ` · ${link(record.brief.href, record.brief.label)}` : ''}</p>
+<p><a class="evidence-action" href="${escape(record.sources[0].url)}">${escape(record.sources[0].label)}</a>${actions.map(source => ` · ${sourceLink(source)}`).join('')}${record.brief ? ` · ${link(record.brief.href, record.brief.label)}` : ''}</p>
 ${reproducibility(record)}
 </article>`;
 }

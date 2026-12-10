@@ -327,24 +327,39 @@
       "project": "OpenSSF · Developer guide",
       "status": "Published acknowledgement",
       "title": "Finding and Fixing Software Vulnerabilities Using AI",
-      "summary": "The guide lists Radiolaria author Andrii Akhtanin among its contributors and reviewers.",
-      "scope": "Section 8, Acknowledgements.",
+      "summary": "David A. Wheeler added this paragraph to §4.3.4 after a proposal from Radiolaria’s Andrii Akhtanin. An approval gate should check the exact change it is about to accept, using evidence the agent cannot alter. CI should run the tests on that commit. An approval for one revision does not carry over to a later one.",
+      "example": "A Radiolaria kernel test exercises the same rule at execution time. When the inputs or validation code change, a prior success record can still pass structural checks. The runtime calls the designated validator for the current inputs and blocks the action before the executor runs if validation fails.",
+      "scope": "The guide credits Andrii Akhtanin in §8, Acknowledgements.",
       "sources": [
         {
-          "label": "Read the acknowledgements",
-          "url": "https://best.openssf.org/Finding-and-Fixing-Vulnerabilities-Using-AI/acknowledgements.html"
+          "label": "Read the paragraph in §4.3.4",
+          "url": "https://best.openssf.org/Finding-and-Fixing-Vulnerabilities-Using-AI/preparing-the-sandbox.html#establish-a-human-gate-and-kill-switch:~:text=Counteract%20agent%20bypasses"
         },
         {
-          "label": "View the pinned source",
-          "url": "https://github.com/ossf/wg-best-practices-os-developers/blob/88d530c8a4aede9e972154168c4ee4b559178104/docs/Finding-and-Fixing-Vulnerabilities-Using-AI/acknowledgements.html"
+          "label": "Read the acknowledgements (§8)",
+          "url": "https://best.openssf.org/Finding-and-Fixing-Vulnerabilities-Using-AI/acknowledgements.html#acknowledgements:~:text=Andrii%20Akhtanin",
+          "placement": "action"
         },
         {
-          "label": "Open the guide",
-          "url": "https://best.openssf.org/Finding-and-Fixing-Vulnerabilities-Using-AI/"
+          "label": "View the Radiolaria kernel test",
+          "url": "https://github.com/AAkhtanin/hedgehog-os/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/tests/test_action_packet_portability_v01.py#L1378",
+          "placement": "example"
         },
         {
-          "label": "Source change",
+          "label": "Pinned paragraph (§4.3.4)",
+          "url": "https://github.com/ossf/wg-best-practices-os-developers/blob/88d530c8a4aede9e972154168c4ee4b559178104/docs/Finding-and-Fixing-Vulnerabilities-Using-AI/preparing-the-sandbox.html#L82"
+        },
+        {
+          "label": "Pinned acknowledgements (§8)",
+          "url": "https://github.com/ossf/wg-best-practices-os-developers/blob/88d530c8a4aede9e972154168c4ee4b559178104/docs/Finding-and-Fixing-Vulnerabilities-Using-AI/acknowledgements.html#L34"
+        },
+        {
+          "label": "Publication commit",
           "url": "https://github.com/ossf/wg-best-practices-os-developers/commit/88d530c8a4aede9e972154168c4ee4b559178104"
+        },
+        {
+          "label": "Radiolaria kernel test on GitLab",
+          "url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/tests/test_action_packet_portability_v01.py#L1378"
         }
       ],
       "reviewed_on": "2026-12-10",
