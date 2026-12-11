@@ -64,7 +64,7 @@ const caseInfo = cases.find(c => c.id === page.id);
         <h1 id={oneRequest ? oneRequestHeadingId : undefined} data-pagefind-meta="title">{page.title}</h1>
         <p class="reading-lead">{page.short_answer}</p>
         {caseInfo && <ReaderActions caseId={page.id} firstSection={sections.some(section => section.id === 'introduction') ? 'case-story' : toc[0]?.slug} />}
-        {!compact && <p class="page-date">{evidence ? 'Sources checked' : milestone ? 'Article updated' : 'Website explanation'} · <time datetime={page.updated_at}>{page.updated_at}</time></p>}
+        {!compact && <p class="page-date">{evidence ? 'Updated' : milestone ? 'Article updated' : 'Website explanation'} · <time datetime={page.updated_at}>{page.updated_at}</time></p>}
       </header>
       <div class:list={{ 'reading-grid': true, 'without-toc': compact || !showToc }}>
         {showToc && !compact && <aside class="table-of-contents" data-pagefind-ignore>

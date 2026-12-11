@@ -566,7 +566,15 @@ await section('Evidence, publisher sources, and Workspace verification', async (
   for (const [name,count] of [['All',29],['Radik',14],['Core',15]]) check(catalogue(`button[data-filter="${name}"] span`).text()===String(count),`Milestone count: ${name}`);
   const $md = markdown.get(route+'index.md').$;
   for (const view of [$,$md]) {
-    check(view('.evidence-record').length === evidencePublic.records.length, 'Ten Evidence records rendered');
+    check(view('.evidence-record').length === evidencePublic.records.length &&
+      view('.evidence-record > .evidence-details').length === evidencePublic.records.length,
+      'Every Evidence record has one disclosure');
+    for (const group of evidencePublic.page.groups) {
+      const ids = view(`#${group.id}`).closest('.evidence-group').find('.evidence-record > h3[id]')
+        .toArray().map(node => view(node).attr('id'));
+      check(isDeepEqualJSON(ids, evidencePublic.records.filter(record => record.group === group.id).map(record => record.id)),
+        `Evidence order and anchors: ${group.id}`);
+    }
     for (const record of evidencePublic.records) {
       const card=view(`h3[id="${record.id}"]`).closest('.evidence-record');
       check(card.length===1 && card.find('summary').text()==='Sources and reproducibility' && card.find('a.evidence-action').attr('href')===record.sources[0].url,`Evidence card and primary destination: ${record.id}`);
@@ -579,21 +587,32 @@ await section('Evidence, publisher sources, and Workspace verification', async (
       !card.find(`a[href="${round2.previous_brief.href}"]`).length, 'Round 2 links the current brief in both formats');
     const details = card.find('details');
     check(details.find('p').first().text() === round2.details, 'Updated Round 2 account is rendered verbatim');
-    const [correction, manifest] = round2.sources.slice(-2);
-    for (const source of [correction, manifest]) {
-      check(details.find(`a[href="${source.url}"]`).text() === source.label, 'Dated correction and live manifest link are distinct', source.label);
+    const liveManifest = round2.sources.find(source => source.label === 'Live archive manifest (SHA-256)');
+    check(details.find(`a[href="${liveManifest.url}"]`).text() === liveManifest.label, 'Live manifest has its own link');
+    const snapshots = details.find('[data-operator-snapshot]');
+    check(snapshots.length === round2.operator_snapshots.length, 'Archive history exposes all dated operator snapshots');
+    for (const [i, snapshot] of round2.operator_snapshots.entries()) {
+      const row = snapshots.eq(i);
+      check(row.find('a').attr('href') === snapshot.source &&
+        row.find('time').attr('datetime') === snapshot.publishedUTC &&
+        row.find('time').text().endsWith(' UTC') &&
+        isDeepEqualJSON(row.find('code').toArray().map(node => view(node).text()),
+          [snapshot.archive, snapshot.manifest, snapshot.csv].filter(Boolean)),
+        'Snapshot links to its announcement and preserves the complete digests', snapshot.label);
     }
-    const update = details.find('[data-operator-update]');
-    const liveDigests = round2.operator_update.digests;
-    check(update.text().startsWith(round2.operator_update.label) &&
-      isDeepEqualJSON(update.find('code').toArray().map(node => view(node).text()),
-        [liveDigests['bitgrit-aaif-round2-evidence.tar.gz'],liveDigests['MANIFEST.sha256']]),
-      'Dated operator update includes both complete SHA-256 values');
     const history = details.find('[data-operator-history]');
-    check(history.text().startsWith('Historical snapshot · Rev 4 · 2026-12-09') &&
+    check(history.find('a').attr('href') === round2.operator_archive.source.url &&
+      history.find('time').text() === '2026-12-09' &&
       history.text().includes(round2.operator_archive.archive_sha256) &&
       history.text().includes(round2.operator_archive.manifest_sha256),
       'Previous digests are explicitly dated as historical');
+    check(details.find('p').toArray().some(node => view(node).text() === round2.pdf_note),
+      'PDF v2 is identified as a historical brief');
+    check(details.find('h4').filter((_, node) => view(node).text() === 'Case record format')
+      .next('p').text() === round2.case_record_format.summary, 'Record format is separate from the reproduction result');
+    const signingCard = view('#openssf-model-signing-binding').closest('article');
+    const signingPR = signingCard.find('a[href="https://github.com/ossf/model-signing-spec/pull/21"]');
+    check(signingPR.length === 1 && !signingPR.parents('details').length, 'Model Signing has one visible PR link');
   }
   const downloadRoute = '/radik/download/';
   for (const view of [html.get(downloadRoute).$,markdown.get(downloadRoute+'index.md').$]) {

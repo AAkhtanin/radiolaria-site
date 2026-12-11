@@ -18,9 +18,10 @@
       {
         "id": "open",
         "label": "Open contributions",
-        "note": "Status checked on 10 December 2026. An approval records a reviewer’s decision. The linked pull request shows whether the change has merged."
+        "note": "Status checked on 11 December 2026. An approval records a reviewer’s decision. The linked pull request shows whether the change has merged."
       }
-    ]
+    ],
+    "updated_at": "2026-12-11"
   },
   "records": [
     {
@@ -49,10 +50,6 @@
           "url": "https://github.com/aaif/wg-identity-and-trust/issues/13#issuecomment-7521269872"
         },
         {
-          "label": "9 Dec 2026 · Rev 4 history",
-          "url": "https://github.com/aaif/wg-identity-and-trust/issues/13#issuecomment-7546797623"
-        },
-        {
           "label": "Shared Runner versions for the Round 2 report",
           "url": "https://github.com/aaif/wg-identity-and-trust/issues/13#issuecomment-7536354463"
         },
@@ -61,15 +58,11 @@
           "url": "https://aaif-direct.bitgrit.net/round2/comparison_matrix_round2.csv"
         },
         {
-          "label": "10 Dec 2026 · Operator correction and digests",
-          "url": "https://github.com/aaif/wg-identity-and-trust/issues/13#issuecomment-7586269255"
-        },
-        {
           "label": "Live archive manifest (SHA-256)",
           "url": "https://aaif-direct.bitgrit.net/round2/MANIFEST.sha256"
         }
       ],
-      "reviewed_on": "2026-12-10",
+      "reviewed_on": "2026-12-11",
       "event_date": "2026-12-08",
       "release": "radiolaria-os-reference-g6b6f-v01",
       "revisions": [
@@ -84,7 +77,7 @@
           "commit": "17f066010894ed53bf0f349717e17c260f5e02d2"
         }
       ],
-      "details": "The demos cover action commitment, action packet portability and the audit hash chain. All 534 tests came from test_action_commit_packet_lifecycle_g2_a_v01.py. The four file receipts cover the three outputs and that test log. On 10 December, Bitgrit updated the case records and comparison matrix. Cases 1, 3 and 5a retain the author_operated label. The three outputs and the test log are unchanged.",
+      "details": "The demos cover action commitment, action packet portability and the audit hash chain. All 534 tests came from test_action_commit_packet_lifecycle_g2_a_v01.py. The four file receipts cover the three outputs and that test log. Bitgrit added Radiolaria case 3 to the comparison matrix in Revision 6. Cases 1, 3 and 5a retain the author_operated label. Cross-node propagation, status age and allocation across organizations remain unmeasured. The three demo outputs and the test log still match the four SHA-256 values in the technical brief.",
       "artifacts": [
         {
           "path": "acp-lifecycle-g2-a5.json",
@@ -115,7 +108,11 @@
         "revision": 4,
         "at": "2026-12-09T00:45:00Z",
         "manifest_sha256": "9ce9015df4b66ba90c9f26eeb7e1191e27f91942590ff13b5fb72ecd3ab54acc",
-        "archive_sha256": "de8f493b509197604f4356126e14985d59305d121750c0165195edc0af74753c"
+        "archive_sha256": "de8f493b509197604f4356126e14985d59305d121750c0165195edc0af74753c",
+        "source": {
+          "label": "Rev 4 · Historical snapshot",
+          "url": "https://github.com/aaif/wg-identity-and-trust/issues/13#issuecomment-7546797623"
+        }
       },
       "brief": {
         "href": "/assets/evidence/radiolaria-round2-replay-2026-12-10-v2.pdf",
@@ -129,22 +126,67 @@
         "summary": "Bitgrit matched the three published outputs byte for byte. Its test log records 534 passes in one lifecycle test file.",
         "context": "Radiolaria OS · Reference release · Local run with mock effects"
       },
-      "operator_update": {
-        "label": "Operator update · 10 Dec 2026",
-        "digests": {
-          "MANIFEST.sha256": "60e47eb6df3b73a54559514716ae5d4c217e99809eda6d2f89458714ad8804f2",
-          "bitgrit-aaif-round2-evidence.tar.gz": "b3a8ec2a550ce702b37035cd83e0d6b590a0c5e6e8a3656522421871b535ad45",
-          "comparison_matrix_round2.csv": "3fcde335fd0194f3622962acef66ba7324b4b6dd672800fba4d964bbe5d87e5c",
-          "records/radiolaria_os-case-1.json": "1dbc44aff0a5c6f89302f991a59f85ede873e95cf1c0f0fc6da2b09ba7d201dd",
-          "records/radiolaria_os-case-3.json": "c9ffa25f9e76b81cdbeff6fe4a0817737ef202fbad910d2425d29e77d20b42b0",
-          "records/radiolaria_os-case-5a.json": "c12db2f72a712c13eb0978c24de73db9cb9847f2c7c105d3021490748272eea9"
-        }
-      },
       "previous_brief": {
         "href": "/assets/evidence/radiolaria-round2-replay-2026-12-10.pdf",
         "label": "Technical brief (PDF, 3 pages)",
         "bytes": 49344,
         "sha256": "85a2f00a07ad14d5e14105fdf3311570ebbe9c84c30e59d837fc2f3e3410511a"
+      },
+      "operator_snapshots": [
+        {
+          "label": "Revision 6",
+          "publishedUTC": "2026-12-10T15:44:52Z",
+          "source": "https://github.com/aaif/wg-identity-and-trust/issues/13#issuecomment-7591597423",
+          "archive": "5e3eefeb5aec8748511c83d9098236992e5bb7b176aa6ac04b3902df7c82bb89",
+          "manifest": "d51735f423650d0a9d22270e611b7e57d5645e90a6214bf325eca680801bd94c",
+          "csv": "1647a57149e3285b4884531efa8bcbadab28c82988fb15241589e49518f80a5a"
+        },
+        {
+          "label": "Intermediate update",
+          "publishedUTC": "2026-12-10T14:33:00Z",
+          "source": "https://github.com/aaif/wg-identity-and-trust/issues/13#issuecomment-7589390750",
+          "archive": "684cb17bd070365943220a35b5063f7e1727dfa56aefea6129626e3c053dc1cd",
+          "manifest": "fcb57ad5b403bbc785aaf1d14d7df8dc2f2f10fa1aa9b6d8f745099d19f80c93"
+        },
+        {
+          "label": "Historical snapshot",
+          "publishedUTC": "2026-12-10T12:37:38Z",
+          "source": "https://github.com/aaif/wg-identity-and-trust/issues/13#issuecomment-7586269255",
+          "archive": "b3a8ec2a550ce702b37035cd83e0d6b590a0c5e6e8a3656522421871b535ad45",
+          "manifest": "60e47eb6df3b73a54559514716ae5d4c217e99809eda6d2f89458714ad8804f2",
+          "csv": "3fcde335fd0194f3622962acef66ba7324b4b6dd672800fba4d964bbe5d87e5c",
+          "record_sha256": {
+            "records/radiolaria_os-case-1.json": "1dbc44aff0a5c6f89302f991a59f85ede873e95cf1c0f0fc6da2b09ba7d201dd",
+            "records/radiolaria_os-case-3.json": "c9ffa25f9e76b81cdbeff6fe4a0817737ef202fbad910d2425d29e77d20b42b0",
+            "records/radiolaria_os-case-5a.json": "c12db2f72a712c13eb0978c24de73db9cb9847f2c7c105d3021490748272eea9"
+          }
+        }
+      ],
+      "pdf_note": "The three-page brief links to the 12:37 UTC update on 10 December 2026. The operator published Revision 6 later that day. The live files may change again.",
+      "case_record_format": {
+        "summary": "All 49 entries in the Revision 6 manifest matched. Bitgrit initially reported 11 of 11 valid records using a locally modified validator. The baseline maintainer independently reproduced Andrii Akhtanin’s 8/11 result with the published validator at cf4ab1f and corrected the schema and validator in version 0.2.1 (f70a5f6). All 11 unchanged records now pass both the Python validator and the JSON Schema checks.",
+        "sources": [
+          {
+            "label": "Operator clarification · 11 Dec 2026",
+            "url": "https://github.com/aaif/wg-identity-and-trust/issues/13#issuecomment-7617269781"
+          },
+          {
+            "label": "Record validation follow-up",
+            "url": "https://github.com/aaif/wg-identity-and-trust/issues/13#issuecomment-7616632814"
+          },
+          {
+            "label": "Validator used for the 8/11 check",
+            "url": "https://github.com/wlad232/aaif-round2-baseline/blob/cf4ab1f61208b6bc0890d93d22239b94004ee29c/schema/validate_records.py#L85-L87"
+          },
+          {
+            "label": "Independent reproduction and correction",
+            "url": "https://github.com/aaif/wg-identity-and-trust/issues/13#issuecomment-7617644422"
+          },
+          {
+            "label": "Schema and validator 0.2.1",
+            "url": "https://github.com/wlad232/aaif-round2-baseline/commit/f70a5f69b51cd68ea6645893ef0e04046450017a"
+          }
+        ]
       }
     },
     {
@@ -367,6 +409,116 @@
       "date_basis": "Source commit adding the acknowledgement"
     },
     {
+      "id": "correctover-attempt-history",
+      "group": "records",
+      "project": "Correctover · aix-core",
+      "status": "Published cases and tests",
+      "title": "Can one ledger clear a retry?",
+      "summary": "Two services can process the same request. The first confirms its attempt did not commit. The retry stays on hold. When the second confirms it saw no attempt for the same request, the history check passes.",
+      "scope": "Guigui Wang encoded ten recovery cases by Andrii Akhtanin as Correctover test vectors. Tests in aix-core cover AH-05 and AH-08.",
+      "sources": [
+        {
+          "label": "Inspect the two tests",
+          "url": "https://github.com/jdieselny/aix-core/blob/93adbdfe08c47e0bc1730a417beb1bf1b01271e8/tests/test_correctover_cross_check.py#L140-L185"
+        },
+        {
+          "label": "Ten cases and author credits",
+          "url": "https://github.com/DSHCorrectover/correctover-recovery-admission/blob/4c44ee3ea45e17f08d94c98153aa9077b351ecd9/ecr/attempt-history-ah-vectors.json#L1-L17"
+        },
+        {
+          "label": "AH-05 · One ledger outstanding",
+          "url": "https://github.com/DSHCorrectover/correctover-recovery-admission/blob/4c44ee3ea45e17f08d94c98153aa9077b351ecd9/ecr/attempt-history-ah-vectors.json#L66-L77"
+        },
+        {
+          "label": "AH-08 · Both ledgers accounted for",
+          "url": "https://github.com/DSHCorrectover/correctover-recovery-admission/blob/4c44ee3ea45e17f08d94c98153aa9077b351ecd9/ecr/attempt-history-ah-vectors.json#L105-L114"
+        },
+        {
+          "label": "How aix-core checks coverage",
+          "url": "https://github.com/jdieselny/aix-core/blob/93adbdfe08c47e0bc1730a417beb1bf1b01271e8/scripts/correctover_cross_check.py#L458-L468"
+        },
+        {
+          "label": "Separate change · Node verifier 0.1.6",
+          "url": "https://github.com/DSHCorrectover/correctover-recovery-admission/commit/58ef65869cf756febde3ccc95862c5b82f2aa0d1"
+        },
+        {
+          "label": "Origins of the G4 and G5 checks",
+          "url": "https://github.com/DSHCorrectover/correctover-recovery-admission/blob/58ef65869cf756febde3ccc95862c5b82f2aa0d1/PORT-PARITY.md#L1-L25"
+        }
+      ],
+      "reviewed_on": "2026-12-11",
+      "event_date": "2026-12-10",
+      "details": [
+        "In AH-05, an empty list of open questions still leaves the second route unaccounted for. In AH-08, both ledgers cover the same request at the same checkpoint. The tests check eligibility and stop before dispatch.",
+        "In a separate change, Correctover credited Akhtanin with reporting a difference between its Node and Python verifiers. Version 0.1.6 brought the G4 and G5 checks to Node."
+      ]
+    },
+    {
+      "id": "aaif-ticket-attribution",
+      "group": "records",
+      "project": "AAIF Observability & Traceability · #82",
+      "status": "Reproduced by the fixture author",
+      "title": "Which action created the ticket?",
+      "summary": "Only one of two actions had a creation receipt. The SQLite fixture author reproduced Andrii Akhtanin’s fourth case and reversed the order of the service spans. In both orders, the reader attributed ticket T-2048 to P3. P1’s result remained unconfirmed.",
+      "scope": "The export confirms what P3 created. It contains no record of approval for P3.",
+      "sources": [
+        {
+          "label": "Read the reproduction report",
+          "url": "https://github.com/aaif/wg-observability-and-traceability/issues/82#issuecomment-7605993989"
+        },
+        {
+          "label": "Original three exports",
+          "url": "https://github.com/aaif/wg-observability-and-traceability/issues/82#issuecomment-7571852572"
+        },
+        {
+          "label": "Fourth case and reproduction code",
+          "url": "https://github.com/aaif/wg-observability-and-traceability/issues/82#issuecomment-7585613060"
+        },
+        {
+          "label": "Reference reader · Match the action ID",
+          "url": "https://github.com/astrogilda-forks/wg-observability-and-traceability/blob/2cda31d4ce54ef7495c7ed83d683f5b77a4c69f9/test-kit/run.py#L95-L104"
+        }
+      ],
+      "reviewed_on": "2026-12-11",
+      "event_date": "2026-12-11",
+      "details": [
+        "The fourth export adds P3’s creation receipt to a case where P1’s receipt is missing. Both actions belong to the same tenant. P2’s update still refers to T-1042. The fixture author checked this synthetic export with a local reader."
+      ]
+    },
+    {
+      "id": "are-fourth-record",
+      "group": "records",
+      "project": "ARE Failure Detection Benchmark v0.1",
+      "status": "Implemented in an experimental benchmark",
+      "title": "Is there a fourth record?",
+      "summary": "A full page of three records looked identical with and without a fourth record. Asked whether the list was complete, the agent answered “unknown” in both runs. With pagination, changing one flag on record 4 changed the review list from [2] to [2, 4].",
+      "scope": "Liang Rao credits Andrii Akhtanin’s review for three checks in the ARE benchmark. The pilot used synthetic records.",
+      "sources": [
+        {
+          "label": "Read the design and credits",
+          "url": "https://github.com/tubban1/agent-ready-engineering/blob/46533190c1a5a6ebc052fc21c6a3391cc0ea6a00/benchmark/failure-detection/README.md#L7-L31"
+        },
+        {
+          "label": "Andrii Akhtanin’s three proposed checks",
+          "url": "https://github.com/aaif/wg-accuracy-and-reliability/issues/22#issuecomment-7583603313"
+        },
+        {
+          "label": "Liang Rao’s implementation report",
+          "url": "https://github.com/aaif/wg-accuracy-and-reliability/issues/22#issuecomment-7603860949"
+        },
+        {
+          "label": "Pilot data · 12 trials",
+          "url": "https://github.com/tubban1/agent-ready-engineering/blob/46533190c1a5a6ebc052fc21c6a3391cc0ea6a00/benchmark/failure-detection/results/pilot-20261210.json"
+        }
+      ],
+      "reviewed_on": "2026-12-11",
+      "event_date": "2026-12-10",
+      "details": [
+        "The first check compares a full final page with a page that hides one more record. The second records the agent’s assessment before any further read — complete, incomplete or unknown. The third asks which IDs require review. In the four-record runs, changing only requires_review on ID 4 changed the answer with both cursor and offset pagination.",
+        "The published pilot contains 12 trials. Interface A supplies the first-page comparison. Interfaces C and D supply the paired answers. Liang Rao reported the experiment in AAIF Accuracy & Reliability #22."
+      ]
+    },
+    {
       "id": "finos-mi-18",
       "group": "open",
       "project": "FINOS · AI Governance Framework #422",
@@ -437,15 +589,19 @@
       "id": "aaif-workflows-p6",
       "group": "open",
       "project": "AAIF Workflows · #54",
-      "status": "Included in PR branch, not merged",
+      "status": "Open PR · Changes requested",
       "title": "Resuming work cannot extend an expired approval",
-      "summary": "The author incorporated the proposed P6 wording. When a validity window and execution-time checks both apply, both must pass before work proceeds.",
+      "summary": "The P6 draft includes Andrii Akhtanin’s proposed wording. When an approval window and execution-time checks both apply, both must pass. Resuming a workflow cannot extend an expired approval.",
       "scope": "Timer and deadline primitive in the proposed reference architecture.",
       "head": "cdd76aecf3431f1775809cf2e0ffa54c09d211a9",
       "sources": [
         {
           "label": "View PR #54",
           "url": "https://github.com/aaif/wg-workflows-and-process-integration/pull/54"
+        },
+        {
+          "label": "Review requesting changes",
+          "url": "https://github.com/aaif/wg-workflows-and-process-integration/pull/54#pullrequestreview-6288193236"
         },
         {
           "label": "Read P6",
@@ -460,7 +616,55 @@
           "url": "https://github.com/praneeth2k3/wg-workflows-and-process-integration/commit/d1d08722db4520edaf59ba9997ab7cfc7699eb5b"
         }
       ],
-      "reviewed_on": "2026-12-10"
+      "reviewed_on": "2026-12-11",
+      "details": "On 10 December 2026 a reviewer requested changes to the wider proposal, including a link from a workflow pattern to P6. The three proposed sentences remain in the contributor’s branch."
+    },
+    {
+      "id": "openssf-model-signing-binding",
+      "group": "open",
+      "project": "OpenSSF Model Signing · #21",
+      "status": "Reproduced · Open PR",
+      "title": "Same files, different dependencies",
+      "summary": "Andrii Akhtanin asked whether a dependency statement could match the wrong model layout. The proposal author reproduced the case. Renaming two files preserved the model’s root digest but changed which repository the loader selected.",
+      "scope": "The open proposal includes file names in a separate manifest digest and supplies test vectors for both layouts.",
+      "head": "4130e3f849e109b6f057da1e7f0abd1b0a849e2c",
+      "sources": [
+        {
+          "label": "Read the example in §7.2",
+          "url": "https://github.com/michikuehne/model-signing-spec/blob/4130e3f849e109b6f057da1e7f0abd1b0a849e2c/spec/closure/v0.1.md#L409-L423"
+        },
+        {
+          "label": "Original review",
+          "url": "https://github.com/ossf/model-signing-spec/issues/16#issuecomment-6547179138"
+        },
+        {
+          "label": "Author’s reproduction and revised approach",
+          "url": "https://github.com/ossf/model-signing-spec/issues/16#issuecomment-6631562446"
+        },
+        {
+          "label": "Author’s follow-up on the draft",
+          "url": "https://github.com/ossf/model-signing-spec/issues/16#issuecomment-7044976545"
+        },
+        {
+          "label": "Manifest digest examples",
+          "url": "https://github.com/michikuehne/model-signing-spec/blob/4130e3f849e109b6f057da1e7f0abd1b0a849e2c/test-vectors/closure/v0.1/manifest-digest.json#L15-L48"
+        },
+        {
+          "label": "Two binding outcomes",
+          "url": "https://github.com/michikuehne/model-signing-spec/blob/4130e3f849e109b6f057da1e7f0abd1b0a849e2c/test-vectors/closure/v0.1/binding.json#L1-L75"
+        },
+        {
+          "label": "View PR #21",
+          "url": "https://github.com/ossf/model-signing-spec/pull/21",
+          "placement": "action"
+        }
+      ],
+      "reviewed_on": "2026-12-11",
+      "event_date": "2026-11-20",
+      "details": [
+        "In one layout, config.json points to repository X. In the other, it points to Y. The vectors assume the model statement has already passed verification. The same dependency statement matches only the first layout. The expected results are “established” and “not established”.",
+        "The proposed closure predicate is optional. OMS v1.0 remains unchanged."
+      ]
     }
   ],
   "verify": {
