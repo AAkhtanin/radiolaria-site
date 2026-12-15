@@ -13143,6 +13143,231 @@
         "Exact URL pair, supplied full SHA-256 for both files, matching anonymous byte range and length"
       ],
       "bytes_verified_on": "2026-12-10"
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/c946867168f2a3bead705c74dfebdeeba8148ba5/docs/public/evidence/green-r8-rc3-two-macs/FIELD_STUDY.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/c946867168f2a3bead705c74dfebdeeba8148ba5/docs/public/evidence/green-r8-rc3-two-macs/FIELD_STUDY.md",
+      "kind": "blob",
+      "ref": "c946867168f2a3bead705c74dfebdeeba8148ba5",
+      "path": "docs/public/evidence/green-r8-rc3-two-macs/FIELD_STUDY.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "bytes": 5143,
+      "sha256": "aae1b08f4f41ca710a33ee8b1abca1e3c3437b9d94998456c958040ec026f092",
+      "status": "CONFIRMED_HANDOFF",
+      "basis": [
+        "Radik R8 handoff: pinned documents matched by byte length and SHA-256 on both repositories"
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/c946867168f2a3bead705c74dfebdeeba8148ba5/docs/public/evidence/green-r8-rc3-two-macs/observations.json",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/c946867168f2a3bead705c74dfebdeeba8148ba5/docs/public/evidence/green-r8-rc3-two-macs/observations.json",
+      "kind": "blob",
+      "ref": "c946867168f2a3bead705c74dfebdeeba8148ba5",
+      "path": "docs/public/evidence/green-r8-rc3-two-macs/observations.json",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "bytes": 1379,
+      "sha256": "97c10baed31f0cf6d1b38678420181c3e0a6b0c5a7412eb6ffb157917eb7d6d9",
+      "status": "CONFIRMED_HANDOFF",
+      "basis": [
+        "Radik R8 handoff: pinned documents matched by byte length and SHA-256 on both repositories"
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/c946867168f2a3bead705c74dfebdeeba8148ba5/docs/public/evidence/green-r8-rc3-two-macs/check.mjs",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/c946867168f2a3bead705c74dfebdeeba8148ba5/docs/public/evidence/green-r8-rc3-two-macs/check.mjs",
+      "kind": "blob",
+      "ref": "c946867168f2a3bead705c74dfebdeeba8148ba5",
+      "path": "docs/public/evidence/green-r8-rc3-two-macs/check.mjs",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "bytes": 1485,
+      "sha256": "19fc1a1dd81ed20988d73a3f2a91cf1bdc2f2b09220927430181c19e85a12fda",
+      "status": "CONFIRMED_HANDOFF",
+      "basis": [
+        "Radik R8 handoff: pinned documents matched by byte length and SHA-256 on both repositories"
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/c946867168f2a3bead705c74dfebdeeba8148ba5/docs/public/evidence/gutenberg/GUTENBERG_CASE.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/c946867168f2a3bead705c74dfebdeeba8148ba5/docs/public/evidence/gutenberg/GUTENBERG_CASE.md",
+      "kind": "blob",
+      "ref": "c946867168f2a3bead705c74dfebdeeba8148ba5",
+      "path": "docs/public/evidence/gutenberg/GUTENBERG_CASE.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "bytes": 20852,
+      "sha256": "e28f3c1097bb38c510c7c6eb9a9221f4dd79f53763831c5aaf9ac15c42731599",
+      "status": "CONFIRMED_HANDOFF",
+      "basis": [
+        "Radik R8 handoff: pinned documents matched by byte length and SHA-256 on both repositories"
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/c946867168f2a3bead705c74dfebdeeba8148ba5/docs/public/evidence/gutenberg/OBSERVATIONS.json",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/c946867168f2a3bead705c74dfebdeeba8148ba5/docs/public/evidence/gutenberg/OBSERVATIONS.json",
+      "kind": "blob",
+      "ref": "c946867168f2a3bead705c74dfebdeeba8148ba5",
+      "path": "docs/public/evidence/gutenberg/OBSERVATIONS.json",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "bytes": 3683,
+      "sha256": "652e6450c3601d28f062499ae3f655e19bfe76edd1cef2f55e5215549c0da0b2",
+      "status": "CONFIRMED_HANDOFF",
+      "basis": [
+        "Radik R8 handoff: pinned documents matched by byte length and SHA-256 on both repositories"
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/c946867168f2a3bead705c74dfebdeeba8148ba5/docs/public/evidence/gutenberg/calculator/verify.mjs",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/c946867168f2a3bead705c74dfebdeeba8148ba5/docs/public/evidence/gutenberg/calculator/verify.mjs",
+      "kind": "blob",
+      "ref": "c946867168f2a3bead705c74dfebdeeba8148ba5",
+      "path": "docs/public/evidence/gutenberg/calculator/verify.mjs",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "bytes": 6474,
+      "sha256": "c044455d09571829cbc7930b87cac31ebd2a73968375617a41b92087cac7b58c",
+      "status": "CONFIRMED_HANDOFF",
+      "basis": [
+        "Radik R8 handoff: pinned documents matched by byte length and SHA-256 on both repositories"
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/c946867168f2a3bead705c74dfebdeeba8148ba5/docs/public/green-r8-rc3/CHECKPOINTS.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/c946867168f2a3bead705c74dfebdeeba8148ba5/docs/public/green-r8-rc3/CHECKPOINTS.md",
+      "kind": "blob",
+      "ref": "c946867168f2a3bead705c74dfebdeeba8148ba5",
+      "path": "docs/public/green-r8-rc3/CHECKPOINTS.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "bytes": 8920,
+      "sha256": "a5a92ad0486ab8532300fe74725ea996ba5a4202ca65c37ec202dce4e263bfd4",
+      "status": "CONFIRMED_HANDOFF",
+      "basis": [
+        "Radik R8 handoff: pinned documents matched by byte length and SHA-256 on both repositories"
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/601eef215dd837c7902ffc91a43805bdae02d43d/docs/public/green-r8-rc3/README.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/601eef215dd837c7902ffc91a43805bdae02d43d/docs/public/green-r8-rc3/README.md",
+      "kind": "blob",
+      "ref": "601eef215dd837c7902ffc91a43805bdae02d43d",
+      "path": "docs/public/green-r8-rc3/README.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "bytes": 6792,
+      "sha256": "d20b590971a3849ac3cd4abf597a9c17569679f7ad2c0acfb69671eb6d36b486",
+      "status": "CONFIRMED_HANDOFF",
+      "basis": [
+        "Radik R8 handoff: pinned documents matched by byte length and SHA-256 on both repositories"
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/601eef215dd837c7902ffc91a43805bdae02d43d/docs/public/green-r8-rc3/LINUX_EN.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/601eef215dd837c7902ffc91a43805bdae02d43d/docs/public/green-r8-rc3/LINUX_EN.md",
+      "kind": "blob",
+      "ref": "601eef215dd837c7902ffc91a43805bdae02d43d",
+      "path": "docs/public/green-r8-rc3/LINUX_EN.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "bytes": 12689,
+      "sha256": "206acb645475e334656fd935bdb72f2a497c4c1cb69180f02ca31abf4725d8d7",
+      "status": "CONFIRMED_HANDOFF",
+      "basis": [
+        "Radik R8 handoff: pinned documents matched by byte length and SHA-256 on both repositories"
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/601eef215dd837c7902ffc91a43805bdae02d43d/docs/public/green-r8-rc3/MAC_EN.md",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/601eef215dd837c7902ffc91a43805bdae02d43d/docs/public/green-r8-rc3/MAC_EN.md",
+      "kind": "blob",
+      "ref": "601eef215dd837c7902ffc91a43805bdae02d43d",
+      "path": "docs/public/green-r8-rc3/MAC_EN.md",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "bytes": 8775,
+      "sha256": "093da5be797343fb9459a6e9fc25e1b2fe55df65696a53b7e3afa6cdeabc746d",
+      "status": "CONFIRMED_HANDOFF",
+      "basis": [
+        "Radik R8 handoff: pinned documents matched by byte length and SHA-256 on both repositories"
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/601eef215dd837c7902ffc91a43805bdae02d43d/docs/public/green-r8-rc3/ASSISTANT_EN.txt",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/601eef215dd837c7902ffc91a43805bdae02d43d/docs/public/green-r8-rc3/ASSISTANT_EN.txt",
+      "kind": "blob",
+      "ref": "601eef215dd837c7902ffc91a43805bdae02d43d",
+      "path": "docs/public/green-r8-rc3/ASSISTANT_EN.txt",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "bytes": 3426,
+      "sha256": "67610786686c8095c797a82014a78e91156e83b06c5397fdf2cc2573a4aaa0df",
+      "status": "CONFIRMED_HANDOFF",
+      "basis": [
+        "Radik R8 handoff: pinned documents matched by byte length and SHA-256 on both repositories"
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/601eef215dd837c7902ffc91a43805bdae02d43d/docs/public/green-r8-rc3/OWNER_ASSISTANT_EN.txt",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/601eef215dd837c7902ffc91a43805bdae02d43d/docs/public/green-r8-rc3/OWNER_ASSISTANT_EN.txt",
+      "kind": "blob",
+      "ref": "601eef215dd837c7902ffc91a43805bdae02d43d",
+      "path": "docs/public/green-r8-rc3/OWNER_ASSISTANT_EN.txt",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "bytes": 2692,
+      "sha256": "af3d91fd4e3f17603da5a302e0715ed5e1564fb4ab27924c81596697e8207294",
+      "status": "CONFIRMED_HANDOFF",
+      "basis": [
+        "Radik R8 handoff: pinned documents matched by byte length and SHA-256 on both repositories"
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/601eef215dd837c7902ffc91a43805bdae02d43d/docs/public/green-r8-rc3/DOWNLOADS.json",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/601eef215dd837c7902ffc91a43805bdae02d43d/docs/public/green-r8-rc3/DOWNLOADS.json",
+      "kind": "blob",
+      "ref": "601eef215dd837c7902ffc91a43805bdae02d43d",
+      "path": "docs/public/green-r8-rc3/DOWNLOADS.json",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "bytes": 2752,
+      "sha256": "953ea45dde749d0f589b549773fb19edbb66eb330e2812a32e3d46407e3f89bd",
+      "status": "CONFIRMED_HANDOFF",
+      "basis": [
+        "Radik R8 handoff: pinned documents matched by byte length and SHA-256 on both repositories"
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/601eef215dd837c7902ffc91a43805bdae02d43d/docs/public/green-r8-rc3/SHA256SUMS",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/601eef215dd837c7902ffc91a43805bdae02d43d/docs/public/green-r8-rc3/SHA256SUMS",
+      "kind": "blob",
+      "ref": "601eef215dd837c7902ffc91a43805bdae02d43d",
+      "path": "docs/public/green-r8-rc3/SHA256SUMS",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "bytes": 428,
+      "sha256": "e8c83a22933258e0ec57f796821e0e4daef64d60515e2a1f238ba3669b92f48f",
+      "status": "CONFIRMED_HANDOFF",
+      "basis": [
+        "Radik R8 handoff: pinned documents matched by byte length and SHA-256 on both repositories"
+      ]
+    },
+    {
+      "github_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/c946867168f2a3bead705c74dfebdeeba8148ba5/docs/public/green-r8-rc3/CHECKPOINTS.csv",
+      "gitlab_url": "https://gitlab.com/radiolaria/radik/-/blob/c946867168f2a3bead705c74dfebdeeba8148ba5/docs/public/green-r8-rc3/CHECKPOINTS.csv",
+      "kind": "blob",
+      "ref": "c946867168f2a3bead705c74dfebdeeba8148ba5",
+      "path": "docs/public/green-r8-rc3/CHECKPOINTS.csv",
+      "fragment": "",
+      "gitlab_fragment": "",
+      "bytes": 7816,
+      "sha256": "51dd7e0062637be8b94b8e69b3d8080783a3ba80eac25c129d419dd9f4ebcedf",
+      "status": "CONFIRMED_HANDOFF",
+      "basis": [
+        "Radik R8 handoff: pinned documents matched by byte length and SHA-256 on both repositories"
+      ]
     }
   ],
   "exceptions": [

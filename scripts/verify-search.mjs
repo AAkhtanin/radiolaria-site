@@ -19,7 +19,7 @@ const fieldQueries = ['field purchase', 'three Macs', '11 signatures'];
 const rehearsalQuery = 'Three owners ask Green Cockpit';
 const queries = [
   ...['Rigetti','Cepheus','Braket','quantum','Gemini'].map(q=>[q,'/demonstrations/wedding/']),
-  ['model','/demonstrations/testflix/'],
+  ['Testflix model','/demonstrations/testflix/'],
   ...['morphogenesis','growth','child','nested'].map(q=>[q,'/understand/growth/']),
   ...['Supplier','water filter'].map(q=>[q,'/demonstrations/supplier/']),
   ...['External DRS','revocation'].map(q=>[q,'/demonstrations/external-drs/']),
@@ -35,6 +35,9 @@ const queries = [
   ['commercial licensing','/about/'],['governance','/research/'],
   ['Disclosure decisions for the proposed report','/understand/one-request/'],
   ['Green Cockpit','/radik/'], ['Green Cockpit 21.2','/radik/checkpoints/'], ['Green Cockpit 21.3-r05','/radik/download/'],
+  ['POS-03','/evidence/'], ['two mandates','/evidence/'], ['SQLite','/evidence/'],
+  ['ninth box','/milestones/gutenberg-ninth-box/'], ['signed price','/milestones/green-r8-rc3-two-macs/'],
+  ['R8-RC3 en.1','/radik/download/'],
   ['three Macs','/milestones/green-21-2-three-macs/'], ['21.3','/milestones/green-21-3-live-questions/'],
   ['Station Workshop','/milestones/station-workshop-owner-decision/'], ['Gate2','/milestones/reuse-recheck-and-continue/'],
   ['independent authoring','/milestones/football-exchange-and-authoring/'], ['Green Cockpit','/milestones/green-21-3-live-questions/'],

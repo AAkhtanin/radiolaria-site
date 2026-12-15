@@ -16,6 +16,12 @@ updated_at: '2026-11-09'
 
 <!-- green-paths -->
 
+### Green Cockpit R8-RC3
+
+Find a seller with one search word. Request a signed price. After the listing disappears, open the answer you saved.
+
+[Choose your download](/radik/download/) · [See the two-Mac study](/milestones/green-r8-rc3-two-macs/)
+
 <!-- one-request-home -->
 
 <h2 id="human-attention-should-not-be-the-glue-between-applications">What Radiolaria changes</h2>

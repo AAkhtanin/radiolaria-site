@@ -18,6 +18,12 @@ updated_at: '2026-10-02'
 
 [Radik: a shared training world and local workspaces](/radik/).
 
+## What can a program written for one job change?
+
+A printer offered heavier paper at the same price. The ninth box took the order over budget. Explore the calculation, the buyer's decision and the two missing replies.
+
+[Try the packing calculator](/demonstrations/gutenberg/) · [Read the Gutenberg study](/milestones/gutenberg-ninth-box/)
+
 <!-- factual-index -->
 
 ## Choose a question to inspect

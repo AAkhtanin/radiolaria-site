@@ -30,7 +30,9 @@
     "/milestones/domain-neutral-kernel/",
     "/milestones/airline-independent-owners/",
     "/milestones/supporting-records/",
-    "/milestones/green-21-3-live-questions/trace/"
+    "/milestones/green-21-3-live-questions/trace/",
+    "/milestones/green-r8-rc3-two-macs/",
+    "/milestones/gutenberg-ninth-box/"
   ],
   "catalogue": [
     {
@@ -630,6 +632,45 @@
       "scope": "Live model contributions · mock purchase",
       "order": 27,
       "evidence_type": "Recorded checkpoint"
+    },
+    {
+      "id": "green-r8-rc3-two-macs",
+      "title": "Two prices, two withdrawals. What did the buyer keep?",
+      "summary": "A seller chose the price and stock privately. One search word led the buyer to a signed price. The seller changed it, then withdrew the listing again. Both versions survived on the buyer’s Mac.",
+      "date": "2026-12-15",
+      "date_label": "Field observation",
+      "date_basis": "December 2026 engineering record",
+      "event_date": "2026-12-15",
+      "publication_date": null,
+      "track": "Radik",
+      "sources": [
+        "milestone-source-6bc4321887d43431",
+        "milestone-source-6383de6f592d1955",
+        "milestone-source-06f5ec07f452d51c"
+      ],
+      "scope": "Two Macs · one guided seller · programmatic Home buyer · Green R8-RC3",
+      "order": 28,
+      "evidence_type": "Guided field study with public arithmetic"
+    },
+    {
+      "id": "gutenberg-ninth-box",
+      "title": "The ninth box put the order €90 over budget",
+      "summary": "A model wrote a packing program. Green checked it, then used its output to get a carrier’s quote. Two lost replies and three restarts later, the buyer still had one print order and one freight booking.",
+      "date": "2026-12-14",
+      "date_label": "Experiment",
+      "date_basis": "December 2026 engineering record",
+      "event_date": "2026-12-14",
+      "publication_date": null,
+      "track": "Radik",
+      "sources": [
+        "milestone-source-74d1750392b10f39",
+        "milestone-source-a38e396344dd6d47",
+        "milestone-source-c69902e82d7dd2b3",
+        "milestone-source-cae2b29eacbe18cd"
+      ],
+      "scope": "Gutenberg R8E · guided research run · simulated payments and freight",
+      "order": 29,
+      "evidence_type": "Local research study with reproducible arithmetic"
     }
   ],
   "supporting": [
@@ -1236,6 +1277,60 @@
       "sha256": "643464e002e1be666bbe2b4a1acdf888ea099190020677f73a031623a842b134",
       "public_source_url": "https://gitlab.com/radiolaria/radiolaria-os/-/raw/b4aa8b7d39ccf71ec5122e0b02053481171cda9f/docs/showcase/testflix_v11/testflix_showcase_v11.pptx",
       "kind": "PowerPoint presentation"
+    },
+    {
+      "id": "green-r8-rc3-two-macs-pdf",
+      "milestone_id": "green-r8-rc3-two-macs",
+      "site_path": "/assets/milestones/green-r8-rc3-two-macs/FIELD_STUDY.pdf",
+      "bytes": 98346,
+      "sha256": "e4fd67cd29db2fb8d2c6705e1fe8cd2c75fcb4b8c6c473280ce2c6c021e837b5",
+      "public_source_url": null,
+      "kind": "Four-page study"
+    },
+    {
+      "id": "green-r8-rc3-two-macs-zip",
+      "milestone_id": "green-r8-rc3-two-macs",
+      "site_path": "/assets/milestones/green-r8-rc3-two-macs/FIELD_STUDY_EN.zip",
+      "bytes": 97789,
+      "sha256": "407077a6fedf7b3289a893d56b43714e0639764d6b04974dec3c039ac89dfce1",
+      "public_source_url": null,
+      "kind": "Anonymized report, timing and arithmetic"
+    },
+    {
+      "id": "gutenberg-ninth-box-pdf",
+      "milestone_id": "gutenberg-ninth-box",
+      "site_path": "/assets/milestones/gutenberg-ninth-box/GUTENBERG.pdf",
+      "bytes": 107442,
+      "sha256": "5698dae952abdde60641ce876dc1f15d081e35eb80e719d630045559d39615d0",
+      "public_source_url": null,
+      "kind": "Eight-page study"
+    },
+    {
+      "id": "gutenberg-ninth-box-quotes",
+      "milestone_id": "gutenberg-ninth-box",
+      "site_path": "/assets/milestones/gutenberg-ninth-box/QUOTES.csv",
+      "bytes": 330,
+      "sha256": "93e1616664d2e1dda84f99ca77e1a8a75109f5d3ecb4905b4a2467315d270a09",
+      "public_source_url": null,
+      "kind": "Training prices"
+    },
+    {
+      "id": "gutenberg-ninth-box-calculator",
+      "milestone_id": "gutenberg-ninth-box",
+      "site_path": "/demonstrations/gutenberg/index.html",
+      "bytes": 14338,
+      "sha256": "08f8da2c233155b4fd5c6737212b1c27641227b6f03d55bfcc7834a96e0da62c",
+      "public_source_url": null,
+      "kind": "Interactive calculator"
+    },
+    {
+      "id": "gutenberg-ninth-box-zip",
+      "milestone_id": "gutenberg-ninth-box",
+      "site_path": "/assets/milestones/gutenberg-ninth-box/GUTENBERG_EN.zip",
+      "bytes": 124484,
+      "sha256": "d083bcce41393f869fae6511c5da8090fdc5754bcc3f06f5100e2de84d2ffb1a",
+      "public_source_url": null,
+      "kind": "Study and offline calculator"
     }
   ],
   "sources": [
@@ -3797,6 +3892,104 @@
       "access_state": "By reference",
       "sha256": "41bc4fcd938f67cd45a9c2c6fe6ca98609135e2f15e199706102ec941572170b",
       "bytes": 4116
+    },
+    {
+      "id": "milestone-source-6bc4321887d43431",
+      "title": "Two Macs · field report",
+      "origin": "pinned_repository",
+      "url": "https://github.com/AAkhtanin/radiolaria-radik/blob/c946867168f2a3bead705c74dfebdeeba8148ba5/docs/public/evidence/green-r8-rc3-two-macs/FIELD_STUDY.md",
+      "path": "docs/public/evidence/green-r8-rc3-two-macs/FIELD_STUDY.md",
+      "ref": "c946867168f2a3bead705c74dfebdeeba8148ba5",
+      "source_role": "Pinned publication source",
+      "source_date": null,
+      "checked_at": null,
+      "access_state": "By reference",
+      "sha256": "aae1b08f4f41ca710a33ee8b1abca1e3c3437b9d94998456c958040ec026f092",
+      "bytes": 5143
+    },
+    {
+      "id": "milestone-source-6383de6f592d1955",
+      "title": "Relative times and planning figures",
+      "origin": "pinned_repository",
+      "url": "https://github.com/AAkhtanin/radiolaria-radik/blob/c946867168f2a3bead705c74dfebdeeba8148ba5/docs/public/evidence/green-r8-rc3-two-macs/observations.json",
+      "path": "docs/public/evidence/green-r8-rc3-two-macs/observations.json",
+      "ref": "c946867168f2a3bead705c74dfebdeeba8148ba5",
+      "source_role": "Pinned publication source",
+      "source_date": null,
+      "checked_at": null,
+      "access_state": "By reference",
+      "sha256": "97c10baed31f0cf6d1b38678420181c3e0a6b0c5a7412eb6ffb157917eb7d6d9",
+      "bytes": 1379
+    },
+    {
+      "id": "milestone-source-06f5ec07f452d51c",
+      "title": "Recalculate the six cases and check event order",
+      "origin": "pinned_repository",
+      "url": "https://github.com/AAkhtanin/radiolaria-radik/blob/c946867168f2a3bead705c74dfebdeeba8148ba5/docs/public/evidence/green-r8-rc3-two-macs/check.mjs",
+      "path": "docs/public/evidence/green-r8-rc3-two-macs/check.mjs",
+      "ref": "c946867168f2a3bead705c74dfebdeeba8148ba5",
+      "source_role": "Pinned publication source",
+      "source_date": null,
+      "checked_at": null,
+      "access_state": "By reference",
+      "sha256": "19fc1a1dd81ed20988d73a3f2a91cf1bdc2f2b09220927430181c19e85a12fda",
+      "bytes": 1485
+    },
+    {
+      "id": "milestone-source-74d1750392b10f39",
+      "title": "Gutenberg · full case and controls",
+      "origin": "pinned_repository",
+      "url": "https://github.com/AAkhtanin/radiolaria-radik/blob/c946867168f2a3bead705c74dfebdeeba8148ba5/docs/public/evidence/gutenberg/GUTENBERG_CASE.md",
+      "path": "docs/public/evidence/gutenberg/GUTENBERG_CASE.md",
+      "ref": "c946867168f2a3bead705c74dfebdeeba8148ba5",
+      "source_role": "Pinned publication source",
+      "source_date": null,
+      "checked_at": null,
+      "access_state": "By reference",
+      "sha256": "e28f3c1097bb38c510c7c6eb9a9221f4dd79f53763831c5aaf9ac15c42731599",
+      "bytes": 20852
+    },
+    {
+      "id": "milestone-source-a38e396344dd6d47",
+      "title": "Selected observations from the research runs",
+      "origin": "pinned_repository",
+      "url": "https://github.com/AAkhtanin/radiolaria-radik/blob/c946867168f2a3bead705c74dfebdeeba8148ba5/docs/public/evidence/gutenberg/OBSERVATIONS.json",
+      "path": "docs/public/evidence/gutenberg/OBSERVATIONS.json",
+      "ref": "c946867168f2a3bead705c74dfebdeeba8148ba5",
+      "source_role": "Pinned publication source",
+      "source_date": null,
+      "checked_at": null,
+      "access_state": "By reference",
+      "sha256": "652e6450c3601d28f062499ae3f655e19bfe76edd1cef2f55e5215549c0da0b2",
+      "bytes": 3683
+    },
+    {
+      "id": "milestone-source-c69902e82d7dd2b3",
+      "title": "Independent arithmetic checker",
+      "origin": "pinned_repository",
+      "url": "https://github.com/AAkhtanin/radiolaria-radik/blob/c946867168f2a3bead705c74dfebdeeba8148ba5/docs/public/evidence/gutenberg/calculator/verify.mjs",
+      "path": "docs/public/evidence/gutenberg/calculator/verify.mjs",
+      "ref": "c946867168f2a3bead705c74dfebdeeba8148ba5",
+      "source_role": "Pinned publication source",
+      "source_date": null,
+      "checked_at": null,
+      "access_state": "By reference",
+      "sha256": "c044455d09571829cbc7930b87cac31ebd2a73968375617a41b92087cac7b58c",
+      "bytes": 6474
+    },
+    {
+      "id": "milestone-source-cae2b29eacbe18cd",
+      "title": "Green · 31 engineering checkpoints through RC3",
+      "origin": "pinned_repository",
+      "url": "https://github.com/AAkhtanin/radiolaria-radik/blob/c946867168f2a3bead705c74dfebdeeba8148ba5/docs/public/green-r8-rc3/CHECKPOINTS.md",
+      "path": "docs/public/green-r8-rc3/CHECKPOINTS.md",
+      "ref": "c946867168f2a3bead705c74dfebdeeba8148ba5",
+      "source_role": "Pinned publication source",
+      "source_date": null,
+      "checked_at": null,
+      "access_state": "By reference",
+      "sha256": "a5a92ad0486ab8532300fe74725ea996ba5a4202ca65c37ec202dce4e263bfd4",
+      "bytes": 8920
     }
   ],
   "gallery": {

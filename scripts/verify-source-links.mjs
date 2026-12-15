@@ -13,6 +13,9 @@ import green213 from '../src/data/radik-green-21-3.json' with { type: 'json' };
 import repositoryLinks from '../src/data/repository-links.json' with { type: 'json' };
 
 import milestoneData from '../src/data/milestones.json' with { type: 'json' };
+import greenR8 from '../src/data/green-r8-rc3-en1.json' with { type: 'json' };
+import { milestoneAssetPaths } from '../src/lib/milestones.mjs';
+import { greenReleaseSources } from '../src/lib/green-releases.mjs';
 
 import { evidenceSources } from '../src/lib/evidence.mjs';
 const evidencePins = new Set(evidenceSources.map(source=>source.url));
@@ -23,6 +26,9 @@ const approvedNavigation = new Set([
   'https://github.com/AAkhtanin/hedgehog-os/tree/800f38c3407b3f4ec93dc943c977ffeecb614881',
   'https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/docs/showcase/ephemeral_workspace_v01/anchor_verification_v01.json',
   green213.software_release.download_url, green213.software_release.documentation_url, green213.published_checksum_url,
+  greenR8.software_release.release_url, greenR8.software_release.mirror_release_url,
+  'https://github.com/AAkhtanin/radiolaria-radik/releases/tag/green-r8-rc3',
+  ...greenR8.assets.flatMap(asset => [asset.github, asset.gitlab]),
   'https://github.com/AAkhtanin/radiolaria-radik/tree/d45533dfb1a15542032ce5201af0b181abcce328/docs/public/evidence/green-21-2-field-drs',
   'https://github.com/AAkhtanin/radiolaria-radik/blob/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/REPORT.xml',
 ]);
@@ -64,7 +70,7 @@ const exceptionFor = url => sourceLinkRegistry.exceptions.find(row=>row.original
 const strip = (value, keys) => Object.fromEntries(Object.entries(value).filter(([key])=>!keys.includes(key)));
 const renderer = await createMarkdownProcessor({syntaxHighlight:false,smartypants:false});
 const allFiles = await filesBelow(dist);
-const htmlFiles = allFiles.filter(file=>file.endsWith('.html')).sort();
+const htmlFiles = allFiles.filter(file=>file.endsWith('.html') && !milestoneAssetPaths.includes(path.relative(dist,file))).sort();
 const preservedPaths = new Set([...oneRequestAssetPaths, ...radikAssetPaths]);
 const markdownFiles = allFiles.filter(file=>file.endsWith('.md') && !preservedPaths.has(path.relative(dist,file))).sort();
 const sources = (await json(path.join(dist,'read-with-ai/sources.json'))).sources;
@@ -109,15 +115,13 @@ function inspectPairs($, selector, location) {
     keys.push(key);
     check(isDeepStrictEqual(links.map(a=>$(a).attr('href')),[githubNavigationHref(row.github_url),row.gitlab_url]), 'Pair uses direct GitHub first and the exact GitLab mirror', {key,...location});
     const isProjectNavigation = key === repositoryLinks.project && pair.is('.project-links') && pair.closest('.site-header,.site-footer').length === 1;
-    const usesReleaseLabel = location.page === '/radik/download/' && key === green213.software_release.release_url;
-    const mirrorLabel = isProjectNavigation ? 'GitLab' : usesReleaseLabel ? 'GitLab release page' : 'GitLab mirror';
+    const mirrorLabel = isProjectNavigation ? 'GitLab' : 'GitLab mirror';
     check(isDeepStrictEqual(links.map(a=>normal($(a).text())),['GitHub',mirrorLabel]), 'Platform labels are clear', {key,...location});
     const label = normal(pair.children('.repository-description').text());
     for (const [i,a] of links.entries()) {
       const link=$(a), platform=i===0?'GitHub':mirrorLabel, accessible=normal(link.attr('aria-label'));
-      const usesPlatformName = isProjectNavigation || (usesReleaseLabel && i === 1);
       const name = accessible || normal(link.text());
-      check(usesPlatformName ? name === platform : name.endsWith(' — '+platform) && name.length > platform.length + 3 && (!label || name === `${label} — ${platform}`), 'Source links retain descriptive accessible names', {key,platform,name,...location});
+      check(isProjectNavigation ? name === platform : name.endsWith(' — '+platform) && name.length > platform.length + 3 && (!label || name === `${label} — ${platform}`), 'Source links retain descriptive accessible names', {key,platform,name,...location});
       check(!link.is('[hidden],[disabled],[onclick],[tabindex="-1"]') && !link.closest('[hidden]').length, 'Source links remain ordinary keyboard-reachable anchors', {key,platform,...location});
     }
     occurrence(row,{...location,occurrence:index+1,description:label});
@@ -190,7 +194,7 @@ await section('Complete HTML navigation and Markdown parity', async()=> {
 await section('Compatible source identities and machine navigation',async()=> {
   const old=(await json(path.join(before,'read-with-ai/sources.json'))).sources;
   const sourceMap=await json(path.join(dist,'read-with-ai/source-map.json'));
-  const addedSources = [...radikRelease.sources,fieldPurchase.source,...green213.sources,...milestoneData.sources,...evidenceSources]
+  const addedSources = [...radikRelease.sources,fieldPurchase.source,...green213.sources,...greenReleaseSources,...milestoneData.sources,...evidenceSources]
     .map(source => sourceForReading(source.local_route ? { ...source, url: new URL(source.local_route, sourceMap.site_origin).href } : source));
   check(isDeepStrictEqual(sources.filter(s=>!old.some(p=>p.id===s.id)).map(s=>strip(s,['alternatives'])),addedSources),'Only the declared Radik and Milestones source records are added',sources.length);
   for (const previous of old) {

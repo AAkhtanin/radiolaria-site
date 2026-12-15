@@ -10,6 +10,12 @@ related_pages: ["/radik/checkpoints/#field-run-2026-12-03","/radik/checkpoints/#
 updated_at: "2026-12-03"
 ---
 
+## What survived two withdrawals?
+
+The seller changed a price from 7.77 to 6.66 GAME EUR. Once both listings were gone, the buyer could still reopen both signed prices offline. The trial ended at the quote.
+
+[Read the two-Mac field study](/milestones/green-r8-rc3-two-macs/)
+
 Green Cockpit · 3 December 2026
 
 <nav aria-label="Contents" class="guide-actions"><a href="#field">The field purchase</a><a href="#live">Three live answers</a><a href="#trace">Recovery and trace</a></nav>

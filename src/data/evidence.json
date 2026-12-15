@@ -164,7 +164,7 @@
       ],
       "pdf_note": "The three-page brief links to the 12:37 UTC update on 10 December 2026. The operator published Revision 6 later that day. The live files may change again.",
       "case_record_format": {
-        "summary": "All 49 entries in the Revision 6 manifest matched. Bitgrit initially reported 11 of 11 valid records using a locally modified validator. The baseline maintainer independently reproduced Andrii Akhtanin’s 8/11 result with the published validator at cf4ab1f and corrected the schema and validator in version 0.2.1 (f70a5f6). All 11 unchanged records now pass both the Python validator and the JSON Schema checks. Following a review by Marc Molas and Andrii Akhtanin, the baseline maintainer clarified what the submitted run showed. Format 0.3.1 lets a record cite a separate source for each claim. Revision 6 remains unchanged, including the difference between the operator’s matrix and the record for case 5a.",
+        "summary": "All 49 entries in the Revision 6 manifest matched. Bitgrit initially reported 11 of 11 valid records using a locally modified validator. The baseline maintainer independently reproduced Andrii Akhtanin’s 8/11 result with the published validator at cf4ab1f and corrected the schema and validator in version 0.2.1 (f70a5f6). All 11 unchanged records now pass both the Python validator and the JSON Schema checks. Marc Molas and Andrii Akhtanin reviewed cases 3 and 5a. Vlad Kostitsyn clarified how the run used a supplied time, distinguished a consumed reservation from an in-flight outcome and documented a second source for 5a. Schema 0.3.1 lets each supporting source carry its own digest and claim. The original Revision 6 matrix still differs from the record for 5a.",
         "sources": [
           {
             "label": "Operator clarification · 11 Dec 2026",
@@ -197,6 +197,18 @@
           {
             "label": "Mapping corrections · Format 0.3.1",
             "url": "https://github.com/wlad232/aaif-round2-baseline/blob/0e2f9d4127d04e316f8f7d80ee2b88af4faf9110/mapping.md#L26-L34"
+          },
+          {
+            "label": "Marc Molas’s source check",
+            "url": "https://github.com/aaif/wg-identity-and-trust/issues/32#issuecomment-7700002874"
+          },
+          {
+            "label": "Schema 0.3.1 · Source digests and claims",
+            "url": "https://github.com/wlad232/aaif-round2-baseline/blob/0e2f9d4127d04e316f8f7d80ee2b88af4faf9110/schema/case-record.schema.json#L330-L351"
+          },
+          {
+            "label": "Validator · Checks on individual sources",
+            "url": "https://github.com/wlad232/aaif-round2-baseline/blob/0e2f9d4127d04e316f8f7d80ee2b88af4faf9110/schema/validate_records.py#L233-L254"
           }
         ]
       }
@@ -286,6 +298,76 @@
       "event_date": "2026-11-01",
       "date_basis": "Merge of PR #385",
       "details": "The corpus credits AAkhtanin for the renewal sequence. PR #385 links three follow-up findings to these four cases. The v0.38.0 release on 22 November is a later snapshot."
+    },
+    {
+      "id": "agentproto-two-mandates",
+      "group": "records",
+      "project": "AgentProto discussion · Delegation provenance",
+      "status": "External implementation · Four simulated cases",
+      "title": "Two valid mandates cover one payment. Which one did the gateway use?",
+      "summary": "Arjun Garg implemented Andrii Akhtanin’s example. A bank requires mandate A for a 50-unit payment. Mandate B also covers the amount. When the gateway leaves out the basis, the bank sees identical records in both cases and withholds payment.",
+      "scope": "The issuer’s confirmation distinguishes A from B. Only A permits payment under the bank’s policy. This is a simulation for the IETF AgentProto discussion.",
+      "sources": [
+        {
+          "label": "Read the example and credit",
+          "url": "https://github.com/agorail-labs/agentproto-freshness-demo/blob/08dbb41ee547ce78a6650eef1ac577ac2debf902/PROVENANCE.md#L12-L25"
+        },
+        {
+          "label": "Compare all four outcomes",
+          "url": "https://github.com/agorail-labs/agentproto-freshness-demo/blob/08dbb41ee547ce78a6650eef1ac577ac2debf902/PROVENANCE.md#L64-L98",
+          "placement": "action"
+        },
+        {
+          "label": "Five checks in the author’s test file",
+          "url": "https://github.com/agorail-labs/agentproto-freshness-demo/blob/08dbb41ee547ce78a6650eef1ac577ac2debf902/tests/test_provenance.py"
+        },
+        {
+          "label": "Bank observation when A is undisclosed",
+          "url": "https://github.com/agorail-labs/agentproto-freshness-demo/blob/08dbb41ee547ce78a6650eef1ac577ac2debf902/examples/p1a_under_A_undisclosed.json"
+        },
+        {
+          "label": "Bank observation when B is undisclosed",
+          "url": "https://github.com/agorail-labs/agentproto-freshness-demo/blob/08dbb41ee547ce78a6650eef1ac577ac2debf902/examples/p1b_under_B_undisclosed.json"
+        }
+      ],
+      "reviewed_on": "2026-12-15",
+      "event_date": "2026-12-15",
+      "date_basis": "Experiment published",
+      "details": [
+        "A covers this payment up to 50 units. B is a standing mandate for up to 100. Both remain current. With the basis withheld the two bank traces match. Once the issuer confirms B, the bank can explain the refusal. It knows the gateway used the other mandate.",
+        "A local rerun of Garg’s five checks passed and all four simulated outcomes matched his published examples. The experiment addresses a question raised on the AgentProto list. It evaluates no Radiolaria installation."
+      ]
+    },
+    {
+      "id": "aaif-d2-clarification-restart",
+      "group": "records",
+      "project": "AAIF Accuracy & Reliability · D2 #22",
+      "status": "External reproduction reported · SQLite",
+      "title": "A clarification and a verified answer. Did they belong to the same submission?",
+      "summary": "GitGPT-jpg reproduced Andrii Akhtanin’s comparison with SQLite and a real process restart. Both runs recorded a clarification and a verified answer. Moving the clarification between the two submissions left no single submission that met both conditions.",
+      "scope": "Only submission A had a verification receipt. It was synthetic. The test establishes the order of events. Whether the model received or used the clarification remains unknown.",
+      "sources": [
+        {
+          "label": "Read the restart report",
+          "url": "https://github.com/aaif/wg-accuracy-and-reliability/issues/22#issuecomment-7732183948"
+        },
+        {
+          "label": "Inspect the simulation",
+          "url": "https://github.com/tubban1/agent-ready-engineering/issues/84#issuecomment-7731033034",
+          "placement": "action"
+        },
+        {
+          "label": "Proposed comparison in D2",
+          "url": "https://github.com/aaif/wg-accuracy-and-reliability/issues/22#issuecomment-7731047029"
+        }
+      ],
+      "reviewed_on": "2026-12-15",
+      "event_date": "2026-12-15",
+      "date_basis": "Reproduction reported",
+      "details": [
+        "The first worker saved A and was killed. A fresh process reopened SQLite and submitted B with identical answer bytes. Only A received a verification receipt. With the clarification before A, A met both conditions. With it between A and B, neither did. B followed the clarification but remained pending.",
+        "GitGPT-jpg extended a standalone fixture. This result concerns the paired comparison. Rafael’s six-case reproduction on stored instructions is a separate experiment."
+      ]
     },
     {
       "id": "aaif-prior-context-replay",
@@ -612,14 +694,75 @@
         {
           "label": "Pilot data · 12 trials",
           "url": "https://github.com/tubban1/agent-ready-engineering/blob/46533190c1a5a6ebc052fc21c6a3391cc0ea6a00/benchmark/failure-detection/results/pilot-20261210.json"
+        },
+        {
+          "label": "Draft research inventory · Radiolaria entry",
+          "url": "https://github.com/tubban1/agent-ready-engineering/blob/fbc2bead5af9c7569016e9359dd08904f772bfbf/research/EVIDENCE-INVENTORY.md#L11"
+        },
+        {
+          "label": "Independent reader and wrong-answer control",
+          "url": "https://github.com/aaif/wg-accuracy-and-reliability/issues/22#issuecomment-7692929890"
+        },
+        {
+          "label": "Draft research program · PR #81",
+          "url": "https://github.com/tubban1/agent-ready-engineering/pull/81"
         }
       ],
-      "reviewed_on": "2026-12-11",
+      "reviewed_on": "2026-12-15",
       "event_date": "2026-12-10",
       "details": [
         "The first check compares a full final page with a page that hides one more record. The second records the agent’s assessment before any further read — complete, incomplete or unknown. The third asks which IDs require review. In the four-record runs, changing only requires_review on ID 4 changed the answer with both cursor and offset pagination.",
-        "The published pilot contains 12 trials. Interface A supplies the first-page comparison. Interfaces C and D supply the paired answers. Liang Rao reported the experiment in AAIF Accuracy & Reliability #22."
+        "The published pilot contains 12 trials. Interface A supplies the first-page comparison. Interfaces C and D supply the paired answers. Liang Rao reported the experiment in AAIF Accuracy & Reliability #22.",
+        "Separate research follow-up. The draft ARE 2027 inventory cites Radiolaria’s independent Python reader and a wrong-answer control for candidate study ER-003. The reader matched eight published outcomes. In the additional case, delivery was timely even though the answer was wrong. This reference concerns the earlier check and carries no new model runs."
       ]
+    },
+    {
+      "id": "wimse-pos03-reverse-intact",
+      "group": "open",
+      "project": "WIMSE delegation interop profile · POS-03",
+      "status": "Open PR · Control implemented",
+      "title": "Same signed answers, same order. Why does only one replay settle?",
+      "summary": "Mikhail Sergeev added Andrii Akhtanin’s reverse-order test to the checker and the proposed Section 7 text. With each answer attached to its own request, the consumer commits once. With the answers crossed, both signatures still verify and the action stays in flight.",
+      "scope": "Sergeev reported all nine offline cases passing. This checks the consumer’s decision. Counting provider executions requires separate evidence.",
+      "sources": [
+        {
+          "label": "Read the author’s result",
+          "url": "https://github.com/webMethodMan/wimse-delegation-interop-profile/pull/4#issuecomment-7733974047"
+        },
+        {
+          "label": "Open PR #4",
+          "url": "https://github.com/webMethodMan/wimse-delegation-interop-profile/pull/4",
+          "placement": "action"
+        },
+        {
+          "label": "Andrii Akhtanin’s proposed control",
+          "url": "https://github.com/webMethodMan/wimse-delegation-interop-profile/pull/4#issuecomment-7729748562"
+        },
+        {
+          "label": "Implementation credit",
+          "url": "https://github.com/webMethodMan/wimse-delegation-interop-profile/commit/8f444636ac7a5ec8041261223d22558d79770bc7"
+        },
+        {
+          "label": "Control description and Radiolaria comparison",
+          "url": "https://github.com/webMethodMan/wimse-delegation-interop-profile/blob/b571bd826dc6d73db81d3bc2297d6e7e77a32afe/conformance/controls/pos-03-answer-binding/README.md#L38-L63"
+        },
+        {
+          "label": "Nine expected outcomes",
+          "url": "https://github.com/webMethodMan/wimse-delegation-interop-profile/blob/b571bd826dc6d73db81d3bc2297d6e7e77a32afe/conformance/controls/pos-03-answer-binding/check.py#L123-L152"
+        },
+        {
+          "label": "Proposed Section 7 text",
+          "url": "https://github.com/webMethodMan/wimse-delegation-interop-profile/blob/b571bd826dc6d73db81d3bc2297d6e7e77a32afe/draft/draft-ezell-wimse-delegation-interop-profile.-01.md#L307-L328"
+        }
+      ],
+      "reviewed_on": "2026-12-15",
+      "event_date": "2026-12-15",
+      "date_basis": "Control added",
+      "details": [
+        "The first eight cases only showed call R settling the action. In the new reverse_intact case, S settles it first and R leaves the same result in place. Both replays present S then R. The exchange case changes which request each answer is checked against.",
+        "All nine views also passed in a local replay of the published checker and fixture at b571bd8. The proposed text remains under review."
+      ],
+      "head": "b571bd826dc6d73db81d3bc2297d6e7e77a32afe"
     },
     {
       "id": "finos-mi-18",

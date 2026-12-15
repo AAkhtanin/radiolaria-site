@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
-import { greenReleaseMetadata } from '../../../../../lib/green-releases.mjs';
+import { green213ReleaseMetadata } from '../../../../../lib/green-releases.mjs';
 
-export const GET: APIRoute = () => new Response(JSON.stringify(greenReleaseMetadata, null, 2) + '\n', {
+export const GET: APIRoute = () => new Response(JSON.stringify(green213ReleaseMetadata, null, 2) + '\n', {
   headers: { 'Content-Type': 'application/json; charset=utf-8' },
 });

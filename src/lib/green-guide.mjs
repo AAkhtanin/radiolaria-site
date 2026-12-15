@@ -1,32 +1,22 @@
 import release from '../data/radik-green-21-3.json' with { type: 'json' };
 import images from '../data/site-ux-images.json' with { type: 'json' };
-import { currentGreen as green } from './green-releases.mjs';
+import { currentGreen as green, green213, greenReleases } from './green-releases.mjs';
 
 const launch = `${green.guide_route}#first-launch`;
 const warehouse = '/radik/local/#follow-the-stock-count-from-27-to-19-in-warehouse';
 const size = `${(green.bytes / 1_000_000).toFixed(1)} MB`;
 const warehouseCrop = images.assets.find(asset => asset.path === images.warehouse.cropped);
-export const greenMetadata = `Apple Silicon · ${green.version} · ${size}`;
+export const greenMetadata = `Apple silicon · Green Cockpit ${green.version.replace(/^Green /, '')} · ${size}`;
 const download = `<a class="button button-primary" data-green-download href="${green.download_url}">Download Green Cockpit for Mac</a>`;
 export const greenFirstLaunch = `<a class="text-link" href="${launch}">First launch</a>`;
 export const greenActions = `<div class="guide-actions">${download}${greenFirstLaunch}</div>`;
 export const homeGreenActions = `<div class="hero-actions">${download}<a class="button button-secondary" href="#try-the-work-yourself">See it in action</a></div>`;
-export const greenInstallDetails = `<a data-green-release-pair href="${green.release_url}">GitHub release</a> · [Download from GitLab](${green.mirror_download_url}) · [Pinned mirror file](${green.pinned_download_url}) · [SHA-256 file](${green.checksums_url}) · [Release metadata (JSON)](${green.metadata_url}) · [Publisher checksums](${release.published_checksum_url})
+export const greenReleaseLinks = `[GitHub release page](${green.release_url}) · [GitLab release page](${green.mirror_release_url}) · <a data-direct-source href="${green.source_manifest_url}">Release manifest</a>`;
 
-| Release detail | Value |
-| --- | --- |
-| Platform | ${green.platform} |
-| Archive | \`${green.filename}\` |
-| Size | ${green.bytes.toLocaleString('en-US')} bytes |
-| SHA-256 | \`${green.sha256}\` |
+const [green212] = greenReleases;
+export const earlierGreenLinks = `**Green Cockpit 21.3-r05** · [Release page](${green213.release_url}) · [Mac archive](${green213.mirror_download_url}) · [Pinned mirror file](${green213.pinned_download_url}) · [Local checksum](${green213.checksums_url}) · [Release metadata](${green213.metadata_url}) · [Publisher checksums](${release.published_checksum_url}) · [Release instructions](${green213.documentation_url}) · [Published source map](${release.published_source_map_url})
 
-In the folder containing the archive, run:
-
-\`\`\`sh
-shasum -a 256 ${green.filename}
-\`\`\`
-
-Compare the first 64 characters with the SHA-256 in the table. The distribution includes its runtime, source files, license and third-party notices. [Release instructions](${green.documentation_url}) · [Published source map](${release.published_source_map_url}).`;
+**Green Cockpit 21.2** · [Mac archive](${green212.download_url}) · [Field records](/milestones/green-21-2-three-macs/)`;
 
 export const greenSampleOrder = 'Please put 1 mushroom pizza and two lemonades in my cart.';
 export const greenCopyOrder = `<div class="copy-order"><code id="sample-order">${greenSampleOrder}</code><button type="button" data-copy-order>Copy order</button><span id="copy-status" role="status" aria-live="polite"></span></div>`;
@@ -73,7 +63,7 @@ export const warehousePreview = `<figure class="green-screenshot">
 export const greenPaths = home => `<div class="green-paths">
   ${warehousePreview}
   <div class="guide-cards">
-    <section><h3><a href="/radik/play/">Play with two friends</a></h3><p>Use three installations to take the Pizzeria, Bank and Customer roles and compare the records of one training order.</p>${home ? '<p><a href="/radik/checkpoints/#field-run-2026-12-03">Inspect the three-Mac field purchase</a></p>' : ''}</section>
+    <section><h3><a href="/radik/play/">Play with two friends</a></h3><p>Use Green Cockpit 21.3-r05 to take the Pizzeria, Bank and Customer roles and compare one training order.</p>${home ? '<p><a href="/radik/checkpoints/#field-run-2026-12-03">Inspect the three-Mac field purchase</a></p>' : ''}</section>
     <section><h3><a href="${warehouse}">Explore on your own</a></h3><p>Follow the recorded Warehouse count from 27 to 19. Viewing the example needs no model session.</p></section>
   </div>
 </div>`;
@@ -81,7 +71,7 @@ export const greenPaths = home => `<div class="green-paths">
 export function downloadChoices(presentationUrl) {
   const cover = images.assets.find(asset => asset.path === images.presentation);
   return `<div class="guide-cards download-choices">
-  <section><h2 id="radik-green-for-mac">Green Cockpit for Mac</h2><p>${greenMetadata}</p><p>Try a shared training order or explore a local workspace.</p>${greenActions}</section>
+  <section><h2 id="radik-green-for-mac">Green Cockpit for Mac</h2><p>${greenMetadata}</p><p>Find a seller, request a signed price and reopen the saved answer.</p>${greenActions}</section>
   <section><h2>Visual presentation</h2><img src="${cover.path}" width="${cover.width}" height="${cover.height}" alt="Cover of the Radiolaria Reference v0.1 visual presentation" decoding="async"><p><a class="button button-secondary" data-release-open="presentation" href="${presentationUrl}">Open PDF</a></p></section>
   <section><h2>Read with AI</h2><p>Start with a guide for your assistant and follow its source links.</p><p><a class="button button-secondary" href="/read-with-ai/">Read with AI</a></p></section>
 </div>`;

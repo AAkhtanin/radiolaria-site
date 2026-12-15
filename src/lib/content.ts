@@ -27,9 +27,10 @@ import { evidenceBody, evidencePage, evidencePublic, evidenceSources, contactLin
 import workspaceLinux from '../content/editorial/workspace-linux.md?raw';
 import { documentLinksUrl, documentLinksMarkdown, documentIndexMarkdown } from './document-links.mjs';
 import { oneRequestPageMarkup, oneRequestHomeMarkup, oneRequestUnderstandMarkup } from './one-request.mjs';
-import { downloadChoices, greenActions, greenCopyOrder, greenEvidenceSummary, greenFirstLaunch, greenInstallDetails, greenMetadata, greenOwnerQuestion, greenPaths, greenWalkthroughCard, homeGreenActions, warehousePreview } from './green-guide.mjs';
+import { downloadChoices, earlierGreenLinks, greenActions, greenCopyOrder, greenEvidenceSummary, greenFirstLaunch, greenReleaseLinks, greenMetadata, greenOwnerQuestion, greenPaths, greenWalkthroughCard, homeGreenActions, warehousePreview } from './green-guide.mjs';
 import fieldPurchase from '../data/radik-field-purchase.json';
 import green213 from '../data/radik-green-21-3.json';
+import { currentGreen, greenReleaseSources } from './green-releases.mjs';
 import { milestoneBody, milestoneSources, milestoneTrace, milestoneMetadata } from './milestones.mjs';
 
 export interface SourceRecord { id: string; title: string; origin: string; url: string; path: string | null; ref: string | null; source_role: string; source_date: string | null; checked_at: string | null; access_state: string; local_route?: string; [key: string]: unknown; }
@@ -41,7 +42,7 @@ export type SiteEntry = CollectionEntry<'pages'> | CollectionEntry<'cases'>;
 export const policy = getSitePolicy();
 export const origin = policy.origin;
 export const absolute = (route: string) => new URL(route, origin).href;
-export const sources = ([...rawSources, ...cardContextSources, ...licensingGovernanceSources, ...radikRelease.sources, fieldPurchase.source, ...green213.sources, ...milestoneSources, ...evidenceSources] as SourceRecord[]).map(source => ({ ...source, url: 'local_route' in source && source.local_route ? absolute(source.local_route) : source.url, alternatives: sourceAlternatives(source.url) }));
+export const sources = ([...rawSources, ...cardContextSources, ...licensingGovernanceSources, ...radikRelease.sources, fieldPurchase.source, ...green213.sources, ...greenReleaseSources, ...milestoneSources, ...evidenceSources] as SourceRecord[]).map(source => ({ ...source, url: 'local_route' in source && source.local_route ? absolute(source.local_route) : source.url, alternatives: sourceAlternatives(source.url) }));
 export const artifacts = ([...rawArtifacts, ...readerArtifacts] as ArtifactRecord[]).map(artifact => ({ ...artifact, original_url: artifact.local_route ? absolute(artifact.local_route) : artifact.original_url, alternatives: sourceAlternatives(artifact.original_url), source_links_url: documentLinksUrl(artifact.id) }));
 export const sourceById = (id: string) => {
   const source = sources.find(source => source.id === id);
@@ -169,7 +170,8 @@ export async function contentBody(entry: SiteEntry) {
   body = body.replace('<!-- download-choices -->', downloadChoices(artifacts.find(item => item.id === 'release-1')!.download_url!));
   body = body.replaceAll('<!-- green-actions -->', greenActions);
   body = body.replaceAll('<!-- green-metadata -->', entry.data.id === 'radik-download' ? greenMetadata.replace('Apple Silicon','Mac with Apple silicon') : greenMetadata);
-  body = body.replace('<!-- green-install-details -->', greenInstallDetails);
+  body = body.replace('<!-- green-release-links -->', greenReleaseLinks);
+  body = body.replace('<!-- earlier-green-links -->', earlierGreenLinks);
   body = body.replace('<!-- green-owner-question -->', greenOwnerQuestion);
   body = body.replace('<!-- green-copy-order -->', greenCopyOrder);
   body = body.replace('<!-- green-rehearsal-overview -->', greenEvidenceSummary);
@@ -240,7 +242,7 @@ export async function topicSourceMap(id: string) {
   if(!e) throw new Error(`Unknown topic ${id}`);
   const experimentPages = ['radik', 'radik-checkpoints', 'radik-field-and-live'];
   const currentGreenGuide = ['radik-download', 'radik-play', 'radik-host', 'radik-bank', 'radik-pizzeria', 'radik-customer', 'radik-local'];
-  return {version:'radiolaria-site-topic-v1',site_origin:origin,repository_links_url:absolute('/read-with-ai/repository-links.json'),document_links_url:absolute('/downloads/source-links/index.json'),sources_url:absolute('/read-with-ai/sources.json'),artifacts_url:absolute('/downloads/artifacts.json'),evidence_url:absolute('/evidence/'),reader_resolution:'reader_ids resolve in artifacts or original_publications at artifacts_url; singular claim.reader_id is the primary XML reader.',page:e.data,...(id === 'evidence' ? { public_evidence:evidencePublic } : {}),...(milestoneMetadata(e.data) || {}),claims:claims.filter(c=>c.case===id),reader_ids:topicReaderIds(id,claims,artifacts),...(['home','demonstrations'].includes(id) ? {demonstration_cards:demoCards} : {}),...(experimentPages.includes(id) ? {field_checkpoint:fieldPurchase,green_rehearsal:green213.rehearsal,presentation:green213.presentation,preserved_purchase_trace:milestoneTrace} : {}),...(['milestone-green-21-3-live-questions','milestone-trace-21-3'].includes(id) ? {preserved_purchase_trace:milestoneTrace} : {}),...([...currentGreenGuide,...experimentPages].includes(id) ? {current_green_release:green213.software_release} : {})};
+  return {version:'radiolaria-site-topic-v1',site_origin:origin,repository_links_url:absolute('/read-with-ai/repository-links.json'),document_links_url:absolute('/downloads/source-links/index.json'),sources_url:absolute('/read-with-ai/sources.json'),artifacts_url:absolute('/downloads/artifacts.json'),evidence_url:absolute('/evidence/'),reader_resolution:'reader_ids resolve in artifacts or original_publications at artifacts_url; singular claim.reader_id is the primary XML reader.',page:e.data,...(id === 'evidence' ? { public_evidence:evidencePublic } : {}),...(milestoneMetadata(e.data) || {}),claims:claims.filter(c=>c.case===id),reader_ids:topicReaderIds(id,claims,artifacts),...(['home','demonstrations'].includes(id) ? {demonstration_cards:demoCards} : {}),...(experimentPages.includes(id) ? {field_checkpoint:fieldPurchase,green_rehearsal:green213.rehearsal,presentation:green213.presentation,preserved_purchase_trace:milestoneTrace} : {}),...(['milestone-green-21-3-live-questions','milestone-trace-21-3'].includes(id) ? {preserved_purchase_trace:milestoneTrace} : {}),...([...currentGreenGuide,...experimentPages].includes(id) ? {current_green_release:currentGreen} : {})};
 }
 
 export async function llmsText() {

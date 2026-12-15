@@ -10,6 +10,10 @@ related_pages: ["/radik/play/", "/radik/local/", "/radik/principles/"]
 updated_at: "2026-12-03"
 ---
 
+## From local checks to the training release
+
+[Follow the 31 engineering checkpoints](https://github.com/AAkhtanin/radiolaria-radik/blob/c946867168f2a3bead705c74dfebdeeba8148ba5/docs/public/green-r8-rc3/CHECKPOINTS.md) · [Read the register as CSV](https://github.com/AAkhtanin/radiolaria-radik/blob/c946867168f2a3bead705c74dfebdeeba8148ba5/docs/public/green-r8-rc3/CHECKPOINTS.csv)
+
 ## One field purchase and one live rehearsal
 
 <!-- green-walkthrough-card -->

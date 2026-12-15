@@ -5,6 +5,7 @@ import { pairHtmlLinks, pairMarkdownLinks } from './source-links.mjs';
 
 import { oneRequestAssetPaths } from './one-request-assets.mjs';
 import { radikAssetPaths } from './radik-assets.mjs';
+import { milestoneAssetPaths } from './milestones.mjs';
 
 export function sourceLinksIntegration() {
   return { name: 'radiolaria-repository-alternatives', hooks: {
@@ -15,7 +16,7 @@ export function sourceLinksIntegration() {
           if (entry.isDirectory()) {await visit(file);continue;}
           if (!/\.(html|md)$/.test(entry.name) && entry.name !== 'llms.txt') continue;
           const relative = path.relative(fileURLToPath(dir), file);
-          if (oneRequestAssetPaths.includes(relative) || radikAssetPaths.includes(relative)) continue;
+          if (oneRequestAssetPaths.includes(relative) || radikAssetPaths.includes(relative) || milestoneAssetPaths.includes(relative)) continue;
           const before=await readFile(file,'utf8');
           const after=entry.name.endsWith('.html') ? pairHtmlLinks(before) : pairMarkdownLinks(before);
           if (after!==before) await writeFile(file,after);

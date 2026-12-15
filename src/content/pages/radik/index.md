@@ -16,9 +16,15 @@ updated_at: "2026-12-03"
 
 <h2 id="choose-your-first-task">Choose what to try</h2>
 
+### Green Cockpit R8-RC3
+
+Find a seller with one search word. Request a signed price. After the listing disappears, open the answer you saved.
+
+[Choose your download](/radik/download/) · [See the two-Mac study](/milestones/green-r8-rc3-two-macs/)
+
 <!-- green-paths -->
 
-<h2 id="create-a-room-share-one-code-make-the-decisions-yourself">How it works</h2>
+<h2 id="create-a-room-share-one-code-make-the-decisions-yourself">How Online Pizzeria works in 21.3-r05</h2>
 
 Take a seat as customer, bank or pizzeria. Agree the terms, place a training order and inspect what each participant recorded: the bank's payment, the seller's settlement and the kitchen's acceptance. Each participant uses their own installation of Green Cockpit and approves the actions that belong to them.
 
@@ -28,7 +34,7 @@ One player shares the room code with two friends. Ordinary purchases work withou
 
 [Explore the Milestones](/milestones/) for the recorded development of Radik and Green Cockpit.
 
-## Three roles, one shared order
+## Green Cockpit 21.3-r05 · one shared order
 
 The room brings the participants together. The pizzeria admits the players, the bank activates its tariff, and the seller accepts the fee. The customer then reviews and confirms a specific basket. Payment and kitchen acceptance have their own records.
 

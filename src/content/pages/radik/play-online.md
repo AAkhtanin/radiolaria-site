@@ -10,7 +10,9 @@ related_pages: ["/radik/play/pizzeria/", "/radik/play/bank/", "/radik/play/custo
 updated_at: "2026-12-03"
 ---
 
-You need three people with separate installations of Green Cockpit for Apple Silicon Macs. Ordinary training orders need no model account.
+These Online Pizzeria instructions are for Green Cockpit 21.3-r05. Use three separate installations for the three roles. Ordinary training orders need no model account.
+
+<!-- green-actions -->
 
 <p class="guide-meta"><!-- green-metadata --></p>
 
@@ -18,7 +20,7 @@ You need three people with separate installations of Green Cockpit for Apple Sil
 
 <h2 id="get-green" class="numbered-step"><span aria-hidden="true">1</span> Get Green Cockpit</h2>
 
-<!-- green-actions -->
+[Get Green Cockpit 21.3-r05 for this game](/radik/download/#earlier-releases).
 
 Extract the whole archive into a new writable folder. Keep your entire 21.2 installation for its history. In Finder, open **Mac_client → Open Green.command** and keep Terminal open while the app runs in your browser.
 

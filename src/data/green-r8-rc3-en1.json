@@ -1,0 +1,101 @@
+{
+  "software_release": {
+    "id": "radik-green-r8-rc3-en-1",
+    "version": "Green R8-RC3 en.1",
+    "release_tag": "green-r8-rc3-en.1",
+    "filename": "Radik-Green-R8-RC3-Mac-arm64-en.1.tar.gz",
+    "bytes": 32244300,
+    "sha256": "daf17b30d90b1e441d86f3198d62678b18f6511c4ae684e48b2c3d611ede190a",
+    "media_type": "application/gzip",
+    "platform": "Apple silicon · macOS 11+ · Safari",
+    "guide_route": "/radik/download/",
+    "download_url": "https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3-en.1/Radik-Green-R8-RC3-Mac-arm64-en.1.tar.gz",
+    "mirror_download_url": "https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/8.0.0-rc.3-en.1/Radik-Green-R8-RC3-Mac-arm64-en.1.tar.gz",
+    "release_url": "https://github.com/AAkhtanin/radiolaria-radik/releases/tag/green-r8-rc3-en.1",
+    "mirror_release_url": "https://gitlab.com/radiolaria/radik/-/releases/green-r8-rc3-en.1",
+    "documentation_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/601eef215dd837c7902ffc91a43805bdae02d43d/docs/public/green-r8-rc3/README.md",
+    "docs_commit": "601eef215dd837c7902ffc91a43805bdae02d43d",
+    "release_commit": "601eef215dd837c7902ffc91a43805bdae02d43d",
+    "application_source_commit": "9b7c0bfd512c8de72a3419c51f68b988aa7d8e0e",
+    "source_manifest_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/601eef215dd837c7902ffc91a43805bdae02d43d/docs/public/green-r8-rc3/DOWNLOADS.json",
+    "checksums_url": "/radik/assets/r8-rc3-en.1/RELEASE_SHA256SUMS.txt",
+    "mirror_checksums_url": "https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/8.0.0-rc.3-en.1/SHA256SUMS",
+    "metadata_url": "/radik/assets/r8-rc3-en.1/GREEN_R8_RC3_EN1_RELEASE.json",
+    "release_date": "2026-12-15",
+    "published_checksums_url": "https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3-en.1/SHA256SUMS"
+  },
+  "assets": [
+    {
+      "name": "Radik-Green-R8-RC3-Mac-arm64-en.1.tar.gz",
+      "bytes": 32244300,
+      "sha256": "daf17b30d90b1e441d86f3198d62678b18f6511c4ae684e48b2c3d611ede190a",
+      "github": "https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3-en.1/Radik-Green-R8-RC3-Mac-arm64-en.1.tar.gz",
+      "gitlab": "https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/8.0.0-rc.3-en.1/Radik-Green-R8-RC3-Mac-arm64-en.1.tar.gz"
+    },
+    {
+      "name": "Radik-Green-R8-RC3-Linux-arm64-en.1.tar.gz",
+      "bytes": 30988690,
+      "sha256": "ed3f1a2b8f1fa4f9d9b6a206551f55632f6cd41987b0123483a82eac1a4caded",
+      "github": "https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3-en.1/Radik-Green-R8-RC3-Linux-arm64-en.1.tar.gz",
+      "gitlab": "https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/8.0.0-rc.3-en.1/Radik-Green-R8-RC3-Linux-arm64-en.1.tar.gz"
+    },
+    {
+      "name": "Radik-Green-R8-RC3-Mac-Owner-arm64-en.1.tar.gz",
+      "bytes": 50022,
+      "sha256": "737c1ee2c2e99220084b31b325f72039380436ae22dd4ab088259067e34f370a",
+      "github": "https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3-en.1/Radik-Green-R8-RC3-Mac-Owner-arm64-en.1.tar.gz",
+      "gitlab": "https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/8.0.0-rc.3-en.1/Radik-Green-R8-RC3-Mac-Owner-arm64-en.1.tar.gz"
+    },
+    {
+      "name": "Radik-Green-R8-RC3-Full-en.1.zip",
+      "bytes": 63349775,
+      "sha256": "bbb9ed893bb5182b97a800f00c84432051302f94c55106cee74298f1b91cfd9d",
+      "github": "https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3-en.1/Radik-Green-R8-RC3-Full-en.1.zip",
+      "gitlab": "https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/8.0.0-rc.3-en.1/Radik-Green-R8-RC3-Full-en.1.zip"
+    },
+    {
+      "name": "SHA256SUMS",
+      "bytes": 428,
+      "sha256": "e8c83a22933258e0ec57f796821e0e4daef64d60515e2a1f238ba3669b92f48f",
+      "github": "https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3-en.1/SHA256SUMS",
+      "gitlab": "https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/8.0.0-rc.3-en.1/SHA256SUMS"
+    }
+  ],
+  "study_commit": "c946867168f2a3bead705c74dfebdeeba8148ba5",
+  "channel": "training preview",
+  "notes": "The site generates a one-file Mac checksum. The release team publishes SHA256SUMS for all four packages. Compare SHA-256 digests before using either mirror.",
+  "gitlab_only_urls": [
+    "https://gitlab.com/radiolaria/radik/-/releases/green-r8-rc3-en.1",
+    "https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/8.0.0-rc.3-en.1/Radik-Green-R8-RC3-Mac-arm64-en.1.tar.gz",
+    "https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/8.0.0-rc.3-en.1/Radik-Green-R8-RC3-Linux-arm64-en.1.tar.gz",
+    "https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/8.0.0-rc.3-en.1/Radik-Green-R8-RC3-Mac-Owner-arm64-en.1.tar.gz",
+    "https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/8.0.0-rc.3-en.1/Radik-Green-R8-RC3-Full-en.1.zip",
+    "https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/8.0.0-rc.3-en.1/SHA256SUMS"
+  ],
+  "sources": [
+    {
+      "id": "radik-r8-en1-documentation_url",
+      "title": "Radik Green R8-RC3 en.1 guide",
+      "origin": "Radik publisher · GitHub",
+      "url": "https://github.com/AAkhtanin/radiolaria-radik/blob/601eef215dd837c7902ffc91a43805bdae02d43d/docs/public/green-r8-rc3/README.md",
+      "path": "docs/public/green-r8-rc3/README.md",
+      "ref": "601eef215dd837c7902ffc91a43805bdae02d43d",
+      "source_role": "release documentation",
+      "source_date": "2026-12-15",
+      "checked_at": "2026-12-15",
+      "access_state": "Published revision checked"
+    },
+    {
+      "id": "radik-r8-en1-source_manifest_url",
+      "title": "Release manifest · Green R8-RC3 en.1",
+      "origin": "Radik publisher · GitHub",
+      "url": "https://github.com/AAkhtanin/radiolaria-radik/blob/601eef215dd837c7902ffc91a43805bdae02d43d/docs/public/green-r8-rc3/DOWNLOADS.json",
+      "path": "docs/public/green-r8-rc3/DOWNLOADS.json",
+      "ref": "601eef215dd837c7902ffc91a43805bdae02d43d",
+      "source_role": "release documentation",
+      "source_date": "2026-12-15",
+      "checked_at": "2026-12-15",
+      "access_state": "Published revision checked"
+    }
+  ]
+}

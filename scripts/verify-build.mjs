@@ -16,7 +16,7 @@ import radikRelease from '../src/data/radik-green-21-2.json' with { type: 'json'
 import uxImages from '../src/data/site-ux-images.json' with { type: 'json' };
 import fieldPurchase from '../src/data/radik-field-purchase.json' with { type: 'json' };
 import green213 from '../src/data/radik-green-21-3.json' with { type: 'json' };
-import { currentGreen, greenChecksum, greenReleaseMetadata, greenReleases } from '../src/lib/green-releases.mjs';
+import { currentGreen, greenChecksum, greenReleaseMetadata, greenReleases, greenReleaseSources, greenGeneratedPaths, green213 as legacyGreen, green213Checksum, green213ReleaseMetadata } from '../src/lib/green-releases.mjs';
 
 import milestoneData from '../src/data/milestones.json' with { type: 'json' };
 import { milestoneRoutes, milestoneSources, milestoneAssetPaths } from '../src/lib/milestones.mjs';
@@ -136,7 +136,7 @@ await section('Generated source map and source identities', async () => {
     'lg-v01-gnu-faq': 'https://www.gnu.org/licenses/gpl-faq.en.html#DoesTheGPLAllowMoney',
   };
   check(licensingSources.length === 4 && new Set(licensingSources.map(source => source.id)).size === 4 && licensingSources.every(source => source.url === licensingSourceURLs[source.id]), 'Only four reviewed licensing/governance primary-source records are added');
-  const expectedWebSources = [...sourceSources, ...contextSources, ...licensingSources, ...radikRelease.sources, fieldPurchase.source, ...green213.sources, ...milestoneSources, ...evidenceSources].map(source => sourceForReading({ ...source, url: source.local_route ? new URL(source.local_route, origin).href : source.url, alternatives:sourceAlternatives(source.url) }, origin));
+  const expectedWebSources = [...sourceSources, ...contextSources, ...licensingSources, ...radikRelease.sources, fieldPurchase.source, ...green213.sources, ...greenReleaseSources, ...milestoneSources, ...evidenceSources].map(source => sourceForReading({ ...source, url: source.local_route ? new URL(source.local_route, origin).href : source.url, alternatives:sourceAlternatives(source.url) }, origin));
   check(JSON.stringify(map.sources) === JSON.stringify(expectedWebSources), 'Website preserves source provenance and adds the field checkpoint with active reading links');
   map.claims = [];
   for (const page of map.pages) {
@@ -500,7 +500,7 @@ await section('Publication allowlist and static-search outputs', async () => {
     ...(assetManifest?.assets || []).map(a => a.local_route.slice(1)),
   ]);
   const distAllowed = new Set([...publicAllowed, 'llms.txt', 'sitemap.xml', '_redirects', 'downloads/artifacts.json', 'downloads/source-links/index.json', 'read-with-ai/repository-links.json', 'read-with-ai/source-map.json', 'read-with-ai/sources.json',
-    currentGreen.metadata_url.slice(1), currentGreen.checksums_url.slice(1),
+    ...greenGeneratedPaths,
     ...allRoutes.map(route => path.relative(dist, routeFile(route))),
     ...[...contentRoutes, readerRoute].map(route => path.relative(dist, mdFile(route))),
     ...map.pages.map(page => new URL(page.topic_url).pathname.slice(1)),
@@ -532,9 +532,11 @@ await section('Publication allowlist and static-search outputs', async () => {
     check(raw.length === asset.bytes && digest(raw) === asset.sha256 && size.width === asset.width && size.height === asset.height, 'UX image matches its approved derivative manifest', asset.path);
   }
   const downloadRegistry = await readJSON(path.join(dist, 'downloads/artifacts.json'));
-  check(JSON.stringify(downloadRegistry.software_releases) === JSON.stringify(greenReleases) && downloadRegistry.current_software_release_id === currentGreen.id, 'Download registry preserves 21.2 and identifies the current 21.3-r05 installer');
+  check(JSON.stringify(downloadRegistry.software_releases) === JSON.stringify(greenReleases) && downloadRegistry.current_software_release_id === currentGreen.id, 'Download registry preserves prior versions and identifies R8-RC3 en.1');
   check(JSON.stringify(await readJSON(path.join(dist, currentGreen.metadata_url))) === JSON.stringify(greenReleaseMetadata), 'Versioned Green metadata is generated from the current release record');
   check(await readFile(path.join(dist, currentGreen.checksums_url), 'utf8') === greenChecksum, 'Versioned checksum uses the exact current SHA-256 and archive name');
+  check(JSON.stringify(await readJSON(path.join(dist, legacyGreen.metadata_url))) === JSON.stringify(green213ReleaseMetadata), 'Historical Green 21.3 metadata stays at the versioned URL');
+  check(await readFile(path.join(dist, legacyGreen.checksums_url), 'utf8') === green213Checksum, 'Historical Green 21.3 checksum stays at the versioned URL');
   const files = await inventory(path.join(dist, 'pagefind'));
   check(files.some(file => /pagefind\.js$/.test(file)) && files.some(file => /(?:\.wasm|wasm\.[^/]+\.pagefind)$/.test(file)), 'Built Pagefind JavaScript and search engine exist');
   check(files.some(file => /\.(?:pf_fragment|pf_index|pf_meta)$/.test(file)), 'Built Pagefind index is nonempty');
@@ -562,8 +564,9 @@ await section('Evidence, publisher sources, and Workspace verification', async (
     check(pdf.length === brief.bytes && digest(pdf) === brief.sha256 && pdf.subarray(0,5).toString()==='%PDF-','Exact Evidence brief bytes',brief.href);
   }
   const catalogue = html.get('/milestones/').$;
-  check(catalogue('#month-2026-12 .milestone-card').first().attr('id') === round2Milestone.id && catalogue(`#${round2Milestone.id} h3 a`).attr('href') === round2Milestone.evidenceUrl && catalogue(`#${round2Milestone.id} a[href="${round2Milestone.operatorUrl}"]`).length===1, 'Round 2 leads December and links the canonical evidence and operator report');
-  for (const [name,count] of [['All',29],['Radik',14],['Core',15]]) check(catalogue(`button[data-filter="${name}"] span`).text()===String(count),`Milestone count: ${name}`);
+  check(catalogue('#month-2026-12 .milestone-card').first().find('h3 a').attr('href') === '/milestones/green-r8-rc3-two-macs/' && catalogue('#month-2026-12 .milestone-card h3 a[href="/milestones/gutenberg-ninth-box/"]').length===1 && catalogue(`#month-2026-12 #${round2Milestone.id}`).length===1 && catalogue(`#${round2Milestone.id} h3 a`).attr('href') === round2Milestone.evidenceUrl && catalogue(`#${round2Milestone.id} a[href="${round2Milestone.operatorUrl}"]`).length===1, 'Both R8 stories appear in December and Round 2 retains both links');
+  for (const [name,count] of [['All',31],['Radik',16],['Core',15]]) check(catalogue(`button[data-filter="${name}"] span`).text()===String(count),`Milestone count: ${name}`);
+  check(evidencePublic.records.length === 19, '19 evidenced contributions and releases');
   const $md = markdown.get(route+'index.md').$;
   for (const view of [$,$md]) {
     check(view('.evidence-record').length === evidencePublic.records.length &&
@@ -632,7 +635,7 @@ await section('Evidence, publisher sources, and Workspace verification', async (
     for (const [url,label] of [
       [currentGreen.mirror_release_url,'GitLab release page'],
       [currentGreen.mirror_download_url,'Download from GitLab'],
-      [currentGreen.pinned_download_url,'Pinned mirror file'],
+      [currentGreen.source_manifest_url,'Release manifest'],
     ]) {
       const anchor = view(`a[href="${url}"]`).filter((_,node) => view(node).text() === label);
       check(anchor.length === 1 && (anchor.attr('aria-label') ?? anchor.text()) === label,

@@ -10,11 +10,13 @@ related_pages: ["/radik/download/", "/radik/play/"]
 updated_at: "2026-12-03"
 ---
 
+These hosted-room instructions are for Green Cockpit 21.3-r05.
+
 Any participant can create an Online Pizzeria room from Green Cockpit. Choose who will be the pizzeria, bank and customer, then share one code with the group.
 
 ## Get everyone ready
 
-Send the [Green Cockpit 21.3-r05 download](/radik/download/) and each person's guide: [pizzeria and kitchen](/radik/play/pizzeria/), [bank](/radik/play/bank/), [customer](/radik/play/customer/). Everyone extracts their own copy into a new writable folder, opens **Mac_client → Open Green.command** and leaves its Terminal window open. Keep each complete 21.2 folder for its history. Keep using your own 21.3 folder for later rounds and their history.
+Send the [Green Cockpit 21.3-r05 download](/radik/download/#earlier-releases) and each person's guide: [pizzeria and kitchen](/radik/play/pizzeria/), [bank](/radik/play/bank/), [customer](/radik/play/customer/). Everyone extracts their own copy into a new writable folder, opens **Mac_client → Open Green.command** and leaves its Terminal window open. Keep each complete 21.2 folder for its history. Keep using your own 21.3 folder for later rounds and their history.
 
 One purchase needs **three distinct installation identities**. The usual arrangement is three people with one Mac each. Two people can fill the seats if one uses two separately extracted, freshly initialized copies. A separate installation is not a copy of another participant's initialized identity.
 
