@@ -59,7 +59,7 @@ export const displayCaseLabel = (id: string, fallback: string) => demoCards.find
 
 function websiteEntry<T extends SiteEntry>(entry: T): T {
   if (entry.data.id === 'evidence') return { ...entry, data: { ...entry.data, title: evidencePage.title, short_answer: evidencePage.intro, sources: evidenceSources.map(source => source.id), updated_at: evidencePage.updated_at } };
-  if (entry.data.id === 'milestones') return { ...entry, data: { ...entry.data, updated_at: evidencePage.reviewed_on, sources: [evidenceSources.find(source => source.url === round2Milestone.operatorUrl)!.id, ...entry.data.sources] } };
+  if (entry.data.id === 'milestones') return { ...entry, data: { ...entry.data, updated_at: [entry.data.updated_at, evidencePage.reviewed_on].sort().at(-1)!, sources: [evidenceSources.find(source => source.url === round2Milestone.operatorUrl)!.id, ...entry.data.sources] } };
   const intro = webIntroductions[entry.data.id];
   const cardSources = ['home', 'demonstrations'].includes(entry.data.id) ? demoCards.flatMap(card => card.source_ids) : [];
   return { ...entry, data: { ...entry.data,
