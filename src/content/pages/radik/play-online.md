@@ -7,20 +7,34 @@ short_answer: "Play Online Pizzeria as the pizzeria, bank and customer. Follow o
 genre: "Application guide"
 sources: ["radik-green-21-3-guide", "radik-green-21-3-rehearsal", "radik-green-21-2-guide"]
 related_pages: ["/radik/play/pizzeria/", "/radik/play/bank/", "/radik/play/customer/", "/radik/host/"]
-updated_at: "2026-12-03"
+updated_at: "2026-12-15"
 ---
 
-These Online Pizzeria instructions are for Green Cockpit 21.3-r05. Use three separate installations for the three roles. Ordinary training orders need no model account.
+<h2 id="play-current">One pizza. Three people. Three Macs.</h2>
+
+In Green R8-RC3 en.1 each player needs a separate installation of the regular Mac client. Keep the room code between the three of you.
 
 <!-- green-actions -->
 
 <p class="guide-meta"><!-- green-metadata --></p>
 
+1. Open **Online Pizzeria**. One player chooses **Create room → Copy invitation code** and sends it privately to the other two.
+2. The other two enter it under **Invitation code from another player** and select **Join with code**. Use **Check room** to see who is in. You have 40 minutes to gather.
+3. When you are all in, choose different seats with **Join as Customer**, **Join as Bank** and **Join as Pizzeria**. Follow the prompts with fictional details and training money.
+
+Before you show each other your screens, answer three questions. Has the bank debited the customer? Has the kitchen accepted the order? Which of those facts can you prove from your own seat?
+
+[What three players saw when a reply went missing](/milestones/green-21-2-three-macs/#participant-views) · [Open a shop instead](/radik/download/#open-green)
+
+<h2 id="prior-room-guide">Earlier room guide · Green Cockpit 21.3-r05</h2>
+
+The steps and role guides below document the earlier interface. If you just installed R8, use the three steps above.
+
 <a class="role-shortcut" href="#pizzeria">Pizzeria</a> · <a class="role-shortcut" href="#bank">Bank</a> · <a class="role-shortcut" href="#customer">Customer</a>
 
-<h2 id="get-green" class="numbered-step"><span aria-hidden="true">1</span> Get Green Cockpit</h2>
+<h2 id="get-green" class="numbered-step"><span aria-hidden="true">1</span> Get the earlier 21.3-r05 release</h2>
 
-[Get Green Cockpit 21.3-r05 for this game](/radik/download/#earlier-releases).
+[Find the archived 21.3-r05 build](/radik/download/#earlier-releases).
 
 Extract the whole archive into a new writable folder. Keep your entire 21.2 installation for its history. In Finder, open **Mac_client → Open Green.command** and keep Terminal open while the app runs in your browser.
 

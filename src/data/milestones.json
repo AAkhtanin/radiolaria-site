@@ -32,7 +32,10 @@
     "/milestones/supporting-records/",
     "/milestones/green-21-3-live-questions/trace/",
     "/milestones/green-r8-rc3-two-macs/",
-    "/milestones/gutenberg-ninth-box/"
+    "/milestones/gutenberg-ninth-box/",
+    "/milestones/mill-discovery-choice/",
+    "/milestones/mill-directory-identity/",
+    "/milestones/green-linux-seller/"
   ],
   "catalogue": [
     {
@@ -671,6 +674,63 @@
       "scope": "Gutenberg R8E · guided research run · simulated payments and freight",
       "order": 29,
       "evidence_type": "Local research study with reproducible arithmetic"
+    },
+    {
+      "id": "mill-discovery-choice",
+      "title": "The mill moved. Can the cook still refuse a wet bag?",
+      "summary": "A new kitchen found the mill with one word. Later, with the mill and both directories offline, the cook refused a delivery that purchasing had approved. Two identical inspection notes led to opposite decisions.",
+      "date": "2026-12-14",
+      "date_label": "Publication",
+      "date_basis": "Public archive dated 14 December 2026. Trials span two dates.",
+      "event_date": null,
+      "publication_date": "2026-12-14",
+      "track": "Radik",
+      "sources": [
+        "milestone-source-f4c779077c931b50",
+        "milestone-source-11758623e57f21cf",
+        "milestone-source-e0264ea2fe768385",
+        "milestone-source-cae2b29eacbe18cd"
+      ],
+      "scope": "Trials on 13–14 December 2026 · M1–M3 · Separate M4 note",
+      "order": 30,
+      "evidence_type": "Recorded experiments and offline comparisons"
+    },
+    {
+      "id": "mill-directory-identity",
+      "title": "The mill was there all three times. Why did the kitchen find it only once?",
+      "summary": "One kitchen, restored three times. Only a matching fingerprint led the operator to allow a search. In the other two trials the kitchen never asked. Could it report zero?",
+      "date": "2026-12-15",
+      "date_label": "Experiment",
+      "date_basis": "M1b record on 15 December 2026",
+      "event_date": "2026-12-15",
+      "publication_date": null,
+      "track": "Radik",
+      "sources": [
+        "milestone-source-bd6c31b4176b5c49",
+        "milestone-source-5a34a3aa346e6782",
+        "milestone-source-a060ed20c5a0fa60"
+      ],
+      "scope": "M1b · Three restores on one computer · Programmatic operator",
+      "order": 31,
+      "evidence_type": "Controlled local study and offline reader"
+    },
+    {
+      "id": "green-linux-seller",
+      "title": "The owner closed the window. The shop was still visible.",
+      "summary": "A seller ran on a Linux ARM64 server. After its owner closed the Mac window, the public directory still returned a signed listing. How much does that tell a visitor?",
+      "date": "2026-12-15",
+      "date_label": "Field observation",
+      "date_basis": "Linux field record on 15 December 2026",
+      "event_date": "2026-12-15",
+      "publication_date": null,
+      "track": "Radik",
+      "sources": [
+        "milestone-source-4966cc274809cc6f",
+        "milestone-source-cae2b29eacbe18cd"
+      ],
+      "scope": "Linux ARM64 VPS · Mac owner window · Public directory",
+      "order": 32,
+      "evidence_type": "Remote discovery observation"
     }
   ],
   "supporting": [
@@ -1331,6 +1391,24 @@
       "sha256": "d083bcce41393f869fae6511c5da8090fdc5754bcc3f06f5100e2de84d2ffb1a",
       "public_source_url": null,
       "kind": "Study and offline calculator"
+    },
+    {
+      "id": "mill-discovery-choice-reader-zip",
+      "milestone_id": "mill-discovery-choice",
+      "site_path": "/assets/milestones/mill-discovery-choice/After-the-mill-moves.zip",
+      "bytes": 226366,
+      "sha256": "780ba67c3b76f12c7916eb4652fe17720da70e6928efafb3b0656bd585e74899",
+      "public_source_url": null,
+      "kind": "Complete offline reader and public evidence"
+    },
+    {
+      "id": "mill-directory-identity-reader-zip",
+      "milestone_id": "mill-directory-identity",
+      "site_path": "/assets/milestones/mill-directory-identity/RADIK_M1B_READER_EN.zip",
+      "bytes": 137943,
+      "sha256": "c63e2ffbbbeca5bf79a0fc7ffa314769a7c62ada45c38b4caf22e4bfa462e054",
+      "public_source_url": null,
+      "kind": "Complete offline reader and public evidence"
     }
   ],
   "sources": [
@@ -3990,6 +4068,96 @@
       "access_state": "By reference",
       "sha256": "a5a92ad0486ab8532300fe74725ea996ba5a4202ca65c37ec202dce4e263bfd4",
       "bytes": 8920
+    },
+    {
+      "id": "milestone-source-f4c779077c931b50",
+      "title": "GitHub · After the mill moves",
+      "origin": "pinned_repository",
+      "url": "https://github.com/AAkhtanin/radiolaria-radik/tree/20d9c40ccbd672760d154ae45d827a405377b988/docs/public/evidence/mill-discovery-choice",
+      "path": "docs/public/evidence/mill-discovery-choice",
+      "ref": "20d9c40ccbd672760d154ae45d827a405377b988",
+      "source_role": "Pinned publication source",
+      "source_date": null,
+      "checked_at": null,
+      "access_state": "By reference"
+    },
+    {
+      "id": "milestone-source-11758623e57f21cf",
+      "title": "Method and limits · M1–M3",
+      "origin": "pinned_repository",
+      "url": "https://github.com/AAkhtanin/radiolaria-radik/blob/20d9c40ccbd672760d154ae45d827a405377b988/docs/public/evidence/mill-discovery-choice/METHOD.md",
+      "path": "docs/public/evidence/mill-discovery-choice/METHOD.md",
+      "ref": "20d9c40ccbd672760d154ae45d827a405377b988",
+      "source_role": "Pinned publication source",
+      "source_date": null,
+      "checked_at": null,
+      "access_state": "By reference",
+      "sha256": "28fd76ac93439375c71b11444f8d0fb735102c7504d2215afb6b0b9816e2a512",
+      "bytes": 10004
+    },
+    {
+      "id": "milestone-source-e0264ea2fe768385",
+      "title": "GitLab · Download the folder at the same commit",
+      "origin": "pinned_repository",
+      "url": "https://gitlab.com/radiolaria/radik/-/archive/20d9c40ccbd672760d154ae45d827a405377b988/radik-20d9c40ccbd672760d154ae45d827a405377b988.zip?path=docs/public/evidence/mill-discovery-choice",
+      "path": "docs/public/evidence/mill-discovery-choice",
+      "ref": "20d9c40ccbd672760d154ae45d827a405377b988",
+      "source_role": "Pinned publication source",
+      "source_date": null,
+      "checked_at": null,
+      "access_state": "By reference"
+    },
+    {
+      "id": "milestone-source-bd6c31b4176b5c49",
+      "title": "GitHub · How did the kitchen know it was B?",
+      "origin": "pinned_repository",
+      "url": "https://github.com/AAkhtanin/radiolaria-radik/tree/d5a1655d7da7811d5905bb9a5aa9002749704f89/docs/public/evidence/mill-directory-identity",
+      "path": "docs/public/evidence/mill-directory-identity",
+      "ref": "d5a1655d7da7811d5905bb9a5aa9002749704f89",
+      "source_role": "Pinned publication source",
+      "source_date": null,
+      "checked_at": null,
+      "access_state": "By reference"
+    },
+    {
+      "id": "milestone-source-5a34a3aa346e6782",
+      "title": "Method and limits · M1b",
+      "origin": "pinned_repository",
+      "url": "https://github.com/AAkhtanin/radiolaria-radik/blob/d5a1655d7da7811d5905bb9a5aa9002749704f89/docs/public/evidence/mill-directory-identity/METHOD.md",
+      "path": "docs/public/evidence/mill-directory-identity/METHOD.md",
+      "ref": "d5a1655d7da7811d5905bb9a5aa9002749704f89",
+      "source_role": "Pinned publication source",
+      "source_date": null,
+      "checked_at": null,
+      "access_state": "By reference",
+      "sha256": "45d4a3937bfb80dcd0014e8192f5188901db99ca2583b7e57a71122f4086b874",
+      "bytes": 8107
+    },
+    {
+      "id": "milestone-source-a060ed20c5a0fa60",
+      "title": "GitLab · Download the folder at the same commit",
+      "origin": "pinned_repository",
+      "url": "https://gitlab.com/radiolaria/radik/-/archive/d5a1655d7da7811d5905bb9a5aa9002749704f89/radik-d5a1655d7da7811d5905bb9a5aa9002749704f89.zip?path=docs/public/evidence/mill-directory-identity",
+      "path": "docs/public/evidence/mill-directory-identity",
+      "ref": "d5a1655d7da7811d5905bb9a5aa9002749704f89",
+      "source_role": "Pinned publication source",
+      "source_date": null,
+      "checked_at": null,
+      "access_state": "By reference"
+    },
+    {
+      "id": "milestone-source-4966cc274809cc6f",
+      "title": "Linux seller · Setup and field observations",
+      "origin": "pinned_repository",
+      "url": "https://github.com/AAkhtanin/radiolaria-radik/blob/601eef215dd837c7902ffc91a43805bdae02d43d/docs/public/green-r8-rc3/LINUX_EN.md",
+      "path": "docs/public/green-r8-rc3/LINUX_EN.md",
+      "ref": "601eef215dd837c7902ffc91a43805bdae02d43d",
+      "source_role": "Pinned publication source",
+      "source_date": null,
+      "checked_at": null,
+      "access_state": "By reference",
+      "sha256": "206acb645475e334656fd935bdb72f2a497c4c1cb69180f02ca31abf4725d8d7",
+      "bytes": 12689
     }
   ],
   "gallery": {

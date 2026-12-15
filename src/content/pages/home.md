@@ -7,20 +7,14 @@ short_answer: "Radiolaria OS is a computing architecture with a working executio
 genre: "Overview"
 sources: [chapter-intent, chapter-workspace, workspace-fields, chapter-wedding, chapter-football, chapter-method, release, t2-w4-keep-raw, t2-w4-mix-raw, t2-w3-capture, t2-airline-report, t2-authoring-result, chapter-time-memory, authoring-how, architecture-lock, airline-showcase, chapter-verification, t2-atlas-readme, chapter-compute, chapter-experience, t2-reuse-checked, t2-experience-ledger]
 related_pages: [/understand/, /read-with-ai/, /vision/, /demonstrations/workspace/]
-updated_at: '2026-11-09'
+updated_at: '2026-12-15'
 ---
 
 <!-- home-formulas -->
 
-<h2 id="try-the-work-yourself">Try it in Green Cockpit</h2>
+<h2 id="try-the-work-yourself">Open a shop on your Mac. Give a friend one word.</h2>
 
 <!-- green-paths -->
-
-### Green Cockpit R8-RC3
-
-Find a seller with one search word. Request a signed price. After the listing disappears, open the answer you saved.
-
-[Choose your download](/radik/download/) · [See the two-Mac study](/milestones/green-r8-rc3-two-macs/)
 
 <!-- one-request-home -->
 

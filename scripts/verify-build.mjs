@@ -565,7 +565,12 @@ await section('Evidence, publisher sources, and Workspace verification', async (
   }
   const catalogue = html.get('/milestones/').$;
   check(catalogue('#month-2026-12 .milestone-card').first().find('h3 a').attr('href') === '/milestones/green-r8-rc3-two-macs/' && catalogue('#month-2026-12 .milestone-card h3 a[href="/milestones/gutenberg-ninth-box/"]').length===1 && catalogue(`#month-2026-12 #${round2Milestone.id}`).length===1 && catalogue(`#${round2Milestone.id} h3 a`).attr('href') === round2Milestone.evidenceUrl && catalogue(`#${round2Milestone.id} a[href="${round2Milestone.operatorUrl}"]`).length===1, 'Both R8 stories appear in December and Round 2 retains both links');
-  for (const [name,count] of [['All',31],['Radik',16],['Core',15]]) check(catalogue(`button[data-filter="${name}"] span`).text()===String(count),`Milestone count: ${name}`);
+  for (const id of ['mill-discovery-choice', 'mill-directory-identity', 'green-linux-seller']) {
+    const href = '/milestones/' + id + '/';
+    check(catalogue('#month-2026-12 .milestone-card h3 a[href="' + href + '"]').length === 1, 'One December card for ' + id);
+    check(html.has(href), 'Compiled story for ' + id);
+  }
+  for (const [name,count] of [['All',34],['Radik',19],['Core',15]]) check(catalogue(`button[data-filter="${name}"] span`).text()===String(count),`Milestone count: ${name}`);
   check(evidencePublic.records.length === 19, '19 evidenced contributions and releases');
   const $md = markdown.get(route+'index.md').$;
   for (const view of [$,$md]) {

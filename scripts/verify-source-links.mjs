@@ -20,6 +20,14 @@ import { greenReleaseSources } from '../src/lib/green-releases.mjs';
 import { evidenceSources } from '../src/lib/evidence.mjs';
 const evidencePins = new Set(evidenceSources.map(source=>source.url));
 const approvedNavigation = new Set([
+  // Two public mill records and the remote Linux observation. Exact commit links only.
+  'https://github.com/AAkhtanin/radiolaria-radik/tree/20d9c40ccbd672760d154ae45d827a405377b988/docs/public/evidence/mill-discovery-choice',
+  'https://github.com/AAkhtanin/radiolaria-radik/blob/20d9c40ccbd672760d154ae45d827a405377b988/docs/public/evidence/mill-discovery-choice/METHOD.md',
+  'https://gitlab.com/radiolaria/radik/-/archive/20d9c40ccbd672760d154ae45d827a405377b988/radik-20d9c40ccbd672760d154ae45d827a405377b988.zip?path=docs/public/evidence/mill-discovery-choice',
+  'https://github.com/AAkhtanin/radiolaria-radik/tree/d5a1655d7da7811d5905bb9a5aa9002749704f89/docs/public/evidence/mill-directory-identity',
+  'https://github.com/AAkhtanin/radiolaria-radik/blob/d5a1655d7da7811d5905bb9a5aa9002749704f89/docs/public/evidence/mill-directory-identity/METHOD.md',
+  'https://gitlab.com/radiolaria/radik/-/archive/d5a1655d7da7811d5905bb9a5aa9002749704f89/radik-d5a1655d7da7811d5905bb9a5aa9002749704f89.zip?path=docs/public/evidence/mill-directory-identity',
+  'https://github.com/AAkhtanin/radiolaria-radik/blob/601eef215dd837c7902ffc91a43805bdae02d43d/docs/public/green-r8-rc3/LINUX_EN.md',
   'https://github.com/0-draft/identity-deep-dive/blob/16adae435828a13f861557d9479e8d061df27af3/tracks/ietf-wimse/deep-dives/draft-ietf-wimse-aims/README.md#L47',
   'https://github.com/AAkhtanin/hedgehog-os/wiki/Home', 'https://github.com/AAkhtanin/radiolaria-radik/wiki/Home',
   'https://github.com/AAkhtanin/hedgehog-os/wiki/verify-workspace-linux',

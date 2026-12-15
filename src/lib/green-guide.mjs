@@ -1,3 +1,4 @@
+import { greenStories, linuxLink } from './green-stories.mjs';
 import release from '../data/radik-green-21-3.json' with { type: 'json' };
 import images from '../data/site-ux-images.json' with { type: 'json' };
 import { currentGreen as green, green213, greenReleases } from './green-releases.mjs';
@@ -6,11 +7,11 @@ const launch = `${green.guide_route}#first-launch`;
 const warehouse = '/radik/local/#follow-the-stock-count-from-27-to-19-in-warehouse';
 const size = `${(green.bytes / 1_000_000).toFixed(1)} MB`;
 const warehouseCrop = images.assets.find(asset => asset.path === images.warehouse.cropped);
-export const greenMetadata = `Apple silicon · Green Cockpit ${green.version.replace(/^Green /, '')} · ${size}`;
+export const greenMetadata = `Apple silicon · Green Cockpit ${green.version.replace(/^Green /, '')} · Mac download ${size}`;
 const download = `<a class="button button-primary" data-green-download href="${green.download_url}">Download Green Cockpit for Mac</a>`;
 export const greenFirstLaunch = `<a class="text-link" href="${launch}">First launch</a>`;
 export const greenActions = `<div class="guide-actions">${download}${greenFirstLaunch}</div>`;
-export const homeGreenActions = `<div class="hero-actions">${download}<a class="button button-secondary" href="#try-the-work-yourself">See it in action</a></div>`;
+export const homeGreenActions = `<div class="hero-actions">${download}${linuxLink}<a class="rg8-jump" href="#try-the-work-yourself">Try the one-word shop game</a></div>`;
 export const greenReleaseLinks = `[GitHub release page](${green.release_url}) · [GitLab release page](${green.mirror_release_url}) · <a data-direct-source href="${green.source_manifest_url}">Release manifest</a>`;
 
 const [green212] = greenReleases;
@@ -60,18 +61,16 @@ export const warehousePreview = `<figure class="green-screenshot">
   <figcaption>Recorded Warehouse workspace from field guide 21.1-field.2. <a href="${images.warehouse.original}">Open the full screenshot</a>.</figcaption>
 </figure>`;
 
-export const greenPaths = home => `<div class="green-paths">
-  ${warehousePreview}
-  <div class="guide-cards">
-    <section><h3><a href="/radik/play/">Play with two friends</a></h3><p>Use Green Cockpit 21.3-r05 to take the Pizzeria, Bank and Customer roles and compare one training order.</p>${home ? '<p><a href="/radik/checkpoints/#field-run-2026-12-03">Inspect the three-Mac field purchase</a></p>' : ''}</section>
-    <section><h3><a href="${warehouse}">Explore on your own</a></h3><p>Follow the recorded Warehouse count from 27 to 19. Viewing the example needs no model session.</p></section>
-  </div>
+export const greenPaths = home => home ? greenStories : `<div class="guide-cards">
+  <section><h3><a href="/radik/play/">Play with two friends</a></h3><p>One of you runs the bank. One runs a pizzeria. One places an order. What can each of you prove if the bank’s reply goes missing?</p><a href="/milestones/green-21-2-three-macs/#participant-views">Compare the three players’ screens from Green 21.2</a></section>
+  <section><h3><a href="/demonstrations/gutenberg/">Try the ninth box in your browser</a></h3><p>A model wrote a packing program. A printer offered heavier paper for free. Change the paper and see why the buyer had to rethink the order.</p></section>
+  <section><h3><a href="${warehouse}">Replay the Warehouse count</a></h3><p>Explore an earlier local example on your own. Can you change the stock count from 27 to 19 without recounting the loose filters?</p></section>
 </div>`;
 
 export function downloadChoices(presentationUrl) {
   const cover = images.assets.find(asset => asset.path === images.presentation);
   return `<div class="guide-cards download-choices">
-  <section><h2 id="radik-green-for-mac">Green Cockpit for Mac</h2><p>${greenMetadata}</p><p>Find a seller, request a signed price and reopen the saved answer.</p>${greenActions}</section>
+  <section><h2 id="radik-green-for-mac">Green Cockpit for Mac</h2><p>${greenMetadata}</p><p>Open a shop on your Mac. Give a friend one search word. Can they tell you your price and how many you have left?</p>${greenActions}</section>
   <section><h2>Visual presentation</h2><img src="${cover.path}" width="${cover.width}" height="${cover.height}" alt="Cover of the Radiolaria Reference v0.1 visual presentation" decoding="async"><p><a class="button button-secondary" data-release-open="presentation" href="${presentationUrl}">Open PDF</a></p></section>
   <section><h2>Read with AI</h2><p>Start with a guide for your assistant and follow its source links.</p><p><a class="button button-secondary" href="/read-with-ai/">Read with AI</a></p></section>
 </div>`;

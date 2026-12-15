@@ -7,7 +7,7 @@ short_answer: "Try Radiolaria in a shared training game or explore a recorded re
 genre: "Application guide"
 sources: ["radik-green-21-3-guide", "radik-green-21-3-rehearsal", "radik-green-field-and-live", "radik-green-21-2-field-purchase", "radik-green-21-2-guide", "radik-green-21-2-report"]
 related_pages: ["/radik/download/", "/radik/play/", "/radik/local/", "/radik/checkpoints/"]
-updated_at: "2026-12-03"
+updated_at: "2026-12-15"
 ---
 
 <!-- green-actions -->
@@ -16,13 +16,17 @@ updated_at: "2026-12-03"
 
 <h2 id="choose-your-first-task">Choose what to try</h2>
 
-### Green Cockpit R8-RC3
+### Open a shop on your Mac
 
-Find a seller with one search word. Request a signed price. After the listing disappears, open the answer you saved.
+Invent one product. Set a price and a stock count. Keep both secret and send a friend one search word. When they read the two numbers back to you, change the price and try again. What can they still show you after you take the shop down?
 
-[Choose your download](/radik/download/) · [See the two-Mac study](/milestones/green-r8-rc3-two-macs/)
+[Set up a shop in Green](/radik/download/#open-green) · [What the buyer kept offline](/milestones/green-r8-rc3-two-macs/) · [Run a shop on Linux](/radik/download/#choose-a-package)
 
 <!-- green-paths -->
+
+### What can the kitchen decide for itself?
+
+[Follow the mill to a new directory](/milestones/mill-discovery-choice/), [change the fingerprint](/milestones/mill-directory-identity/) or [see what stayed visible on Linux](/milestones/green-linux-seller/).
 
 <h2 id="create-a-room-share-one-code-make-the-decisions-yourself">How Online Pizzeria works in 21.3-r05</h2>
 
