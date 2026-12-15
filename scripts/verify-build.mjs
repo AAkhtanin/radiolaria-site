@@ -610,6 +610,19 @@ await section('Evidence, publisher sources, and Workspace verification', async (
       'PDF v2 is identified as a historical brief');
     check(details.find('h4').filter((_, node) => view(node).text() === 'Case record format')
       .next('p').text() === round2.case_record_format.summary, 'Record format is separate from the reproduction result');
+    const jumpTargets = view('.evidence-jumps a').toArray().map(a => view(a).attr('href'));
+    check(isDeepEqualJSON(jumpTargets, evidencePublic.page.groups.map(g => '#' + g.id)),
+      'Evidence navigation links each public group once');
+    for (const id of ['aaif-prior-context-replay','agentproto-mailbox-reply-correlation']) {
+      const card = view('#' + id).closest('article');
+      check(card.length === 1 && card.find('.evidence-action').length === 1 &&
+        card.find('p').first().text().includes(evidencePublic.records.find(r=>r.id===id)?.status || 'MISSING'),
+        'Evidence shows one external source and a status for ' + id);
+    }
+    const ack = view('#openssf-guide-acknowledgement').closest('article');
+    check(ack.find('.evidence-action').attr('href')?.includes('acknowledgements.html') &&
+      ack.text().includes('David A. Wheeler') && !ack.text().includes('undefined'),
+      'The guide links its acknowledgements first and retains the byline');
     const signingCard = view('#openssf-model-signing-binding').closest('article');
     const signingPR = signingCard.find('a[href="https://github.com/ossf/model-signing-spec/pull/21"]');
     check(signingPR.length === 1 && !signingPR.parents('details').length, 'Model Signing has one visible PR link');

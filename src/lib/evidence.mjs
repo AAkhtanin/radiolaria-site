@@ -101,7 +101,8 @@ ${reproducibility(record)}
 
 export function evidenceBody() {
   const verify = data.verify;
-  return [...data.page.groups.map(group => `<section class="evidence-group evidence-group-${group.id}">
+  const jumps = '<nav aria-label="Evidence sections" class="evidence-jumps"><p><a href="#highlights">Replays and releases</a> · <a href="#records">Implementations and publications</a> · <a href="#open">Open contributions</a></p></nav>';
+  return [jumps, ...data.page.groups.map(group => `<section class="evidence-group evidence-group-${group.id}">
 <h2 id="${group.id}">${escape(group.label)}</h2>
 ${group.note ? `<p class="evidence-scope">${escape(group.note)}</p>` : ''}
 <div class="evidence-records">${data.records.filter(record=>record.group===group.id).map(recordMarkup).join('\n')}</div>

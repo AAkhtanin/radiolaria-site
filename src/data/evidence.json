@@ -18,10 +18,10 @@
       {
         "id": "open",
         "label": "Open contributions",
-        "note": "Status checked on 11 December 2026. An approval records a reviewer’s decision. The linked pull request shows whether the change has merged."
+        "note": "Status checked on 15 December 2026. The linked pull requests show each reviewer’s decision and the current merge status."
       }
     ],
-    "updated_at": "2026-12-11"
+    "updated_at": "2026-12-15"
   },
   "records": [
     {
@@ -62,7 +62,7 @@
           "url": "https://aaif-direct.bitgrit.net/round2/MANIFEST.sha256"
         }
       ],
-      "reviewed_on": "2026-12-11",
+      "reviewed_on": "2026-12-15",
       "event_date": "2026-12-08",
       "release": "radiolaria-os-reference-g6b6f-v01",
       "revisions": [
@@ -164,7 +164,7 @@
       ],
       "pdf_note": "The three-page brief links to the 12:37 UTC update on 10 December 2026. The operator published Revision 6 later that day. The live files may change again.",
       "case_record_format": {
-        "summary": "All 49 entries in the Revision 6 manifest matched. Bitgrit initially reported 11 of 11 valid records using a locally modified validator. The baseline maintainer independently reproduced Andrii Akhtanin’s 8/11 result with the published validator at cf4ab1f and corrected the schema and validator in version 0.2.1 (f70a5f6). All 11 unchanged records now pass both the Python validator and the JSON Schema checks.",
+        "summary": "All 49 entries in the Revision 6 manifest matched. Bitgrit initially reported 11 of 11 valid records using a locally modified validator. The baseline maintainer independently reproduced Andrii Akhtanin’s 8/11 result with the published validator at cf4ab1f and corrected the schema and validator in version 0.2.1 (f70a5f6). All 11 unchanged records now pass both the Python validator and the JSON Schema checks. Following a review by Marc Molas and Andrii Akhtanin, the baseline maintainer clarified what the submitted run showed. Format 0.3.1 lets a record cite a separate source for each claim. Revision 6 remains unchanged, including the difference between the operator’s matrix and the record for case 5a.",
         "sources": [
           {
             "label": "Operator clarification · 11 Dec 2026",
@@ -185,6 +185,18 @@
           {
             "label": "Schema and validator 0.2.1",
             "url": "https://github.com/wlad232/aaif-round2-baseline/commit/f70a5f69b51cd68ea6645893ef0e04046450017a"
+          },
+          {
+            "label": "Case 3 and 5a review",
+            "url": "https://github.com/aaif/wg-identity-and-trust/issues/32#issuecomment-7693015076"
+          },
+          {
+            "label": "Maintainer’s response · 15 Dec 2026",
+            "url": "https://github.com/aaif/wg-identity-and-trust/issues/32#issuecomment-7727835457"
+          },
+          {
+            "label": "Mapping corrections · Format 0.3.1",
+            "url": "https://github.com/wlad232/aaif-round2-baseline/blob/0e2f9d4127d04e316f8f7d80ee2b88af4faf9110/mapping.md#L26-L34"
           }
         ]
       }
@@ -274,6 +286,79 @@
       "event_date": "2026-11-01",
       "date_basis": "Merge of PR #385",
       "details": "The corpus credits AAkhtanin for the renewal sequence. PR #385 links three follow-up findings to these four cases. The v0.38.0 release on 22 November is a later snapshot."
+    },
+    {
+      "id": "aaif-prior-context-replay",
+      "group": "records",
+      "project": "AAIF Accuracy & Reliability · #22",
+      "status": "Independent reproduction reported",
+      "title": "Did the answer change when the instruction changed?",
+      "summary": "All three implementations returned [2] for urgent items. When the stored instruction expanded to all items requiring review, only one returned [2, 4]. Rafael (@raffr85) reproduced all six Radiolaria cases and cross-checked them with ARE v0.2.",
+      "scope": "Three pairs of deterministic tests. The question stayed the same. No model calls were made.",
+      "sources": [
+        {
+          "label": "Read the independent report",
+          "url": "https://github.com/aaif/wg-accuracy-and-reliability/issues/22#issuecomment-7654223699"
+        },
+        {
+          "label": "Reproduce the six cases",
+          "url": "https://github.com/aaif/wg-accuracy-and-reliability/issues/22#issuecomment-7635861166",
+          "placement": "action"
+        },
+        {
+          "label": "Radiolaria result validator",
+          "url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/hedgehog/kernel/work_composition_v01.py#L456-L471"
+        },
+        {
+          "label": "ARE v0.2 · Four input records",
+          "url": "https://github.com/tubban1/agent-ready-engineering/blob/4ccc0f3dbca52cb2e4266443a6c61c22cf6e8ac3/benchmark/failure-detection/design.mjs#L4-L11"
+        }
+      ],
+      "reviewed_on": "2026-12-15",
+      "event_date": "2026-12-12",
+      "date_basis": "Reproduction reported",
+      "details": [
+        "Andrii Akhtanin kept the question fixed and varied the scope recorded in a prior turn. One implementation used the stored scope. Another always selected urgent items. The third received the scope and ignored it. The validator rejected all six attempts to use the audit step’s reference for the answer step.",
+        "The same report describes a separate study involving 36 model sessions. Those sessions are outside this six-case reproduction."
+      ]
+    },
+    {
+      "id": "agentproto-mailbox-reply-correlation",
+      "group": "records",
+      "project": "AgentProto · LoRa mailbox",
+      "status": "Individual Internet-Draft · Revision 01",
+      "title": "Does the reply match the request?",
+      "summary": "Justin Kintzele credits Andrii Akhtanin (Radiolaria) for a test that swaps replies between requests and for identifying a consistency check between a retry flag and the signed status code.",
+      "scope": "The author submitted this draft to the AgentProto working group in an individual capacity.",
+      "sources": [
+        {
+          "label": "Read the author’s acknowledgement",
+          "url": "https://github.com/jdieselny/aix-core/blob/3c79e07756bd02d9af25e3fa430d34c98e10b421/docs/draft-kintzele-agentproto-lora-idempotent-mailbox-01.md#L245-L249"
+        },
+        {
+          "label": "View revision 01 on IETF Datatracker",
+          "url": "https://datatracker.ietf.org/doc/draft-kintzele-agentproto-lora-idempotent-mailbox/01/",
+          "placement": "action"
+        },
+        {
+          "label": "Check the retry flag",
+          "url": "https://github.com/jdieselny/aix-core/blob/3c79e07756bd02d9af25e3fa430d34c98e10b421/docs/draft-kintzele-agentproto-lora-idempotent-mailbox-01.md#L145"
+        },
+        {
+          "label": "Reply correlation in the draft",
+          "url": "https://github.com/jdieselny/aix-core/blob/3c79e07756bd02d9af25e3fa430d34c98e10b421/docs/draft-kintzele-agentproto-lora-idempotent-mailbox-01.md#L229"
+        },
+        {
+          "label": "Author’s announcement",
+          "url": "https://mailarchive.ietf.org/arch/msg/agentproto/yOBefLwVGTP7OW6aDP5iqVxaRLQ/"
+        }
+      ],
+      "reviewed_on": "2026-12-15",
+      "event_date": "2026-12-13",
+      "date_basis": "Draft published",
+      "details": [
+        "The draft credits the B1-6 swapped-reply test. It also specifies that when a JSON record carries retry_safe, its value must agree with the signed status_code."
+      ]
     },
     {
       "id": "aae-task-handoff",
@@ -369,23 +454,21 @@
       "project": "OpenSSF · Developer guide",
       "status": "Published acknowledgement",
       "title": "Finding and Fixing Software Vulnerabilities Using AI",
-      "summary": "David A. Wheeler added this paragraph to §4.3.4 after a proposal from Radiolaria’s Andrii Akhtanin. An approval gate should check the exact change it is about to accept, using evidence the agent cannot alter. CI should run the tests on that commit. An approval for one revision does not carry over to a later one.",
-      "example": "A Radiolaria kernel test exercises the same rule at execution time. When the inputs or validation code change, a prior success record can still pass structural checks. The runtime calls the designated validator for the current inputs and blocks the action before the executor runs if validation fails.",
-      "scope": "The guide credits Andrii Akhtanin in §8, Acknowledgements.",
+      "summary": "The OpenSSF developer guide names Andrii Akhtanin among its contributors and reviewers in §8. The same update added guidance in §4.3.4 on checking the exact revision under review.",
+      "scope": "Guide by David A. Wheeler and OpenSSF Contributors.",
       "sources": [
         {
-          "label": "Read the paragraph in §4.3.4",
-          "url": "https://best.openssf.org/Finding-and-Fixing-Vulnerabilities-Using-AI/preparing-the-sandbox.html#establish-a-human-gate-and-kill-switch:~:text=Counteract%20agent%20bypasses"
+          "label": "Read the acknowledgements (§8)",
+          "url": "https://best.openssf.org/Finding-and-Fixing-Vulnerabilities-Using-AI/acknowledgements.html#acknowledgements:~:text=Andrii%20Akhtanin"
         },
         {
-          "label": "Read the acknowledgements (§8)",
-          "url": "https://best.openssf.org/Finding-and-Fixing-Vulnerabilities-Using-AI/acknowledgements.html#acknowledgements:~:text=Andrii%20Akhtanin",
+          "label": "Read the paragraph in §4.3.4",
+          "url": "https://best.openssf.org/Finding-and-Fixing-Vulnerabilities-Using-AI/preparing-the-sandbox.html#establish-a-human-gate-and-kill-switch:~:text=Counteract%20agent%20bypasses",
           "placement": "action"
         },
         {
-          "label": "View the Radiolaria kernel test",
-          "url": "https://github.com/AAkhtanin/hedgehog-os/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/tests/test_action_packet_portability_v01.py#L1378",
-          "placement": "example"
+          "label": "Related Radiolaria example · Kernel test",
+          "url": "https://github.com/AAkhtanin/hedgehog-os/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/tests/test_action_packet_portability_v01.py#L1378"
         },
         {
           "label": "Pinned paragraph (§4.3.4)",
@@ -396,7 +479,7 @@
           "url": "https://github.com/ossf/wg-best-practices-os-developers/blob/88d530c8a4aede9e972154168c4ee4b559178104/docs/Finding-and-Fixing-Vulnerabilities-Using-AI/acknowledgements.html#L34"
         },
         {
-          "label": "Publication commit",
+          "label": "Publication commit by David A. Wheeler",
           "url": "https://github.com/ossf/wg-best-practices-os-developers/commit/88d530c8a4aede9e972154168c4ee4b559178104"
         },
         {
@@ -404,9 +487,12 @@
           "url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/tests/test_action_packet_portability_v01.py#L1378"
         }
       ],
-      "reviewed_on": "2026-12-10",
+      "reviewed_on": "2026-12-15",
       "event_date": "2026-12-09",
-      "date_basis": "Source commit adding the acknowledgement"
+      "date_basis": "Source commit adding the acknowledgement",
+      "details": [
+        "A separate Radiolaria kernel test changes the inputs or the validation code after a successful check. The runtime validates the current inputs again before execution."
+      ]
     },
     {
       "id": "correctover-attempt-history",
@@ -477,12 +563,29 @@
         {
           "label": "Reference reader · Match the action ID",
           "url": "https://github.com/astrogilda-forks/wg-observability-and-traceability/blob/2cda31d4ce54ef7495c7ed83d683f5b77a4c69f9/test-kit/run.py#L95-L104"
+        },
+        {
+          "label": "P4 · Nine exports and experiment",
+          "url": "https://github.com/aaif/wg-observability-and-traceability/issues/82#issuecomment-7636799584"
+        },
+        {
+          "label": "P4 · Independent reader report",
+          "url": "https://github.com/aaif/wg-observability-and-traceability/issues/82#issuecomment-7684117704"
+        },
+        {
+          "label": "P4 · What the first export shows",
+          "url": "https://github.com/aaif/wg-observability-and-traceability/issues/82#issuecomment-7719700413"
+        },
+        {
+          "label": "P4 · Same proposed destination",
+          "url": "https://github.com/AAkhtanin/radiolaria-experiments/blob/6a87887a23b47ba27f937325e99b38a7de74459c/experiments/p4-approval-binding/exports/new-id-same.otlp.json"
         }
       ],
-      "reviewed_on": "2026-12-11",
+      "reviewed_on": "2026-12-15",
       "event_date": "2026-12-11",
       "details": [
-        "The fourth export adds P3’s creation receipt to a case where P1’s receipt is missing. Both actions belong to the same tenant. P2’s update still refers to T-1042. The fixture author checked this synthetic export with a local reader."
+        "The fourth export adds P3’s creation receipt to a case where P1’s receipt is missing. Both actions belong to the same tenant. P2’s update still refers to T-1042. The fixture author checked this synthetic export with a local reader.",
+        "In a follow-up, another contributor checked nine synthetic Radiolaria exports with a separate reader. In one export, P1 and P4 proposed the same destination. Only P1 had a recorded approval. P4’s approval remained unknown, and the export showed no submission for P4."
       ]
     },
     {
@@ -522,7 +625,7 @@
       "id": "finos-mi-18",
       "group": "open",
       "project": "FINOS · AI Governance Framework #422",
-      "status": "APPROVED, not merged",
+      "status": "Open PR · Reviewer approval recorded",
       "title": "Renewing authority preserves the existing commitment",
       "summary": "The proposed MI-18 text keeps the commitment and reconciliation state of the same logical action when authority changes. A new authority record alone cannot show that earlier capacity remains unused.",
       "scope": "Andrii Akhtanin is credited as a co-author of the change.",
@@ -549,13 +652,13 @@
           "url": "https://github.com/finos/ai-governance-framework/pull/422#pullrequestreview-6241570065"
         }
       ],
-      "reviewed_on": "2026-12-10"
+      "reviewed_on": "2026-12-15"
     },
     {
       "id": "openid-aiim-commerce",
       "group": "open",
       "project": "OpenID AIIM · #27",
-      "status": "APPROVED, not merged",
+      "status": "Open PR · Reviewer approval recorded",
       "title": "A later refusal leaves the earlier outcome unknown",
       "summary": "Revision 3 credits Radiolaria’s author for late approval, recovery and acceptance cases. In Case 6, a verified refusal of attempt B leaves the outcome of attempt A unresolved.",
       "scope": "Proposed use case for an agent buying from a new merchant.",
@@ -582,7 +685,7 @@
           "url": "https://github.com/npgovintarajan/cg-ai-identity-management/blob/47fb442075f141a147c317ca43af68132a43076f/deliverable/use-cases/agentic-commerce-revision-4.md#L708-L714"
         }
       ],
-      "reviewed_on": "2026-12-10",
+      "reviewed_on": "2026-12-15",
       "details": "The seven cases in revision 3 also appear in the proposed revision 4. In case 6, attempt B is refused before dispatch. The outcome of attempt A is still unknown. Each revision has its own review history."
     },
     {
@@ -616,7 +719,7 @@
           "url": "https://github.com/praneeth2k3/wg-workflows-and-process-integration/commit/d1d08722db4520edaf59ba9997ab7cfc7699eb5b"
         }
       ],
-      "reviewed_on": "2026-12-11",
+      "reviewed_on": "2026-12-15",
       "details": "On 10 December 2026 a reviewer requested changes to the wider proposal, including a link from a workflow pattern to P6. The three proposed sentences remain in the contributor’s branch."
     },
     {
@@ -659,7 +762,7 @@
           "placement": "action"
         }
       ],
-      "reviewed_on": "2026-12-11",
+      "reviewed_on": "2026-12-15",
       "event_date": "2026-11-20",
       "details": [
         "In one layout, config.json points to repository X. In the other, it points to Y. The vectors assume the model statement has already passed verification. The same dependency statement matches only the first layout. The expected results are “established” and “not established”.",

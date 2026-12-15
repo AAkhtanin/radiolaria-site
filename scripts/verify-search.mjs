@@ -46,7 +46,7 @@ const queries = [
   [rehearsalQuery,'/radik/checkpoints/'], ['One purchase across independent owners','/radik/field-and-live/'],
   ['Revision 6','/evidence/'], ['Download from GitLab','/radik/download/'],
   ['Bitgrit','/evidence/'], ['Three reference demos match','/milestones/'], ['author_operated','/evidence/'], ['AP2 local controls','/evidence/'], ['Verify on Linux','/demonstrations/workspace/'],
-  ...['Correctover','T-2048','fourth record','Model Signing','Wheeler','Round 2'].map(query=>[query,'/evidence/']),
+  ...['Correctover','T-2048','fourth record','Model Signing','Wheeler','Round 2','Kintzele','stored instruction','AgentProto','P4 approval'].map(query=>[query,'/evidence/']),
   ['Radiolaria','/'],['Hedgehog','/read-with-ai/start/'],
   ['Work','/understand/'],['Root','/understand/'],['memory','/understand/']
 ];
