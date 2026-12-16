@@ -6,7 +6,7 @@ visitor_question: "What does this record show?"
 short_answer: "Three owners asked different questions and completed a 19.25 GAME EUR purchase. The saved answers reopened after restart; both supplied copies of the 18-span purchase trace are byte-identical."
 genre: "milestone"
 sources: ["milestone-source-5c1ccc25fd5d88f4", "milestone-source-001a9dcfa0417b03", "milestone-source-1f57ac191f5541e7", "milestone-source-c4f6786291a92286", "milestone-source-21a707078d2edbf2", "milestone-source-83b3d1eb08660d6e", "milestone-source-d05d8748ae016447", "milestone-source-e3a861bbc98ebcc8", "milestone-source-579822df2c0ffa05"]
-related_pages: ["/milestones/", "/milestones/green-21-2-three-macs/"]
+related_pages: ["/understand/multiroot/#otlp", "/milestones/", "/milestones/green-21-2-three-macs/"]
 updated_at: "2026-12-04"
 ---
 

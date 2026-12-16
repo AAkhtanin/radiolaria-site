@@ -31,7 +31,7 @@ const zenodoDoi = 'https://doi.org/10.5281/zenodo.23054590';
 const reportPrefix = `review/evidence-a2-${policy.mode}`;
 const contentRoutes = ['/', '/vision/', '/understand/', '/demonstrations/', '/demonstrations/workspace/', '/build/', '/research/', '/about/', '/read-with-ai/', '/read-with-ai/start/', '/workshop/', '/workshop/work-assistant-handoff/', '/downloads/'];
 contentRoutes.push('/downloads/source-links/');
-contentRoutes.push('/understand/one-request/');
+contentRoutes.push('/understand/one-request/', '/understand/multiroot/');
 contentRoutes.push(...radikRoutes, ...milestoneRoutes, '/evidence/');
 contentRoutes.push('/demonstrations/wedding/', '/demonstrations/football/', '/demonstrations/sentinel/', '/demonstrations/testflix/', '/demonstrations/airline/', '/demonstrations/supplier/', '/demonstrations/experience/', '/demonstrations/external-drs/', '/research/incident-atlas/', '/research/geometry/', '/build/football-authorship/', '/understand/growth/', '/understand/one-kernel/');
 const requiredCaseIds = ['workspace','wedding','football','sentinel','testflix','airline','supplier','experience','external-drs','incident-atlas'];
@@ -564,13 +564,16 @@ await section('Evidence, publisher sources, and Workspace verification', async (
     check(pdf.length === brief.bytes && digest(pdf) === brief.sha256 && pdf.subarray(0,5).toString()==='%PDF-','Exact Evidence brief bytes',brief.href);
   }
   const catalogue = html.get('/milestones/').$;
-  check(catalogue('#month-2026-12 .milestone-card').first().find('h3 a').attr('href') === '/milestones/green-r8-rc3-two-macs/' && catalogue('#month-2026-12 .milestone-card h3 a[href="/milestones/gutenberg-ninth-box/"]').length===1 && catalogue(`#month-2026-12 #${round2Milestone.id}`).length===1 && catalogue(`#${round2Milestone.id} h3 a`).attr('href') === round2Milestone.evidenceUrl && catalogue(`#${round2Milestone.id} a[href="${round2Milestone.operatorUrl}"]`).length===1, 'Both R8 stories appear in December and Round 2 retains both links');
+  check(catalogue('#month-2026-12 .milestone-card').first().find('h3 a').attr('href') === '/milestones/multiroot-evidence/' && catalogue('#month-2026-12 .milestone-card h3 a[href="/milestones/green-r8-rc3-two-macs/"]').length===1 && catalogue('#month-2026-12 .milestone-card h3 a[href="/milestones/gutenberg-ninth-box/"]').length===1 && catalogue(`#month-2026-12 #${round2Milestone.id}`).length===1 && catalogue(`#${round2Milestone.id} h3 a`).attr('href') === round2Milestone.evidenceUrl && catalogue(`#${round2Milestone.id} a[href="${round2Milestone.operatorUrl}"]`).length===1, 'Both R8 stories appear in December and Round 2 retains both links');
   for (const id of ['mill-discovery-choice', 'mill-directory-identity', 'green-linux-seller']) {
     const href = '/milestones/' + id + '/';
     check(catalogue('#month-2026-12 .milestone-card h3 a[href="' + href + '"]').length === 1, 'One December card for ' + id);
     check(html.has(href), 'Compiled story for ' + id);
   }
-  for (const [name,count] of [['All',34],['Radik',19],['Core',15]]) check(catalogue(`button[data-filter="${name}"] span`).text()===String(count),`Milestone count: ${name}`);
+  for (const [name,count] of [['All',35],['Radik',20],['Core',15]]) check(catalogue(`button[data-filter="${name}"] span`).text()===String(count),`Milestone count: ${name}`);
+  check(catalogue('a.mr-bookmark[href="/milestones/multiroot-evidence/"]').length === 1, 'Math bookmark points to the same milestone');
+  const multiMap = html.get('/understand/multiroot/').$;
+  check(multiMap('#mr-work #chart0 svg').length === 2 && multiMap('#otlp tbody tr').length === 18, 'MultiRoot includes both pizza diagrams and the 18 recorded spans');
   check(evidencePublic.records.length === 19, '19 evidenced contributions and releases');
   const $md = markdown.get(route+'index.md').$;
   for (const view of [$,$md]) {

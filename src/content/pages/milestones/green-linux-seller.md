@@ -6,7 +6,7 @@ visitor_question: "What did the public directory return after the Mac owner wind
 short_answer: "The remote seller remained listed. Getting a new price directly from the seller requires a separate exchange."
 genre: "milestone"
 sources: ["milestone-source-4966cc274809cc6f", "milestone-source-cae2b29eacbe18cd"]
-related_pages: ["/milestones/", "/milestones/green-r8-rc3-two-macs/", "/radik/download/"]
+related_pages: ["/understand/multiroot/#linux", "/milestones/", "/milestones/green-r8-rc3-two-macs/", "/radik/download/"]
 updated_at: "2026-12-16"
 ---
 

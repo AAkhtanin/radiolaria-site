@@ -6,6 +6,10 @@ import HeroVisualSlot from '../components/HeroVisualSlot.astro';
 import ReaderActions from '../components/ReaderActions.astro';
 import MilestoneFilters from '../components/MilestoneFilters.astro';
 import '../styles/milestones.css';
+import '../styles/multiroot.css';
+import { withMultiRootArt } from '../lib/multiroot-art.mjs';
+import multiRootMapScript from '../scripts/multiroot-map.js?url';
+import multiRootMathScript from '../scripts/multiroot-math.js?url';
 import '../styles/evidence.css';
 import { evidencePage } from '../lib/evidence.mjs';
 import CaseCard from '../components/CaseCard.astro';
@@ -31,7 +35,7 @@ const catalogue = page.id === 'demonstrations';
 const toc = headings.filter(heading => heading.depth === 2);
 const milestone = page.route.startsWith('/milestones/');
 const evidence = page.id === 'evidence';
-const showToc = !catalogue && !milestone && !evidence && toc.length >= 3;
+const showToc = page.id !== 'multiroot' && !catalogue && !milestone && !evidence && toc.length >= 3;
 const label = page.genre.replaceAll('_', ' ').replaceAll('-', ' ');
 const caseInfo = cases.find(c => c.id === page.id);
 ---
@@ -75,7 +79,7 @@ const caseInfo = cases.find(c => c.id === page.id);
         {catalogue ? <div class="prose reading-content catalogue-content">
           <div class="case-grid">{sections.filter(section => section.type === 'case-card').map(section => <CaseCard html={section.html} caseId={section.id} />)}</div>
           {sections.filter(section => section.type !== 'case-card').map(section => <section class="content-section" data-section={section.id} data-section-type={section.type} set:html={section.html} />)}
-        </div> : <div class:list={['prose reading-content', { 'rla-architecture': oneRequest }]} set:html={html} />}
+        </div> : <div class:list={['prose reading-content', { 'rla-architecture': oneRequest }]} set:html={withMultiRootArt(page.id, html)} />}
       </div>
       {compact && <div class="guide-page-details" data-pagefind-ignore>
         {showToc && <details><summary>On this page</summary>
@@ -87,5 +91,7 @@ const caseInfo = cases.find(c => c.id === page.id);
     </>}
   </article>
   {milestone && <MilestoneFilters />}
+  {page.id === 'multiroot' && <script is:inline src={multiRootMapScript} defer></script>}
+  {page.id === 'milestone-multiroot-evidence' && <script is:inline src={multiRootMathScript} defer></script>}
   {['radik-play', 'radik-customer'].includes(page.id) && <script is:inline src={radikCopyOrderPath} defer></script>}
 </BaseLayout>

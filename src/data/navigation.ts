@@ -15,6 +15,7 @@ export const routeLabels: Record<string, string> = {
   '/': 'Home',
   '/vision/': 'Vision',
   '/understand/': 'Understand',
+  '/understand/multiroot/': 'MultiRoot',
   '/demonstrations/': 'Demonstrations',
   '/demonstrations/workspace/': 'Workspace',
   '/demonstrations/wedding/': 'Wedding',

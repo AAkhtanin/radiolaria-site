@@ -6,7 +6,7 @@ visitor_question: "What happens to a signed price when the seller withdraws a li
 short_answer: "The buyer reopened both signed prices offline after restart. Each listing had disappeared from search before expiry."
 genre: "milestone"
 sources: ["milestone-source-6bc4321887d43431", "milestone-source-6383de6f592d1955", "milestone-source-06f5ec07f452d51c"]
-related_pages: ["/milestones/", "/milestones/gutenberg-ninth-box/", "/radik/download/"]
+related_pages: ["/understand/multiroot/#two", "/milestones/", "/milestones/gutenberg-ninth-box/", "/radik/download/"]
 updated_at: "2026-12-15"
 ---
 

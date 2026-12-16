@@ -37,6 +37,12 @@ function catalogueBody() {
   const options = [['All', entries.length], ...['Radik', 'Core'].map(track => [track, entries.filter(item => item.track === track).length])];
   return `<p><a href="${supportingRoute}">Supporting records</a> cover earlier trials, corrections and releases connected to these stories.</p>
 
+<a class="mr-bookmark" href="/milestones/multiroot-evidence/">
+  <svg viewBox="0 0 66 66" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g fill="#5542a5"><circle cx="12" cy="10" r="5"/><circle cx="12" cy="25" r="5"/><circle cx="12" cy="40" r="5"/></g><g fill="#10665c"><circle cx="33" cy="10" r="5"/><circle cx="33" cy="25" r="5"/><circle cx="33" cy="40" r="5"/><circle cx="33" cy="55" r="5"/></g><g fill="#99501c"><circle cx="54" cy="25" r="5"/><circle cx="54" cy="55" r="5"/></g><path d="M7 55h10M49 10h10M49 40h10" stroke="#9e97b8" stroke-width="2.5" stroke-linecap="round"/></svg>
+  <span><span class="mr-b-name">MultiRoot · Mathematics</span><span class="mr-b-title">What survives the loss of one export?</span></span>
+  <span class="mr-b-formula">min(2, 3, 2, 2) = 2 &gt; 1</span><span class="mr-b-arrow" aria-hidden="true">→</span>
+</a>
+
 ${filters(options, 'milestones')}
 
 ${[...months].map(([month, items]) => `<div class="milestone-month" data-filter-group id="month-${month}">

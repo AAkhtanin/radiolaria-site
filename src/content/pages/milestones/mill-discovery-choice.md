@@ -6,7 +6,7 @@ visitor_question: "Can a kitchen find a mill after it moves, and can its cook re
 short_answer: "The kitchen checked the new directory before searching. In a separate handoff the cook could refuse the bag locally. Purchasing approval left that decision open."
 genre: "milestone"
 sources: ["milestone-source-f4c779077c931b50", "milestone-source-11758623e57f21cf", "milestone-source-e0264ea2fe768385", "milestone-source-cae2b29eacbe18cd"]
-related_pages: ["/milestones/", "/milestones/mill-directory-identity/", "/radik/download/"]
+related_pages: ["/understand/multiroot/#move", "/milestones/", "/milestones/mill-directory-identity/", "/radik/download/"]
 updated_at: "2026-12-16"
 ---
 

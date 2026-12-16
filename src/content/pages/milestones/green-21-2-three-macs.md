@@ -6,7 +6,7 @@ visitor_question: "What does this record show?"
 short_answer: "The customer lost the bank’s reply, then found the same kitchen ticket as the pizzeria. Three participants’ captures and eleven signatures connect the stages of one training purchase."
 genre: "milestone"
 sources: ["milestone-source-b528e5d2ecde2b10", "milestone-source-fb1113a98581abdf", "milestone-source-8e23cd74821bfee9", "milestone-source-e3bf4c243a5f19f2", "milestone-source-c6848455c0114169", "milestone-source-f985f8c13e313593", "milestone-source-1ff683e0e54e3161", "milestone-source-f2f08bd4ea0b28b1"]
-related_pages: ["/milestones/", "/milestones/green-21-3-live-questions/", "/milestones/station-workshop-owner-decision/"]
+related_pages: ["/understand/multiroot/#pizza", "/milestones/multiroot-evidence/", "/milestones/", "/milestones/green-21-3-live-questions/", "/milestones/station-workshop-owner-decision/"]
 updated_at: "2026-12-04"
 ---
 

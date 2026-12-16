@@ -20,6 +20,8 @@ The [Workspace demonstration](/demonstrations/workspace/) is a complete first pa
 
 <!-- one-request-understand -->
 
+[Explore MultiRoot](/understand/multiroot/). Select an owner to see its exchanges, then follow a [recorded purchase](/understand/multiroot/#pizza) and its [mathematical analysis](/milestones/multiroot-evidence/).
+
 ## From a human question to an inspectable mechanism
 
 Begin with what someone is trying to do and what changed. Then name the mechanism that carries that relationship: **Work** is bounded computation with a real input and result; **Root** is an owner's local decision role; **DRS** qualifies sources and useful memory for current use. A **BSEP**, or Bounded Semantic Evidence Packet, supplies structured context for semantic work, including uncertainty and limits.

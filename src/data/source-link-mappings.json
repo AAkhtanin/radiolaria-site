@@ -13372,6 +13372,195 @@
   ],
   "exceptions": [
     {
+      "original_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/hedgehog/kernel/multiroot_v01.py#L846-L889",
+      "reason": "Pinned MultiRoot publication link. No byte-verified mirror for this exact reference is asserted.",
+      "status": "EXCEPTION",
+      "kind": "blob",
+      "fragment": "L846-L889"
+    },
+    {
+      "original_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/337755fffa2a02b84d94510eaa399f3c962b369a/source/online-pizzeria-21-2/delta/Mac_client/candidate/config/field_workflow.py#L24-L77",
+      "reason": "Pinned MultiRoot publication link. No byte-verified mirror for this exact reference is asserted.",
+      "status": "EXCEPTION",
+      "kind": "blob",
+      "fragment": "L24-L77"
+    },
+    {
+      "original_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/337755fffa2a02b84d94510eaa399f3c962b369a/source/online-pizzeria/delta/Mac_client/candidate/app/wallet_scene.py#L175-L269",
+      "reason": "Pinned MultiRoot publication link. No byte-verified mirror for this exact reference is asserted.",
+      "status": "EXCEPTION",
+      "kind": "blob",
+      "fragment": "L175-L269"
+    },
+    {
+      "original_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/337755fffa2a02b84d94510eaa399f3c962b369a/source/online-pizzeria-21-3/delta/Mac_client/candidate/app/purchase_trace.py",
+      "reason": "Pinned MultiRoot publication link. No byte-verified mirror for this exact reference is asserted.",
+      "status": "EXCEPTION",
+      "kind": "blob",
+      "fragment": ""
+    },
+    {
+      "original_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/601eef215dd837c7902ffc91a43805bdae02d43d/source/green-r8-rc3/mac/Mac_client/candidate/app/home_discovery.py#L198-L270",
+      "reason": "Pinned MultiRoot publication link. No byte-verified mirror for this exact reference is asserted.",
+      "status": "EXCEPTION",
+      "kind": "blob",
+      "fragment": "L198-L270"
+    },
+    {
+      "original_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/601eef215dd837c7902ffc91a43805bdae02d43d/source/green-r8-rc3/mac/Mac_client/candidate/app/outbound.py#L51-L149",
+      "reason": "Pinned MultiRoot publication link. No byte-verified mirror for this exact reference is asserted.",
+      "status": "EXCEPTION",
+      "kind": "blob",
+      "fragment": "L51-L149"
+    },
+    {
+      "original_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/601eef215dd837c7902ffc91a43805bdae02d43d/source/green-r8-rc3/mac/Mac_client/candidate/app/home_domains.py#L497-L534",
+      "reason": "Pinned MultiRoot publication link. No byte-verified mirror for this exact reference is asserted.",
+      "status": "EXCEPTION",
+      "kind": "blob",
+      "fragment": "L497-L534"
+    },
+    {
+      "original_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/337755fffa2a02b84d94510eaa399f3c962b369a/docs/public/evidence/green-21-2-field-drs/sale/order.json",
+      "reason": "Pinned MultiRoot publication link. No byte-verified mirror for this exact reference is asserted.",
+      "status": "EXCEPTION",
+      "kind": "blob",
+      "fragment": ""
+    },
+    {
+      "original_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/337755fffa2a02b84d94510eaa399f3c962b369a/docs/public/evidence/green-21-2-field-drs/sale/bank-statement.json",
+      "reason": "Pinned MultiRoot publication link. No byte-verified mirror for this exact reference is asserted.",
+      "status": "EXCEPTION",
+      "kind": "blob",
+      "fragment": ""
+    },
+    {
+      "original_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/337755fffa2a02b84d94510eaa399f3c962b369a/docs/public/evidence/green-21-2-field-drs/sale/kitchen-receipt.json",
+      "reason": "Pinned MultiRoot publication link. No byte-verified mirror for this exact reference is asserted.",
+      "status": "EXCEPTION",
+      "kind": "blob",
+      "fragment": ""
+    },
+    {
+      "original_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/337755fffa2a02b84d94510eaa399f3c962b369a/docs/public/evidence/green-21-2-field-drs/sale/bank-settlement.json",
+      "reason": "Pinned MultiRoot publication link. No byte-verified mirror for this exact reference is asserted.",
+      "status": "EXCEPTION",
+      "kind": "blob",
+      "fragment": ""
+    },
+    {
+      "original_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/337755fffa2a02b84d94510eaa399f3c962b369a/docs/public/evidence/green-21-2-field-drs/KEYS.json",
+      "reason": "Pinned MultiRoot publication link. No byte-verified mirror for this exact reference is asserted.",
+      "status": "EXCEPTION",
+      "kind": "blob",
+      "fragment": ""
+    },
+    {
+      "original_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/337755fffa2a02b84d94510eaa399f3c962b369a/docs/public/evidence/green-21-2-field-drs/downloads/RADIK_21_2_FIELD_DRS_TRACE_20261203_V2.zip?raw=true",
+      "reason": "Pinned MultiRoot publication link. No byte-verified mirror for this exact reference is asserted.",
+      "status": "EXCEPTION",
+      "kind": "blob",
+      "fragment": ""
+    },
+    {
+      "original_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/337755fffa2a02b84d94510eaa399f3c962b369a/docs/public/evidence/green-21-2-field-drs/verify.mjs",
+      "reason": "Pinned MultiRoot publication link. No byte-verified mirror for this exact reference is asserted.",
+      "status": "EXCEPTION",
+      "kind": "blob",
+      "fragment": ""
+    },
+    {
+      "original_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/337755fffa2a02b84d94510eaa399f3c962b369a/docs/public/evidence/green-21-2-field-drs/README.md",
+      "reason": "Pinned MultiRoot publication link. No byte-verified mirror for this exact reference is asserted.",
+      "status": "EXCEPTION",
+      "kind": "blob",
+      "fragment": ""
+    },
+    {
+      "original_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/337755fffa2a02b84d94510eaa399f3c962b369a/docs/public/evidence/green-21-2-field-drs/participants/customer/SHA256SUMS.txt",
+      "reason": "Pinned MultiRoot publication link. No byte-verified mirror for this exact reference is asserted.",
+      "status": "EXCEPTION",
+      "kind": "blob",
+      "fragment": ""
+    },
+    {
+      "original_url": "https://github.com/AAkhtanin/radiolaria-radik/archive/337755fffa2a02b84d94510eaa399f3c962b369a.zip",
+      "reason": "Pinned MultiRoot publication link. No byte-verified mirror for this exact reference is asserted.",
+      "status": "EXCEPTION",
+      "kind": "archive",
+      "fragment": ""
+    },
+    {
+      "original_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/337755fffa2a02b84d94510eaa399f3c962b369a/docs/public/evidence/green-21-2-field-drs/participants/customer/verify.mjs",
+      "reason": "Pinned MultiRoot publication link. No byte-verified mirror for this exact reference is asserted.",
+      "status": "EXCEPTION",
+      "kind": "blob",
+      "fragment": ""
+    },
+    {
+      "original_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/337755fffa2a02b84d94510eaa399f3c962b369a/docs/public/evidence/green-21-2-field-drs/sale/LOCAL_VERIFICATION.json",
+      "reason": "Pinned MultiRoot publication link. No byte-verified mirror for this exact reference is asserted.",
+      "status": "EXCEPTION",
+      "kind": "blob",
+      "fragment": ""
+    },
+    {
+      "original_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/337755fffa2a02b84d94510eaa399f3c962b369a/docs/public/evidence/green-21-2-field-drs/PARTICIPANTS.json",
+      "reason": "Pinned MultiRoot publication link. No byte-verified mirror for this exact reference is asserted.",
+      "status": "EXCEPTION",
+      "kind": "blob",
+      "fragment": ""
+    },
+    {
+      "original_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/337755fffa2a02b84d94510eaa399f3c962b369a/docs/public/evidence/green-21-2-field-drs/customer-found.json",
+      "reason": "Pinned MultiRoot publication link. No byte-verified mirror for this exact reference is asserted.",
+      "status": "EXCEPTION",
+      "kind": "blob",
+      "fragment": ""
+    },
+    {
+      "original_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/hedgehog/kernel/multiroot_v01.py#L1-L10",
+      "reason": "Pinned MultiRoot publication link. No byte-verified mirror for this exact reference is asserted.",
+      "status": "EXCEPTION",
+      "kind": "blob",
+      "fragment": "L1-L10"
+    },
+    {
+      "original_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/337755fffa2a02b84d94510eaa399f3c962b369a/source/online-pizzeria-21-2/delta/linux-drs/service.py#L143-L170",
+      "reason": "Pinned MultiRoot publication link. No byte-verified mirror for this exact reference is asserted.",
+      "status": "EXCEPTION",
+      "kind": "blob",
+      "fragment": "L143-L170"
+    },
+    {
+      "original_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/337755fffa2a02b84d94510eaa399f3c962b369a/docs/public/evidence/green-21-2-field-drs/seller/menu-r1-publish-ack.json",
+      "reason": "Pinned MultiRoot publication link. No byte-verified mirror for this exact reference is asserted.",
+      "status": "EXCEPTION",
+      "kind": "blob",
+      "fragment": ""
+    },
+    {
+      "original_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/337755fffa2a02b84d94510eaa399f3c962b369a/docs/public/evidence/green-21-2-field-drs/seller/menu-r2-publish-ack.json",
+      "reason": "Pinned MultiRoot publication link. No byte-verified mirror for this exact reference is asserted.",
+      "status": "EXCEPTION",
+      "kind": "blob",
+      "fragment": ""
+    },
+    {
+      "original_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/337755fffa2a02b84d94510eaa399f3c962b369a/docs/public/architecture/enterprise-2026-12-01/ARCHITECTURE.md#L39-L46",
+      "reason": "Pinned MultiRoot publication link. No byte-verified mirror for this exact reference is asserted.",
+      "status": "EXCEPTION",
+      "kind": "blob",
+      "fragment": "L39-L46"
+    },
+    {
+      "original_url": "https://github.com/AAkhtanin/hedgehog-os/blob/0012aa19568e852d68498813a90a1f8854e09fb2/hedgehog/kernel/multiroot_v01.py#L594-L606",
+      "reason": "Pinned MultiRoot publication link. No byte-verified mirror for this exact reference is asserted.",
+      "status": "EXCEPTION",
+      "kind": "blob",
+      "fragment": "L594-L606"
+    },
+    {
       "original_url": "https://github.com/AAkhtanin/hedgehog-os#readme",
       "reason": "Project exists, but the platform-specific #readme anchor was not established; no anchored alternative asserted.",
       "status": "EXCEPTION",

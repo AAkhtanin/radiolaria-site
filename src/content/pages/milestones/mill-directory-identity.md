@@ -6,7 +6,7 @@ visitor_question: "How did the kitchen know it was talking to directory B?"
 short_answer: "A separate channel supplied a fingerprint before the operator saw the card. Only the matching case led to permission and a product search. The two unasked questions have no result count."
 genre: "milestone"
 sources: ["milestone-source-bd6c31b4176b5c49", "milestone-source-5a34a3aa346e6782", "milestone-source-a060ed20c5a0fa60"]
-related_pages: ["/milestones/", "/milestones/mill-discovery-choice/", "/radik/download/"]
+related_pages: ["/understand/multiroot/#move", "/milestones/", "/milestones/mill-discovery-choice/", "/radik/download/"]
 updated_at: "2026-12-16"
 ---
 
