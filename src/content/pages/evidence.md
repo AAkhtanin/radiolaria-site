@@ -7,7 +7,7 @@ short_answer: "Read the external evidence."
 genre: evidence
 sources: [chapter-verification]
 related_pages: [/demonstrations/workspace/#verify-on-linux, /research/#evidence-and-verification, /milestones/]
-updated_at: "2026-12-15"
+updated_at: "2026-12-17"
 ---
 
 <!-- external-evidence -->

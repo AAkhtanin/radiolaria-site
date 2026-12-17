@@ -18,10 +18,10 @@
       {
         "id": "open",
         "label": "Open contributions",
-        "note": "Status checked on 15 December 2026. The linked pull requests show each reviewer’s decision and the current merge status."
+        "note": "Status checked on 17 December 2026. The linked pull requests show each reviewer’s decision and the current merge status."
       }
     ],
-    "updated_at": "2026-12-15"
+    "updated_at": "2026-12-17"
   },
   "records": [
     {
@@ -300,6 +300,247 @@
       "details": "The corpus credits AAkhtanin for the renewal sequence. PR #385 links three follow-up findings to these four cases. The v0.38.0 release on 22 November is a later snapshot."
     },
     {
+      "id": "wimse-pos03-reverse-intact",
+      "group": "records",
+      "project": "WIMSE delegation interop profile · POS-03",
+      "status": "Control merged into the profile repository",
+      "title": "Same signed answers, same order. Why does only one replay settle?",
+      "summary": "Mikhail Sergeev added Andrii Akhtanin’s reverse-order test to the profile. The consumer sees the same signed answers in the same order in both replays. With each answer paired to its request, it commits once. With the pairings crossed, both signatures verify and the action stays in flight.",
+      "scope": "The checker and profile text are now in the authors’ main branch. The test measures the consumer’s decision. Counting provider executions requires separate evidence.",
+      "sources": [
+        {
+          "label": "Read the merged control",
+          "url": "https://github.com/webMethodMan/wimse-delegation-interop-profile/blob/0a834169deeb02b9323a5ff94d2fa3e5d12af3d7/conformance/controls/pos-03-answer-binding/README.md#L38-L63"
+        },
+        {
+          "label": "View merged PR #4",
+          "url": "https://github.com/webMethodMan/wimse-delegation-interop-profile/pull/4",
+          "placement": "action"
+        },
+        {
+          "label": "Read the author’s result",
+          "url": "https://github.com/webMethodMan/wimse-delegation-interop-profile/pull/4#issuecomment-7733974047"
+        },
+        {
+          "label": "Andrii Akhtanin’s proposed control",
+          "url": "https://github.com/webMethodMan/wimse-delegation-interop-profile/pull/4#issuecomment-7729748562"
+        },
+        {
+          "label": "Implementation credit",
+          "url": "https://github.com/webMethodMan/wimse-delegation-interop-profile/commit/8f444636ac7a5ec8041261223d22558d79770bc7"
+        },
+        {
+          "label": "Nine expected outcomes",
+          "url": "https://github.com/webMethodMan/wimse-delegation-interop-profile/blob/0a834169deeb02b9323a5ff94d2fa3e5d12af3d7/conformance/controls/pos-03-answer-binding/check.py#L123-L152"
+        },
+        {
+          "label": "POS-03 in the profile text",
+          "url": "https://github.com/webMethodMan/wimse-delegation-interop-profile/blob/0a834169deeb02b9323a5ff94d2fa3e5d12af3d7/draft/draft-ezell-wimse-delegation-interop-profile.-01.md#L329-L352"
+        }
+      ],
+      "reviewed_on": "2026-12-17",
+      "event_date": "2026-12-17",
+      "date_basis": "Merged",
+      "details": [
+        "The first eight cases only showed call R settling the action. In the new reverse_intact case, S settles it first and R leaves the same result in place. Both replays present S then R. The exchange case changes which request each answer is checked against.",
+        "Sergeev reported all nine views passing. A local replay of the published checker and fixture at b571bd8 also passed all nine. The merge concerns the authors’ profile repository. IETF adoption is a separate process."
+      ]
+    },
+    {
+      "id": "eagf-consumed-revision",
+      "group": "records",
+      "project": "AgentProto discussion · EAGF §5.2",
+      "status": "Individual Internet-Draft · Revision 05",
+      "title": "Which version did the task actually use?",
+      "summary": "A task can request the approved revision and still consume a different one. David Luna included Andrii Akhtanin’s point in REQ-2. When a decision limits the identity, origin or version of the material, the record must link that decision to the input the task actually used.",
+      "scope": "The author’s change log credits Akhtanin and cites the Radik example. Revision 05 specifies the requirement. The five record schemas do not yet implement it.",
+      "sources": [
+        {
+          "label": "Read REQ-2 in revision 05",
+          "url": "https://datatracker.ietf.org/doc/draft-luna-eagf-agent-delegation-semantics/05/#section-5.2"
+        },
+        {
+          "label": "See the author’s credit",
+          "url": "https://github.com/davidrlunag/eagf-specification/blob/a59ea93470df8c09828f2578399cb1d7e0d205c6/docs/delegation/05-changes-backlog.md#L15-L41",
+          "placement": "action"
+        },
+        {
+          "label": "Requirement in the pinned source",
+          "url": "https://github.com/davidrlunag/eagf-specification/blob/a59ea93470df8c09828f2578399cb1d7e0d205c6/docs/delegation/draft-luna-eagf-agent-delegation-semantics-05.md#L482-L485"
+        },
+        {
+          "label": "Contribution table",
+          "url": "https://github.com/davidrlunag/eagf-specification/blob/a59ea93470df8c09828f2578399cb1d7e0d205c6/docs/delegation/05-changes-backlog.md#L432-L438"
+        },
+        {
+          "label": "Author’s account on the mailing list",
+          "url": "https://mailarchive.ietf.org/arch/msg/agentproto/hmzYMwz8nwmohyWuOS8jhvwBBjg/"
+        }
+      ],
+      "reviewed_on": "2026-12-17",
+      "event_date": "2026-12-16",
+      "date_basis": "Draft published",
+      "details": [
+        "The Radik example used two decision owners and two retained revisions. If the applicable decision is unavailable, the record must say so. The separate change about who adopted a decision came from Kayode Oluwole Elekula."
+      ]
+    },
+    {
+      "id": "hermes-p4-citations",
+      "group": "records",
+      "project": "Hermes Labs · Research Replay Labs",
+      "status": "Merged exercise · Four comparisons",
+      "title": "The trace and span IDs match. Which file supports the answer?",
+      "summary": "Two synthetic exports record the same refusal under the same trace and span IDs. In one the packet expired. In the other the destination changed. Hermes Labs built a four-part exercise on Radiolaria’s P4 exports that asks readers to cite the file digest and the field that changes their answer.",
+      "scope": "Nine files contain eight distinct inputs. The exercise checks what the records support. A service effect remains unconfirmed in all four comparisons.",
+      "sources": [
+        {
+          "label": "Read the exercise and attribution",
+          "url": "https://github.com/hermes-labs-ai/research-replay-labs/blob/6ca8263bdfeb225b87f1d13e943e2f4b4fbf02d8/examples/agent-traces/citations/README.md#L1-L47"
+        },
+        {
+          "label": "View merged PR #16",
+          "url": "https://github.com/hermes-labs-ai/research-replay-labs/pull/16",
+          "placement": "action"
+        },
+        {
+          "label": "Compare the four answers",
+          "url": "https://github.com/hermes-labs-ai/research-replay-labs/blob/6ca8263bdfeb225b87f1d13e943e2f4b4fbf02d8/examples/agent-traces/citations/answers.csv#L1-L5"
+        },
+        {
+          "label": "Inspect the pinned input hashes",
+          "url": "https://github.com/hermes-labs-ai/research-replay-labs/blob/6ca8263bdfeb225b87f1d13e943e2f4b4fbf02d8/examples/agent-traces/citations/cite.py#L12-L23"
+        },
+        {
+          "label": "Original P4 experiment",
+          "url": "https://github.com/aaif/wg-observability-and-traceability/issues/82#issuecomment-7636799584"
+        },
+        {
+          "label": "Reader comparison in AAIF #82",
+          "url": "https://github.com/aaif/wg-observability-and-traceability/issues/82#issuecomment-7783881869"
+        },
+        {
+          "label": "Independent reader and citation proposal",
+          "url": "https://github.com/aaif/wg-observability-and-traceability/issues/82#issuecomment-7791288824"
+        }
+      ],
+      "reviewed_on": "2026-12-17",
+      "event_date": "2026-12-17",
+      "date_basis": "Exercise merged",
+      "details": [
+        "The checker removes the cited span to compare each pair of documents, then removes only the cited field to check which conclusion depended on it. The exercise uses saved examples. No runtime comparison or working-group adoption is implied."
+      ]
+    },
+    {
+      "id": "cncf-kars-reply-swap",
+      "group": "records",
+      "project": "CNCF DAS discussion · Radiolaria KARS",
+      "status": "External replay · Saved records",
+      "title": "Four signatures verify. Which request does each reply answer?",
+      "summary": "Sankalp Gilda reran Radiolaria’s reply-swap test on the saved order records. Both original pairs matched. After the replies were exchanged, all four signatures still verified and none of the request references matched. The verifier rejected both altered records.",
+      "scope": "The replay used saved data. Gilda also credited the test in a proposed Probity corpus built from new synthetic records.",
+      "sources": [
+        {
+          "label": "Read the replay report",
+          "url": "https://github.com/cncf/toc/pull/2369#issuecomment-7790355242"
+        },
+        {
+          "label": "Inspect the proposed case",
+          "url": "https://github.com/probityai/agent-evidence-vectors/blob/dfa988fe093330a1105edb8ed443b0d02cb3cfbd/corpora/vectors-claim-evidence/README.md#L86-L94",
+          "placement": "action"
+        },
+        {
+          "label": "Run the original control",
+          "url": "https://github.com/AAkhtanin/radiolaria-experiments/blob/e31f1923977d269352350e1783693f88dae07f4b/experiments/order-recovery-kars/swap-attempts.mjs"
+        },
+        {
+          "label": "Radiolaria use case · CNCF TOC #2389",
+          "url": "https://github.com/cncf/toc/pull/2389"
+        },
+        {
+          "label": "Proposed corpus · Probity #999",
+          "url": "https://github.com/probityai/agent-evidence-vectors/pull/999"
+        },
+        {
+          "label": "Follow-up on the missing first attempt",
+          "url": "https://github.com/cncf/toc/pull/2389#issuecomment-7802934729"
+        }
+      ],
+      "reviewed_on": "2026-12-17",
+      "event_date": "2026-12-17",
+      "date_basis": "Replay reported",
+      "details": [
+        "The original experiment used a bank and a kitchen. Each returned two signed replies for the same order. The replay tested the link to each request without starting another cluster. The two pull requests were open when checked."
+      ]
+    },
+    {
+      "id": "dinrg-mill-signed-replies",
+      "group": "records",
+      "project": "DINRG discussion · Radik Green",
+      "status": "Independent offline check",
+      "title": "Two flour searches returned the same listing. Can the replies trade places?",
+      "summary": "Songbo Bu checked five published Radik records and exchanged the two signed replies. Both signatures verified. Neither reply matched its new request. The queries had different nonces and request digests.",
+      "scope": "The product listing alone could not distinguish the replies. This was an offline check of recorded exchanges.",
+      "sources": [
+        {
+          "label": "Read Songbo Bu’s report",
+          "url": "https://mailarchive.ietf.org/arch/msg/din/hoo3Qgmc4NOZBeOkcISyim2wzxM/"
+        },
+        {
+          "label": "Inspect the mill records",
+          "url": "https://github.com/AAkhtanin/radiolaria-radik/blob/d5a1655d7da7811d5905bb9a5aa9002749704f89/docs/public/evidence/mill-directory-identity/README.md",
+          "placement": "action"
+        },
+        {
+          "label": "Original three cases",
+          "url": "https://mailarchive.ietf.org/arch/msg/din/MjeZ5J-0HH0Zd-kz2Eul0JPvqUo/"
+        }
+      ],
+      "reviewed_on": "2026-12-17",
+      "event_date": "2026-12-17",
+      "date_basis": "Check reported",
+      "details": [
+        "In a separate identity check, the operator withheld consent when the fingerprint differed. Home received no trust action. How it would respond to a manual override remains untested."
+      ]
+    },
+    {
+      "id": "openssf-aegis-rule-authority",
+      "group": "records",
+      "project": "OpenSSF AI/ML discussion · Aegis 1.6.0",
+      "status": "Author reproduction · Synthetic inputs",
+      "title": "Did a rule ask for review, or did the policy?",
+      "summary": "The Aegis author reproduced Andrii Akhtanin’s 12 Kubernetes checks and then matched the results for a modified rule and an existing Azure pair. In the Azure case, an authorized rule and a policy fallback can both return ESCALATE. Only the first cites a rule.",
+      "scope": "The author selected the Azure pair for a second example and agreed to keep both policies. The shared test set is still in preparation.",
+      "sources": [
+        {
+          "label": "Read the author’s second replay",
+          "url": "https://github.com/ossf/ai-ml-security/issues/64#issuecomment-7804850520"
+        },
+        {
+          "label": "Compare the two policies",
+          "url": "https://github.com/ossf/ai-ml-security/issues/64#issuecomment-7803776206",
+          "placement": "action"
+        },
+        {
+          "label": "First replay and 12 checks",
+          "url": "https://github.com/ossf/ai-ml-security/issues/64#issuecomment-7788737476"
+        },
+        {
+          "label": "Original Kubernetes comparison",
+          "url": "https://github.com/ossf/ai-ml-security/issues/64#issuecomment-7768879559"
+        },
+        {
+          "label": "Azure input i-0151",
+          "url": "https://github.com/moneytool/aegis-devops/blob/f5b84a987b3e5c016510134613f69b88eb487cd9/data/corpus/intents.jsonl#L151"
+        }
+      ],
+      "reviewed_on": "2026-12-17",
+      "event_date": "2026-12-17",
+      "date_basis": "Second replay reported",
+      "details": [
+        "In the original pair, changing which author had authority changed the cited rule while the verdict stayed BLOCK. In the Azure pair, the discard policy separates an explicit review request from a case with no authorized rule. The comparison used the formal effects. The author identified a wording mismatch in c-0256 and plans to state how conflicting effects are resolved. No infrastructure action was required."
+      ]
+    },
+    {
       "id": "agentproto-two-mandates",
       "group": "records",
       "project": "AgentProto discussion · Delegation provenance",
@@ -359,14 +600,23 @@
         {
           "label": "Proposed comparison in D2",
           "url": "https://github.com/aaif/wg-accuracy-and-reliability/issues/22#issuecomment-7731047029"
+        },
+        {
+          "label": "Confirmation in the planning discussion",
+          "url": "https://github.com/aaif/working-group-proposals/issues/6#issuecomment-7777020321"
+        },
+        {
+          "label": "Checkpoint exercise and example",
+          "url": "https://github.com/aaif/working-group-proposals/issues/6#issuecomment-7773551103"
         }
       ],
-      "reviewed_on": "2026-12-15",
+      "reviewed_on": "2026-12-17",
       "event_date": "2026-12-15",
       "date_basis": "Reproduction reported",
       "details": [
         "The first worker saved A and was killed. A fresh process reopened SQLite and submitted B with identical answer bytes. Only A received a verification receipt. With the clarification before A, A met both conditions. With it between A and B, neither did. B followed the clarification but remained pending.",
-        "GitGPT-jpg extended a standalone fixture. This result concerns the paired comparison. Rafael’s six-case reproduction on stored instructions is a separate experiment."
+        "GitGPT-jpg extended a standalone fixture. This result concerns the paired comparison. Rafael’s six-case reproduction on stored instructions is a separate experiment.",
+        "On 16 December 2026, Muhammad Usama Sardar confirmed that he had added the retry example to the shared Attestation & Evidence planning document with a link to Akhtanin’s proposal. The proposed exercise asks what a reviewer can reconstruct about an earlier checkpoint from the records retained at the end."
       ]
     },
     {
@@ -661,13 +911,26 @@
         {
           "label": "P4 · Same proposed destination",
           "url": "https://github.com/AAkhtanin/radiolaria-experiments/blob/6a87887a23b47ba27f937325e99b38a7de74459c/experiments/p4-approval-binding/exports/new-id-same.otlp.json"
+        },
+        {
+          "label": "P4 · Supplied reader across 108 orders",
+          "url": "https://github.com/aaif/wg-observability-and-traceability/issues/82#issuecomment-7783881869"
+        },
+        {
+          "label": "P4 · Separate reader across 108 orders",
+          "url": "https://github.com/aaif/wg-observability-and-traceability/issues/82#issuecomment-7791288824"
+        },
+        {
+          "label": "P4 · Scope of the runtime comparison",
+          "url": "https://github.com/aaif/wg-observability-and-traceability/issues/82#issuecomment-7799653946"
         }
       ],
-      "reviewed_on": "2026-12-15",
+      "reviewed_on": "2026-12-17",
       "event_date": "2026-12-11",
       "details": [
         "The fourth export adds P3’s creation receipt to a case where P1’s receipt is missing. Both actions belong to the same tenant. P2’s update still refers to T-1042. The fixture author checked this synthetic export with a local reader.",
-        "In a follow-up, another contributor checked nine synthetic Radiolaria exports with a separate reader. In one export, P1 and P4 proposed the same destination. Only P1 had a recorded approval. P4’s approval remained unknown, and the export showed no submission for P4."
+        "In a follow-up, another contributor checked nine synthetic Radiolaria exports with a separate reader. In one export, P1 and P4 proposed the same destination. Only P1 had a recorded approval. P4’s approval remained unknown, and the export showed no submission for P4.",
+        "On 16 and 17 December, Joanne used the supplied P4 reader and @niejingchuan used a separate reader. Both reported consistent results for nine saved exports across 108 span orders. Two histories presented byte-identical inputs after the gate record was removed. The recorded decision remained unknown in both. The working discussion keeps P4 separate from the planned comparison of runtime exports."
       ]
     },
     {
@@ -717,54 +980,6 @@
       ]
     },
     {
-      "id": "wimse-pos03-reverse-intact",
-      "group": "open",
-      "project": "WIMSE delegation interop profile · POS-03",
-      "status": "Open PR · Control implemented",
-      "title": "Same signed answers, same order. Why does only one replay settle?",
-      "summary": "Mikhail Sergeev added Andrii Akhtanin’s reverse-order test to the checker and the proposed Section 7 text. With each answer attached to its own request, the consumer commits once. With the answers crossed, both signatures still verify and the action stays in flight.",
-      "scope": "Sergeev reported all nine offline cases passing. This checks the consumer’s decision. Counting provider executions requires separate evidence.",
-      "sources": [
-        {
-          "label": "Read the author’s result",
-          "url": "https://github.com/webMethodMan/wimse-delegation-interop-profile/pull/4#issuecomment-7733974047"
-        },
-        {
-          "label": "Open PR #4",
-          "url": "https://github.com/webMethodMan/wimse-delegation-interop-profile/pull/4",
-          "placement": "action"
-        },
-        {
-          "label": "Andrii Akhtanin’s proposed control",
-          "url": "https://github.com/webMethodMan/wimse-delegation-interop-profile/pull/4#issuecomment-7729748562"
-        },
-        {
-          "label": "Implementation credit",
-          "url": "https://github.com/webMethodMan/wimse-delegation-interop-profile/commit/8f444636ac7a5ec8041261223d22558d79770bc7"
-        },
-        {
-          "label": "Control description and Radiolaria comparison",
-          "url": "https://github.com/webMethodMan/wimse-delegation-interop-profile/blob/b571bd826dc6d73db81d3bc2297d6e7e77a32afe/conformance/controls/pos-03-answer-binding/README.md#L38-L63"
-        },
-        {
-          "label": "Nine expected outcomes",
-          "url": "https://github.com/webMethodMan/wimse-delegation-interop-profile/blob/b571bd826dc6d73db81d3bc2297d6e7e77a32afe/conformance/controls/pos-03-answer-binding/check.py#L123-L152"
-        },
-        {
-          "label": "Proposed Section 7 text",
-          "url": "https://github.com/webMethodMan/wimse-delegation-interop-profile/blob/b571bd826dc6d73db81d3bc2297d6e7e77a32afe/draft/draft-ezell-wimse-delegation-interop-profile.-01.md#L307-L328"
-        }
-      ],
-      "reviewed_on": "2026-12-15",
-      "event_date": "2026-12-15",
-      "date_basis": "Control added",
-      "details": [
-        "The first eight cases only showed call R settling the action. In the new reverse_intact case, S settles it first and R leaves the same result in place. Both replays present S then R. The exchange case changes which request each answer is checked against.",
-        "All nine views also passed in a local replay of the published checker and fixture at b571bd8. The proposed text remains under review."
-      ],
-      "head": "b571bd826dc6d73db81d3bc2297d6e7e77a32afe"
-    },
-    {
       "id": "finos-mi-18",
       "group": "open",
       "project": "FINOS · AI Governance Framework #422",
@@ -795,7 +1010,7 @@
           "url": "https://github.com/finos/ai-governance-framework/pull/422#pullrequestreview-6241570065"
         }
       ],
-      "reviewed_on": "2026-12-15"
+      "reviewed_on": "2026-12-17"
     },
     {
       "id": "openid-aiim-commerce",
@@ -828,7 +1043,7 @@
           "url": "https://github.com/npgovintarajan/cg-ai-identity-management/blob/47fb442075f141a147c317ca43af68132a43076f/deliverable/use-cases/agentic-commerce-revision-4.md#L708-L714"
         }
       ],
-      "reviewed_on": "2026-12-15",
+      "reviewed_on": "2026-12-17",
       "details": "The seven cases in revision 3 also appear in the proposed revision 4. In case 6, attempt B is refused before dispatch. The outcome of attempt A is still unknown. Each revision has its own review history."
     },
     {
@@ -862,7 +1077,7 @@
           "url": "https://github.com/praneeth2k3/wg-workflows-and-process-integration/commit/d1d08722db4520edaf59ba9997ab7cfc7699eb5b"
         }
       ],
-      "reviewed_on": "2026-12-15",
+      "reviewed_on": "2026-12-17",
       "details": "On 10 December 2026 a reviewer requested changes to the wider proposal, including a link from a workflow pattern to P6. The three proposed sentences remain in the contributor’s branch."
     },
     {
@@ -905,7 +1120,7 @@
           "placement": "action"
         }
       ],
-      "reviewed_on": "2026-12-15",
+      "reviewed_on": "2026-12-17",
       "event_date": "2026-11-20",
       "details": [
         "In one layout, config.json points to repository X. In the other, it points to Y. The vectors assume the model statement has already passed verification. The same dependency statement matches only the first layout. The expected results are “established” and “not established”.",

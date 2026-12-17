@@ -595,7 +595,11 @@ await section('Evidence, publisher sources, and Workspace verification', async (
   check(catalogue('a.mr-bookmark[href="/milestones/multiroot-evidence/"]').length === 1, 'Math bookmark points to the same milestone');
   const multiMap = html.get('/understand/multiroot/').$;
   check(multiMap('#mr-work #chart0 svg').length === 2 && multiMap('#otlp tbody tr').length === 18, 'MultiRoot includes both pizza diagrams and the 18 recorded spans');
-  check(evidencePublic.records.length === 19, '19 evidenced contributions and releases');
+  check(evidencePublic.records.length === 24, '24 evidenced contributions and releases');
+  check(evidencePublic.records.filter(r => r.id === 'wimse-pos03-reverse-intact' && r.group === 'records' && !r.head).length === 1,
+    'POS-03 retains its original anchor as a merged profile control');
+  check(isDeepEqualJSON(evidencePublic.page.groups.map(g => evidencePublic.records.filter(r => r.group === g.id).length), [3,17,4]),
+    'Evidence groups retain their three highlights and separate the four open proposals');
   const $md = markdown.get(route+'index.md').$;
   for (const view of [$,$md]) {
     check(view('.evidence-record').length === evidencePublic.records.length &&
