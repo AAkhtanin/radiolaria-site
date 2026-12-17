@@ -2,6 +2,7 @@ import { milestoneBreadcrumbs } from '../lib/milestones.mjs';
 
 export const primaryNavigation = [
   { label: 'Understand', href: '/understand/' },
+  { label: 'MultiRoot', href: '/understand/multiroot/' },
   { label: 'Demonstrations', href: '/demonstrations/' },
   { label: 'Milestones', href: '/milestones/' },
   { label: 'Evidence', href: '/evidence/' },
@@ -31,6 +32,7 @@ export const routeLabels: Record<string, string> = {
   '/understand/growth/': 'Growth',
   '/understand/one-kernel/': 'One kernel',
   '/understand/one-request/': 'One request',
+  '/understand/one-request/atlas/': 'Core Architecture atlas',
   '/build/football-authorship/': 'Football authorship',
   '/evidence/': 'Evidence',
   '/build/': 'Build',

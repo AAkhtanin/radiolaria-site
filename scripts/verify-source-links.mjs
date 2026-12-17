@@ -1,3 +1,4 @@
+import { atlasBase, atlasPins } from '../src/lib/architecture-atlas.mjs';
 import { readFile, readdir, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -103,6 +104,10 @@ function exception(url, location) {
     exclusions.push({...location, original_url:url, reason:'Exact GitLab permalink supplied by the December handoff. No confirmed GitHub counterpart in the paired registry.', status:'SUPPLIED_PERMALINK'});
     return;
   }
+  if (location.page === atlasBase && atlasPins.has(url)) {
+    exclusions.push({...location, original_url:url, reason:'Exact architecture source at a pinned commit without an entry in the mirror registry.',status:'ATLAS_SUPPLIED_PERMALINK'});
+    return;
+  }
   if (milestonePins.has(url)) {
     exclusions.push({...location, original_url:url, reason:'Exact public permalink in the Milestones handoff. No confirmed GitHub counterpart in the paired registry.', status:'MILESTONE_SUPPLIED_PERMALINK'});
     return;
@@ -139,8 +144,8 @@ function inspectPairs($, selector, location) {
 
 await section('Complete HTML navigation and Markdown parity', async()=> {
   const editorialPages = (await json(path.join(dist,'read-with-ai/source-map.json'))).pages.length;
-  check(htmlFiles.length===editorialPages+5,'Editorial HTML and five service routes inspected',htmlFiles.length);
-  check(markdownFiles.length===editorialPages+1,'Editorial Markdown and complete handoff inspected',markdownFiles.length);
+  check(htmlFiles.length===editorialPages+6,'Editorial HTML, five services and the architecture atlas inspected',htmlFiles.length);
+  check(markdownFiles.length===editorialPages+2,'Editorial Markdown, complete handoff and the architecture atlas inspected',markdownFiles.length);
   const htmlByRoute = new Map();
   for (const file of htmlFiles) {
     const route=routeFor(file), raw=await readFile(file,'utf8'), $=load(raw);

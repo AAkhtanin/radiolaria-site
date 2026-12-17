@@ -446,7 +446,32 @@
 }
 
 @layer reading {
-  .home-rla-home-title figure { max-width: 680px; }
+  .architecture-switcher { position: relative; min-inline-size: 0; padding: 0; margin-inline: 0; border: 0; }
+  .architecture-choice { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+  .architecture-switcher-labels { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+  .architecture-switcher-labels label {
+    display: grid; place-items: center; min-height: 46px; padding: 8px 12px;
+    border: 1px solid var(--rule); border-radius: 4px; text-align: center;
+    font-weight: 650; color: var(--accent-deep); background: white; cursor: pointer;
+  }
+  #home-core-choice:checked ~ .architecture-switcher-labels [for="home-core-choice"],
+  #home-multiroot-choice:checked ~ .architecture-switcher-labels [for="home-multiroot-choice"] {
+    background: var(--accent-deep); color: white; border-color: var(--accent-deep);
+  }
+  #home-core-choice:focus-visible ~ .architecture-switcher-labels [for="home-core-choice"],
+  #home-multiroot-choice:focus-visible ~ .architecture-switcher-labels [for="home-multiroot-choice"] {
+    outline: 3px solid var(--accent-deep); outline-offset: 3px;
+  }
+  .architecture-pane { display: none; margin-top: 16px; }
+  #home-core-choice:checked ~ #home-core-pane,
+  #home-multiroot-choice:checked ~ #home-multiroot-pane { display: block; }
+  .home-rla-home-title figure.atlas-entry { max-width: 1160px; }
+  .home-rla-home-title .atlas-entry :is(a, picture, img) { display: block; max-width: 100%; }
+  .home-rla-home-title .atlas-entry img { border-radius: 12px; }
+  .architecture-pane > p { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; margin-top: 16px; }
+  @media (max-width: 680px) {
+    .home-rla-home-title figure.atlas-entry { max-width: 480px; }
+  }
   .home-rla-home-title img, .rla-architecture figure img {
     width: 100%;
     height: auto;

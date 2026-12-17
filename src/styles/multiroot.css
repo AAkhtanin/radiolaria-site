@@ -217,8 +217,6 @@
 #mr-math .tablebox table{min-width:0}
 #mr-work .mr-journey{z-index:8}
 #mr-work #sub{max-width:75ch}
-.mr-locale{float:right;border-radius:7px;border:1px solid #c6bee6;padding:6px 10px;color:#513591;text-decoration:none;background:#f7f4fe;font-size:15px;margin:0 0 6px 9px}
-.mr-locale:focus-visible{outline:3px solid #6833a7}
 #mr-work .tools svg{width:16px;height:16px}
 #mr-work #canvas .net,#mr-math .sheet svg,#mr-work .drawing{margin:0 auto}
 #mr-work .mr-journey,#mr-work .mr-index,#mr-work #tabs{padding-left:0}

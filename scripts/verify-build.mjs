@@ -1,3 +1,4 @@
+import { atlasBase, atlasMedia, atlasOutputs, multiRootEntryMedia } from '../src/lib/architecture-atlas.mjs';
 import { readFile, readdir, stat, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -36,7 +37,7 @@ contentRoutes.push(...radikRoutes, ...milestoneRoutes, '/evidence/');
 contentRoutes.push('/demonstrations/wedding/', '/demonstrations/football/', '/demonstrations/sentinel/', '/demonstrations/testflix/', '/demonstrations/airline/', '/demonstrations/supplier/', '/demonstrations/experience/', '/demonstrations/external-drs/', '/research/incident-atlas/', '/research/geometry/', '/build/football-authorship/', '/understand/growth/', '/understand/one-kernel/');
 const requiredCaseIds = ['workspace','wedding','football','sentinel','testflix','airline','supplier','experience','external-drs','incident-atlas'];
 const readerRoute = '/workshop/work-assistant-handoff/read/';
-const allRoutes = [...contentRoutes, readerRoute, '/search/', '/sitemap/', '/404.html', githubStatusRoute];
+const allRoutes = [...contentRoutes, atlasBase, readerRoute, '/search/', '/sitemap/', '/404.html', githubStatusRoute];
 const handoffName = 'RADIOLARIA_PUBLIC_WORK_HANDOFF_EN_V01_20261001.txt';
 const handoffHash = '923094f179625462303dd70d1e84ad4482de257ed97b5375c417516fce4700f7';
 const expectedAssets = ['RADIOLARIA_PRESENTATION.pdf', 'RADIOLARIA_PRESENTATION.pptx', 'RADIOLARIA_WHITEPAPER.pdf', 'RADIOLARIA_ATLAS.pdf', 'READ_RADIOLARIA.xml', 'RADIOLARIA_FULL_SOURCE_BUNDLE.zip', 'RADIOLARIA_FULL_SOURCE.xml', 'RADIOLARIA_REVIEW_BUNDLE.zip', handoffName];
@@ -193,7 +194,7 @@ await section('Required HTML routes and metadata', async () => {
     }
     check($('html').attr('lang') === 'en', `English document language: ${route}`);
     check($('h1').length === 1 && textOf($, 'h1').length > 0, `One meaningful H1: ${route}`);
-    const title = textOf($, 'title');
+    const title = textOf($, 'head > title');
     check(title.length > 0 && !titles.has(title), `Unique title: ${route}`);
     titles.add(title);
     check(($('meta[name="description"]').attr('content') || '').length > 20, `Useful description: ${route}`);
@@ -203,13 +204,23 @@ await section('Required HTML routes and metadata', async () => {
     const ids = $('[id]').toArray().map(el => $(el).attr('id'));
     check(new Set(ids).size === ids.length, `Unique document anchors: ${route}`);
     check($('a[href="#"],a[href=""]').length === 0, `No empty navigation targets: ${route}`);
-    const navigation = $('.site-header .site-navigation');
-    check(navigation.length === 1 && !navigation.is('[hidden]') &&
-      !$('.site-header .menu-toggle,.site-header [aria-controls="site-navigation"]').length &&
-      navigation.find('a[href="/read-with-ai/"]').length === 1 &&
-      navigation.find('a[href="/downloads/"]').length === 1, `Static header shows both primary actions: ${route}`);
-    check($('.site-header .project-links').length === 1 && $('.site-footer .project-links').length === 1 &&
-      textOf($, `.site-footer a[href="${zenodoDoi}"]`) === 'Radiolaria OS on Zenodo', `Project repositories and DOI in shared navigation: ${route}`);
+    if (route === atlasBase) {
+      const links = $('header .atlas-site-links a').toArray().map(node => $(node).attr('href'));
+      check(links[0] === '/understand/' && links[1] === '/understand/multiroot/', 'The atlas header links to Understand and MultiRoot in order');
+      check($('[data-pagefind-body]').length === 1, 'The Core Architecture atlas is included in English search');
+      check($('link[rel="alternate"][type="text/markdown"]').attr('href') === atlasBase + 'index.md', 'Core Architecture Markdown is discoverable');
+      check($('main .chapter .panel svg.map').length === 31, 'The Core Architecture atlas contains exactly 31 diagrams');
+    } else {
+      const navigation = $('.site-header .site-navigation');
+      check(navigation.length === 1 && !navigation.is('[hidden]') &&
+        !$('.site-header .menu-toggle,.site-header [aria-controls="site-navigation"]').length &&
+        navigation.find('a[href="/read-with-ai/"]').length === 1 &&
+        navigation.find('a[href="/downloads/"]').length === 1, `Static header shows both primary actions: ${route}`);
+      check($('.site-header .project-links').length === 1 && $('.site-footer .project-links').length === 1 &&
+        textOf($, `.site-footer a[href="${zenodoDoi}"]`) === 'Radiolaria OS on Zenodo', `Project repositories and DOI in shared navigation: ${route}`);
+      const navLinks = navigation.find('.primary-navigation a').toArray().map(node => $(node).attr('href'));
+      check(navLinks[0] === '/understand/' && navLinks[1] === '/understand/multiroot/', 'MultiRoot follows Understand in the primary menu', route);
+    }
     if (contentRoutes.includes(route)) {
       check($('[data-pagefind-body]').length === 1, `Content indexing boundary: ${route}`);
       check($('link[rel="alternate"][type="text/markdown"]').attr('href') === `${route}index.md`, `Discoverable Markdown: ${route}`);
@@ -446,7 +457,7 @@ await section('All HTML and Markdown links, not only navigation', async () => {
     await validateLink(value, '/', 'sitemap');
   }
   const human = html.get('/sitemap/').$;
-  check(contentRoutes.every(route => human(`main a[href="${route}"]`).length > 0), 'Human sitemap contains every content page');
+  check([...contentRoutes, atlasBase].every(route => human(`main a[href="${route}"]`).length > 0), 'Human sitemap contains every content page');
 });
 
 await section('Prepared image provenance and exact public asset identities', async () => {
@@ -465,8 +476,13 @@ await section('Prepared image provenance and exact public asset identities', asy
     check(!assetManifest.sources.some(source => source.sha256 === asset.sha256), `Derivative is not an unprocessed source board: ${asset.id}`);
   }
   check(assetManifest.total_derivative_bytes === assetManifest.assets.reduce((sum, asset) => sum + asset.bytes, 0), 'Derivative total byte count is exact');
-  const architectureImage = (route, source) => ['/', '/understand/one-request/'].includes(route) &&
-    oneRequestAssetPaths.includes(source?.slice(1)) && /\.(?:png|svg)$/.test(source);
+  const atlasHomeMedia = new Set([
+    ...atlasMedia.filter(file => /\/home(-small)?\.svg$/.test(file)),
+    ...multiRootEntryMedia,
+  ]);
+  const architectureImage = (route, source) => ['/','/understand/one-request/'].includes(route) &&
+    ((oneRequestAssetPaths.includes(source?.slice(1)) && /\.(png|svg)$/.test(source)) ||
+     (route === '/' && atlasHomeMedia.has(source?.slice(1))));
   const uxImage = (route, source) => uxImages.assets.find(asset => asset.path === source && asset.routes.includes(route));
   for (const [route, { $ }] of html) for (const image of $('img').toArray()) {
     const node = $(image);
@@ -486,6 +502,11 @@ await section('Prepared image provenance and exact public asset identities', asy
       check(architectureImage(route, source) || uxImage(route, source) || assetManifest.assets.some(asset => asset.local_route === source), `Responsive image candidate is explicitly allowlisted: ${route} ${source}`);
     }
   }
+  const home = html.get('/').$;
+  for (const candidate of home('.architecture-switcher source[srcset]').toArray()) {
+    const source = home(candidate).attr('srcset');
+    check(architectureImage('/', source), 'Responsive homepage architecture diagram is allowlisted', source);
+  }
   metrics.derivative_assets = assetManifest.assets.map(({ id, source_id, bytes, width, height, sha256 }) => ({ id, source_id, bytes, width, height, sha256 }));
 });
 
@@ -494,12 +515,12 @@ await section('Publication allowlist and static-search outputs', async () => {
     check(textOf(view, `${scope}a[href="${zenodoDoi}"]`) === 'Radiolaria OS on Zenodo', 'Downloads identifies the existing Zenodo record by name');
   }
   const preservedPaths = new Set([...oneRequestAssetPaths, ...radikAssetPaths, ...milestoneAssetPaths, ...evidenceBriefs.map(brief => brief.href.slice(1))]);
-  const publicAllowed = new Set(['robots.txt', '_headers', `downloads/${handoffName}`, ...preservedPaths,
+  const publicAllowed = new Set([...atlasMedia, ...multiRootEntryMedia, 'robots.txt', '_headers', `downloads/${handoffName}`, ...preservedPaths,
     ...uxImages.assets.map(asset => asset.path.slice(1)),
     ...registry.filter(a => a.case_id).map(a => a.local_route.slice(1)),
     ...(assetManifest?.assets || []).map(a => a.local_route.slice(1)),
   ]);
-  const distAllowed = new Set([...publicAllowed, 'llms.txt', 'sitemap.xml', '_redirects', 'downloads/artifacts.json', 'downloads/source-links/index.json', 'read-with-ai/repository-links.json', 'read-with-ai/source-map.json', 'read-with-ai/sources.json',
+  const distAllowed = new Set([...atlasOutputs, ...publicAllowed, 'llms.txt', 'sitemap.xml', '_redirects', 'downloads/artifacts.json', 'downloads/source-links/index.json', 'read-with-ai/repository-links.json', 'read-with-ai/source-map.json', 'read-with-ai/sources.json',
     ...greenGeneratedPaths,
     ...allRoutes.map(route => path.relative(dist, routeFile(route))),
     ...[...contentRoutes, readerRoute].map(route => path.relative(dist, mdFile(route))),
@@ -541,7 +562,7 @@ await section('Publication allowlist and static-search outputs', async () => {
   check(files.some(file => /pagefind\.js$/.test(file)) && files.some(file => /(?:\.wasm|wasm\.[^/]+\.pagefind)$/.test(file)), 'Built Pagefind JavaScript and search engine exist');
   check(files.some(file => /\.(?:pf_fragment|pf_index|pf_meta)$/.test(file)), 'Built Pagefind index is nonempty');
   const searchEntry = await readJSON(path.join(dist, 'pagefind/pagefind-entry.json'));
-  check(searchEntry.languages?.en?.page_count === contentRoutes.length, 'Pagefind indexes the substantive English pages');
+  check(searchEntry.languages?.en?.page_count === contentRoutes.length + 1, 'Pagefind indexes the substantive English pages');
   check(html.get('/search/').$('[data-pagefind-body]').length === 0 && html.get('/sitemap/').$('[data-pagefind-body]').length === 0, 'Service pages do not enter content search');
   const robots = await readFile(path.join(dist, 'robots.txt'), 'utf8');
   check(robots === policy.robotsText, `Exact deterministic ${policy.mode} robots policy`);

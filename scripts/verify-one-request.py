@@ -28,6 +28,7 @@ edited = {
     "src/pages/read-with-ai/sources.json.ts", "src/pages/downloads/source-links/index.json.ts",
     "tests/source-links.test.mjs", "tests/local-review.spec.ts",
     "AGENTS.md", "README.md", "SITE_STATE.md",
+    "src/pages/sitemap.astro", "src/pages/sitemap.xml.ts",  # Atlas discovery.
 }
 
 def identity(path):

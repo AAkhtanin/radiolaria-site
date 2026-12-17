@@ -1,13 +1,35 @@
-<!-- Prepared entry for the existing home layout; proposed route, not a live-URL claim. -->
 <section class="rla-entry" aria-labelledby="rla-home-title">
   <h2 id="rla-home-title">One task. Independent owners. Inspectable results.</h2>
-  <p>Follow a request through sources, model contributions, computation and owner decisions. See what remains after temporary work closes, and what must be checked before a result can be used again.</p>
-  <figure>
-    <a href="/understand/one-request/" aria-label="Explore the architecture and open the full diagram">
-      <img src="/understand/one-request/architecture.svg" width="2350" height="1430" loading="lazy"
-        alt="Responsibility map: bounded work and retained evidence within one owner, a separate owner with its own decisions, and model contributions without business authority.">
-    </a>
-    <figcaption>Read the numbers as reading order. Each owner retains its own decisions and history.</figcaption>
-  </figure>
-  <p><a href="/understand/one-request/">Explore the architecture →</a></p>
+  <fieldset class="architecture-switcher" aria-label="Architecture diagrams">
+    <input class="architecture-choice" type="radio" name="home-architecture" id="home-core-choice" aria-controls="home-core-pane" checked>
+    <input class="architecture-choice" type="radio" name="home-architecture" id="home-multiroot-choice" aria-controls="home-multiroot-pane">
+    <div class="architecture-switcher-labels">
+      <label for="home-core-choice">Core Architecture</label>
+      <label for="home-multiroot-choice">MultiRoot</label>
+    </div>
+    <div class="architecture-pane" id="home-core-pane">
+      <figure class="atlas-entry">
+        <a href="/understand/one-request/atlas/" aria-label="Open the interactive Core Architecture atlas">
+          <picture>
+            <source media="(max-width: 680px)" srcset="/understand/one-request/atlas/svg/en/home-small.svg" width="480" height="974">
+            <img src="/understand/one-request/atlas/svg/en/home.svg" width="1200" height="594" loading="lazy" alt="A changed input recomputes branch A; a checked result for branch B is retained. The parent receives both in their original order.">
+          </picture>
+        </a>
+        <figcaption>When one input changes, Radiolaria recomputes its branch, checks the retained result and returns both in the original order.</figcaption>
+      </figure>
+      <p><a class="button button-primary" href="/understand/one-request/atlas/">Explore the Core Architecture atlas</a> <a href="/understand/one-request/">Read the illustrated note</a></p>
+    </div>
+    <div class="architecture-pane" id="home-multiroot-pane">
+      <figure class="atlas-entry">
+        <a href="/understand/multiroot/#network" aria-label="Open the interactive MultiRoot map">
+          <picture>
+            <source media="(max-width: 680px)" srcset="/understand/multiroot/network-preview-small.svg" width="400" height="918">
+            <img src="/understand/multiroot/network-preview.svg" width="1320" height="604" loading="lazy" alt="A network of buyers, sellers, banks and suppliers. Arrows show task-specific requests between independent owners.">
+          </picture>
+        </a>
+        <figcaption>Independent owners exchange requests and evidence while keeping authority over their own resources.</figcaption>
+      </figure>
+      <p><a class="button button-primary" href="/understand/multiroot/#network">Explore the MultiRoot map</a> <a href="/milestones/multiroot-evidence/">Read the mathematical evidence</a></p>
+    </div>
+  </fieldset>
 </section>
