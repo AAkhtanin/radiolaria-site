@@ -18,10 +18,10 @@
       {
         "id": "open",
         "label": "Open contributions",
-        "note": "Status checked on 17 December 2026. The linked pull requests show each reviewer’s decision and the current merge status."
+        "note": "Status checked on 18 December 2026. The pull requests link to their review history. The proposed AIMS example is available as a patch on the WIMSE mailing list."
       }
     ],
-    "updated_at": "2026-12-17"
+    "updated_at": "2026-12-18"
   },
   "records": [
     {
@@ -30,12 +30,17 @@
       "project": "AAIF Identity & Trust · Round 2",
       "status": "Independent replay",
       "title": "Three reference demos reproduced byte for byte",
-      "summary": "Bitgrit reproduced the outputs of three Radiolaria OS demos and reported 534 passing tests in one lifecycle test file.",
-      "scope": "The operator ran the pinned release locally with mock effects.",
+      "summary": "In its final report, Bitgrit confirmed that all three offline demos matched the published Radiolaria OS outputs byte for byte. The operator also reported 534 passing tests in one lifecycle test file.",
+      "scope": "The operator ran the pinned release locally with mock effects. Cross-node propagation, status freshness and allocation across organizations remain unmeasured.",
       "sources": [
         {
-          "label": "Read the operator report",
+          "label": "Replay · 8 Dec",
           "url": "https://github.com/aaif/wg-identity-and-trust/issues/13#issuecomment-7501935000"
+        },
+        {
+          "label": "Final operator report · 18 Dec",
+          "url": "https://github.com/aaif/wg-identity-and-trust/issues/13#issuecomment-7826579355",
+          "placement": "action"
         },
         {
           "label": "Baseline and commands",
@@ -60,9 +65,17 @@
         {
           "label": "Live archive manifest (SHA-256)",
           "url": "https://aaif-direct.bitgrit.net/round2/MANIFEST.sha256"
+        },
+        {
+          "label": "Timestamp for the report text · 18 Dec 2026",
+          "url": "https://deusproof.com/verify/0dc42b7a-7948-4204-bafb-40d0ab174b5e"
+        },
+        {
+          "label": "DEUSPROOF receipt list for the report and archived revisions",
+          "url": "https://github.com/aaif/wg-identity-and-trust/issues/13#issuecomment-7845116806"
         }
       ],
-      "reviewed_on": "2026-12-15",
+      "reviewed_on": "2026-12-18",
       "event_date": "2026-12-08",
       "release": "radiolaria-os-reference-g6b6f-v01",
       "revisions": [
@@ -77,7 +90,7 @@
           "commit": "17f066010894ed53bf0f349717e17c260f5e02d2"
         }
       ],
-      "details": "The demos cover action commitment, action packet portability and the audit hash chain. All 534 tests came from test_action_commit_packet_lifecycle_g2_a_v01.py. The four file receipts cover the three outputs and that test log. Bitgrit added Radiolaria case 3 to the comparison matrix in Revision 6. Cases 1, 3 and 5a retain the author_operated label. Cross-node propagation, status age and allocation across organizations remain unmeasured. The three demo outputs and the test log still match the four SHA-256 values in the technical brief.",
+      "details": "Bitgrit submitted its final report on 18 December for the replay first reported on 8 December. The demos cover action commitment, packet portability and the audit hash chain. All 534 tests came from test_action_commit_packet_lifecycle_g2_a_v01.py. The three outputs and the test log match the four digests in the technical brief. Cases 1, 3 and 5a retain the author_operated label and a declared status of not_measured.",
       "artifacts": [
         {
           "path": "acp-lifecycle-g2-a5.json",
@@ -134,7 +147,7 @@
       },
       "operator_snapshots": [
         {
-          "label": "Revision 6",
+          "label": "Revision 6 · announcement",
           "publishedUTC": "2026-12-10T15:44:52Z",
           "source": "https://github.com/aaif/wg-identity-and-trust/issues/13#issuecomment-7591597423",
           "archive": "5e3eefeb5aec8748511c83d9098236992e5bb7b176aa6ac04b3902df7c82bb89",
@@ -162,10 +175,26 @@
           }
         }
       ],
-      "pdf_note": "The three-page brief links to the 12:37 UTC update on 10 December 2026. The operator published Revision 6 later that day. The live files may change again.",
+      "pdf_note": "The PDF covers the 12:37 UTC update on 10 December. The final report dates Revision 6 to 15:38 UTC that day. Its announcement followed at 15:44 UTC. The timestamp receipt for the report covers the text. Four separate receipts cover the replay files.",
       "case_record_format": {
-        "summary": "All 49 entries in the Revision 6 manifest matched. Bitgrit initially reported 11 of 11 valid records using a locally modified validator. The baseline maintainer independently reproduced Andrii Akhtanin’s 8/11 result with the published validator at cf4ab1f and corrected the schema and validator in version 0.2.1 (f70a5f6). All 11 unchanged records now pass both the Python validator and the JSON Schema checks. Marc Molas and Andrii Akhtanin reviewed cases 3 and 5a. Vlad Kostitsyn clarified how the run used a supplied time, distinguished a consumed reservation from an in-flight outcome and documented a second source for 5a. Schema 0.3.1 lets each supporting source carry its own digest and claim. The original Revision 6 matrix still differs from the record for 5a.",
+        "summary": "In Case 3, the replay used a supplied time. In Case 5a, RESERVED to CONSUMED describes a local reservation. The final report and the case record agree on not_applicable for the observed in-flight effect. The archived Revision 6 CSV still calls that effect consumed. The report clarifies the distinction without changing the archive. Marc Molas and Andrii Akhtanin reviewed these cases. Vlad Kostitsyn documented the second source for 5a. Format 0.3.1 lets each source carry its own claim and digest. All 49 manifest entries matched. A local validator change initially yielded 11/11. Akhtanin and the maintainer each obtained 8/11 with the published version at cf4ab1f. All 11 unchanged records passed the corrected validator and schema in 0.2.1.",
         "sources": [
+          {
+            "label": "Archived Revision 6 matrix · in_flight_effect",
+            "url": "https://aaif-direct.bitgrit.net/round2/revisions/rev6/comparison_matrix_round2.csv"
+          },
+          {
+            "label": "Case 5a record · in_flight.observed",
+            "url": "https://aaif-direct.bitgrit.net/round2/records/radiolaria_os-case-5a.json"
+          },
+          {
+            "label": "Case 1 record · local stop",
+            "url": "https://aaif-direct.bitgrit.net/round2/records/radiolaria_os-case-1.json"
+          },
+          {
+            "label": "Case 3 record · original scope",
+            "url": "https://aaif-direct.bitgrit.net/round2/records/radiolaria_os-case-3.json"
+          },
           {
             "label": "Operator clarification · 11 Dec 2026",
             "url": "https://github.com/aaif/wg-identity-and-trust/issues/13#issuecomment-7617269781"
@@ -300,6 +329,41 @@
       "details": "The corpus credits AAkhtanin for the renewal sequence. PR #385 links three follow-up findings to these four cases. The v0.38.0 release on 22 November is a later snapshot."
     },
     {
+      "id": "intra-approval-recipient-scope",
+      "group": "records",
+      "project": "draft-intra-handshake-fail · §14.4",
+      "status": "Merged into the authors’ draft",
+      "title": "Who can receive the document after the group changes?",
+      "summary": "A new member has permission to read a document. If the reviewer approved a fixed list of recipients, that approval excludes the newcomer. If the reviewer explicitly approved the group as it stands at delivery, joining the group alone need not trigger another review.",
+      "scope": "At the last point where it can stop delivery, the service should check who the reviewer approved and whether each recipient still has permission to receive the document.",
+      "sources": [
+        {
+          "label": "Read §14.4 at the merge",
+          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/blob/530ef5665608a093b71b8b1eab5b37d6975c8fec/draft-intra-handshake-fail.md#L1284-L1296"
+        },
+        {
+          "label": "View merged PR #62",
+          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/62",
+          "placement": "action"
+        },
+        {
+          "label": "Andrii Akhtanin’s review",
+          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/62#issuecomment-7805978168"
+        },
+        {
+          "label": "The author confirms the change",
+          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/62#issuecomment-7806382601"
+        }
+      ],
+      "reviewed_on": "2026-12-18",
+      "event_date": "2026-12-18",
+      "date_basis": "Merged",
+      "details": [
+        "The PR description already distinguished the two kinds of approval. Andrii Akhtanin asked the author to carry the distinction into §14.4. The author confirmed the change, and the example is now in the repository’s main branch.",
+        "A member can also lose permission without leaving the group. The draft describes the checks a service should perform. The merge establishes neither IETF adoption nor enforcement by a deployed service."
+      ]
+    },
+    {
       "id": "wimse-pos03-reverse-intact",
       "group": "records",
       "project": "WIMSE delegation interop profile · POS-03",
@@ -387,7 +451,7 @@
     {
       "id": "hermes-p4-citations",
       "group": "records",
-      "project": "Hermes Labs · Research Replay Labs",
+      "project": "Hermes Labs · Research Playground",
       "status": "Merged exercise · Four comparisons",
       "title": "The trace and span IDs match. Which file supports the answer?",
       "summary": "Two synthetic exports record the same refusal under the same trace and span IDs. In one the packet expired. In the other the destination changed. Hermes Labs built a four-part exercise on Radiolaria’s P4 exports that asks readers to cite the file digest and the field that changes their answer.",
@@ -395,20 +459,20 @@
       "sources": [
         {
           "label": "Read the exercise and attribution",
-          "url": "https://github.com/hermes-labs-ai/research-replay-labs/blob/6ca8263bdfeb225b87f1d13e943e2f4b4fbf02d8/examples/agent-traces/citations/README.md#L1-L47"
+          "url": "https://github.com/hermes-labs-ai/research-playground/blob/6ca8263bdfeb225b87f1d13e943e2f4b4fbf02d8/examples/agent-traces/citations/README.md#L1-L47"
         },
         {
           "label": "View merged PR #16",
-          "url": "https://github.com/hermes-labs-ai/research-replay-labs/pull/16",
+          "url": "https://github.com/hermes-labs-ai/research-playground/pull/16",
           "placement": "action"
         },
         {
           "label": "Compare the four answers",
-          "url": "https://github.com/hermes-labs-ai/research-replay-labs/blob/6ca8263bdfeb225b87f1d13e943e2f4b4fbf02d8/examples/agent-traces/citations/answers.csv#L1-L5"
+          "url": "https://github.com/hermes-labs-ai/research-playground/blob/6ca8263bdfeb225b87f1d13e943e2f4b4fbf02d8/examples/agent-traces/citations/answers.csv#L1-L5"
         },
         {
           "label": "Inspect the pinned input hashes",
-          "url": "https://github.com/hermes-labs-ai/research-replay-labs/blob/6ca8263bdfeb225b87f1d13e943e2f4b4fbf02d8/examples/agent-traces/citations/cite.py#L12-L23"
+          "url": "https://github.com/hermes-labs-ai/research-playground/blob/6ca8263bdfeb225b87f1d13e943e2f4b4fbf02d8/examples/agent-traces/citations/cite.py#L12-L23"
         },
         {
           "label": "Original P4 experiment",
@@ -423,7 +487,7 @@
           "url": "https://github.com/aaif/wg-observability-and-traceability/issues/82#issuecomment-7791288824"
         }
       ],
-      "reviewed_on": "2026-12-17",
+      "reviewed_on": "2026-12-18",
       "event_date": "2026-12-17",
       "date_basis": "Exercise merged",
       "details": [
@@ -465,11 +529,11 @@
           "url": "https://github.com/cncf/toc/pull/2389#issuecomment-7802934729"
         }
       ],
-      "reviewed_on": "2026-12-17",
+      "reviewed_on": "2026-12-18",
       "event_date": "2026-12-17",
       "date_basis": "Replay reported",
       "details": [
-        "The original experiment used a bank and a kitchen. Each returned two signed replies for the same order. The replay tested the link to each request without starting another cluster. The two pull requests were open when checked."
+        "The original experiment used a bank and a kitchen. Each returned two signed replies for the same order. The replay tested the link to each request without starting another cluster. As of 18 December 2026, CNCF #2389 was open and Probity #999 was an open draft."
       ]
     },
     {
@@ -742,10 +806,26 @@
         {
           "label": "Radiolaria reference",
           "url": "https://github.com/AAkhtanin/hedgehog-os/commit/800f38c3407b3f4ec93dc943c977ffeecb614881"
+        },
+        {
+          "label": "Proposed cases with and without prior evidence",
+          "url": "https://github.com/google-agentic-commerce/AP2/issues/346#issuecomment-7802143890"
+        },
+        {
+          "label": "Contributor’s response and proposed test",
+          "url": "https://github.com/google-agentic-commerce/AP2/issues/346#issuecomment-7805523099"
+        },
+        {
+          "label": "Separate Radik example with only B’s receipt",
+          "url": "https://github.com/AAkhtanin/radiolaria-experiments/blob/bea3cd0c3d13573ea90ba4fc417ff13f8d7192db/experiments/green-346/README.md#L35-L47"
         }
       ],
-      "reviewed_on": "2026-12-10",
-      "event_date": "2026-11-03"
+      "reviewed_on": "2026-12-18",
+      "event_date": "2026-11-03",
+      "details": [
+        "In a separate Radik example, a signed reply for operation B listed debits for A and B. The enclosed receipt belonged only to B. A’s debit was visible while A’s receipt was still missing.",
+        "On 17 December, VoiceScapee agreed that a later lookup outage alone cannot erase a debit already verified for the same operation. Without earlier evidence, even use of the mandate can remain unknown. A gateway test was proposed for January."
+      ]
     },
     {
       "id": "aaif-cases-4-and-8",
@@ -980,6 +1060,119 @@
       ]
     },
     {
+      "id": "webml-evals-order-and-rounding",
+      "group": "open",
+      "project": "W3C WebML CG · Built-in AI Evals #1",
+      "status": "Open PR · Two fixes with regression tests",
+      "title": "Can 199 passes out of 200 count as a perfect run?",
+      "summary": "A rounded percentage hid one failure. In a separate check, a customer ordered two coffees and one bun, but one coffee and two buns also passed. Mike Wasserman credited Andrii Akhtanin’s review and added fixes and regression tests for both cases.",
+      "scope": "Both changes are in the open pull request. The tests use synthetic responses to check the evaluator itself.",
+      "head": "1d7c65536c1501dcf42f7642038daae9dd065840",
+      "sources": [
+        {
+          "label": "Read the author’s confirmation",
+          "url": "https://github.com/webmachinelearning/built-in-ai-evals/pull/1#issuecomment-7825834414"
+        },
+        {
+          "label": "View open PR #1",
+          "url": "https://github.com/webmachinelearning/built-in-ai-evals/pull/1",
+          "placement": "action"
+        },
+        {
+          "label": "Original examples and expected outcomes",
+          "url": "https://github.com/webmachinelearning/built-in-ai-evals/pull/1#issuecomment-7599981156"
+        },
+        {
+          "label": "The json-03 order and schema",
+          "url": "https://github.com/webmachinelearning/built-in-ai-evals/blob/1d7c65536c1501dcf42f7642038daae9dd065840/data/prompts.jsonl#L6"
+        },
+        {
+          "label": "Reordered items and swapped quantities",
+          "url": "https://github.com/webmachinelearning/built-in-ai-evals/blob/1d7c65536c1501dcf42f7642038daae9dd065840/test/evals.test.mjs#L55-L61"
+        },
+        {
+          "label": "One failure in 200 versus a clean run",
+          "url": "https://github.com/webmachinelearning/built-in-ai-evals/blob/1d7c65536c1501dcf42f7642038daae9dd065840/test/evals.test.mjs#L164-L169"
+        },
+        {
+          "label": "Exact check before rounding",
+          "url": "https://github.com/webmachinelearning/built-in-ai-evals/blob/1d7c65536c1501dcf42f7642038daae9dd065840/eval.mjs#L204-L209"
+        },
+        {
+          "label": "W3C WebML Community Group minutes",
+          "url": "https://www.w3.org/2026/12/10-webmachinelearning-minutes.html#ef55"
+        },
+        {
+          "label": "Decision to start the project",
+          "url": "https://github.com/webmachinelearning/built-in-ai-evals/issues/2#issuecomment-7802052011"
+        }
+      ],
+      "reviewed_on": "2026-12-18",
+      "event_date": "2026-12-18",
+      "date_basis": "Author confirmation",
+      "details": [
+        "In json-03, JSON Schema pairs each item name with its quantity using allOf and contains. The items can appear in either order. Swapping their quantities fails the check.",
+        "A case passes only if it has at least one supported response and every supported response passes. The evaluator decides this before rounding the percentage for display. One failure in 200 makes the case fail.",
+        "On 17 December, the W3C Web Machine Learning Community Group agreed to start the project using PR #1 as its basis. The author reported both fixes on 18 December. The code remains under review."
+      ]
+    },
+    {
+      "id": "wimse-aims-operation-evidence",
+      "group": "open",
+      "project": "WIMSE · AIMS §10.4",
+      "status": "Example sent to the editors as a patch",
+      "title": "A valid signature, two orders. Which one gets a kitchen ticket?",
+      "summary": "Orders O1 and O2 contained the same pizzas at the same price. Radik’s kitchen first checked O1’s signed payment confirmation against O2. The signature verified, but the kitchen issued no ticket. The same confirmation then produced one ticket for O1.",
+      "scope": "Songbo Bu sent the AIMS editors a patch based on Andrii Akhtanin’s example. The published draft has yet to include it.",
+      "sources": [
+        {
+          "label": "Read the proposed text",
+          "url": "https://mailarchive.ietf.org/arch/msg/wimse/Ryd-TlqdcVJPuk27_6TshJISwwM/4/"
+        },
+        {
+          "label": "See the recorded outcomes",
+          "url": "https://github.com/AAkhtanin/radiolaria-radik/blob/a4799cbcaa655546399844e84474626e0681407c/docs/public/evidence/checkout-privacy-hop1/checkout-hop1.xml#L2-L13",
+          "placement": "action"
+        },
+        {
+          "label": "Original example on the WIMSE list",
+          "url": "https://mailarchive.ietf.org/arch/msg/wimse/9807TppnXytiXtYlj37KNYxGF2s/"
+        },
+        {
+          "label": "Radik run and limits of the evidence",
+          "url": "https://github.com/AAkhtanin/radiolaria-radik/blob/a4799cbcaa655546399844e84474626e0681407c/docs/public/evidence/checkout-privacy-hop1/README.md#L1-L18"
+        },
+        {
+          "label": "Patch and separate late-confirmation check",
+          "url": "https://mailarchive.ietf.org/arch/msg/wimse/Ryd-TlqdcVJPuk27_6TshJISwwM/"
+        },
+        {
+          "label": "David Luna’s account of the contribution",
+          "url": "https://github.com/davidrlunag/eagf-specification/blob/f3c260309f0c2699df5fe23a7c84f521f1722c59/docs/engagement/wimse-aims-10-4-example.md#L3-L28"
+        },
+        {
+          "label": "David Luna’s response",
+          "url": "https://mailarchive.ietf.org/arch/msg/wimse/CX4L0l3hlYd59A4KxaiOMvbbJ9A/"
+        },
+        {
+          "label": "Additional review of the timing rule",
+          "url": "https://mailarchive.ietf.org/arch/msg/wimse/mz68_flDchPRCmH8pdozGKE9j1M/"
+        },
+        {
+          "label": "Published AIMS revision 01 · §10.4",
+          "url": "https://datatracker.ietf.org/doc/html/draft-ietf-wimse-aims-01#section-10.4"
+        }
+      ],
+      "reviewed_on": "2026-12-18",
+      "event_date": "2026-12-18",
+      "date_basis": "Patch sent",
+      "details": [
+        "In the recorded run, both orders cost 24 GAME_EUR. The kitchen checked O2 before it accepted O1, so prior use of the confirmation cannot explain the refusal. The run used one computer and game currency.",
+        "The proposed example distinguishes a match for the required order, a confirmation for a different order and a confirmation unavailable at decision time. Neither of the last two establishes whether the required order was paid. A match satisfies one prerequisite. The kitchen still has to check authorization, and the ticket itself needs a separate record.",
+        "Songbo also checked what happens when a matching confirmation arrives late. The earlier decision remains indeterminate. The service may make a new decision using the later evidence. This timing check is documented in the discussion, outside the three cases in the patch."
+      ]
+    },
+    {
       "id": "finos-mi-18",
       "group": "open",
       "project": "FINOS · AI Governance Framework #422",
@@ -1010,7 +1203,7 @@
           "url": "https://github.com/finos/ai-governance-framework/pull/422#pullrequestreview-6241570065"
         }
       ],
-      "reviewed_on": "2026-12-17"
+      "reviewed_on": "2026-12-18"
     },
     {
       "id": "openid-aiim-commerce",
@@ -1043,7 +1236,7 @@
           "url": "https://github.com/npgovintarajan/cg-ai-identity-management/blob/47fb442075f141a147c317ca43af68132a43076f/deliverable/use-cases/agentic-commerce-revision-4.md#L708-L714"
         }
       ],
-      "reviewed_on": "2026-12-17",
+      "reviewed_on": "2026-12-18",
       "details": "The seven cases in revision 3 also appear in the proposed revision 4. In case 6, attempt B is refused before dispatch. The outcome of attempt A is still unknown. Each revision has its own review history."
     },
     {
@@ -1077,7 +1270,7 @@
           "url": "https://github.com/praneeth2k3/wg-workflows-and-process-integration/commit/d1d08722db4520edaf59ba9997ab7cfc7699eb5b"
         }
       ],
-      "reviewed_on": "2026-12-17",
+      "reviewed_on": "2026-12-18",
       "details": "On 10 December 2026 a reviewer requested changes to the wider proposal, including a link from a workflow pattern to P6. The three proposed sentences remain in the contributor’s branch."
     },
     {
@@ -1120,7 +1313,7 @@
           "placement": "action"
         }
       ],
-      "reviewed_on": "2026-12-17",
+      "reviewed_on": "2026-12-18",
       "event_date": "2026-11-20",
       "details": [
         "In one layout, config.json points to repository X. In the other, it points to Y. The vectors assume the model statement has already passed verification. The same dependency statement matches only the first layout. The expected results are “established” and “not established”.",

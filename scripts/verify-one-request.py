@@ -26,6 +26,7 @@ edited = {
     "src/lib/static-policy.mjs", "src/data/repository-links.json", "src/data/source-link-mappings.json", "src/lib/document-links.mjs",
     "src/lib/source-links.mjs",
     "src/pages/read-with-ai/sources.json.ts", "src/pages/downloads/source-links/index.json.ts",
+    "src/pages/read-with-ai/source-map.json.ts",  # Compact serialization for the Evidence source IDs.
     "tests/source-links.test.mjs", "tests/local-review.spec.ts",
     "AGENTS.md", "README.md", "SITE_STATE.md",
     "src/pages/sitemap.astro", "src/pages/sitemap.xml.ts",  # Atlas discovery.
