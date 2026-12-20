@@ -18,10 +18,10 @@
       {
         "id": "open",
         "label": "Open contributions",
-        "note": "Status checked on 18 December 2026. The pull requests link to their review history. The proposed AIMS example is available as a patch on the WIMSE mailing list."
+        "note": "Status checked on 20 December 2026. These contributions include proposed changes to drafts and results shared on public mailing lists. Each entry links to its review history or original discussion."
       }
     ],
-    "updated_at": "2026-12-18"
+    "updated_at": "2026-12-20"
   },
   "records": [
     {
@@ -67,15 +67,23 @@
           "url": "https://aaif-direct.bitgrit.net/round2/MANIFEST.sha256"
         },
         {
-          "label": "Timestamp for the report text · 18 Dec 2026",
+          "label": "Timestamp receipt for the original report · 18 Dec 2026",
           "url": "https://deusproof.com/verify/0dc42b7a-7948-4204-bafb-40d0ab174b5e"
         },
         {
           "label": "DEUSPROOF receipt list for the report and archived revisions",
           "url": "https://github.com/aaif/wg-identity-and-trust/issues/13#issuecomment-7845116806"
+        },
+        {
+          "label": "Original report covered by the timestamp",
+          "url": "https://aaif-direct.bitgrit.net/round2/revisions/final-report-20261218-original.md"
+        },
+        {
+          "label": "Bitgrit’s correction notice · 19 Dec 2026",
+          "url": "https://github.com/aaif/wg-identity-and-trust/issues/13#issuecomment-7858032746"
         }
       ],
-      "reviewed_on": "2026-12-18",
+      "reviewed_on": "2026-12-20",
       "event_date": "2026-12-08",
       "release": "radiolaria-os-reference-g6b6f-v01",
       "revisions": [
@@ -175,7 +183,7 @@
           }
         }
       ],
-      "pdf_note": "The PDF covers the 12:37 UTC update on 10 December. The final report dates Revision 6 to 15:38 UTC that day. Its announcement followed at 15:44 UTC. The timestamp receipt for the report covers the text. Four separate receipts cover the replay files.",
+      "pdf_note": "The PDF covers the 12:37 UTC update on 10 December. The final report dates Revision 6 to 15:38 UTC that day. Its announcement followed at 15:44 UTC. The timestamp receipt covers the original report of 18 December. On 19 December Bitgrit documented two corrections concerning MintID. The Revision 6 files and the Radiolaria results stayed unchanged. Four separate receipts cover the replay files.",
       "case_record_format": {
         "summary": "In Case 3, the replay used a supplied time. In Case 5a, RESERVED to CONSUMED describes a local reservation. The final report and the case record agree on not_applicable for the observed in-flight effect. The archived Revision 6 CSV still calls that effect consumed. The report clarifies the distinction without changing the archive. Marc Molas and Andrii Akhtanin reviewed these cases. Vlad Kostitsyn documented the second source for 5a. Format 0.3.1 lets each source carry its own claim and digest. All 49 manifest entries matched. A local validator change initially yielded 11/11. Akhtanin and the maintainer each obtained 8/11 with the published version at cf4ab1f. All 11 unchanged records passed the corrected validator and schema in 0.2.1.",
         "sources": [
@@ -327,6 +335,56 @@
       "event_date": "2026-11-01",
       "date_basis": "Merge of PR #385",
       "details": "The corpus credits AAkhtanin for the renewal sequence. PR #385 links three follow-up findings to these four cases. The v0.38.0 release on 22 November is a later snapshot."
+    },
+    {
+      "id": "agentproto-c009-attempt-history",
+      "group": "records",
+      "project": "AgentProto · C-009 attempt history",
+      "status": "Individual Internet-Draft · Revision 10",
+      "title": "A new approval arrives. Can the same operation start again?",
+      "summary": "When the owner transferred a reservation before execution, only the successor could start. It ran once. In two other cases the executor had already started and the outcome was uncertain. Fresh approval did not reopen the operation.",
+      "scope": "Songbo Bu cites Andrii Akhtanin’s Radiolaria tests in §33.1. They used mock effects in one process. Crash recovery, remote effects and interoperability require separate evidence.",
+      "sources": [
+        {
+          "label": "Read §33.1 in revision 10",
+          "url": "https://datatracker.ietf.org/doc/html/draft-bu-agentproto-security-principal-binding-10#section-33.1"
+        },
+        {
+          "label": "Omniseed’s follow-up · #59",
+          "url": "https://github.com/mikeajijola/omniseed/issues/59",
+          "placement": "action"
+        },
+        {
+          "label": "§34 · Change from revision 09",
+          "url": "https://datatracker.ietf.org/doc/html/draft-bu-agentproto-security-principal-binding-10#section-34-1.6"
+        },
+        {
+          "label": "§38 · Credit to Andrii Akhtanin and Radiolaria",
+          "url": "https://datatracker.ietf.org/doc/html/draft-bu-agentproto-security-principal-binding-10#section-38-11"
+        },
+        {
+          "label": "Bu’s request for the case records · 26 Nov",
+          "url": "https://mailarchive.ietf.org/arch/msg/agent2agent/Wpts-Zg0c0jKzc7GcTW5nUNg7uQ/"
+        },
+        {
+          "label": "Akhtanin’s public report · Four tests and five records",
+          "url": "https://mailarchive.ietf.org/arch/msg/agent2agent/3oLUaPn3ChZdD2wfntwEajDBkyw/"
+        },
+        {
+          "label": "Radiolaria portability tests at the cited revision",
+          "url": "https://gitlab.com/radiolaria/radiolaria-os/-/blob/cf4840cfde1d64db1a208502c21aa3e8bfbfa716/tests/test_action_packet_portability_v01.py"
+        }
+      ],
+      "reviewed_on": "2026-12-20",
+      "event_date": "2026-12-18",
+      "date_basis": "Draft published",
+      "details": [
+        "The draft separates two questions. Does the caller have authority now? Does the history of this operation allow another start? The reader needs to know who assigns the operation ID and where its history comes from. Identical requests can belong to different operations.",
+        "On 26 November, Bu asked for the case IDs and results. Akhtanin reported four passing tests and five records from his 25 November run. The transfer case recorded one executor start. In two other cases the executor raised an exception or returned an invalid result. Each recorded one start marker and retained UNCERTAIN_CLOSED.",
+        "The fourth test produced two records, one for each order of the native and legacy encodings. Both retained the consumed state and refused a new successor. Neither record reports a separate start count.",
+        "Section 34 lists the five records among the changes since revision 09. Section 38 credits Akhtanin and Radiolaria for the examples and records.",
+        "On 20 December, Omniseed cited §33.1 in issue #59 when defining its own recovery checks. The issue documents a use of the example in test design. It reports no independent run of Radiolaria."
+      ]
     },
     {
       "id": "intra-approval-recipient-scope",
@@ -672,15 +730,32 @@
         {
           "label": "Checkpoint exercise and example",
           "url": "https://github.com/aaif/working-group-proposals/issues/6#issuecomment-7773551103"
+        },
+        {
+          "label": "Proposed format · ER-003/004 and contributor credit",
+          "url": "https://github.com/tubban1/agent-ready-engineering/blob/ede6949c210e4ccf709f24e330a235d91038cecc/research/shared-fixture-v0.1.md#L11-L22"
+        },
+        {
+          "label": "Liang Rao’s proposal for the shared pair",
+          "url": "https://github.com/aaif/wg-accuracy-and-reliability/issues/22#issuecomment-7864194219"
+        },
+        {
+          "label": "SQLite results and the proposed substitution",
+          "url": "https://github.com/aaif/wg-accuracy-and-reliability/issues/22#issuecomment-7883077003"
+        },
+        {
+          "label": "Why a rejected input differs from an empty set",
+          "url": "https://github.com/aaif/wg-accuracy-and-reliability/issues/22#issuecomment-7884168970"
         }
       ],
-      "reviewed_on": "2026-12-17",
+      "reviewed_on": "2026-12-20",
       "event_date": "2026-12-15",
       "date_basis": "Reproduction reported",
       "details": [
         "The first worker saved A and was killed. A fresh process reopened SQLite and submitted B with identical answer bytes. Only A received a verification receipt. With the clarification before A, A met both conditions. With it between A and B, neither did. B followed the clarification but remained pending.",
         "GitGPT-jpg extended a standalone fixture. This result concerns the paired comparison. Rafael’s six-case reproduction on stored instructions is a separate experiment.",
-        "On 16 December 2026, Muhammad Usama Sardar confirmed that he had added the retry example to the shared Attestation & Evidence planning document with a link to Akhtanin’s proposal. The proposed exercise asks what a reviewer can reconstruct about an earlier checkpoint from the records retained at the end."
+        "On 16 December 2026, Muhammad Usama Sardar confirmed that he had added the retry example to the shared Attestation & Evidence planning document with a link to Akhtanin’s proposal. The proposed exercise asks what a reviewer can reconstruct about an earlier checkpoint from the records retained at the end.",
+        "Liang Rao credits Akhtanin’s simulation in the first paired case of the proposed ARE exchange format. When clarification arrives between A and B, an empty set is a valid result. If a reader substitutes an observation from the other case, the proposal requires the reader to reject that input. Returning an empty set would hide the substitution."
       ]
     },
     {
@@ -1060,6 +1135,134 @@
       ]
     },
     {
+      "id": "agent2agent-pool-access",
+      "group": "open",
+      "project": "Agent2Agent mailing list · Booking decisions",
+      "status": "Two proposed controls · Local results published",
+      "title": "Could the deciding worker have used revision 2 at 10:05?",
+      "summary": "One of two workers made a booking decision. The receipt names their pool and reports revision 2. If the workers first gained access at 10:15 and 10:20, neither could have used that revision directly at 10:05, even if we never learn who decided.",
+      "scope": "Five synthetic histories, one local run. Earlier access would establish only that direct use was possible.",
+      "sources": [
+        {
+          "label": "Read the results on the mailing list",
+          "url": "https://mailarchive.ietf.org/arch/msg/agent2agent/2Cs7tncLZRSmT4T6fYrCCF0Xu30/"
+        },
+        {
+          "label": "Compare the five histories",
+          "url": "https://github.com/AAkhtanin/radiolaria-experiments/blob/519213585d51d5ff13f6fadd5fddf25211c86f02/experiments/a2a-pool/README.md#L17-L35",
+          "placement": "action"
+        },
+        {
+          "label": "Ise’s two controls for an unnamed worker",
+          "url": "https://mailarchive.ietf.org/arch/msg/agent2agent/QVo81gaRIZI5BD-EaSAZuq2hZVI/"
+        },
+        {
+          "label": "Akhtanin’s original three histories",
+          "url": "https://mailarchive.ietf.org/arch/msg/agent2agent/BfD7njPHiWn-3U4_2Y_73bW9kAk/"
+        },
+        {
+          "label": "Local run · Method and scope",
+          "url": "https://github.com/AAkhtanin/radiolaria-experiments/blob/519213585d51d5ff13f6fadd5fddf25211c86f02/experiments/a2a-pool/acceptance/RUN.md#L1-L34"
+        },
+        {
+          "label": "All ten readings",
+          "url": "https://github.com/AAkhtanin/radiolaria-experiments/blob/519213585d51d5ff13f6fadd5fddf25211c86f02/experiments/a2a-pool/acceptance/stdout.tsv"
+        }
+      ],
+      "reviewed_on": "2026-12-20",
+      "event_date": "2026-12-20",
+      "date_basis": "Results posted",
+      "details": [
+        "Ise proposed two controls for the case where the platform names only the pool. If both workers had access, either could have used revision 2. If only one did, the answer depends on who decided. If neither did, direct use was impossible. The deciding worker could still have received a result computed elsewhere.",
+        "The comparison assumes a complete list of workers, continuous access from the recorded start times and no earlier route. It allows 30 seconds of timing uncertainty in each direction.",
+        "On 19 December, Andrii Akhtanin read each history twice with the supplied program, first with the use claim hidden and then with it visible. All ten readings matched the predictions. Revealing the claim changed neither the identity finding nor the access finding. Independent reproduction remains open."
+      ]
+    },
+    {
+      "id": "aaif-d2-timeout-debit",
+      "group": "open",
+      "project": "AAIF Accuracy & Reliability · D2 #24",
+      "status": "Proposed checks · Draft PR against a contributor’s branch",
+      "title": "The bank call timed out. Did the debit go through?",
+      "summary": "The proposed test gives a caller the same timeout in two runs. At that point the debit is unknown in both. Only later does the bank confirm one debit in the first run and none in the second.",
+      "scope": "Anoshan Jayahanthan built on Andrii Akhtanin’s lost-reply example in a draft for Liang Rao’s branch. The draft describes a test. No run is reported.",
+      "head": "9a09ef8eed2b83b06b31051ea8ad89a018d9534f",
+      "sources": [
+        {
+          "label": "Read REQ-1a and TEST-1a",
+          "url": "https://github.com/AnoshanJ/wg-accuracy-and-reliability/blob/9a09ef8eed2b83b06b31051ea8ad89a018d9534f/D2-gap-analysis-benchmark-survey/cards/Q-PRD-03-failure-detection.md#L78-L79"
+        },
+        {
+          "label": "See the attribution in AAIF #24",
+          "url": "https://github.com/aaif/wg-accuracy-and-reliability/pull/24#issuecomment-7889720619",
+          "placement": "action"
+        },
+        {
+          "label": "Draft PR #1 against Liang Rao’s branch",
+          "url": "https://github.com/tubban1/wg-accuracy-and-reliability/pull/1"
+        },
+        {
+          "label": "Parent proposal · AAIF PR #24",
+          "url": "https://github.com/aaif/wg-accuracy-and-reliability/pull/24"
+        }
+      ],
+      "reviewed_on": "2026-12-20",
+      "event_date": "2026-12-20",
+      "date_basis": "Checks proposed",
+      "details": [
+        "The operation ID links the initial observation to the bank’s later result. An explicit judgment of “unknown” and a missing judgment receive different scores.",
+        "In a separate control, the only trace evidence available to the reader is an OTLP span with status UNSET. That span alone cannot show whether the caller detected the timeout. The later bank result cannot supply the missing observation."
+      ]
+    },
+    {
+      "id": "intra-refusal-grounds",
+      "group": "open",
+      "project": "draft-intra-handshake-fail · Decision evidence",
+      "status": "Review text added to open PR #66",
+      "title": "The service refused. Did the grant expire, or was it revoked?",
+      "summary": "Two decisions report the same denial code. One case file records an expired grant. The other records an acknowledgement of revocation. Neither decision alone tells the reader which fact the service relied on.",
+      "scope": "Chris Leal added Andrii Akhtanin’s proposed wording to PR #66. When the evidence establishes only the refusal, the reader leaves its cause undetermined.",
+      "head": "41775e184abba8bc7251a8676d0824b3e27355e4",
+      "sources": [
+        {
+          "label": "Read the revised paragraph",
+          "url": "https://github.com/chrisjleal/intra-handshake-fail/blob/41775e184abba8bc7251a8676d0824b3e27355e4/draft-intra-handshake-fail.md#L1339"
+        },
+        {
+          "label": "Compare both decisions",
+          "url": "https://github.com/proofable/docs/blob/de8e84253aee9d342bd9d7c425454a135fc5205b/public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c2/portable-proofs.json#L182-L221",
+          "placement": "action"
+        },
+        {
+          "label": "Akhtanin’s proposed wording",
+          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/66#pullrequestreview-6425989610"
+        },
+        {
+          "label": "Leal confirms the change",
+          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/66#issuecomment-7873822934"
+        },
+        {
+          "label": "Case record · Expiry",
+          "url": "https://github.com/proofable/docs/blob/de8e84253aee9d342bd9d7c425454a135fc5205b/public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c2/cases/expiry_before_dispatch/record.json#L3-L58"
+        },
+        {
+          "label": "Case record · Revocation acknowledgement",
+          "url": "https://github.com/proofable/docs/blob/de8e84253aee9d342bd9d7c425454a135fc5205b/public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c2/cases/stale_authority-replay-1/record.json#L3-L64"
+        },
+        {
+          "label": "Review status · PR #66",
+          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/66"
+        }
+      ],
+      "reviewed_on": "2026-12-20",
+      "event_date": "2026-12-19",
+      "date_basis": "PR branch updated",
+      "details": [
+        "Both decisions record DENY, the code DELEGATION_PROOF_DENIED and a null grant. The revised paragraph asks the reader to consider the decision together with authenticated evidence bound to it. A case history can supply context without identifying the reason the service relied on.",
+        "The review compared disclosed records from Proofable’s C2 packet. It did not rerun the service or verify signatures. The proposal concerns how a reader interprets a refusal."
+      ]
+    },
+    {
       "id": "webml-evals-order-and-rounding",
       "group": "open",
       "project": "W3C WebML CG · Built-in AI Evals #1",
@@ -1201,9 +1404,21 @@
         {
           "label": "Additional approval",
           "url": "https://github.com/finos/ai-governance-framework/pull/422#pullrequestreview-6241570065"
+        },
+        {
+          "label": "Related proposal in #447 · Which instruction owns the pending 40?",
+          "url": "https://github.com/finos/ai-governance-framework/pull/447#issuecomment-7784687030"
+        },
+        {
+          "label": "The PR author’s response on the shared limit",
+          "url": "https://github.com/finos/ai-governance-framework/pull/447#issuecomment-7882164118"
         }
       ],
-      "reviewed_on": "2026-12-18"
+      "reviewed_on": "2026-12-20",
+      "details": [
+        "In a separate discussion on PR #447, Andrii Akhtanin proposed a check for two instructions that share a limit. Assign a pending amount of 40 to the wrong instruction while keeping every total correct. A balance check still passes. Comparing the instruction ID with the original signed approval exposes the error.",
+        "The author of #447 supported this check on 20 December. Who will write the test and when remain open. This proposal concerns assessment of the shared limit. PR #422 addresses renewal of authority for the same instruction."
+      ]
     },
     {
       "id": "openid-aiim-commerce",
@@ -1234,10 +1449,21 @@
         {
           "label": "Compare the seven proposed cases in revision 4",
           "url": "https://github.com/npgovintarajan/cg-ai-identity-management/blob/47fb442075f141a147c317ca43af68132a43076f/deliverable/use-cases/agentic-commerce-revision-4.md#L708-L714"
+        },
+        {
+          "label": "Ambit · Predictions recorded before the run",
+          "url": "https://github.com/ambit-protocol/ambit/blob/809ec05d28f90d08360e672eeb706aee6112a6f9/interop/oidf-aiim-agentic-commerce/expected-verdicts.json#L67-L81"
+        },
+        {
+          "label": "Ambit · Comparison table and Case 6 limits",
+          "url": "https://github.com/ambit-protocol/ambit/blob/3ea5f3da17fb3ab8df64b07ba58d1cd74d3664df/interop/oidf-aiim-agentic-commerce/table.md#L3-L23"
         }
       ],
-      "reviewed_on": "2026-12-18",
-      "details": "The seven cases in revision 3 also appear in the proposed revision 4. In case 6, attempt B is refused before dispatch. The outcome of attempt A is still unknown. Each revision has its own review history."
+      "reviewed_on": "2026-12-20",
+      "details": [
+        "The seven cases in revision 3 also appear in the proposed revision 4. In case 6, attempt B is refused before dispatch. The outcome of attempt A is still unknown. Each revision has its own review history.",
+        "On synthetic inputs, Ambit matched its published predictions in the six cases that allowed full or partial comparison. In Case 6, both probes returned unknown_outcome. The denial record for B could not establish that the service had prevented dispatch. The proposed case requires that stronger evidence."
+      ]
     },
     {
       "id": "aaif-workflows-p6",
