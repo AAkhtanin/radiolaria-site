@@ -4,7 +4,7 @@
     "title": "Public Evidence & Contributions",
     "route": "/evidence/",
     "reviewed_on": "2026-12-10",
-    "intro": "What did another team reproduce? Which suggestions reached a release? Follow each result to the report, code or document that records it.",
+    "intro": "What did another team reproduce? Which suggestions reached a release? Follow each result to the people who reported it and the project or forum where it appeared.",
     "description": "Independent replay of Radiolaria, engineering contributions in published releases, and proposed changes under review.",
     "groups": [
       {
@@ -27,7 +27,7 @@
     {
       "id": "aaif-round2-reference-replay",
       "group": "highlights",
-      "project": "AAIF Identity & Trust · Round 2",
+      "project": "Agentic AI Foundation (AAIF) · Identity & Trust · Round 2",
       "status": "Independent replay",
       "title": "Three reference demos reproduced byte for byte",
       "summary": "In its final report, Bitgrit confirmed that all three offline demos matched the published Radiolaria OS outputs byte for byte. The operator also reported 534 passing tests in one lifecycle test file.",
@@ -253,10 +253,10 @@
     {
       "id": "amep-operation-state",
       "group": "highlights",
-      "project": "AMEP · v0.3.0 and v0.3.1",
-      "status": "Released",
+      "project": "Agentic Mandate Evidence Protocol (AMEP)",
+      "status": "Released · v0.3.0 and v0.3.1",
       "title": "Rejected evidence leaves the operation unchanged",
-      "summary": "A follow-up review of AMEP v0.3.0 identified a missing transition. Package v0.3.1 added a seventh sequence to test it.",
+      "summary": "AMEP credits Andrii Akhtanin of Radiolaria for reviewing the protocol and rerunning its six original test sequences. A follow-up review of v0.3.0 identified a missing transition. Package v0.3.1 added a seventh sequence to test it.",
       "scope": "When a later packet resolves a violation, the earlier call counts against the approval again.",
       "sources": [
         {
@@ -299,15 +299,15 @@
           "date": "2026-11-26"
         }
       ],
-      "details": "AMEP credits Andrii Akhtanin (Radiolaria) for reviewing key status, operation identity and rejected evidence, then rerunning the six original sequences. Package v0.3.0 ships suite v0.3.2. Package v0.3.1 ships suite v0.3.3."
+      "details": "The review covered key status, operation identity and rejected evidence. Package v0.3.0 ships suite v0.3.2. Package v0.3.1 ships suite v0.3.3."
     },
     {
       "id": "probity-approval-renewal",
       "group": "highlights",
       "project": "Probity · Agent Evidence Vectors",
-      "status": "Released",
+      "status": "Released · v0.31.1",
       "title": "Four tests check which approval was used",
-      "summary": "The tests reject a late renewal, an ambiguous predecessor, a reference to the previous approval and a missing approval reference.",
+      "summary": "Probity credits Andrii Akhtanin (@AAkhtanin) for the approval renewal sequence. The tests reject a late renewal, an ambiguous predecessor, a reference to the previous approval and a missing approval reference.",
       "scope": "PR #385 updated the Python and Go readers. All four cases appear in v0.31.1 and remain in v0.38.0.",
       "sources": [
         {
@@ -334,12 +334,12 @@
       "reviewed_on": "2026-12-10",
       "event_date": "2026-11-01",
       "date_basis": "Merge of PR #385",
-      "details": "The corpus credits AAkhtanin for the renewal sequence. PR #385 links three follow-up findings to these four cases. The v0.38.0 release on 22 November is a later snapshot."
+      "details": "PR #385 links three follow-up findings to these four cases. The v0.38.0 release on 22 November is a later snapshot."
     },
     {
       "id": "agent2agent-pool-access",
       "group": "records",
-      "project": "Agent2Agent mailing list · Booking decisions",
+      "project": "Agent2Agent · IETF-hosted mailing list",
       "status": "Independent run · 10 of 10 readings matched",
       "title": "Could the deciding worker have used revision 2 at 10:05?",
       "summary": "Brennan Zambo ran Radiolaria’s published reader on five synthetic booking histories, each with the claim of use hidden and then visible. All ten readings matched the predictions.",
@@ -397,7 +397,7 @@
     {
       "id": "agentproto-c009-attempt-history",
       "group": "records",
-      "project": "AgentProto · C-009 attempt history",
+      "project": "IETF AgentProto discussion · Songbo Bu’s C-009 example",
       "status": "Individual Internet-Draft · Revision 10",
       "title": "A new approval arrives. Can the same operation start again?",
       "summary": "When the owner transferred a reservation before execution, only the successor could start. It ran once. In two other cases the executor had already started and the outcome was uncertain. Fresh approval did not reopen the operation.",
@@ -447,18 +447,22 @@
     {
       "id": "intra-approval-recipient-scope",
       "group": "records",
-      "project": "draft-intra-handshake-fail · §14.4",
-      "status": "Merged into the authors’ draft",
+      "project": "IETF Datatracker · Individual Internet-Draft by Sardar et al.",
+      "status": "Recipient example in §14.4 · Revision 71",
       "title": "Who can receive the document after the group changes?",
-      "summary": "A new member has permission to read a document. If the reviewer approved a fixed list of recipients, that approval excludes the newcomer. If the reviewer explicitly approved the group as it stands at delivery, joining the group alone need not trigger another review.",
-      "scope": "At the last point where it can stop delivery, the service should check who the reviewer approved and whether each recipient still has permission to receive the document.",
+      "summary": "A new group member has permission to read a document. Approval for a fixed list of recipients still excludes the newcomer. If the reviewer explicitly approved the group as it stands at delivery, joining the group alone need not trigger another review. At the last opportunity to stop delivery, the service should check both the scope of approval and each recipient’s current access rights.",
+      "scope": "Andrii Akhtanin asked the authors to include this distinction in §14.4 (PR #62). After revision 71, they merged Mikhail Sergeev’s clarification that a service can confirm delivery without knowing which attempt succeeded. Akhtanin approved that change (PR #69).",
       "sources": [
         {
-          "label": "Read §14.4 at the merge",
+          "label": "Read §14.4 in revision 71",
+          "url": "https://datatracker.ietf.org/doc/html/draft-intra-handshake-fail-71#section-14.4-5"
+        },
+        {
+          "label": "Recipient example at the PR #62 merge",
           "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/blob/530ef5665608a093b71b8b1eab5b37d6975c8fec/draft-intra-handshake-fail.md#L1284-L1296"
         },
         {
-          "label": "View merged PR #62",
+          "label": "Merged PR #62",
           "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/62",
           "placement": "action"
         },
@@ -471,38 +475,43 @@
           "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/62#issuecomment-7806382601"
         },
         {
-          "label": "Delivery status and attempt attribution · merged text",
+          "label": "PR #69 · Delivery and attempt attribution in the authors’ repository",
           "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/blob/28eec1305e4bb23d89e1650c1e914066053065f6/draft-intra-handshake-fail.md#L1459-L1462"
         },
         {
-          "label": "Andrii Akhtanin’s approval of PR #69",
-          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/69#pullrequestreview-6436945253"
+          "label": "Akhtanin’s review of #69",
+          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/69#pullrequestreview-6436945253",
+          "placement": "action"
         },
         {
           "label": "Maintainer’s decision after five approvals",
           "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/69#issuecomment-7909329494"
+        },
+        {
+          "label": "IETF Datatracker · Document status and authors",
+          "url": "https://datatracker.ietf.org/doc/draft-intra-handshake-fail/"
         }
       ],
       "reviewed_on": "2026-12-21",
       "event_date": "2026-12-18",
       "date_basis": "Merged",
       "details": [
-        "The PR description already distinguished the two kinds of approval. Andrii Akhtanin asked the author to carry the distinction into §14.4. The author confirmed the change, and the example is now in the repository’s main branch.",
-        "A member can also lose permission without leaving the group. The draft describes the checks a service should perform. The merge establishes neither IETF adoption nor enforcement by a deployed service.",
-        "On 21 December 2026, the authors merged Mikhail Sergeev’s clarification on delivery in PR #69. Andrii Akhtanin reviewed the wording and was one of five reviewers who approved the change. A service can confirm delivery at a particular boundary even when it cannot identify which attempt succeeded. If delivery itself remains unknown, the existing rule calls for escalation and prohibits a retry."
+        "At Andrii Akhtanin’s request, the authors incorporated the example from the description of PR #62 into §14.4 of draft-intra-handshake-fail. The example appears in revision 71, dated 18 December 2026.",
+        "A member can lose permission without leaving the group. The authors describe the last point at which the service can prevent delivery. The draft records a proposed check. It does not establish IETF adoption or implementation by a deployed service.",
+        "The authors merged PR #69 into their GitHub repository on 21 December 2026 after five approvals, including Akhtanin’s. When delivery itself remains unknown, the existing rule calls for escalation and prohibits a retry."
       ]
     },
     {
       "id": "intra-refusal-grounds",
       "group": "records",
-      "project": "draft-intra-handshake-fail · Decision evidence",
-      "status": "Merged into the authors’ draft · PR #66",
+      "project": "IETF Datatracker · Individual Internet-Draft by Sardar et al.",
+      "status": "PR #66 · Merged into the authors’ GitHub repository after revision 71",
       "title": "The service refused. Did the grant expire, or was it revoked?",
       "summary": "Two decisions carry the same denial code. One case file shows that the grant had expired. The other shows that the service had acknowledged a revocation. Neither decision alone identifies the grounds for refusal.",
       "scope": "The authors merged two sentences proposed by Andrii Akhtanin. If the decision and the authenticated evidence bound to it establish only the refusal, the reader leaves the specific reason undetermined.",
       "sources": [
         {
-          "label": "Read the paragraph at the merge",
+          "label": "PR #66 · Read the merged text",
           "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/blob/2ab91f067f1f3a39904c97dbe25024816346f67d/draft-intra-handshake-fail.md#L1500"
         },
         {
@@ -533,6 +542,15 @@
         {
           "label": "Maintainer’s decision to merge",
           "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/66#issuecomment-7896923696"
+        },
+        {
+          "label": "IETF Datatracker · Authors and status",
+          "url": "https://datatracker.ietf.org/doc/draft-intra-handshake-fail/",
+          "placement": "action"
+        },
+        {
+          "label": "Earlier text · Revision 71, §14.4",
+          "url": "https://datatracker.ietf.org/doc/html/draft-intra-handshake-fail-71#section-14.4"
         }
       ],
       "reviewed_on": "2026-12-21",
@@ -540,17 +558,17 @@
       "date_basis": "Merged (UTC)",
       "details": [
         "Both decisions report DENY, DELEGATION_PROOF_DENIED and a null grant. The case files show what happened before each decision. A reader still needs evidence linking the service’s reason to that decision.",
-        "Chris Leal incorporated the two sentences proposed in the review of Proofable’s C2 records. The review compared disclosed records without rerunning the service or verifying signatures. The change appears in the authors’ draft."
+        "Chris Leal incorporated the two sentences proposed in the review of Proofable’s C2 records. The review compared disclosed records without rerunning the service or verifying signatures. The authors merged PR #66 into the draft-intra-handshake-fail repository on 20 December 2026 (UTC). Revision 71 predates this change."
       ]
     },
     {
       "id": "wimse-pos03-reverse-intact",
       "group": "records",
-      "project": "WIMSE delegation interop profile · POS-03",
-      "status": "Control merged into the profile repository",
+      "project": "IETF WIMSE discussion · Theo Ezell’s delegation profile",
+      "status": "POS-03 · Merged into the authors’ profile repository",
       "title": "Same signed answers, same order. Why does only one replay settle?",
       "summary": "Mikhail Sergeev added Andrii Akhtanin’s reverse-order test to the profile. The consumer sees the same signed answers in the same order in both replays. With each answer paired to its request, it commits once. With the pairings crossed, both signatures verify and the action stays in flight.",
-      "scope": "The checker and profile text are now in the authors’ main branch. The test measures the consumer’s decision. Counting provider executions requires separate evidence.",
+      "scope": "The checker and profile text are in the GitHub repository for an individual Internet-Draft. The test measures the consumer’s decision. Counting provider executions requires separate evidence.",
       "sources": [
         {
           "label": "Read the merged control",
@@ -580,9 +598,13 @@
         {
           "label": "POS-03 in the profile text",
           "url": "https://github.com/webMethodMan/wimse-delegation-interop-profile/blob/0a834169deeb02b9323a5ff94d2fa3e5d12af3d7/draft/draft-ezell-wimse-delegation-interop-profile.-01.md#L329-L352"
+        },
+        {
+          "label": "IETF Datatracker · Individual delegation profile",
+          "url": "https://datatracker.ietf.org/doc/draft-ezell-wimse-delegation-interop-profile/"
         }
       ],
-      "reviewed_on": "2026-12-17",
+      "reviewed_on": "2026-12-21",
       "event_date": "2026-12-17",
       "date_basis": "Merged",
       "details": [
@@ -593,7 +615,7 @@
     {
       "id": "eagf-consumed-revision",
       "group": "records",
-      "project": "AgentProto discussion · EAGF §5.2",
+      "project": "IETF AgentProto discussion · David Luna’s EAGF §5.2",
       "status": "Individual Internet-Draft · Revision 05",
       "title": "Which version did the task actually use?",
       "summary": "A task can request the approved revision and still consume a different one. David Luna included Andrii Akhtanin’s point in REQ-2. When a decision limits the identity, origin or version of the material, the record must link that decision to the input the task actually used.",
@@ -677,8 +699,8 @@
     {
       "id": "cncf-kars-reply-swap",
       "group": "records",
-      "project": "CNCF DAS discussion · Radiolaria KARS",
-      "status": "External replay · Saved records",
+      "project": "CNCF · Distributed Agentic Systems discussion",
+      "status": "External replay · Saved Radiolaria KARS records",
       "title": "Four signatures verify. Which request does each reply answer?",
       "summary": "Sankalp Gilda reran Radiolaria’s reply-swap test on the saved order records. Both original pairs matched. After the replies were exchanged, all four signatures still verified and none of the request references matched. The verifier rejected both altered records.",
       "scope": "The replay used saved data. Gilda also credited the test in a proposed Probity corpus built from new synthetic records.",
@@ -719,8 +741,8 @@
     {
       "id": "dinrg-mill-signed-replies",
       "group": "records",
-      "project": "DINRG discussion · Radik Green",
-      "status": "Independent offline check",
+      "project": "IRTF · Decentralization of the Internet Research Group (DINRG)",
+      "status": "Mailing list · Independent offline check",
       "title": "Two flour searches returned the same listing. Can the replies trade places?",
       "summary": "Songbo Bu checked five published Radik records and exchanged the two signed replies. Both signatures verified. Neither reply matched its new request. The queries had different nonces and request digests.",
       "scope": "The product listing alone could not distinguish the replies. This was an offline check of recorded exchanges.",
@@ -750,7 +772,7 @@
       "id": "openssf-aegis-rule-authority",
       "group": "records",
       "project": "OpenSSF AI/ML discussion · Aegis 1.6.0",
-      "status": "Author reproduction · Synthetic inputs",
+      "status": "Reproduced by the Aegis author · Synthetic inputs",
       "title": "Did a rule ask for review, or did the policy?",
       "summary": "The Aegis author reproduced Andrii Akhtanin’s 12 Kubernetes checks and then matched the results for a modified rule and an existing Azure pair. In the Azure case, an authorized rule and a policy fallback can both return ESCALATE. Only the first cites a rule.",
       "scope": "The author selected the Azure pair for a second example and agreed to keep both policies. The shared test set is still in preparation.",
@@ -787,8 +809,8 @@
     {
       "id": "agentproto-two-mandates",
       "group": "records",
-      "project": "AgentProto discussion · Delegation provenance",
-      "status": "External implementation · Four simulated cases",
+      "project": "IETF AgentProto discussion · Delegation provenance",
+      "status": "Contributor simulation · Four cases",
       "title": "Two valid mandates cover one payment. Which one did the gateway use?",
       "summary": "Arjun Garg implemented Andrii Akhtanin’s example. A bank requires mandate A for a 50-unit payment. Mandate B also covers the amount. When the gateway leaves out the basis, the bank sees identical records in both cases and withholds payment.",
       "scope": "The issuer’s confirmation distinguishes A from B. Only A permits payment under the bank’s policy. This is a simulation for the IETF AgentProto discussion.",
@@ -918,14 +940,18 @@
     {
       "id": "agentproto-mailbox-reply-correlation",
       "group": "records",
-      "project": "AgentProto · LoRa mailbox",
-      "status": "Individual Internet-Draft · Revision 01",
+      "project": "IETF Datatracker · Justin Kintzele’s LoRa mailbox",
+      "status": "Individual Internet-Draft · Revisions 01 and 02",
       "title": "Does the reply match the request?",
       "summary": "Justin Kintzele credits Andrii Akhtanin (Radiolaria) for a test that swaps replies between requests and for identifying a consistency check between a retry flag and the signed status code.",
-      "scope": "The author submitted this draft to the AgentProto working group in an individual capacity.",
+      "scope": "Appendix C of revision 02 credits both contributions. The author submitted the draft to AgentProto in an individual capacity.",
       "sources": [
         {
-          "label": "Read the author’s acknowledgement",
+          "label": "Read the credit in revision 02 · Appendix C",
+          "url": "https://datatracker.ietf.org/doc/html/draft-kintzele-agentproto-lora-idempotent-mailbox-02#appendix-C-2"
+        },
+        {
+          "label": "Original acknowledgement · Revision 01",
           "url": "https://github.com/jdieselny/aix-core/blob/3c79e07756bd02d9af25e3fa430d34c98e10b421/docs/draft-kintzele-agentproto-lora-idempotent-mailbox-01.md#L245-L249"
         },
         {
@@ -944,22 +970,26 @@
         {
           "label": "Author’s announcement",
           "url": "https://mailarchive.ietf.org/arch/msg/agentproto/yOBefLwVGTP7OW6aDP5iqVxaRLQ/"
+        },
+        {
+          "label": "Revision 02 · Consistency check in §3.8",
+          "url": "https://datatracker.ietf.org/doc/html/draft-kintzele-agentproto-lora-idempotent-mailbox-02#section-3.8-2.6"
         }
       ],
-      "reviewed_on": "2026-12-15",
+      "reviewed_on": "2026-12-21",
       "event_date": "2026-12-13",
-      "date_basis": "Draft published",
+      "date_basis": "Revision 01 published",
       "details": [
-        "The draft credits the B1-6 swapped-reply test. It also specifies that when a JSON record carries retry_safe, its value must agree with the signed status_code."
+        "Revision 01 appeared on 13 December 2026. Revision 02, dated 19 December, retains the credit for the B1-6 swapped-reply test and the consistency check. Section 3.8 requires a verifier to derive retry_safe from the signed status_code and check any value supplied in the JSON record."
       ]
     },
     {
       "id": "aae-task-handoff",
       "group": "records",
-      "project": "AAE A2A Extension",
-      "status": "Implemented in the reference server",
+      "project": "MoltyCel · Agent Authorization Envelope (AAE) extension for A2A",
+      "status": "Third-party draft v1 · Reference server tests",
       "title": "A decision for task A cannot run task B",
-      "summary": "The reference server tests three handoff cases proposed by Radiolaria’s author. Each task runs with its own decision. Pairing the decision for A with the context for B produces zero skill calls.",
+      "summary": "The extension’s reference server tests three handoff cases proposed by Radiolaria’s author. Each task runs with its own decision. Pairing the decision for A with the context for B produces zero skill calls.",
       "scope": "The test changes only the pairing between the decision and the receiving task.",
       "sources": [
         {
@@ -973,17 +1003,21 @@
         {
           "label": "Maintainer’s account of the local rerun · 26 Nov 2026",
           "url": "https://github.com/w3c-cg/aikr/issues/34#issuecomment-7194600685"
+        },
+        {
+          "label": "MoltyCel · Status of the AAE extension",
+          "url": "https://github.com/MoltyCel/aae-a2a-extension#readme"
         }
       ],
-      "reviewed_on": "2026-12-10",
+      "reviewed_on": "2026-12-21",
       "event_date": "2026-11-02",
       "details": "Separately, Radiolaria’s author reran the extension’s own suite on 26 November. All 141 tests passed, including 41 cases from the external vector set. The run used local fixtures and in-process ASGI. Interoperability between separate deployments remains untested by this run."
     },
     {
       "id": "ap2-local-controls",
       "group": "records",
-      "project": "AP2 sample discussion · #346",
-      "status": "Contributor report",
+      "project": "Agent Payments Protocol (AP2) · Sample discussion #346",
+      "status": "Contributor report · Local tests",
       "title": "Preserving outcomes across payment retries",
       "summary": "An AP2 sample contributor reported running 50 focused Radiolaria checks. Retained results survived revisions without repeating the original mock effect. The contributor separately published seven offline controls for the AP2 sample.",
       "scope": "Local samples and mock effects. The seven controls document existing behaviour before the proposed payment identity change.",
@@ -1060,7 +1094,7 @@
     {
       "id": "openssf-guide-acknowledgement",
       "group": "records",
-      "project": "OpenSSF · Developer guide",
+      "project": "Open Source Security Foundation (OpenSSF) · Developer guide",
       "status": "Published acknowledgement",
       "title": "Finding and Fixing Software Vulnerabilities Using AI",
       "summary": "The OpenSSF developer guide names Andrii Akhtanin among its contributors and reviewers in §8. The same update added guidance in §4.3.4 on checking the exact revision under review.",
@@ -1213,8 +1247,8 @@
     {
       "id": "are-fourth-record",
       "group": "records",
-      "project": "ARE Failure Detection Benchmark v0.1",
-      "status": "Implemented in an experimental benchmark",
+      "project": "Agent-Ready Engineering (ARE) · Failure Detection Benchmark v0.1",
+      "status": "Experimental implementation by Liang Rao",
       "title": "Is there a fourth record?",
       "summary": "A full page of three records looked identical with and without a fourth record. Asked whether the list was complete, the agent answered “unknown” in both runs. With pagination, changing one flag on record 4 changed the review list from [2] to [2, 4].",
       "scope": "Liang Rao credits Andrii Akhtanin’s review for three checks in the ARE benchmark. The pilot used synthetic records.",
@@ -1295,7 +1329,7 @@
     {
       "id": "webml-evals-order-and-rounding",
       "group": "open",
-      "project": "W3C WebML CG · Built-in AI Evals #1",
+      "project": "W3C Web Machine Learning Community Group · Built-in AI Evals #1",
       "status": "Open PR · Two fixes with regression tests",
       "title": "Can 199 passes out of 200 count as a perfect run?",
       "summary": "A rounded percentage hid one failure. In a separate check, a customer ordered two coffees and one bun, but one coffee and two buns also passed. Mike Wasserman credited Andrii Akhtanin’s review and added fixes and regression tests for both cases.",
@@ -1352,8 +1386,8 @@
     {
       "id": "wimse-aims-operation-evidence",
       "group": "open",
-      "project": "WIMSE · AIMS §10.4",
-      "status": "Example sent to the editors as a patch",
+      "project": "IETF WIMSE working group · AIMS §10.4",
+      "status": "Proposed example · Patch sent to the draft editors",
       "title": "A valid signature, two orders. Which one gets a kitchen ticket?",
       "summary": "Orders O1 and O2 contained the same pizzas at the same price. Radik’s kitchen first checked O1’s signed payment confirmation against O2. The signature verified, but the kitchen issued no ticket. The same confirmation then produced one ticket for O1.",
       "scope": "Songbo Bu sent the AIMS editors a patch based on Andrii Akhtanin’s example. The published draft has yet to include it.",
@@ -1394,9 +1428,13 @@
         {
           "label": "Published AIMS revision 01 · §10.4",
           "url": "https://datatracker.ietf.org/doc/html/draft-ietf-wimse-aims-01#section-10.4"
+        },
+        {
+          "label": "IETF Datatracker · WIMSE working group draft",
+          "url": "https://datatracker.ietf.org/doc/draft-ietf-wimse-aims/"
         }
       ],
-      "reviewed_on": "2026-12-18",
+      "reviewed_on": "2026-12-21",
       "event_date": "2026-12-18",
       "date_basis": "Patch sent",
       "details": [
@@ -1453,7 +1491,7 @@
     {
       "id": "openid-aiim-commerce",
       "group": "open",
-      "project": "OpenID AIIM · #27",
+      "project": "OpenID Foundation · AI Identity Management (AIIM) Community Group · #27",
       "status": "Open PR · Reviewer approval recorded",
       "title": "A later refusal leaves the earlier outcome unknown",
       "summary": "Revision 3 credits Radiolaria’s author for late approval, recovery and acceptance cases. In Case 6, a verified refusal of attempt B leaves the outcome of attempt A unresolved.",
