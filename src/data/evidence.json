@@ -18,10 +18,10 @@
       {
         "id": "open",
         "label": "Open contributions",
-        "note": "Status checked on 20 December 2026. These contributions include proposed changes to drafts and results shared on public mailing lists. Each entry links to its review history or original discussion."
+        "note": "Each entry links to its review history or original discussion. Open contributions include proposed changes to drafts and results shared on public mailing lists. See each entry for the date its sources were checked."
       }
     ],
-    "updated_at": "2026-12-20"
+    "updated_at": "2026-12-21"
   },
   "records": [
     {
@@ -419,6 +419,57 @@
       "details": [
         "The PR description already distinguished the two kinds of approval. Andrii Akhtanin asked the author to carry the distinction into §14.4. The author confirmed the change, and the example is now in the repository’s main branch.",
         "A member can also lose permission without leaving the group. The draft describes the checks a service should perform. The merge establishes neither IETF adoption nor enforcement by a deployed service."
+      ]
+    },
+    {
+      "id": "intra-refusal-grounds",
+      "group": "records",
+      "project": "draft-intra-handshake-fail · Decision evidence",
+      "status": "Merged into the authors’ draft · PR #66",
+      "title": "The service refused. Did the grant expire, or was it revoked?",
+      "summary": "Two decisions carry the same denial code. One case file shows that the grant had expired. The other shows that the service had acknowledged a revocation. Neither decision alone identifies the grounds for refusal.",
+      "scope": "The authors merged two sentences proposed by Andrii Akhtanin. If the decision and the authenticated evidence bound to it establish only the refusal, the reader leaves the specific reason undetermined.",
+      "sources": [
+        {
+          "label": "Read the paragraph at the merge",
+          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/blob/2ab91f067f1f3a39904c97dbe25024816346f67d/draft-intra-handshake-fail.md#L1500"
+        },
+        {
+          "label": "Compare both decisions",
+          "url": "https://github.com/proofable/docs/blob/de8e84253aee9d342bd9d7c425454a135fc5205b/public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c2/portable-proofs.json#L182-L221",
+          "placement": "action"
+        },
+        {
+          "label": "Akhtanin’s proposed wording",
+          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/66#pullrequestreview-6425989610"
+        },
+        {
+          "label": "Leal confirms the change",
+          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/66#issuecomment-7873822934"
+        },
+        {
+          "label": "Case record · Expiry",
+          "url": "https://github.com/proofable/docs/blob/de8e84253aee9d342bd9d7c425454a135fc5205b/public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c2/cases/expiry_before_dispatch/record.json#L3-L58"
+        },
+        {
+          "label": "Case record · Revocation acknowledgement",
+          "url": "https://github.com/proofable/docs/blob/de8e84253aee9d342bd9d7c425454a135fc5205b/public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c2/cases/stale_authority-replay-1/record.json#L3-L64"
+        },
+        {
+          "label": "Merged PR #66",
+          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/66"
+        },
+        {
+          "label": "Maintainer’s decision to merge",
+          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/66#issuecomment-7896923696"
+        }
+      ],
+      "reviewed_on": "2026-12-21",
+      "event_date": "2026-12-20",
+      "date_basis": "Merged (UTC)",
+      "details": [
+        "Both decisions report DENY, DELEGATION_PROOF_DENIED and a null grant. The case files show what happened before each decision. A reader still needs evidence linking the service’s reason to that decision.",
+        "Chris Leal incorporated the two sentences proposed in the review of Proofable’s C2 records. The review compared disclosed records without rerunning the service or verifying signatures. The change appears in the authors’ draft."
       ]
     },
     {
@@ -1138,10 +1189,10 @@
       "id": "agent2agent-pool-access",
       "group": "open",
       "project": "Agent2Agent mailing list · Booking decisions",
-      "status": "Two proposed controls · Local results published",
+      "status": "Five synthetic histories · Ten readings",
       "title": "Could the deciding worker have used revision 2 at 10:05?",
-      "summary": "One of two workers made a booking decision. The receipt names their pool and reports revision 2. If the workers first gained access at 10:15 and 10:20, neither could have used that revision directly at 10:05, even if we never learn who decided.",
-      "scope": "Five synthetic histories, one local run. Earlier access would establish only that direct use was possible.",
+      "summary": "At 10:05, one of two workers made a booking decision. The platform names only the pool. If both workers first gained access to revision 2 after 10:05, we can rule out direct use by the deciding worker without knowing which worker it was.",
+      "scope": "The deciding worker stays unknown in all three pool-only histories. Earlier access establishes only that direct use was possible.",
       "sources": [
         {
           "label": "Read the results on the mailing list",
@@ -1149,8 +1200,7 @@
         },
         {
           "label": "Compare the five histories",
-          "url": "https://github.com/AAkhtanin/radiolaria-experiments/blob/519213585d51d5ff13f6fadd5fddf25211c86f02/experiments/a2a-pool/README.md#L17-L35",
-          "placement": "action"
+          "url": "https://github.com/AAkhtanin/radiolaria-experiments/blob/519213585d51d5ff13f6fadd5fddf25211c86f02/experiments/a2a-pool/README.md#L17-L35"
         },
         {
           "label": "Ise’s two controls for an unnamed worker",
@@ -1166,16 +1216,18 @@
         },
         {
           "label": "All ten readings",
-          "url": "https://github.com/AAkhtanin/radiolaria-experiments/blob/519213585d51d5ff13f6fadd5fddf25211c86f02/experiments/a2a-pool/acceptance/stdout.tsv"
+          "url": "https://github.com/AAkhtanin/radiolaria-experiments/blob/519213585d51d5ff13f6fadd5fddf25211c86f02/experiments/a2a-pool/acceptance/stdout.tsv",
+          "placement": "action"
         }
       ],
-      "reviewed_on": "2026-12-20",
+      "reviewed_on": "2026-12-21",
       "event_date": "2026-12-20",
       "date_basis": "Results posted",
       "details": [
-        "Ise proposed two controls for the case where the platform names only the pool. If both workers had access, either could have used revision 2. If only one did, the answer depends on who decided. If neither did, direct use was impossible. The deciding worker could still have received a result computed elsewhere.",
-        "The comparison assumes a complete list of workers, continuous access from the recorded start times and no earlier route. It allows 30 seconds of timing uncertainty in each direction.",
-        "On 19 December, Andrii Akhtanin read each history twice with the supplied program, first with the use claim hidden and then with it visible. All ten readings matched the predictions. Revealing the claim changed neither the identity finding nor the access finding. Independent reproduction remains open."
+        "Ise proposed two controls for the mixed case. When first access was at 10:02 and 10:03 UTC, either worker could have used revision 2. At 10:15 and 10:20, neither could have used it directly at 10:05. With access at 10:02 and 10:20, the answer depends on which worker decided.",
+        "The other two histories name W1 or W2 explicitly. With the same 10:02 and 10:20 access times, the timing fits W1 and rules out direct use by W2. The reader takes the name from the platform observation. It never picks a worker because the timing fits.",
+        "The comparison assumes a complete list of workers, continuous access from the recorded start times and no earlier route. It allows 30 seconds of timing uncertainty in each direction. A worker could also have received a result computed elsewhere.",
+        "In the published local run, Andrii Akhtanin evaluated five histories twice, first with the claim of use hidden and then with it visible. All ten readings matched the predictions. Disclosing the claim changed neither the worker finding nor the access finding."
       ]
     },
     {
@@ -1212,54 +1264,6 @@
       "details": [
         "The operation ID links the initial observation to the bank’s later result. An explicit judgment of “unknown” and a missing judgment receive different scores.",
         "In a separate control, the only trace evidence available to the reader is an OTLP span with status UNSET. That span alone cannot show whether the caller detected the timeout. The later bank result cannot supply the missing observation."
-      ]
-    },
-    {
-      "id": "intra-refusal-grounds",
-      "group": "open",
-      "project": "draft-intra-handshake-fail · Decision evidence",
-      "status": "Review text added to open PR #66",
-      "title": "The service refused. Did the grant expire, or was it revoked?",
-      "summary": "Two decisions report the same denial code. One case file records an expired grant. The other records an acknowledgement of revocation. Neither decision alone tells the reader which fact the service relied on.",
-      "scope": "Chris Leal added Andrii Akhtanin’s proposed wording to PR #66. When the evidence establishes only the refusal, the reader leaves its cause undetermined.",
-      "head": "41775e184abba8bc7251a8676d0824b3e27355e4",
-      "sources": [
-        {
-          "label": "Read the revised paragraph",
-          "url": "https://github.com/chrisjleal/intra-handshake-fail/blob/41775e184abba8bc7251a8676d0824b3e27355e4/draft-intra-handshake-fail.md#L1339"
-        },
-        {
-          "label": "Compare both decisions",
-          "url": "https://github.com/proofable/docs/blob/de8e84253aee9d342bd9d7c425454a135fc5205b/public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c2/portable-proofs.json#L182-L221",
-          "placement": "action"
-        },
-        {
-          "label": "Akhtanin’s proposed wording",
-          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/66#pullrequestreview-6425989610"
-        },
-        {
-          "label": "Leal confirms the change",
-          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/66#issuecomment-7873822934"
-        },
-        {
-          "label": "Case record · Expiry",
-          "url": "https://github.com/proofable/docs/blob/de8e84253aee9d342bd9d7c425454a135fc5205b/public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c2/cases/expiry_before_dispatch/record.json#L3-L58"
-        },
-        {
-          "label": "Case record · Revocation acknowledgement",
-          "url": "https://github.com/proofable/docs/blob/de8e84253aee9d342bd9d7c425454a135fc5205b/public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c2/cases/stale_authority-replay-1/record.json#L3-L64"
-        },
-        {
-          "label": "Review status · PR #66",
-          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/66"
-        }
-      ],
-      "reviewed_on": "2026-12-20",
-      "event_date": "2026-12-19",
-      "date_basis": "PR branch updated",
-      "details": [
-        "Both decisions record DENY, the code DELEGATION_PROOF_DENIED and a null grant. The revised paragraph asks the reader to consider the decision together with authenticated evidence bound to it. A case history can supply context without identifying the reason the service relied on.",
-        "The review compared disclosed records from Proofable’s C2 packet. It did not rerun the service or verify signatures. The proposal concerns how a reader interprets a refusal."
       ]
     },
     {
