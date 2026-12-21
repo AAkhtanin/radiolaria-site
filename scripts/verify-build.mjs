@@ -598,8 +598,8 @@ await section('Evidence, publisher sources, and Workspace verification', async (
   check(evidencePublic.records.length === 31, '31 evidenced contributions and releases');
   check(evidencePublic.records.filter(r => r.id === 'wimse-pos03-reverse-intact' && r.group === 'records' && !r.head).length === 1,
     'POS-03 retains its original anchor as a merged profile control');
-  check(isDeepEqualJSON(evidencePublic.page.groups.map(g => evidencePublic.records.filter(r => r.group === g.id).length), [3,20,8]),
-    'Evidence groups contain three highlights, twenty records and eight open contributions');
+  check(isDeepEqualJSON(evidencePublic.page.groups.map(g => evidencePublic.records.filter(r => r.group === g.id).length), [3,21,7]),
+    'Evidence groups contain three highlights, twenty-one records and seven open contributions');
   const $md = markdown.get(route+'index.md').$;
   for (const view of [$,$md]) {
     check(view('.evidence-record').length === evidencePublic.records.length &&

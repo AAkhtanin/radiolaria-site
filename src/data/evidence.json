@@ -337,6 +337,64 @@
       "details": "The corpus credits AAkhtanin for the renewal sequence. PR #385 links three follow-up findings to these four cases. The v0.38.0 release on 22 November is a later snapshot."
     },
     {
+      "id": "agent2agent-pool-access",
+      "group": "records",
+      "project": "Agent2Agent mailing list · Booking decisions",
+      "status": "Independent run · 10 of 10 readings matched",
+      "title": "Could the deciding worker have used revision 2 at 10:05?",
+      "summary": "Brennan Zambo ran Radiolaria’s published reader on five synthetic booking histories, each with the claim of use hidden and then visible. All ten readings matched the predictions.",
+      "scope": "When the platform named only the pool, the worker stayed unknown. In two of those three histories, the timing still settled whether that worker had access. Access alone cannot establish use.",
+      "sources": [
+        {
+          "label": "Read Brennan Zambo’s report",
+          "url": "https://gist.github.com/zambodotdev/641bb414164081eed113d72613e9d27c/4dd37108e8a20139a1c6d2531efd149e95966c43"
+        },
+        {
+          "label": "Akhtanin’s results on the Agent2Agent mailing list",
+          "url": "https://mailarchive.ietf.org/arch/msg/agent2agent/2Cs7tncLZRSmT4T6fYrCCF0Xu30/"
+        },
+        {
+          "label": "Compare the five histories",
+          "url": "https://github.com/AAkhtanin/radiolaria-experiments/blob/519213585d51d5ff13f6fadd5fddf25211c86f02/experiments/a2a-pool/README.md#L17-L35"
+        },
+        {
+          "label": "Ise’s two controls for an unnamed worker",
+          "url": "https://mailarchive.ietf.org/arch/msg/agent2agent/QVo81gaRIZI5BD-EaSAZuq2hZVI/"
+        },
+        {
+          "label": "Akhtanin’s original three histories",
+          "url": "https://mailarchive.ietf.org/arch/msg/agent2agent/BfD7njPHiWn-3U4_2Y_73bW9kAk/"
+        },
+        {
+          "label": "Local run · Method and scope",
+          "url": "https://github.com/AAkhtanin/radiolaria-experiments/blob/519213585d51d5ff13f6fadd5fddf25211c86f02/experiments/a2a-pool/acceptance/RUN.md#L1-L34"
+        },
+        {
+          "label": "Inspect Radiolaria’s ten readings",
+          "url": "https://github.com/AAkhtanin/radiolaria-experiments/blob/519213585d51d5ff13f6fadd5fddf25211c86f02/experiments/a2a-pool/acceptance/stdout.tsv",
+          "placement": "action"
+        },
+        {
+          "label": "Predictions for both passes",
+          "url": "https://github.com/AAkhtanin/radiolaria-experiments/blob/519213585d51d5ff13f6fadd5fddf25211c86f02/experiments/a2a-pool/pool-case/predictions.tsv"
+        },
+        {
+          "label": "How the reader matches each observation to a prediction",
+          "url": "https://github.com/AAkhtanin/radiolaria-experiments/blob/519213585d51d5ff13f6fadd5fddf25211c86f02/experiments/a2a-pool/pool-case/read.cjs#L8-L55"
+        }
+      ],
+      "reviewed_on": "2026-12-21",
+      "event_date": "2026-12-21",
+      "date_basis": "Independent report published",
+      "details": [
+        "Zambo reports running the supplied reader from commit 5192135 on 20 December 2026 with Node.js v24.22.1. The command returned exit code 0. His report covers a separate run of the same software. The linked output table comes from Radiolaria’s local run on 19 December.",
+        "At 10:05 UTC, one of two workers made a booking decision. In the original pool-only case, W1 first had access to revision 2 at 10:02 and W2 at 10:20. Without the worker’s identity, the evidence leaves direct use unresolved.",
+        "Ise proposed two controls. With first access at 10:02 and 10:03, either worker could have used revision 2. With first access at 10:15 and 10:20, neither could have used it directly. The worker remains unidentified in both controls.",
+        "In the two remaining histories, the platform explicitly names W1 or W2. With the original access times, direct use was possible for W1 and ruled out for W2. Revealing the claim of use changed neither the identity finding nor the access finding.",
+        "The comparison assumes a complete list of workers, continuous access from the recorded start times and no earlier route. It allows 30 seconds of timing uncertainty in each direction. A worker could also have received a result computed elsewhere."
+      ]
+    },
+    {
       "id": "agentproto-c009-attempt-history",
       "group": "records",
       "project": "AgentProto · C-009 attempt history",
@@ -1183,51 +1241,6 @@
         "The first check compares a full final page with a page that hides one more record. The second records the agent’s assessment before any further read — complete, incomplete or unknown. The third asks which IDs require review. In the four-record runs, changing only requires_review on ID 4 changed the answer with both cursor and offset pagination.",
         "The published pilot contains 12 trials. Interface A supplies the first-page comparison. Interfaces C and D supply the paired answers. Liang Rao reported the experiment in AAIF Accuracy & Reliability #22.",
         "Separate research follow-up. The draft ARE 2027 inventory cites Radiolaria’s independent Python reader and a wrong-answer control for candidate study ER-003. The reader matched eight published outcomes. In the additional case, delivery was timely even though the answer was wrong. This reference concerns the earlier check and carries no new model runs."
-      ]
-    },
-    {
-      "id": "agent2agent-pool-access",
-      "group": "open",
-      "project": "Agent2Agent mailing list · Booking decisions",
-      "status": "Five synthetic histories · Ten readings",
-      "title": "Could the deciding worker have used revision 2 at 10:05?",
-      "summary": "At 10:05, one of two workers made a booking decision. The platform names only the pool. If both workers first gained access to revision 2 after 10:05, we can rule out direct use by the deciding worker without knowing which worker it was.",
-      "scope": "The deciding worker stays unknown in all three pool-only histories. Earlier access establishes only that direct use was possible.",
-      "sources": [
-        {
-          "label": "Read the results on the mailing list",
-          "url": "https://mailarchive.ietf.org/arch/msg/agent2agent/2Cs7tncLZRSmT4T6fYrCCF0Xu30/"
-        },
-        {
-          "label": "Compare the five histories",
-          "url": "https://github.com/AAkhtanin/radiolaria-experiments/blob/519213585d51d5ff13f6fadd5fddf25211c86f02/experiments/a2a-pool/README.md#L17-L35"
-        },
-        {
-          "label": "Ise’s two controls for an unnamed worker",
-          "url": "https://mailarchive.ietf.org/arch/msg/agent2agent/QVo81gaRIZI5BD-EaSAZuq2hZVI/"
-        },
-        {
-          "label": "Akhtanin’s original three histories",
-          "url": "https://mailarchive.ietf.org/arch/msg/agent2agent/BfD7njPHiWn-3U4_2Y_73bW9kAk/"
-        },
-        {
-          "label": "Local run · Method and scope",
-          "url": "https://github.com/AAkhtanin/radiolaria-experiments/blob/519213585d51d5ff13f6fadd5fddf25211c86f02/experiments/a2a-pool/acceptance/RUN.md#L1-L34"
-        },
-        {
-          "label": "All ten readings",
-          "url": "https://github.com/AAkhtanin/radiolaria-experiments/blob/519213585d51d5ff13f6fadd5fddf25211c86f02/experiments/a2a-pool/acceptance/stdout.tsv",
-          "placement": "action"
-        }
-      ],
-      "reviewed_on": "2026-12-21",
-      "event_date": "2026-12-20",
-      "date_basis": "Results posted",
-      "details": [
-        "Ise proposed two controls for the mixed case. When first access was at 10:02 and 10:03 UTC, either worker could have used revision 2. At 10:15 and 10:20, neither could have used it directly at 10:05. With access at 10:02 and 10:20, the answer depends on which worker decided.",
-        "The other two histories name W1 or W2 explicitly. With the same 10:02 and 10:20 access times, the timing fits W1 and rules out direct use by W2. The reader takes the name from the platform observation. It never picks a worker because the timing fits.",
-        "The comparison assumes a complete list of workers, continuous access from the recorded start times and no earlier route. It allows 30 seconds of timing uncertainty in each direction. A worker could also have received a result computed elsewhere.",
-        "In the published local run, Andrii Akhtanin evaluated five histories twice, first with the claim of use hidden and then with it visible. All ten readings matched the predictions. Disclosing the claim changed neither the worker finding nor the access finding."
       ]
     },
     {
