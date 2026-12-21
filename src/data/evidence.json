@@ -469,14 +469,27 @@
         {
           "label": "The author confirms the change",
           "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/62#issuecomment-7806382601"
+        },
+        {
+          "label": "Delivery status and attempt attribution · merged text",
+          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/blob/28eec1305e4bb23d89e1650c1e914066053065f6/draft-intra-handshake-fail.md#L1459-L1462"
+        },
+        {
+          "label": "Andrii Akhtanin’s approval of PR #69",
+          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/69#pullrequestreview-6436945253"
+        },
+        {
+          "label": "Maintainer’s decision after five approvals",
+          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/69#issuecomment-7909329494"
         }
       ],
-      "reviewed_on": "2026-12-18",
+      "reviewed_on": "2026-12-21",
       "event_date": "2026-12-18",
       "date_basis": "Merged",
       "details": [
         "The PR description already distinguished the two kinds of approval. Andrii Akhtanin asked the author to carry the distinction into §14.4. The author confirmed the change, and the example is now in the repository’s main branch.",
-        "A member can also lose permission without leaving the group. The draft describes the checks a service should perform. The merge establishes neither IETF adoption nor enforcement by a deployed service."
+        "A member can also lose permission without leaving the group. The draft describes the checks a service should perform. The merge establishes neither IETF adoption nor enforcement by a deployed service.",
+        "On 21 December 2026, the authors merged Mikhail Sergeev’s clarification on delivery in PR #69. Andrii Akhtanin reviewed the wording and was one of five reviewers who approved the change. A service can confirm delivery at a particular boundary even when it cannot identify which attempt succeeded. If delivery itself remains unknown, the existing rule calls for escalation and prohibits a retry."
       ]
     },
     {
