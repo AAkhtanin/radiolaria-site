@@ -2,6 +2,8 @@
 
 Green M2.24 · Mathematics 2.0 · Reference 2.0-r1
 
+[Cite M2.24 and download the archived files](https://radiolaria.dev/archives/#m224) · [Archive metadata](https://radiolaria.dev/archives/index.json)
+
 Someone moves a meeting. The team can now book three practices. A colleague revises a correction. The same measurements now call for a review. Radik lets people share work while keeping their own decisions. Follow the result back to the inputs, the calculation and the person who could act on it.
 
 [Choose a task](https://radiolaria.dev/understand/radik-math/#map) · [Change a number](https://radiolaria.dev/understand/radik-math/#math) · [Explore the formulas](https://radiolaria.dev/understand/radik-math/#formulas) · [Explore 24 chapters](https://radiolaria.dev/understand/radik-math/#history) · [Try Green on a Mac](https://radiolaria.dev/understand/radik-math/#try) · [Check a rule with your AI](https://radiolaria.dev/understand/radik-math/#ai) · [Questions](https://radiolaria.dev/understand/radik-math/#faq)

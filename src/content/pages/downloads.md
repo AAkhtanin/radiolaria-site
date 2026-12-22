@@ -14,16 +14,18 @@ updated_at: "2026-12-22"
 
 [Green Cockpit M2.24 · Mac, Debian and checksums](/radik/download/) · [Run a service on Debian](/understand/radik-math/#try) · [Bring your own rules](/understand/radik-math/#faq)
 
+[Archives & Citation](/archives/) · [M2.24 deposit and citation](/archives/#m224) · [21.3-r05 source](/archives/#green-21-3-r05)
+
 Earlier exercises: [Two-Mac shop · R8](/radik/download/#r8-shop) · [Online Pizzeria · 21.3-r05](/radik/play/)
 
 ## Reference source & technical documents
 
-<a data-direct-source href="https://github.com/AAkhtanin/hedgehog-os">Source on GitHub</a> · [Release & documents](https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01) · <a id="source-zenodo" href="/about/#zenodo-notice">Radiolaria OS on Zenodo</a>.
+<a data-direct-source href="https://github.com/AAkhtanin/hedgehog-os">Source on GitHub</a> · [Release & documents](https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01) · [Frozen reference archive](/archives/#frozen-reference).
 
 <details>
 <summary>Release files and checksums</summary>
 
-The [Reference release](https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01) contains the eight original files. See the [Zenodo record status](/about/#zenodo-notice) or compare the original filenames, sizes and SHA-256 hashes in the [download registry](/downloads/artifacts.json). The separate public handoff has its own checksum.
+The [Reference release](https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01) contains the eight original files. See the <a id="source-zenodo" href="/about/#zenodo-notice">Zenodo record status</a> or compare the original filenames, sizes and SHA-256 hashes in the [download registry](/downloads/artifacts.json). The separate public handoff has its own checksum.
 
 **MB means 1,000,000 bytes; MiB means 1,048,576 bytes.** Both describe the same file. Large source exports need file search and bounded extraction. No file is fetched in the background when you open this page.
 

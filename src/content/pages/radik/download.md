@@ -16,7 +16,7 @@ updated_at: "2026-12-22"
 
 **Start with one item.** Ask for one unit with two in stock. Now empty the shelf and ask again. After you reopen Home, can you still find the decision and its receipt?
 
-[Mac instructions](/understand/radik-math/#try) · [Run a service on Debian](/understand/radik-math/#try) · [Bring your own rules](/understand/radik-math/#faq)
+[Mac instructions](/understand/radik-math/#try) · [Run a service on Debian](/understand/radik-math/#try) · [Bring your own rules](/understand/radik-math/#faq) · [M2.24 archive and citation](/archives/#m224)
 
 <details>
 <summary>Verify Green Cockpit M2.24 · 39,714,081 bytes</summary>

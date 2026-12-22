@@ -40,6 +40,8 @@
     }
   };
   document.querySelectorAll<HTMLButtonElement>('[data-copy-target], [data-copy-text]').forEach((button) => {
+    const citation = button.closest('.archive-citation');
+    if (citation) button.hidden = false;
     button.addEventListener('click', async () => {
       const targetId = button.dataset.copyTarget;
       const field = targetId ? document.getElementById(targetId) : null;
@@ -57,10 +59,17 @@
         if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
         await navigator.clipboard.writeText(value);
         status.textContent = 'Copied. Ready to paste into your own assistant.';
+        if (citation) status.textContent = 'Citation copied.';
         if (button.dataset.copyText?.includes('@')) status.textContent = 'Email address copied.';
       } catch {
         const quote = button.closest('.copy-block')?.querySelector<HTMLElement>('blockquote');
-        if (quote) {
+        if (citation && field) {
+          const range = document.createRange();
+          range.selectNodeContents(field);
+          const selection = window.getSelection();
+          selection?.removeAllRanges();
+          selection?.addRange(range);
+        } else if (quote) {
           quote.tabIndex = -1;
           quote.focus();
           const range = document.createRange();

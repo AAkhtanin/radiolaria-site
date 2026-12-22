@@ -82,6 +82,8 @@ This is the horizon: reusable capabilities with local data, policy and decisions
 
 The published reference v0.1 includes source code, contracts and recorded demonstrations—a foundation for building domain-specific systems. The demonstrations state their limits. Follow a claim to its source, inspect an offline Reader, or explore the presentation, whitepaper and seven Geometry Atlas views.
 
+[Archives & Citation](/archives/) · Find the frozen reference or cite a Green Cockpit release.
+
 [Find evidence and status →](/research/) · [Choose a download →](/downloads/) · [Read with your assistant →](/read-with-ai/) · <a id="github-access-temporarily-unavailable" data-direct-source href="https://github.com/AAkhtanin/hedgehog-os">Source on GitHub</a>
 
 <h2 id="the-next-use-may-be-yours-to-imagine">More room for judgement, imagination and authorship.</h2>

@@ -3,6 +3,7 @@ import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
+import { archiveSources, archiveBody, archiveIndex } from './archives.mjs';
 import rawSources from '../data/site-sources.generated.json';
 import readerArtifacts from '../data/case-readers.generated.json';
 import caseRecords from '../data/cases.generated.json';
@@ -45,7 +46,7 @@ export const policy = getSitePolicy();
 export const origin = policy.origin;
 export const absolute = (route: string) => new URL(route, origin).href;
 // Keep publication history in the authored registry. Publish only usable reading routes.
-export const sources = ([...rawSources.filter(source => source.id !== 'zenodo'), ...cardContextSources, ...licensingGovernanceSources, ...radikRelease.sources, fieldPurchase.source, ...green213.sources, ...greenReleaseSources, ...milestoneSources, ...evidenceSources] as SourceRecord[]).map(source => ({ ...source, url: 'local_route' in source && source.local_route ? absolute(source.local_route) : source.url, alternatives: sourceAlternatives(source.url) }));
+export const sources = ([...rawSources.filter(source => source.id !== 'zenodo'), ...cardContextSources, ...licensingGovernanceSources, ...radikRelease.sources, fieldPurchase.source, ...green213.sources, ...greenReleaseSources, ...milestoneSources, ...evidenceSources, ...archiveSources] as SourceRecord[]).map(source => ({ ...source, url: 'local_route' in source && source.local_route ? absolute(source.local_route) : source.url, alternatives: sourceAlternatives(source.url) }));
 export const artifacts = ([...rawArtifacts, ...readerArtifacts] as ArtifactRecord[]).map(artifact => ({ ...artifact, original_url: artifact.local_route ? absolute(artifact.local_route) : artifact.original_url, alternatives: sourceAlternatives(artifact.original_url), source_links_url: documentLinksUrl(artifact.id) }));
 export const sourceById = (id: string) => {
   const source = sources.find(source => source.id === id);
@@ -157,6 +158,7 @@ export async function contentBody(entry: SiteEntry) {
     if (!body.includes(next)) throw new Error('Workspace evidence section moved');
     body = body.replace(next, '\n' + workspaceLinux.trim() + '\n' + next);
   }
+  if (entry.data.id === 'archives') body = body.replace('<!-- archive-records -->', archiveBody());
   if (entry.data.id === 'evidence') body = body.replace('<!-- external-evidence -->', evidenceBody());
   body = body.replace('<!-- commercial-contact -->', contactLine);
   const milestone = entry.data.route.startsWith('/milestones/');
@@ -239,6 +241,7 @@ export async function sourceMap() {
   return {
     version: 'radiolaria-site-source-map-v2', site_origin: origin, updated_at: '2026-12-22',
     radik_mathematics: mathIndex(origin),
+    archives_url: absolute('/archives/index.json'),
     scope: 'Editorial navigation, not runtime authority. Historical records retain their scope. Source IDs resolve once in sources_url; topic maps contain page metadata and claim selectors. Reader IDs resolve through artifacts_url in artifacts or original_publications; singular claim.reader_id is the primary XML reader.',
     sources_url: absolute('/read-with-ai/sources.json'),
     repository_links_url: absolute('/read-with-ai/repository-links.json'),
@@ -255,7 +258,7 @@ export async function topicSourceMap(id: string) {
   const experimentPages = ['radik', 'radik-checkpoints', 'radik-field-and-live'];
   const currentGreenGuide = ['radik-download', 'downloads', 'build', 'home', 'milestone-radik-m224'];
   const pizzeriaGuides = ['radik-play', 'radik-host', 'radik-bank', 'radik-pizzeria', 'radik-customer'];
-  return {version:'radiolaria-site-topic-v1',site_origin:origin,repository_links_url:absolute('/read-with-ai/repository-links.json'),document_links_url:absolute('/downloads/source-links/index.json'),sources_url:absolute('/read-with-ai/sources.json'),artifacts_url:absolute('/downloads/artifacts.json'),evidence_url:absolute('/evidence/'),reader_resolution:'reader_ids resolve in artifacts or original_publications at artifacts_url; singular claim.reader_id is the primary XML reader.',page:e.data,...(id === 'evidence' ? { public_evidence:evidencePublic } : {}),...(milestoneMetadata(e.data) || {}),...(['radik','milestone-radik-m224','read-with-ai','understand'].includes(id) ? {radik_mathematics:mathIndex(origin)} : {}),...(pizzeriaGuides.includes(id) ? {exercise_release:pizzaRelease} : {}),claims:claims.filter(c=>c.case===id),reader_ids:topicReaderIds(id,claims,artifacts),...(['home','demonstrations'].includes(id) ? {demonstration_cards:demoCards} : {}),...(experimentPages.includes(id) ? {field_checkpoint:fieldPurchase,green_rehearsal:green213.rehearsal,presentation:green213.presentation,preserved_purchase_trace:milestoneTrace} : {}),...(['milestone-green-21-3-live-questions','milestone-trace-21-3'].includes(id) ? {preserved_purchase_trace:milestoneTrace} : {}),...([...currentGreenGuide,...experimentPages].includes(id) ? {current_green_release:currentGreen} : {})};
+  return {version:'radiolaria-site-topic-v1',site_origin:origin,repository_links_url:absolute('/read-with-ai/repository-links.json'),document_links_url:absolute('/downloads/source-links/index.json'),sources_url:absolute('/read-with-ai/sources.json'),artifacts_url:absolute('/downloads/artifacts.json'),evidence_url:absolute('/evidence/'),reader_resolution:'reader_ids resolve in artifacts or original_publications at artifacts_url; singular claim.reader_id is the primary XML reader.',page:e.data,...(id === 'archives' ? {archives:archiveIndex} : {}),...(id === 'evidence' ? { public_evidence:evidencePublic } : {}),...(milestoneMetadata(e.data) || {}),...(['radik','milestone-radik-m224','read-with-ai','understand'].includes(id) ? {radik_mathematics:mathIndex(origin)} : {}),...(pizzeriaGuides.includes(id) ? {exercise_release:pizzaRelease} : {}),claims:claims.filter(c=>c.case===id),reader_ids:topicReaderIds(id,claims,artifacts),...(['home','demonstrations'].includes(id) ? {demonstration_cards:demoCards} : {}),...(experimentPages.includes(id) ? {field_checkpoint:fieldPurchase,green_rehearsal:green213.rehearsal,presentation:green213.presentation,preserved_purchase_trace:milestoneTrace} : {}),...(['milestone-green-21-3-live-questions','milestone-trace-21-3'].includes(id) ? {preserved_purchase_trace:milestoneTrace} : {}),...([...currentGreenGuide,...experimentPages].includes(id) ? {current_green_release:currentGreen} : {})};
 }
 
 export async function llmsText() {

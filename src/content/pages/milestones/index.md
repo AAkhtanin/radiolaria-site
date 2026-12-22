@@ -10,4 +10,6 @@ related_pages: ["/milestones/supporting-records/"]
 updated_at: "2026-12-22"
 ---
 
+[Archives & Citation](/archives/) · Find the source and release behind a milestone.
+
 <!-- milestone-catalogue -->

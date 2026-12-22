@@ -20,6 +20,8 @@ The human ambition is to make more people’s knowledge and imagination actionab
 
 Reference v0.1 provides an inspectable implementation and a publication corpus: source, contracts, demonstrations, evidence routes, presentation, whitepaper and Geometry Atlas. The source is available on [GitLab](https://gitlab.com/radiolaria/radiolaria-os). The historical GitHub repository is named `hedgehog-os`; Radiolaria is the public project name.
 
+[Archives & Citation](/archives/) separates the [frozen reference](/archives/#frozen-reference) from the Green Cockpit releases.
+
 The [Reference release](https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01) identifies the eight original files. View the <a id="source-zenodo" href="/about/#zenodo-notice">Zenodo record status</a> or check file sizes and SHA-256 hashes in the [download catalogue](/downloads/#reference-source--technical-documents). The [current reference map](/research/#reference-today) separates technical acceptance, the publication snapshot, later navigation and future work.
 
 ## What can continue

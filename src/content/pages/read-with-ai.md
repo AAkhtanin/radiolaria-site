@@ -20,6 +20,8 @@ This is a visible optional reading prompt. Your question chooses the purpose; th
 
 [Public Evidence & Contributions](/evidence/) and its [Markdown edition](/evidence/index.md) link reported results to their sources.
 
+[Archives & Citation](/archives/) · [Markdown](/archives/index.md) · [Release metadata (JSON)](/archives/index.json). Match the version DOI to the software you used.
+
 ## Start with the whole
 
 [Open the short start](/read-with-ai/start/) or give your assistant its [Markdown version](/read-with-ai/start/index.md). **Purpose and horizon** sits next to **Reference today**: the human ambition and the published technical basis belong in the same picture. You do not need to install Radiolaria or download an archive to begin.

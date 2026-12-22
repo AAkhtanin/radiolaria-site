@@ -10,6 +10,8 @@ related_pages: ["/radik/checkpoints/#field-run-2026-12-03","/radik/checkpoints/#
 updated_at: "2026-12-03"
 ---
 
+[Green 21.3-r05 source and citation](/archives/#green-21-3-r05)
+
 ## What survived two withdrawals?
 
 The seller changed a price from 7.77 to 6.66 GAME EUR. Once both listings were gone, the buyer could still reopen both signed prices offline. The trial ended at the quote.

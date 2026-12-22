@@ -1,3 +1,4 @@
+import { archiveSources, references } from '../src/lib/archives.mjs';
 import { mathBase, mathAssets, mathHomeMedia, mathAnchors, readings, originals as mathOriginals, mathIndex } from '../src/lib/radik-math.mjs';
 import { greenR8, r8Metadata, r8Checksum } from '../src/lib/green-releases.mjs';
 import { atlasBase, atlasMedia, atlasOutputs, multiRootEntryMedia } from '../src/lib/architecture-atlas.mjs';
@@ -34,7 +35,7 @@ const archiveNotice = '/about/#zenodo-notice';
 const removedArchive = /(?:doi\.org\/10\.5281\/zenodo\.|zenodo\.org\/records?\/)(?:23054589|23054590)\b/i;
 const reportPrefix = `review/evidence-a2-${policy.mode}`;
 const contentRoutes = ['/', '/vision/', '/understand/', '/demonstrations/', '/demonstrations/workspace/', '/build/', '/research/', '/about/', '/read-with-ai/', '/read-with-ai/start/', '/workshop/', '/workshop/work-assistant-handoff/', '/downloads/'];
-contentRoutes.push('/downloads/source-links/');
+contentRoutes.push('/downloads/source-links/', '/archives/');
 contentRoutes.push('/understand/one-request/', '/understand/multiroot/');
 contentRoutes.push(...radikRoutes, ...milestoneRoutes, '/evidence/');
 contentRoutes.push('/demonstrations/wedding/', '/demonstrations/football/', '/demonstrations/sentinel/', '/demonstrations/testflix/', '/demonstrations/airline/', '/demonstrations/supplier/', '/demonstrations/experience/', '/demonstrations/external-drs/', '/research/incident-atlas/', '/research/geometry/', '/build/football-authorship/', '/understand/growth/', '/understand/one-kernel/');
@@ -141,7 +142,7 @@ await section('Generated source map and source identities', async () => {
   };
   check(licensingSources.length === 4 && new Set(licensingSources.map(source => source.id)).size === 4 && licensingSources.every(source => source.url === licensingSourceURLs[source.id]), 'Only four reviewed licensing/governance primary-source records are added');
   check(sourceSources.filter(s => s.id === 'zenodo' && removedArchive.test(s.url)).length === 1, 'Keep the original archive citation in the historical registry');
-  const expectedWebSources = [...sourceSources.filter(s => s.id !== 'zenodo'), ...contextSources, ...licensingSources, ...radikRelease.sources, fieldPurchase.source, ...green213.sources, ...greenReleaseSources, ...milestoneSources, ...evidenceSources].map(source => sourceForReading({ ...source, url: source.local_route ? new URL(source.local_route, origin).href : source.url, alternatives:sourceAlternatives(source.url) }, origin));
+  const expectedWebSources = [...sourceSources.filter(s => s.id !== 'zenodo'), ...contextSources, ...licensingSources, ...radikRelease.sources, fieldPurchase.source, ...green213.sources, ...greenReleaseSources, ...milestoneSources, ...evidenceSources, ...archiveSources].map(source => sourceForReading({ ...source, url: source.local_route ? new URL(source.local_route, origin).href : source.url, alternatives:sourceAlternatives(source.url) }, origin));
   check(JSON.stringify(map.sources) === JSON.stringify(expectedWebSources), 'Website preserves source provenance and adds the field checkpoint with active reading links');
   map.claims = [];
   for (const page of map.pages) {
@@ -556,6 +557,7 @@ await section('Publication allowlist and static-search outputs', async () => {
     ...(assetManifest?.assets || []).map(a => a.local_route.slice(1)),
   ]);
   const distAllowed = new Set([...atlasOutputs, ...publicAllowed, 'llms.txt', 'sitemap.xml', '_redirects', 'downloads/artifacts.json', 'downloads/source-links/index.json', 'read-with-ai/repository-links.json', 'read-with-ai/source-map.json', 'read-with-ai/sources.json',
+    'archives/index.json', 'archives/citations.json', ...references.map(r => r.bib.slice(1)),
     ...greenGeneratedPaths,
     ...allRoutes.map(route => path.relative(dist, routeFile(route))),
     ...[...contentRoutes, readerRoute].map(route => path.relative(dist, mdFile(route))),

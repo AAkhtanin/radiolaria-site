@@ -44,7 +44,7 @@ export function getSitePolicy(env = process.env) {
     '  X-Content-Type-Options: nosniff',
     '  Referrer-Policy: strict-origin-when-cross-origin',
     '',
-    ...[['md', 'text/markdown'], ['xml', 'application/xml'], ['json', 'application/json'], ['txt', 'text/plain']].flatMap(([ext, type]) => [`/*.${ext}`, `  Content-Type: ${type}; charset=utf-8`, '']),
+    ...[['md', 'text/markdown'], ['bib', 'application/x-bibtex'], ['xml', 'application/xml'], ['json', 'application/json'], ['txt', 'text/plain']].flatMap(([ext, type]) => [`/*.${ext}`, `  Content-Type: ${type}; charset=utf-8`, '']),
     ...mathFiles.flatMap(file => [file.route, `  Content-Disposition: attachment; filename="${file.name}"`, '']),
     '/downloads/RADIOLARIA_PUBLIC_WORK_HANDOFF_EN_V01_20261001.txt',
     '  Content-Disposition: attachment; filename="RADIOLARIA_PUBLIC_WORK_HANDOFF_EN_V01_20261001.txt"',

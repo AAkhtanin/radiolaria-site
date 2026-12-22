@@ -13,7 +13,8 @@ async function emitMath(dir, policy) {
   const robots = policy.robotsMeta(mathBase);
   await mkdir(dest, {recursive:true});
   for (const file of ['index.html', ...readings.map(r => r.file)]) {
-    let source = (await readFile('public' + mathBase + file, 'utf8')).replaceAll('https://radiolaria.dev' + mathBase, url);
+    let source = (await readFile('public' + mathBase + file, 'utf8')).replaceAll('https://radiolaria.dev' + mathBase, url)
+      .replaceAll('https://radiolaria.dev/archives/', policy.origin + '/archives/');
     if (file === 'index.html') {
       source = source.replace('</head>', `<meta property="og:url" content="${url}">` +
         (robots ? `<meta name="robots" content="${robots}">` : '') + '</head>');

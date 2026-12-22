@@ -14,6 +14,7 @@ export const primaryNavigation = [
 export const routeLabels: Record<string, string> = {
   ...milestoneBreadcrumbs,
   '/': 'Home',
+  '/archives/': 'Archives & Citation',
   '/vision/': 'Vision',
   '/understand/': 'Understand',
   '/understand/radik-math/': 'Mathematics 2.0',

@@ -18,7 +18,7 @@ export const mathAssets = ['index.html', 'radik.js', 'styles.css', 'radiolaria.w
 export function mathIndex(origin) {
   const url = route => new URL(route, origin).href;
   return {
-    title: mathTitle, url: url(mathBase), milestone: url('/milestones/radik-m224/'),
+    title: mathTitle, url: url(mathBase), citation: url('/archives/#m224'), milestone: url('/milestones/radik-m224/'),
     application_commit: edition.software_release.release_commit, documentation_commit: edition.reference.commit,
     reference: edition.reference.version, tag: edition.reference.tag, source_ids: edition.sources.map(s => s.id),
     markdown: readings.map(r => ({title:r.title, url:url(r.route)})),

@@ -12,6 +12,8 @@ updated_at: "2026-12-22"
 
 [Explore the formulas](/understand/radik-math/#formulas) · [Read the 224 rules](/understand/radik-math/#formulas-list)
 
+[Cite this version or download all 18 files](/archives/#m224)
+
 ## The team needs three practice sessions
 
 Every plan failed. On 8 January, one meeting could move by half an hour. Three 90-minute slots now fit the schedule. The venue returned one booking for all three. After a restart, the team could read the same record.

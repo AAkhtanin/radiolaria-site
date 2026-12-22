@@ -1,0 +1,45 @@
+{
+  "creator": {
+    "family": "Akhtanin",
+    "given": "Andrii"
+  },
+  "radikSnapshot": "swh:1:snp:ec54b227377c034ed30a05fd39a4d20f35bf9d8e",
+  "records": [
+    {
+      "id": "m224",
+      "name": "Radik Green M2.24",
+      "subtitle": "Mathematics 2.0",
+      "swhid": "swh:1:dir:cf2f71a6e432734a7a33269511083e815e0e3a65",
+      "title": "Radik Green M2.24 — Mathematics 2.0, ARM64 software and reproducibility records",
+      "publisher": "B2SHARE",
+      "issued": "2026-12-22",
+      "version": "M2.24",
+      "doi": "10.23728/b2share.87yzj-77s31",
+      "seriesDoi": "10.23728/b2share.5rsd2-yh343",
+      "record": "https://b2share.eudat.eu/records/87yzj-77s31",
+      "archive": "https://b2share.eudat.eu/api/records/87yzj-77s31/files-archive"
+    },
+    {
+      "id": "green-21-3-r05",
+      "name": "Radik Green 21.3-r05",
+      "subtitle": "Field and Live",
+      "swhid": "swh:1:dir:313205189b7502bbcb37f4f566df087fcd0b10aa",
+      "title": "Radik Green 21.3-r05",
+      "version": "21.3-r05",
+      "historicalDoi": "10.5281/zenodo.24939099",
+      "issued": "2026-12-03",
+      "record": "https://github.com/AAkhtanin/radiolaria-radik/releases/tag/online-pizzeria-21.3"
+    },
+    {
+      "id": "frozen-reference",
+      "name": "Radiolaria OS",
+      "subtitle": "Frozen Reference",
+      "swhid": "swh:1:rev:800f38c3407b3f4ec93dc943c977ffeecb614881",
+      "title": "Radiolaria OS Reference v0.1",
+      "version": "v0.1",
+      "historicalDoi": "10.5281/zenodo.23054590",
+      "issued": "2026-09-29",
+      "record": "https://github.com/AAkhtanin/hedgehog-os/releases/tag/radiolaria-os-reference-g6b6f-v01"
+    }
+  ]
+}

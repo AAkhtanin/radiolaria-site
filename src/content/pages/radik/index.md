@@ -12,7 +12,7 @@ updated_at: "2026-12-22"
 
 Give part of a task to someone else. Check their answer. Pick up where you left off. Now change one condition and see whose decision needs another look.
 
-[Explore a decision](/understand/radik-math/#map) · [Try Green for Mac](/understand/radik-math/#try)
+[Explore a decision](/understand/radik-math/#map) · [Try Green for Mac](/understand/radik-math/#try) · [Cite M2.24](/archives/#m224)
 
 <!-- green-actions -->
 
@@ -79,6 +79,8 @@ The station received the signed offer **[95, 130)**, measured in minutes from th
 [Read the principles and their sources](/radik/principles/)
 
 ## What has been exercised
+
+[Field and Live · 21.3-r05 archive](/archives/#green-21-3-r05)
 
 <!-- green-rehearsal-overview -->
 
