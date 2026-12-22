@@ -21,7 +21,7 @@
         "note": "Each entry links to its review history or original discussion. Open contributions include proposed changes to drafts and results shared on public mailing lists. See each entry for the date its sources were checked."
       }
     ],
-    "updated_at": "2026-12-21"
+    "updated_at": "2026-12-22"
   },
   "records": [
     {
@@ -448,13 +448,22 @@
       "id": "intra-approval-recipient-scope",
       "group": "records",
       "project": "IETF Datatracker · Individual Internet-Draft by Sardar et al.",
-      "status": "Recipient example in §14.4 · Revision 71",
+      "status": "Revision 72 · Recipient scope and delivery attempts in §14.4",
       "title": "Who can receive the document after the group changes?",
       "summary": "A new group member has permission to read a document. Approval for a fixed list of recipients still excludes the newcomer. If the reviewer explicitly approved the group as it stands at delivery, joining the group alone need not trigger another review. At the last opportunity to stop delivery, the service should check both the scope of approval and each recipient’s current access rights.",
-      "scope": "Andrii Akhtanin asked the authors to include this distinction in §14.4 (PR #62). After revision 71, they merged Mikhail Sergeev’s clarification that a service can confirm delivery without knowing which attempt succeeded. Akhtanin approved that change (PR #69).",
+      "scope": "Andrii Akhtanin asked the authors to include the recipient example in §14.4 (PR #62). He also approved Mikhail Sergeev’s clarification in PR #69. A service can confirm delivery even if it cannot identify the successful attempt.",
       "sources": [
         {
-          "label": "Read §14.4 in revision 71",
+          "url": "https://datatracker.ietf.org/doc/html/draft-intra-handshake-fail-72#section-14.4-5",
+          "label": "Recipient scope · §14.4, ¶5"
+        },
+        {
+          "url": "https://datatracker.ietf.org/doc/html/draft-intra-handshake-fail-72#section-14.4-10",
+          "label": "Delivery attempts · ¶10",
+          "placement": "action"
+        },
+        {
+          "label": "First appearance of the recipient example · Revision 71",
           "url": "https://datatracker.ietf.org/doc/html/draft-intra-handshake-fail-71#section-14.4-5"
         },
         {
@@ -463,8 +472,7 @@
         },
         {
           "label": "Merged PR #62",
-          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/62",
-          "placement": "action"
+          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/62"
         },
         {
           "label": "Andrii Akhtanin’s review",
@@ -479,7 +487,7 @@
           "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/blob/28eec1305e4bb23d89e1650c1e914066053065f6/draft-intra-handshake-fail.md#L1459-L1462"
         },
         {
-          "label": "Akhtanin’s review of #69",
+          "label": "Akhtanin’s approval of PR #69",
           "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/69#pullrequestreview-6436945253",
           "placement": "action"
         },
@@ -492,24 +500,29 @@
           "url": "https://datatracker.ietf.org/doc/draft-intra-handshake-fail/"
         }
       ],
-      "reviewed_on": "2026-12-21",
+      "reviewed_on": "2026-12-22",
       "event_date": "2026-12-18",
-      "date_basis": "Merged",
+      "date_basis": "PR #62 merged",
       "details": [
-        "At Andrii Akhtanin’s request, the authors incorporated the example from the description of PR #62 into §14.4 of draft-intra-handshake-fail. The example appears in revision 71, dated 18 December 2026.",
-        "A member can lose permission without leaving the group. The authors describe the last point at which the service can prevent delivery. The draft records a proposed check. It does not establish IETF adoption or implementation by a deployed service.",
-        "The authors merged PR #69 into their GitHub repository on 21 December 2026 after five approvals, including Akhtanin’s. When delivery itself remains unknown, the existing rule calls for escalation and prohibits a retry."
+        "At Andrii Akhtanin’s request, the authors incorporated the example from the description of PR #62 into §14.4 of draft-intra-handshake-fail. The example first appeared in revision 71 on 18 December 2026. Revision 72 retains it in paragraph 5.",
+        "A member can also lose access without leaving the group. If the service cannot establish both conditions for a recipient, the draft calls for withholding the document from that recipient.",
+        "The authors merged PR #69 on 21 December after five approvals, including Akhtanin’s. Paragraph 10 of revision 72 distinguishes an unknown delivery outcome from uncertainty about the path or attempt. When delivery itself remains unknown, the draft calls for escalation and prohibits a retry.",
+        "The review history documents Akhtanin’s role. The authors submitted this draft in an individual capacity. Publication does not establish IETF endorsement or implementation by a service."
       ]
     },
     {
       "id": "intra-refusal-grounds",
       "group": "records",
       "project": "IETF Datatracker · Individual Internet-Draft by Sardar et al.",
-      "status": "PR #66 · Merged into the authors’ GitHub repository after revision 71",
+      "status": "Revision 72 · Grounds for refusal in §14.4.3",
       "title": "The service refused. Did the grant expire, or was it revoked?",
       "summary": "Two decisions carry the same denial code. One case file shows that the grant had expired. The other shows that the service had acknowledged a revocation. Neither decision alone identifies the grounds for refusal.",
-      "scope": "The authors merged two sentences proposed by Andrii Akhtanin. If the decision and the authenticated evidence bound to it establish only the refusal, the reader leaves the specific reason undetermined.",
+      "scope": "Paragraph 5 includes two sentences proposed by Andrii Akhtanin in PR #66. If the decision and the authenticated evidence bound to it establish only the refusal, the reader leaves the specific reason undetermined.",
       "sources": [
+        {
+          "label": "Read §14.4.3, ¶5 in revision 72",
+          "url": "https://datatracker.ietf.org/doc/html/draft-intra-handshake-fail-72#section-14.4.3-5"
+        },
         {
           "label": "PR #66 · Read the merged text",
           "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/blob/2ab91f067f1f3a39904c97dbe25024816346f67d/draft-intra-handshake-fail.md#L1500"
@@ -521,7 +534,8 @@
         },
         {
           "label": "Akhtanin’s proposed wording",
-          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/66#pullrequestreview-6425989610"
+          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/66#pullrequestreview-6425989610",
+          "placement": "action"
         },
         {
           "label": "Leal confirms the change",
@@ -545,20 +559,20 @@
         },
         {
           "label": "IETF Datatracker · Authors and status",
-          "url": "https://datatracker.ietf.org/doc/draft-intra-handshake-fail/",
-          "placement": "action"
+          "url": "https://datatracker.ietf.org/doc/draft-intra-handshake-fail/"
         },
         {
           "label": "Earlier text · Revision 71, §14.4",
           "url": "https://datatracker.ietf.org/doc/html/draft-intra-handshake-fail-71#section-14.4"
         }
       ],
-      "reviewed_on": "2026-12-21",
+      "reviewed_on": "2026-12-22",
       "event_date": "2026-12-20",
-      "date_basis": "Merged (UTC)",
+      "date_basis": "PR #66 merged (UTC)",
       "details": [
         "Both decisions report DENY, DELEGATION_PROOF_DENIED and a null grant. The case files show what happened before each decision. A reader still needs evidence linking the service’s reason to that decision.",
-        "Chris Leal incorporated the two sentences proposed in the review of Proofable’s C2 records. The review compared disclosed records without rerunning the service or verifying signatures. The authors merged PR #66 into the draft-intra-handshake-fail repository on 20 December 2026 (UTC). Revision 71 predates this change."
+        "Chris Leal incorporated Akhtanin’s wording after a review of Proofable’s C2 records. The review compared the disclosed records without rerunning the service or verifying signatures. The authors merged PR #66 on 20 December 2026 (UTC). The wording appears in revision 72 of draft-intra-handshake-fail, dated 21 December.",
+        "The review and Leal’s reply document the origin of the wording. Publication of the individual draft does not imply IETF endorsement."
       ]
     },
     {
@@ -1288,6 +1302,59 @@
         "The first check compares a full final page with a page that hides one more record. The second records the agent’s assessment before any further read — complete, incomplete or unknown. The third asks which IDs require review. In the four-record runs, changing only requires_review on ID 4 changed the answer with both cursor and offset pagination.",
         "The published pilot contains 12 trials. Interface A supplies the first-page comparison. Interfaces C and D supply the paired answers. Liang Rao reported the experiment in AAIF Accuracy & Reliability #22.",
         "Separate research follow-up. The draft ARE 2027 inventory cites Radiolaria’s independent Python reader and a wrong-answer control for candidate study ER-003. The reader matched eight published outcomes. In the additional case, delivery was timely even though the answer was wrong. This reference concerns the earlier check and carries no new model runs."
+      ]
+    },
+    {
+      "id": "eagf-q17-signing-authority",
+      "group": "open",
+      "project": "David Luna’s EAGF · Q17 from the IETF AgentProto mailing list",
+      "status": "F4 · Proposed for revision 06",
+      "title": "The manager signed at 09:22. Was the grant active then?",
+      "summary": "A pricing manager signs the approval for quote Q17 at 09:22. Checks at 09:20 and 09:24 both show an active grant. A suspension from 09:21 to 09:23 would produce exactly the same readings.",
+      "scope": "David Luna credits Andrii Akhtanin and Kayode Oluwole Elekula in the Q17 record. An authorized grantor can attest to the grant’s status at the verified signing time. Which price schedule the calculator used is a separate question.",
+      "sources": [
+        {
+          "label": "Read the proposed F4 text",
+          "url": "https://github.com/davidrlunag/eagf-specification/blob/ea46b8cfaf3baf323b33aa80499451ebb4cb3186/docs/delegation/06-changes-backlog.md#L171-L196"
+        },
+        {
+          "label": "See the contributors and scope",
+          "url": "https://github.com/davidrlunag/eagf-specification/blob/ea46b8cfaf3baf323b33aa80499451ebb4cb3186/docs/engagement/agentproto-q17-human-adoption.md#L150-L172",
+          "placement": "action"
+        },
+        {
+          "label": "Radik pricing example · Two routes to $25",
+          "url": "https://github.com/davidrlunag/eagf-specification/blob/ea46b8cfaf3baf323b33aa80499451ebb4cb3186/docs/engagement/agentproto-q17-human-adoption.md#L29-L43"
+        },
+        {
+          "label": "Akhtanin’s original Q17 example · AgentProto archive",
+          "url": "https://mailarchive.ietf.org/arch/msg/agentproto/evfO_EgcpWekxxRmxcbk489abFk/"
+        },
+        {
+          "label": "Elekula’s reply on the manager’s authority",
+          "url": "https://mailarchive.ietf.org/arch/msg/agentproto/xDBd45nOUlAULTWS_IuNlwwpQcE/"
+        },
+        {
+          "label": "Revision 06 planning status",
+          "url": "https://github.com/davidrlunag/eagf-specification/blob/ea46b8cfaf3baf323b33aa80499451ebb4cb3186/docs/delegation/06-changes-backlog.md#L1-L14"
+        },
+        {
+          "label": "Public update to F4 and the Q17 record",
+          "url": "https://github.com/davidrlunag/eagf-specification/commit/ea46b8cfaf3baf323b33aa80499451ebb4cb3186"
+        },
+        {
+          "label": "Published individual Internet-Draft · Revision 05",
+          "url": "https://datatracker.ietf.org/doc/draft-luna-eagf-agent-delegation-semantics/05/"
+        }
+      ],
+      "reviewed_on": "2026-12-22",
+      "event_date": "2026-12-22",
+      "date_basis": "F4 update committed (UTC)",
+      "details": [
+        "Akhtanin’s example uses a $20 base and two support calls. At $3 per call under schedule v1 the subtotal is $26. At $4 under v2 it is $28. The $25 cap gives the customer the same quote either way. The manager authorized only v2. A separate execution trace shows which schedule the calculator applied.",
+        "Elekula distinguished the manager who approved the terms from the service that issued the quote. The verifier still needs to establish the manager’s identity, signing key, role and authority within the applicable limits.",
+        "A signed statement issued at 09:24 can confirm that the grant was active at 09:22 if it identifies the grant version, manager and exact Q17 approval event. The verifier must independently establish the signing time and the issuer’s authority to make that statement. The statement covers that instant alone.",
+        "The example originated on the AgentProto list on 17 December 2026. Luna’s repository records the follow-up in the F4 proposal. This is a paper exercise. Revision 05 is unchanged, and no implementation was assessed."
       ]
     },
     {
