@@ -1,32 +1,40 @@
 import historical from '../data/radik-green-21-2.json' with { type: 'json' };
 import prior from '../data/radik-green-21-3.json' with { type: 'json' };
-import current from '../data/green-r8-rc3-en1.json' with { type: 'json' };
+import r8 from '../data/green-r8-rc3-en1.json' with { type: 'json' };
 
+import current from '../data/green-m224.json' with { type: 'json' };
+
+export const greenR8 = r8.software_release;
 export const green213 = prior.software_release;
-export const greenReleaseSources = current.sources;
+export const greenReleaseSources = [...r8.sources, ...current.sources];
 export const currentGreen = current.software_release;
-export const greenReleases = [historical.software_release, green213, currentGreen];
+export const greenReleases = [historical.software_release, green213, greenR8, currentGreen];
 
-export const greenChecksum = `${currentGreen.sha256}  ${currentGreen.filename}\n`;
-export const greenReleaseMetadata = {
-  version: currentGreen.version.replace(/^Green Cockpit /, ''),
-  date: currentGreen.release_date,
-  platform: currentGreen.platform,
-  file: currentGreen.filename,
-  bytes: currentGreen.bytes,
-  sha256: currentGreen.sha256,
-  download_url: currentGreen.download_url,
-  source_manifest_url: currentGreen.source_manifest_url,
-  mirror_download_url: currentGreen.mirror_download_url,
-  release_url: currentGreen.release_url,
-  mirror_release_url: currentGreen.mirror_release_url,
-  documentation_commit: currentGreen.docs_commit,
-  published_checksums_url: currentGreen.published_checksums_url,
-  application_source_commit: currentGreen.application_source_commit,
-  release_commit: currentGreen.release_commit,
-  guide_url: currentGreen.documentation_url,
-  checksum_url: currentGreen.checksums_url,
-};
+const checksum = release => `${release.sha256}  ${release.filename}\n`;
+const metadata = release => ({
+  version: release.version.replace(/^Green Cockpit /, ''),
+  date: release.release_date,
+  platform: release.platform,
+  file: release.filename,
+  bytes: release.bytes,
+  sha256: release.sha256,
+  download_url: release.download_url,
+  source_manifest_url: release.source_manifest_url,
+  mirror_download_url: release.mirror_download_url,
+  release_url: release.release_url,
+  mirror_release_url: release.mirror_release_url,
+  documentation_commit: release.docs_commit,
+  published_checksums_url: release.published_checksums_url,
+  application_source_commit: release.application_source_commit,
+  release_commit: release.release_commit,
+  guide_url: release.documentation_url,
+  checksum_url: release.checksums_url,
+});
+
+export const greenChecksum = checksum(currentGreen);
+export const greenReleaseMetadata = metadata(currentGreen);
+export const r8Checksum = checksum(greenR8);
+export const r8Metadata = metadata(greenR8);
 
 export const green213Checksum = `${green213.sha256}  ${green213.filename}\n`;
 export const green213ReleaseMetadata = {
@@ -49,4 +57,4 @@ export const green213ReleaseMetadata = {
   checksum_url: green213.checksums_url,
 };
 
-export const greenGeneratedPaths = [green213, currentGreen].flatMap(release => [release.metadata_url.slice(1), release.checksums_url.slice(1)]);
+export const greenGeneratedPaths = [green213, greenR8, currentGreen].flatMap(release => [release.metadata_url.slice(1), release.checksums_url.slice(1)]);

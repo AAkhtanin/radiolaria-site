@@ -5,9 +5,9 @@ title: "Bring a domain. Build a capability."
 visitor_question: "What does a developer need to add a useful application?"
 short_answer: "Start with a bounded task and its owners, connect it to the supported interfaces, then produce a candidate that can be examined and separately accepted. Radiolaria supplies organising mechanisms; the domain supplies its meaning and rules."
 genre: "Guide"
-sources: [chapter-integration, chapter-method, chapter-football, authoring-start, authoring-how, authoring-what, source-handoff, implementation-routes]
+sources: [chapter-integration, chapter-method, chapter-football, authoring-start, authoring-how, authoring-what, source-handoff, implementation-routes, "radik-m224-math"]
 related_pages: [/workshop/, /workshop/work-assistant-handoff/, /research/, /demonstrations/]
-updated_at: '2026-10-02'
+updated_at: "2026-12-22"
 ---
 
 ## Start with a useful outcome
@@ -17,6 +17,12 @@ What should someone be able to do? What information makes the answer valid? Who 
 These questions come before an adapter or a model prompt. A good first domain slice has a finite result: a checked calculation, a bounded proposal, a useful continuation after a changed input. It gives implementation and review something concrete to agree about.
 
 The development path is **Intent → task brief → implementation plan → candidate → examination/review → owner acceptance**. Each step leaves an artifact for the next one. A finding can return the candidate for correction without discarding unaffected work.
+
+### Start with one item
+
+Ask for one unit with two in stock. Now empty the shelf and ask again. After you reopen Home, can you still find the decision and its receipt?
+
+<!-- m224-start -->
 
 ## HOW and WHAT
 

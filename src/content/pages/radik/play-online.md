@@ -7,28 +7,33 @@ short_answer: "Play Online Pizzeria as the pizzeria, bank and customer. Follow o
 genre: "Application guide"
 sources: ["radik-green-21-3-guide", "radik-green-21-3-rehearsal", "radik-green-21-2-guide"]
 related_pages: ["/radik/play/pizzeria/", "/radik/play/bank/", "/radik/play/customer/", "/radik/host/"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-22"
 ---
 
 <h2 id="play-current">One pizza. Three people. Three Macs.</h2>
 
-In Green R8-RC3 en.1 each player needs a separate installation of the regular Mac client. Keep the room code between the three of you.
+Use **Green Cockpit 21.3-r05** for this earlier exercise. Each player needs a separate Mac installation. Keep the room code between the three of you.
 
-<!-- green-actions -->
+<!-- pizzeria-actions -->
 
-<p class="guide-meta"><!-- green-metadata --></p>
+[Create or join a room](#create-or-join-a-room) · [Choose a role](#prior-room-guide)
+
+<details>
+<summary>Already using R8-RC3 en.1? Read the separate R8 room steps.</summary>
 
 1. Open **Online Pizzeria**. One player chooses **Create room → Copy invitation code** and sends it privately to the other two.
 2. The other two enter it under **Invitation code from another player** and select **Join with code**. Use **Check room** to see who is in. You have 40 minutes to gather.
 3. When you are all in, choose different seats with **Join as Customer**, **Join as Bank** and **Join as Pizzeria**. Follow the prompts with fictional details and training money.
 
+</details>
+
 Before you show each other your screens, answer three questions. Has the bank debited the customer? Has the kitchen accepted the order? Which of those facts can you prove from your own seat?
 
-[What three players saw when a reply went missing](/milestones/green-21-2-three-macs/#participant-views) · [Open a shop instead](/radik/download/#open-green)
+[What three players saw when a reply went missing](/milestones/green-21-2-three-macs/#participant-views) · [Open a shop instead](/radik/download/#r8-shop)
 
 <h2 id="prior-room-guide">Earlier room guide · Green Cockpit 21.3-r05</h2>
 
-The steps and role guides below document the earlier interface. If you just installed R8, use the three steps above.
+The steps and role guides below are for 21.3-r05. The R8 room steps above describe a different interface.
 
 <a class="role-shortcut" href="#pizzeria">Pizzeria</a> · <a class="role-shortcut" href="#bank">Bank</a> · <a class="role-shortcut" href="#customer">Customer</a>
 

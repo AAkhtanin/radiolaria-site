@@ -5,9 +5,9 @@ title: "Read with your AI assistant"
 visitor_question: "How can my assistant help me understand, evaluate or explore Radiolaria?"
 short_answer: "Bring your own question and your own assistant. Start with a short picture of the whole, then follow exact sources at the depth your question needs."
 genre: "Guide"
-sources: [chapter-intent, implementation-routes, source-handoff, release]
+sources: [chapter-intent, implementation-routes, source-handoff, release, "radik-m224-math"]
 related_pages: [/read-with-ai/start/, /build/, /downloads/]
-updated_at: '2026-10-02'
+updated_at: "2026-12-22"
 ---
 
 ## Start from one event and keep the whole in view
@@ -44,6 +44,14 @@ Copy a prompt and add the start-page address and your question. If clipboard acc
 The [demonstration catalogue](/demonstrations/) covers **Workspace, Wedding, Football, Sentinel, Testflix, Airline, Supplier, Experience and External DRS**. These are directions within the corpus, with different episodes and evidence scopes. Their combination on a page is not a new combined experiment.
 
 [Understand](/understand/) connects intent, Work, results, time, memory, independent owners, different computing participants and extension creation. [Research](/research/) opens seven Geometry Atlas views, mathematics, verification and the distinct Incident-to-Proof Atlas. [Build](/build/) connects the general HOW to a subject-specific WHAT. [Vision](/vision/) explains the human purpose, reusable capabilities and proposed native ecosystem. [Workshop](/workshop/) makes the collaborative engineering method practical.
+
+## Ask your model to check a decision
+
+Give it the [mathematical appendix](/understand/radik-math/r1/MATH_APPENDIX_2_0.xml) and the [machine manifest](/understand/radik-math/r1/MACHINE_MANIFEST_2_0.json) together. Both belong to Green M2.24, edition 2.0-r1. Ask what changed, which rule applied and where to check the answer. For source line ranges, use the [extended XML](/understand/radik-math/r1/MATH_APPENDIX_2_0_EXTENDED.xml) and [extended JSON](/understand/radik-math/r1/MACHINE_MANIFEST_2_0_EXTENDED.json).
+
+[Copy a question and get both file pairs](/understand/radik-math/#ai) · [Check the four file hashes](/understand/radik-math/r1/SHA256SUMS.txt) · [Find a rule](/understand/radik-math/#math-index)
+
+[Decision map](/understand/radik-math/) · <!-- math-readings -->
 
 ## Source map
 

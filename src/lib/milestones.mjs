@@ -53,6 +53,8 @@ ${items.map(item => `<article class="milestone-card" data-filter-item="${item.tr
 <p class="milestone-device">${item.track} · ${escape(item.scope)}</p>
 <h3><a href="${item.evidenceUrl || route(item)}">${escape(item.title)}</a></h3>
 <p>${escape(item.summary)}</p>
+${item.id === 'radik-m224' ? `<p><strong>139 albums. Can we make the budget?</strong> Seven boxes are full. Six albums still need to travel. That last box changes the shipping bill. See how the team checked its quote with six training euros to spare.</p>
+<p><a href="/understand/radik-math/#stage-22b">Follow the quote</a> · <a href="/understand/radik-math/#math-packing">Change the print run</a> · <a href="/understand/radik-math/#history">Explore all 24 chapters</a></p>` : ''}
 ${item.id === 'green-21-2-three-macs' ? `<a href="${route(item)}#participant-views" class="milestone-card-image"><img src="${preview.site_path}" alt="${escape(preview.alt_en)}" width="${preview.width}" height="${preview.height}" loading="lazy" decoding="async"></a>` : ''}
 <p class="milestone-actions">${item.evidenceUrl
   ? `<a href="${item.evidenceUrl}">Inspect the evidence</a> ${sourceLink({url:item.operatorUrl}, 'Operator report')}`

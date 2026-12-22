@@ -1,5 +1,5 @@
 import release from '../data/green-r8-rc3-en1.json' with { type: 'json' };
-import { currentGreen } from './green-releases.mjs';
+import { greenR8 as currentGreen } from './green-releases.mjs';
 
 const asset = part => {
   const item = release.assets.find(a => a.name.includes(part));
@@ -9,19 +9,19 @@ const asset = part => {
 const linux = asset('-Linux-arm64-');
 const owner = asset('-Mac-Owner-arm64-');
 const guide = currentGreen.documentation_url.replace('README.md','LINUX_EN.md');
-export const linuxLink = `<a class="button button-secondary" data-green-linux href="${linux}">Download Linux seller · ARM64</a>`;
+
 const boxRow = count => Array.from({ length: count }, () => '<i></i>').join('');
 
 export const shop = `<div class="rg8" id="green-cockpit-r8-rc3">
 <div class="rg8-pair">
 <div>
-<p class="rg8-label">Green Cockpit · Training preview · Two Macs</p>
+<p class="rg8-label">Earlier release · Green Cockpit R8-RC3 en.1 · Two Macs</p>
 <h3>Keep two numbers secret.</h3>
 <p>Imagine you sell moonlight by the jar. Name your shop. How much for one jar? How many do you have?</p>
 <p>Publish your shop in the public DRS directory. Give a friend just <strong>one search word</strong>. Can they call you back with both numbers?</p>
 <p>Offer a discount. Let your friend get the new price. Then take your shop down. Can they show you the original price with the internet switched off?</p>
 <p class="rg8-small">Two Apple silicon Macs. No personal server, directory account or AI subscription needed. Use fictional goods. Listings are public for up to an hour.</p>
-<p class="rg8-links"><a href="/radik/download/#open-green">Set up my shop</a> <a href="/milestones/green-r8-rc3-two-macs/">Compare the two records</a></p>
+<p class="rg8-links"><a href="/radik/download/#r8-shop">Set up my shop</a> <a href="/milestones/green-r8-rc3-two-macs/">Compare the two records</a></p>
 </div>
 <div class="rg8-field">
 <p class="rg8-label">Field notes · 15 Dec 2026 · R8-RC3</p>
@@ -40,7 +40,7 @@ export const shop = `<div class="rg8" id="green-cockpit-r8-rc3">
 export const pizza = `<div class="rg8">
 <div class="rg8-pair rg8-pizza">
 <div>
-<p class="rg8-label">Online Pizzeria · Play with two friends</p>
+<p class="rg8-label">Online Pizzeria · 21.3-r05 · Play with two friends</p>
 <h3>Your bank took the money. The reply never came. Would you pay again?</h3>
 <p>You order a pizza. One friend runs the bank. The other runs the kitchen. Each of you gets a different piece of the story.</p>
 <p>Make one order with training money. Before you compare screens, write down what you can prove from yours alone.</p>
@@ -79,6 +79,6 @@ export const gutenberg = `<div class="rg8">
 <details><summary>Two replies went missing. Did the buyer order twice?</summary><p>In the recorded run, the change from 130 to 150 g/m² triggered a ninth box. Green stopped at €1,890. The buyer kept the heavier paper and chose 130 copies. Eight boxes again.</p><p>The printer’s reply disappeared after it accepted the job. Later, the carrier’s reply disappeared too. Across three buyer restarts, Green recovered both original receipts. One print order. One freight booking to the buyer’s new destination. €1,488 in training funds, leaving €312.</p><p class="rg8-small">This research run used local training suppliers. The two paper weights above are a separate calculation you can try in the browser. No books shipped.</p></details>
 </div>`;
 
-export const server = `<div class="rg8 rg8-server"><div><h3>Close the owner window. Can your friend still find you?</h3><p>We put a shop on a Linux server and closed the owner window on the Mac. DRS still returned its signed listing. To try it, run the seller on Linux ARM64 and manage it from an Apple silicon Mac with macOS 14 or later.</p></div><div><p class="rg8-links"><a href="${linux}">Download the Linux ARM64 service</a> <a href="${owner}">Download Mac Owner for Linux</a> <a href="${guide}">Set up the server</a> <a href="/milestones/green-linux-seller/">What the directory saw</a></p></div></div>`;
+export const server = `<div class="rg8 rg8-server"><div><p class="rg8-label">R8-RC3 en.1 · Linux seller</p><h3>Close the owner window. Can your friend still find you?</h3><p>We put a shop on a Linux server and closed the owner window on the Mac. DRS still returned its signed listing. To try it, run the seller on Linux ARM64 and manage it from an Apple silicon Mac with macOS 14 or later.</p></div><div><p class="rg8-links"><a href="${linux}">Download the Linux ARM64 service</a> <a href="${owner}">Download Mac Owner for Linux</a> <a href="${guide}">Set up the server</a> <a href="/milestones/green-linux-seller/">What the directory saw</a></p></div></div>`;
 
 export const greenStories = [shop, server, pizza, gutenberg].join('\n');

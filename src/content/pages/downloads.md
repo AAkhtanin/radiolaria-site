@@ -5,12 +5,16 @@ title: "Downloads"
 visitor_question: "Which file is useful for my next step?"
 short_answer: "Get Green Cockpit for Mac, open the presentation or choose a technical document."
 genre: "Downloads"
-sources: [release, zenodo, rights, source-handoff]
+sources: [release, zenodo, rights, source-handoff, "radik-m224-math"]
 related_pages: [/read-with-ai/, /research/, /workshop/work-assistant-handoff/]
-updated_at: '2026-11-09'
+updated_at: "2026-12-22"
 ---
 
 <!-- download-choices -->
+
+[Green Cockpit M2.24 · Mac, Debian and checksums](/radik/download/) · [Run a service on Debian](/understand/radik-math/#try) · [Bring your own rules](/understand/radik-math/#faq)
+
+Earlier exercises: [Two-Mac shop · R8](/radik/download/#r8-shop) · [Online Pizzeria · 21.3-r05](/radik/play/)
 
 ## Reference source & technical documents
 

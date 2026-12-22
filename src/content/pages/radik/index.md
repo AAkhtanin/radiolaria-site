@@ -3,24 +3,28 @@ id: "radik"
 route: "/radik/"
 title: "Radik · Green Cockpit"
 visitor_question: "How do I try Green Cockpit, Radik’s interface?"
-short_answer: "Try Radiolaria in a shared training game or explore a recorded result on your own."
+short_answer: "One shared task. Each owner decides."
 genre: "Application guide"
-sources: ["radik-green-21-3-guide", "radik-green-21-3-rehearsal", "radik-green-field-and-live", "radik-green-21-2-field-purchase", "radik-green-21-2-guide", "radik-green-21-2-report"]
+sources: ["radik-green-21-3-guide", "radik-green-21-3-rehearsal", "radik-green-field-and-live", "radik-green-21-2-field-purchase", "radik-green-21-2-guide", "radik-green-21-2-report", "radik-m224-math"]
 related_pages: ["/radik/download/", "/radik/play/", "/radik/local/", "/radik/checkpoints/"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-22"
 ---
+
+Give part of a task to someone else. Check their answer. Pick up where you left off. Now change one condition and see whose decision needs another look.
+
+[Explore a decision](/understand/radik-math/#map) · [Try Green for Mac](/understand/radik-math/#try)
 
 <!-- green-actions -->
 
-<p class="guide-meta"><!-- green-metadata --></p>
+<p class="guide-meta"><!-- green-metadata --> · First exercise works offline</p>
 
 <h2 id="choose-your-first-task">Choose what to try</h2>
 
-### Open a shop on your Mac
+<h3 id="open-a-shop-on-your-mac">Earlier release · Open a shop on your Mac with R8</h3>
 
 Invent one product. Set a price and a stock count. Keep both secret and send a friend one search word. When they read the two numbers back to you, change the price and try again. What can they still show you after you take the shop down?
 
-[Set up a shop in Green](/radik/download/#open-green) · [What the buyer kept offline](/milestones/green-r8-rc3-two-macs/) · [Run a shop on Linux](/radik/download/#choose-a-package)
+[Set up a shop in Green](/radik/download/#r8-shop) · [What the buyer kept offline](/milestones/green-r8-rc3-two-macs/) · [Run a shop on Linux](/radik/download/#choose-a-package)
 
 <!-- green-paths -->
 
@@ -38,7 +42,7 @@ One player shares the room code with two friends. Ordinary purchases work withou
 
 [Explore the Milestones](/milestones/) for the recorded development of Radik and Green Cockpit.
 
-## Green Cockpit 21.3-r05 · one shared order
+<h2 id="green-cockpit-213-r05--one-shared-order"><span id="three-roles-one-shared-order">Green Cockpit 21.3-r05 · one shared order</span></h2>
 
 The room brings the participants together. The pizzeria admits the players, the bank activates its tariff, and the seller accepts the fee. The customer then reviews and confirms a specific basket. Payment and kitchen acceptance have their own records.
 

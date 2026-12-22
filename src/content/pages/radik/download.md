@@ -2,19 +2,40 @@
 id: "radik-download"
 route: "/radik/download/"
 title: "Download Green Cockpit for Mac"
-visitor_question: "How do I download and launch Green Cockpit R8-RC3 en.1?"
-short_answer: "Open a shop, visit a friend or play Online Pizzeria with Green Cockpit R8-RC3 en.1 on Apple silicon."
+visitor_question: "How do I download and launch Green Cockpit M2.24?"
+short_answer: "Try Green Cockpit M2.24 on a Mac with Apple silicon. The first exercise runs offline."
 genre: "Application guide"
-sources: ["radik-r8-en1-documentation_url", "radik-r8-en1-source_manifest_url", "radik-green-21-3-guide", "radik-green-21-3-rehearsal", "radik-green-21-2-guide"]
+sources: ["radik-m224-mac", "radik-m224-packages", "radik-m224-math", "radik-r8-en1-documentation_url", "radik-r8-en1-source_manifest_url", "radik-green-21-3-guide", "radik-green-21-3-rehearsal", "radik-green-21-2-guide"]
 related_pages: ["/radik/play/", "/radik/host/"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-22"
 ---
-
-To open a shop or visit one, you and your friend each need the regular Mac client and internet access. You can also [play Online Pizzeria with two friends](/radik/play/). To host a shop on a server, jump to the [Linux service and Mac Owner](#choose-a-package).
 
 <!-- green-actions -->
 
-[Download from GitLab](https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/8.0.0-rc.3-en.1/Radik-Green-R8-RC3-Mac-arm64-en.1.tar.gz) · [Mac instructions](https://github.com/AAkhtanin/radiolaria-radik/blob/601eef215dd837c7902ffc91a43805bdae02d43d/docs/public/green-r8-rc3/MAC_EN.md)
+<!-- green-metadata --> · [Download from GitLab](https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/2.0.0-m2.24/Green-M2.24-Mac-arm64.zip)
+
+**Start with one item.** Ask for one unit with two in stock. Now empty the shelf and ask again. After you reopen Home, can you still find the decision and its receipt?
+
+[Mac instructions](/understand/radik-math/#try) · [Run a service on Debian](/understand/radik-math/#try) · [Bring your own rules](/understand/radik-math/#faq)
+
+<details>
+<summary>Verify Green Cockpit M2.24 · 39,714,081 bytes</summary>
+
+<!-- m224-digest -->
+
+[Mac checksum](/radik/assets/m224/RELEASE_SHA256SUMS.txt) · [Release metadata](/radik/assets/m224/GREEN_M224_RELEASE.json) · <!-- green-release-links -->
+
+</details>
+
+[Two-Mac shop · R8](#r8-shop) · [Online Pizzeria · 21.3-r05](/radik/play/)
+
+<h2 id="r8-shop">Earlier release · Green Cockpit R8-RC3 en.1</h2>
+
+To open a shop or visit one, you and your friend each need the regular Mac client and internet access. You can also [play Online Pizzeria with two friends](/radik/play/). To host a shop on a server, jump to the [Linux service and Mac Owner](#choose-a-package).
+
+[Download R8 for Mac](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3-en.1/Radik-Green-R8-RC3-Mac-arm64-en.1.tar.gz)
+
+[Download R8 from GitLab](https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/8.0.0-rc.3-en.1/Radik-Green-R8-RC3-Mac-arm64-en.1.tar.gz) · [Mac instructions](https://github.com/AAkhtanin/radiolaria-radik/blob/601eef215dd837c7902ffc91a43805bdae02d43d/docs/public/green-r8-rc3/MAC_EN.md)
 
 Apple silicon · macOS 11 or later · Safari · Training preview · 32,244,300 bytes
 
@@ -24,7 +45,7 @@ Mac client SHA-256
 
 The English documentation edition keeps the R8-RC3 programs and updates the guides. [Original bilingual release](https://github.com/AAkhtanin/radiolaria-radik/releases/tag/green-r8-rc3).
 
-<!-- green-release-links -->
+[R8 on GitHub](https://github.com/AAkhtanin/radiolaria-radik/releases/tag/green-r8-rc3-en.1) · [R8 on GitLab](https://gitlab.com/radiolaria/radik/-/releases/green-r8-rc3-en.1) · [R8 release manifest](https://github.com/AAkhtanin/radiolaria-radik/blob/601eef215dd837c7902ffc91a43805bdae02d43d/docs/public/green-r8-rc3/DOWNLOADS.json)
 
 [Local Mac checksum](/radik/assets/r8-rc3-en.1/RELEASE_SHA256SUMS.txt) · [Release metadata (JSON)](/radik/assets/r8-rc3-en.1/GREEN_R8_RC3_EN1_RELEASE.json)
 
@@ -71,7 +92,7 @@ The RC1 and RC2 folder names identify the client and server components in this R
 
 ## Connection requirements
 
-[Start an Online Pizzeria room in R8](/radik/play/#play-current). The network notes below document Green Cockpit 21.3-r05.
+[Start an Online Pizzeria room in 21.3-r05](/radik/play/#play-current). The network notes below document Green Cockpit 21.3-r05.
 
 <details>
 <summary>Network and room guidance</summary>

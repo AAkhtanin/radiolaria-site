@@ -6,7 +6,7 @@ visitor_question: "How do independent owners exchange requests and evidence whil
 short_answer: "Explore how independent owners work together, then follow four diagrams from Radik’s records."
 genre: "Explanation"
 sources: ["architecture-lock","chapter-geometry","milestone-source-mr-out","milestone-source-mr-route-field-workflow-py","milestone-source-mr-route-wallet-scene-py","milestone-source-mr-route-purchase-trace-py","milestone-source-mr-route-home-discovery-py","milestone-source-mr-route-outbound-py","milestone-source-mr-route-home-domains-py","milestone-source-4966cc274809cc6f","milestone-source-e3a861bbc98ebcc8","milestone-source-579822df2c0ffa05"]
-related_pages: ["/milestones/multiroot-evidence/","/understand/one-request/","/milestones/green-21-2-three-macs/","/milestones/green-21-3-live-questions/","/milestones/green-r8-rc3-two-macs/"]
+related_pages: ["/understand/radik-math/","/milestones/multiroot-evidence/","/understand/one-request/","/milestones/green-21-2-three-macs/","/milestones/green-21-3-live-questions/","/milestones/green-r8-rc3-two-macs/"]
 updated_at: "2026-12-16"
 ---
 

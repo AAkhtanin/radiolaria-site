@@ -5,9 +5,9 @@ title: "Work that keeps its meaning."
 visitor_question: "How do the parts of Radiolaria form one system?"
 short_answer: "Radiolaria organises continuing application work. It connects a task’s purpose to actual computation, the results that are consumed, changing conditions, useful memory and the decisions of independent owners."
 genre: "Explanation"
-sources: [chapter-intent, chapter-geometry, chapter-time-memory, chapter-compute, chapter-experience, chapter-integration, architecture-lock, source-handoff]
+sources: [chapter-intent, chapter-geometry, chapter-time-memory, chapter-compute, chapter-experience, chapter-integration, architecture-lock, source-handoff, "radik-m224-math"]
 related_pages: [/demonstrations/workspace/, /vision/, /research/, /build/]
-updated_at: '2026-10-02'
+updated_at: "2026-12-22"
 ---
 
 ## Start with a task
@@ -19,6 +19,8 @@ Radiolaria makes those relationships explicit. It is an architecture and applica
 The [Workspace demonstration](/demonstrations/workspace/) is a complete first path through this explanation. The [Vision](/vision/) describes the human purpose and larger horizon behind it.
 
 <!-- one-request-understand -->
+
+[Move the meeting](/understand/radik-math/#map-schedule) · [Compare offers](/understand/radik-math/#formulas) · [Check a unilateral move](/understand/radik-math/#formulas-stability) · [Browse 15 methods](/understand/radik-math/#formulas-methods) · [Read every rule](/understand/radik-math/#formulas-list)
 
 [Explore MultiRoot](/understand/multiroot/). Select an owner to see its exchanges, then follow a [recorded purchase](/understand/multiroot/#pizza) and its [mathematical analysis](/milestones/multiroot-evidence/).
 

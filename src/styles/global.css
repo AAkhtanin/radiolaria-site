@@ -448,21 +448,41 @@
 @layer reading {
   .architecture-switcher { position: relative; min-inline-size: 0; padding: 0; margin-inline: 0; border: 0; }
   .architecture-choice { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
-  .architecture-switcher-labels { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+  .architecture-switcher-labels { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+  .architecture-switcher-labels article { min-width: 0; }
+  .architecture-switcher-labels article > a { display: block; font-size: 1rem; line-height: 1.45; margin: .5rem .25rem 0; }
+  .map-directory article { border-block-start: 1px solid var(--rule); padding-top: .8rem; }
+  .map-directory article > a { margin-inline: 0; }
+  .map-directory .eyebrow { font-size: .875rem; letter-spacing: .04em; }
+  .math-teaser { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(16px, 4vw, 52px); align-items: center;
+    padding: clamp(18px, 4vw, 52px); background: #f7f6fc; border-radius: 12px; }
+  .math-teaser h3 { margin: .6rem 0; font-size: clamp(1.4rem,3vw,2rem); }
+  .math-shift { text-align: center; color: var(--accent-deep); }
+  .math-shift p { margin: .4rem 0; font-size: 1rem; }
+  .math-shift strong { font-size: clamp(2rem,4vw,3.4rem); letter-spacing: -.04em; }
+  .math-shift > div { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
+  .math-shift span { padding: .6rem 0; font-size: 1rem; font-weight: 650; border-block-start: 3px solid #20796d; color: #115f54; background: #e0f3ef; }
+  @media (max-width: 740px) {
+    .architecture-switcher-labels, .math-teaser { grid-template-columns: minmax(0,1fr); }
+    .architecture-switcher-labels article > a { margin-top: .3rem; }
+  }
   .architecture-switcher-labels label {
     display: grid; place-items: center; min-height: 46px; padding: 8px 12px;
     border: 1px solid var(--rule); border-radius: 4px; text-align: center;
     font-weight: 650; color: var(--accent-deep); background: white; cursor: pointer;
   }
+  #home-math-choice:checked ~ .architecture-switcher-labels [for="home-math-choice"],
   #home-core-choice:checked ~ .architecture-switcher-labels [for="home-core-choice"],
   #home-multiroot-choice:checked ~ .architecture-switcher-labels [for="home-multiroot-choice"] {
     background: var(--accent-deep); color: white; border-color: var(--accent-deep);
   }
+  #home-math-choice:focus-visible ~ .architecture-switcher-labels [for="home-math-choice"],
   #home-core-choice:focus-visible ~ .architecture-switcher-labels [for="home-core-choice"],
   #home-multiroot-choice:focus-visible ~ .architecture-switcher-labels [for="home-multiroot-choice"] {
     outline: 3px solid var(--accent-deep); outline-offset: 3px;
   }
   .architecture-pane { display: none; margin-top: 16px; }
+  #home-math-choice:checked ~ #home-math-pane,
   #home-core-choice:checked ~ #home-core-pane,
   #home-multiroot-choice:checked ~ #home-multiroot-pane { display: block; }
   .home-rla-home-title figure.atlas-entry { max-width: 1160px; }

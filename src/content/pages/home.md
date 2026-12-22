@@ -5,18 +5,18 @@ title: "Computing, assembled around intent."
 visitor_question: "What is Radiolaria, and why does it matter?"
 short_answer: "Radiolaria OS is a computing architecture with a working execution kernel and runtime. In Green Cockpit, Radik’s interface, you can try work that continues across models, programs and independent owners."
 genre: "Overview"
-sources: [chapter-intent, chapter-workspace, workspace-fields, chapter-wedding, chapter-football, chapter-method, release, t2-w4-keep-raw, t2-w4-mix-raw, t2-w3-capture, t2-airline-report, t2-authoring-result, chapter-time-memory, authoring-how, architecture-lock, airline-showcase, chapter-verification, t2-atlas-readme, chapter-compute, chapter-experience, t2-reuse-checked, t2-experience-ledger]
+sources: [chapter-intent, chapter-workspace, workspace-fields, chapter-wedding, chapter-football, chapter-method, release, t2-w4-keep-raw, t2-w4-mix-raw, t2-w3-capture, t2-airline-report, t2-authoring-result, chapter-time-memory, authoring-how, architecture-lock, airline-showcase, chapter-verification, t2-atlas-readme, chapter-compute, chapter-experience, t2-reuse-checked, t2-experience-ledger, "radik-m224-math"]
 related_pages: [/understand/, /read-with-ai/, /vision/, /demonstrations/workspace/]
-updated_at: '2026-12-15'
+updated_at: "2026-12-22"
 ---
 
 <!-- home-formulas -->
 
+<!-- one-request-home -->
+
 <h2 id="try-the-work-yourself">Open a shop on your Mac. Give a friend one word.</h2>
 
 <!-- green-paths -->
-
-<!-- one-request-home -->
 
 <h2 id="human-attention-should-not-be-the-glue-between-applications">What Radiolaria changes</h2>
 

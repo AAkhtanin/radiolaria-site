@@ -18,6 +18,9 @@ await pf.options({ basePath: '/pagefind/', baseUrl: '/', language: 'en', noWorke
 const fieldQueries = ['field purchase', 'three Macs', '11 signatures'];
 const rehearsalQuery = 'Three owners ask Green Cockpit';
 const queries = [
+  ['What changes the decision','/understand/radik-math/'], ['M2.24','/milestones/radik-m224/'],
+  ['Three practices','/understand/radik-math/index.md'], ['Pareto','/understand/radik-math/formulas.md'],
+  ['Six attempts','/understand/radik-math/history.md'], ['Which two files','/understand/radik-math/faq.md'],
   ...['Rigetti','Cepheus','Braket','quantum','Gemini'].map(q=>[q,'/demonstrations/wedding/']),
   ['Testflix model','/demonstrations/testflix/'],
   ...['morphogenesis','growth','child','nested'].map(q=>[q,'/understand/growth/']),
@@ -64,9 +67,10 @@ for(const [query,expected] of queries){
   if(['Rigetti','Cepheus','Braket','quantum'].includes(query)) quantumAnchor=selectSearchSections(result?.sub_results,query).some(s=>s.url===expected+'#quantum');
   const section = fieldQueries.includes(query) && expected === '/radik/checkpoints/' ? expected + '#field-run-2026-12-03' : query===rehearsalQuery ? expected + '#green-21-3-rehearsal' : null;
   const fieldAnchor = !section || selectSearchSections(result?.sub_results,query).some(s => s.url === section);
-  const file=path.join(dist,expected,'index.html');
-  const $=load(await readFile(file,'utf8'));
-  checks.push({query,expected,rank:index+1,pass:index>=0 && Boolean($('h1').text()) && quantumAnchor && fieldAnchor,title:result?.meta?.title,quantum_anchor:quantumAnchor,...(section ? {section,field_anchor:fieldAnchor} : {})});
+  const file=expected.endsWith('.md') ? path.join(dist,expected) : path.join(dist,expected,'index.html');
+  const raw=await readFile(file,'utf8');
+  const heading=expected.endsWith('.md') ? raw.startsWith('# ') : Boolean(load(raw)('h1').text());
+  checks.push({query,expected,rank:index+1,pass:index>=0 && heading && quantumAnchor && fieldAnchor,title:result?.meta?.title,quantum_anchor:quantumAnchor,...(section ? {section,field_anchor:fieldAnchor} : {})});
 }
 const disclosureChecks=[];
 const architectureRoute = '/understand/one-request/';

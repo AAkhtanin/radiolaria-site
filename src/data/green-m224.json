@@ -1,0 +1,136 @@
+{
+  "software_release": {
+    "id": "radik-green-m224",
+    "version": "Green Cockpit M2.24",
+    "release_tag": "green-m2.24",
+    "filename": "Green-M2.24-Mac-arm64.zip",
+    "bytes": 39714081,
+    "sha256": "e7f54b083bbcec22cb72c4b08023ab74d73b02c5302e8464e4c4b76571b4e197",
+    "media_type": "application/zip",
+    "platform": "Apple silicon · macOS",
+    "guide_route": "/understand/radik-math/#try",
+    "download_url": "https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m2.24/Green-M2.24-Mac-arm64.zip",
+    "mirror_download_url": "https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/2.0.0-m2.24/Green-M2.24-Mac-arm64.zip",
+    "release_url": "https://github.com/AAkhtanin/radiolaria-radik/releases/tag/green-m2.24",
+    "mirror_release_url": "https://gitlab.com/radiolaria/radik/-/releases/green-m2.24",
+    "documentation_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/00dfe1963f0b43af90467b33aebbb2e01491dbb9/docs/public/green-m2.24/MAC.md",
+    "docs_commit": "00dfe1963f0b43af90467b33aebbb2e01491dbb9",
+    "release_commit": "00dfe1963f0b43af90467b33aebbb2e01491dbb9",
+    "application_source_commit": "00dfe1963f0b43af90467b33aebbb2e01491dbb9",
+    "source_manifest_url": "https://github.com/AAkhtanin/radiolaria-radik/blob/00dfe1963f0b43af90467b33aebbb2e01491dbb9/docs/public/green-m2.24/DOWNLOADS.json",
+    "checksums_url": "/radik/assets/m224/RELEASE_SHA256SUMS.txt",
+    "mirror_checksums_url": "https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/2.0.0-m2.24/SHA256SUMS",
+    "metadata_url": "/radik/assets/m224/GREEN_M224_RELEASE.json",
+    "release_date": "2026-12-21",
+    "published_checksums_url": "https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m2.24/SHA256SUMS"
+  },
+  "assets": [
+    {
+      "bytes": 39714081,
+      "github": "https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m2.24/Green-M2.24-Mac-arm64.zip",
+      "gitlab": "https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/2.0.0-m2.24/Green-M2.24-Mac-arm64.zip",
+      "name": "Green-M2.24-Mac-arm64.zip",
+      "sha256": "e7f54b083bbcec22cb72c4b08023ab74d73b02c5302e8464e4c4b76571b4e197"
+    },
+    {
+      "bytes": 37917249,
+      "github": "https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m2.24/Green-M2.24-Debian-arm64.zip",
+      "gitlab": "https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/2.0.0-m2.24/Green-M2.24-Debian-arm64.zip",
+      "name": "Green-M2.24-Debian-arm64.zip",
+      "sha256": "d6df6d534ae3a4500375d0a056b9b414fb41cda47246490bbe8fdd1748c2485f"
+    },
+    {
+      "bytes": 58892,
+      "github": "https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m2.24/Green-M2.24-Owner-Mac-arm64.zip",
+      "gitlab": "https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/2.0.0-m2.24/Green-M2.24-Owner-Mac-arm64.zip",
+      "name": "Green-M2.24-Owner-Mac-arm64.zip",
+      "sha256": "3d9d2d13553786a56872d69e9169b9b0862aec6b9b86db4f7111f46735d17e04"
+    },
+    {
+      "bytes": 46845,
+      "github": "https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m2.24/Green-M2.24-Milestones-EN.zip",
+      "gitlab": "https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/2.0.0-m2.24/Green-M2.24-Milestones-EN.zip",
+      "name": "Green-M2.24-Milestones-EN.zip",
+      "sha256": "c00aee9ce8c855646abfb37868abd6017d2f0d18345846891d0cfac7c78aac8d"
+    },
+    {
+      "bytes": 77737139,
+      "github": "https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m2.24/Green-M2.24-Full-EN.zip",
+      "gitlab": "https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/2.0.0-m2.24/Green-M2.24-Full-EN.zip",
+      "name": "Green-M2.24-Full-EN.zip",
+      "sha256": "e08b52dee1a484d1c19787b983331facb828fd42045d9d069878f1a2de65131d"
+    },
+    {
+      "bytes": 471,
+      "github": "https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m2.24/SHA256SUMS",
+      "gitlab": "https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/2.0.0-m2.24/SHA256SUMS",
+      "name": "SHA256SUMS",
+      "sha256": "959bf82bce2a457eb6ff9f20b0e6b2e4ee0d8bebad266f60d81b89d6476e4721"
+    }
+  ],
+  "sources": [
+    {
+      "id": "radik-m224-mac",
+      "title": "Green M2.24 · First local task on Mac",
+      "origin": "Radik publisher · GitHub",
+      "url": "https://github.com/AAkhtanin/radiolaria-radik/blob/00dfe1963f0b43af90467b33aebbb2e01491dbb9/docs/public/green-m2.24/MAC.md",
+      "path": "docs/public/green-m2.24/MAC.md",
+      "ref": "00dfe1963f0b43af90467b33aebbb2e01491dbb9",
+      "source_role": "Release documentation",
+      "source_date": "2026-12-21",
+      "checked_at": "2026-12-22",
+      "access_state": "Published revision checked"
+    },
+    {
+      "id": "radik-m224-packages",
+      "title": "Green M2.24 · Package manifest",
+      "origin": "Radik publisher · GitHub",
+      "url": "https://github.com/AAkhtanin/radiolaria-radik/blob/00dfe1963f0b43af90467b33aebbb2e01491dbb9/docs/public/green-m2.24/DOWNLOADS.json",
+      "path": "docs/public/green-m2.24/DOWNLOADS.json",
+      "ref": "00dfe1963f0b43af90467b33aebbb2e01491dbb9",
+      "source_role": "Release documentation",
+      "source_date": "2026-12-21",
+      "checked_at": "2026-12-22",
+      "access_state": "Published revision checked"
+    },
+    {
+      "id": "radik-m224-math",
+      "title": "Mathematics 2.0 · Edition 2.0-r1",
+      "origin": "Radik publisher · GitHub",
+      "url": "https://github.com/AAkhtanin/radiolaria-radik/blob/2890ead042e97af9721eca3e30d863d78d2aa462/specs/mathematics-2.0/README.md",
+      "path": "specs/mathematics-2.0/README.md",
+      "ref": "2890ead042e97af9721eca3e30d863d78d2aa462",
+      "source_role": "Mathematical reference",
+      "source_date": "2026-12-22",
+      "checked_at": "2026-12-22",
+      "access_state": "Published revision checked"
+    }
+  ],
+  "reference": {
+    "version": "2.0-r1",
+    "tag": "green-m2.24-math-r1",
+    "commit": "2890ead042e97af9721eca3e30d863d78d2aa462",
+    "files": [
+      {
+        "name": "MATH_APPENDIX_2_0.xml",
+        "bytes": 212964,
+        "sha256": "7e85ef3f2e4d807ce742fd73c5815feeb47263a137deac1f084a9dccb83f1d9d"
+      },
+      {
+        "name": "MACHINE_MANIFEST_2_0.json",
+        "bytes": 68477,
+        "sha256": "7a07f8fefb52f65c1d3c49c7bd1df82fc667ad149467b9f275c238e9a25e316c"
+      },
+      {
+        "name": "MATH_APPENDIX_2_0_EXTENDED.xml",
+        "bytes": 759429,
+        "sha256": "0e3997dcae6e7667d56a446a19b75a13a032752ed48941b9757a9019be70a96a"
+      },
+      {
+        "name": "MACHINE_MANIFEST_2_0_EXTENDED.json",
+        "bytes": 683834,
+        "sha256": "36aff9ef0cec334e25cddb5ae4729f2bd48a5d910d85b834fe30f2500461086e"
+      }
+    ]
+  }
+}

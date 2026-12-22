@@ -42,4 +42,11 @@ export function oneRequestPageMarkup() {
 }
 
 export const oneRequestHomeMarkup = entryMarkup(homeFragment);
-export const oneRequestUnderstandMarkup = entryMarkup(understandFragment);
+// Use the Home links in the same order. Keep the diagrams in the Home switcher.
+const cards = load(oneRequestHomeMarkup, null, false);
+cards('.architecture-switcher-labels label').each((i, label) => {
+  cards(label).replaceWith('<span class="eyebrow">0' + (i + 1) + ' / ' + cards(label).text() + '</span>');
+});
+export const oneRequestUnderstandMarkup = entryMarkup(understandFragment) +
+  '<nav class="architecture-switcher-labels map-directory" aria-label="Three maps of Radiolaria">' +
+  cards('.architecture-switcher-labels').html() + '</nav>';

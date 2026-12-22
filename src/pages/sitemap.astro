@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { allEntries, handoffRoute, handoffTitle, policy } from '../lib/content';
+import { mathBase, mathTitle, readings } from '../lib/radik-math.mjs';
 import { atlasBase, atlasTitle, atlasDescription } from "../lib/architecture-atlas.mjs";
 const entries = await allEntries();
 ---
@@ -13,6 +14,8 @@ const entries = await allEntries();
     <h2>Document and tools</h2>
     <ul>
       <li><a href={atlasBase}>{atlasTitle}</a> — {atlasDescription}</li>
+      <li><a href={mathBase}>{mathTitle}</a> — explore six decisions, from the changed input to the saved result.
+        <ul>{readings.map(r => <li><a href={r.route}>{r.title} (Markdown)</a></li>)}</ul></li>
       <li><a href={handoffRoute}>{handoffTitle}</a> — complete derived reading view.</li>
       <li><a href="/search/">Search the site</a> — static keyword search, with a material filter.</li>
       <li><a href="/llms.txt">Short machine index</a> — annotated Markdown routes.</li>

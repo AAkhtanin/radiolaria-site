@@ -29,6 +29,7 @@ edited = {
     "src/pages/read-with-ai/source-map.json.ts",  # Compact serialization for the Evidence source IDs.
     "tests/source-links.test.mjs", "tests/local-review.spec.ts",
     "AGENTS.md", "README.md", "SITE_STATE.md",
+    "src/pages/search.astro", "scripts/build-search.mjs",  # M2.24: four explicit Markdown records and the Mathematics filter.
     "src/pages/sitemap.astro", "src/pages/sitemap.xml.ts",  # Atlas discovery.
 }
 

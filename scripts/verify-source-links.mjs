@@ -20,7 +20,20 @@ import { greenReleaseSources } from '../src/lib/green-releases.mjs';
 
 import { evidenceSources } from '../src/lib/evidence.mjs';
 const evidencePins = new Set(evidenceSources.map(source=>source.url));
+import greenM224 from '../src/data/green-m224.json' with { type: 'json' };
+import { mathBase, readings } from '../src/lib/radik-math.mjs';
+const mac = greenM224.software_release;
+const radikHosts = ['https://github.com/AAkhtanin/radiolaria-radik','https://gitlab.com/radiolaria/radik/-'];
 const approvedNavigation = new Set([
+  mac.release_url, mac.mirror_release_url, green213.software_release.mirror_download_url,
+  ...greenM224.assets.flatMap(asset => [asset.github,asset.gitlab]),
+  ...greenM224.sources.map(s => s.url),
+  ...radikHosts.flatMap(repo => [
+    repo + '/tree/' + mac.release_commit,
+    repo + '/tree/' + greenM224.reference.tag + '/specs/mathematics-2.0',
+    ...['SHA256SUMS','MAC.md','PLATFORMS.md'].map(name => repo + '/blob/' + mac.release_commit + '/docs/public/green-m2.24/' + name),
+    ...milestoneData.sources.filter(s => s.id.startsWith('milestone-source-m224-')).map(s => repo + '/blob/' + mac.release_commit + '/' + s.path),
+  ]),
   // Two public mill records and the remote Linux observation. Exact commit links only.
   'https://github.com/AAkhtanin/radiolaria-radik/tree/20d9c40ccbd672760d154ae45d827a405377b988/docs/public/evidence/mill-discovery-choice',
   'https://github.com/AAkhtanin/radiolaria-radik/blob/20d9c40ccbd672760d154ae45d827a405377b988/docs/public/evidence/mill-discovery-choice/METHOD.md',
@@ -144,17 +157,17 @@ function inspectPairs($, selector, location) {
 
 await section('Complete HTML navigation and Markdown parity', async()=> {
   const editorialPages = (await json(path.join(dist,'read-with-ai/source-map.json'))).pages.length;
-  check(htmlFiles.length===editorialPages+6,'Editorial HTML, five services and the architecture atlas inspected',htmlFiles.length);
-  check(markdownFiles.length===editorialPages+2,'Editorial Markdown, complete handoff and the architecture atlas inspected',markdownFiles.length);
+  check(htmlFiles.length===editorialPages+7,'Editorial HTML, five services and both standalone maps inspected',htmlFiles.length);
+  check(markdownFiles.length===editorialPages+2+readings.length,'Editorial Markdown, handoff, architecture atlas and Radik guides inspected',markdownFiles.length);
   const htmlByRoute = new Map();
   for (const file of htmlFiles) {
     const route=routeFor(file), raw=await readFile(file,'utf8'), $=load(raw);
     htmlByRoute.set(route,$);
     check(pairHtmlLinks(raw)===raw,'HTML transformation is idempotent',route);
-    if (route==='/workshop/work-assistant-handoff/read/') {
+    if (route==='/workshop/work-assistant-handoff/read/') await section('Historical HTML handoff', async()=> {
       const previous=load(await readFile(path.join(before,'workshop/work-assistant-handoff/read/index.html'),'utf8'));
       check(isDeepStrictEqual($('.handoff-text').toArray().map(n=>$(n).text()),previous('.handoff-text').toArray().map(n=>previous(n).text())),'Complete handoff quoted HTML text is unchanged');
-    }
+    });
     const keys=inspectPairs($,'[data-source-pair]',{page:route,format:'html'});
     let applicableAnchors=0,unpaired=0;
     $('a[href]').each((_,node)=> {
@@ -177,12 +190,12 @@ await section('Complete HTML navigation and Markdown parity', async()=> {
     const route=routeFor(file),raw=await readFile(file,'utf8');
     check(pairMarkdownLinks(raw)===raw,'Markdown transformation is idempotent',route);
     const $=load((await renderer.render(raw)).code);
-    if (route==='/workshop/work-assistant-handoff/read/') {
+    if (route==='/workshop/work-assistant-handoff/read/') await section('Historical Markdown handoff', async()=> {
       const previous=load((await renderer.render(await readFile(path.join(before,'workshop/work-assistant-handoff/read/index.md'),'utf8'))).code);
       check(isDeepStrictEqual($('pre code').toArray().map(n=>$(n).text()),previous('pre code').toArray().map(n=>previous(n).text())),'Complete handoff quoted Markdown code is unchanged');
-    }
+    });
     const keys=inspectPairs($,'[data-source-pair]',{page:route,format:'markdown'});
-    const web=htmlByRoute.get(route);
+    const web=htmlByRoute.get(readings.some(item => item.route === route) ? mathBase : route);
     check(Boolean(web),'Every editorial Markdown route has an HTML counterpart',route);
     if (!web) continue;
     const bodyKeys=web('.prose [data-source-pair]').toArray().map(n=>web(n).attr('data-source-pair'));
@@ -205,20 +218,22 @@ await section('Complete HTML navigation and Markdown parity', async()=> {
 });
 
 await section('Compatible source identities and machine navigation',async()=> {
-  const old=(await json(path.join(before,'read-with-ai/sources.json'))).sources;
   const sourceMap=await json(path.join(dist,'read-with-ai/source-map.json'));
-  const addedSources = [...radikRelease.sources,fieldPurchase.source,...green213.sources,...greenReleaseSources,...milestoneData.sources,...evidenceSources]
-    .map(source => sourceForReading(source.local_route ? { ...source, url: new URL(source.local_route, sourceMap.site_origin).href } : source));
-  check(isDeepStrictEqual(sources.filter(s=>!old.some(p=>p.id===s.id)).map(s=>strip(s,['alternatives'])),addedSources),'Only the declared Radik and Milestones source records are added',sources.length);
-  for (const previous of old) {
-    const current=sources.find(s=>s.id===previous.id);
-    check(Boolean(current),'Source ID retained',previous.id);
-    if (!current) continue;
-    const expected={...previous,...(previous.local_route?{url:new URL(previous.local_route,sourceMap.site_origin).href}:{})};
-    check(isDeepStrictEqual(strip(current,['alternatives']),sourceForReading(expected,sourceMap.site_origin)),'Source fields, refs and provenance preserved with active reading URL',previous.id);
-    check(isDeepStrictEqual(current.alternatives,sourceAlternatives(previous.url)),'Source alternatives match the inspected shared mapping',previous.id);
-    const row=sourcePair(previous.url);if(row)occurrence(row,{source:previous.id,format:'sources-json',field:'alternatives'});
-  }
+  await section('Historical source registry', async()=> {
+    const old=(await json(path.join(before,'read-with-ai/sources.json'))).sources;
+    const addedSources = [...radikRelease.sources,fieldPurchase.source,...green213.sources,...greenReleaseSources,...milestoneData.sources,...evidenceSources]
+      .map(source => sourceForReading(source.local_route ? { ...source, url: new URL(source.local_route, sourceMap.site_origin).href } : source));
+    check(isDeepStrictEqual(sources.filter(s=>!old.some(p=>p.id===s.id)).map(s=>strip(s,['alternatives'])),addedSources),'Only the declared Radik and Milestones source records are added',sources.length);
+    for (const previous of old) {
+      const current=sources.find(s=>s.id===previous.id);
+      check(Boolean(current),'Source ID retained',previous.id);
+      if (!current) continue;
+      const expected={...previous,...(previous.local_route?{url:new URL(previous.local_route,sourceMap.site_origin).href}:{})};
+      check(isDeepStrictEqual(strip(current,['alternatives']),sourceForReading(expected,sourceMap.site_origin)),'Source fields, refs and provenance preserved with active reading URL',previous.id);
+      check(isDeepStrictEqual(current.alternatives,sourceAlternatives(previous.url)),'Source alternatives match the inspected shared mapping',previous.id);
+      const row=sourcePair(previous.url);if(row)occurrence(row,{source:previous.id,format:'sources-json',field:'alternatives'});
+    }
+  });
   const emittedRegistry=await json(path.join(dist,'read-with-ai/repository-links.json'));
   check(isDeepStrictEqual(emittedRegistry,sourceLinkRegistry),'Emitted repository registry equals the inspected shared registry');
   check(sourceMap.repository_links_url===new URL('/read-with-ai/repository-links.json',sourceMap.site_origin).href,'Source map exposes repository alternatives');
@@ -233,21 +248,23 @@ await section('Unchanged-document pointers and declared coverage',async()=> {
   const index=await json(path.join(dist,'downloads/source-links/index.json'));
   const {site_origin:mapOrigin}=await json(path.join(dist,'read-with-ai/source-map.json'));
   const catalogue=await json(path.join(dist,'downloads/artifacts.json'));
-  const previous=await json(path.join(before,'downloads/artifacts.json'));
   const $=load(await readFile(path.join(dist,'downloads/source-links/index.html'),'utf8'));
   check(index.documents.length===52,'All 52 document records have a public pointer',index.documents.length);
   check(new Set(index.documents.map(d=>d.id)).size===52,'Document IDs are unique');
-  for (const key of ['artifacts','original_publications']) {
-    check(catalogue[key].length===previous[key].length,'Artifact catalogue count preserved',key);
-    for (const old of previous[key]) {
-      const current=catalogue[key].find(a=>a.id===old.id);
-      const expected={...old,...(old.local_route?{original_url:new URL(old.local_route,mapOrigin).href}:{})};
-      check(Boolean(current) && isDeepStrictEqual(strip(current||{},['alternatives','source_links_url','reading_url']),expected),'Artifact bytes/hash/origin and other existing metadata retained',old.id);
-      const url=current?.source_links_url;
-      check(url===`/downloads/source-links/#document-${old.id}`,'Every artifact points directly to its document index entry',old.id);
-      check($(`[id="document-${old.id}"]`).length===1,'Artifact pointer resolves to exactly one document heading',old.id);
+  await section('Historical download registry', async()=> {
+    const previous=await json(path.join(before,'downloads/artifacts.json'));
+    for (const key of ['artifacts','original_publications']) {
+      check(catalogue[key].length===previous[key].length,'Artifact catalogue count preserved',key);
+      for (const old of previous[key]) {
+        const current=catalogue[key].find(a=>a.id===old.id);
+        const expected={...old,...(old.local_route?{original_url:new URL(old.local_route,mapOrigin).href}:{})};
+        check(Boolean(current) && isDeepStrictEqual(strip(current||{},['alternatives','source_links_url','reading_url']),expected),'Artifact bytes/hash/origin and other existing metadata retained',old.id);
+        const url=current?.source_links_url;
+        check(url===`/downloads/source-links/#document-${old.id}`,'Every artifact points directly to its document index entry',old.id);
+        check($(`[id="document-${old.id}"]`).length===1,'Artifact pointer resolves to exactly one document heading',old.id);
+      }
     }
-  }
+  });
   for (const doc of index.documents) {
     check($(`[id="document-${doc.id}"]`).length===1,'Document anchor exists exactly once',doc.id);
     check(typeof doc.coverage==='string' && doc.coverage.length>20,'Each document declares its actual coverage',doc.id);

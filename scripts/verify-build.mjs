@@ -1,3 +1,5 @@
+import { mathBase, mathAssets, mathAnchors, readings, originals as mathOriginals, mathIndex } from '../src/lib/radik-math.mjs';
+import { greenR8, r8Metadata, r8Checksum } from '../src/lib/green-releases.mjs';
 import { atlasBase, atlasMedia, atlasOutputs, multiRootEntryMedia } from '../src/lib/architecture-atlas.mjs';
 import { readFile, readdir, stat, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -37,7 +39,7 @@ contentRoutes.push(...radikRoutes, ...milestoneRoutes, '/evidence/');
 contentRoutes.push('/demonstrations/wedding/', '/demonstrations/football/', '/demonstrations/sentinel/', '/demonstrations/testflix/', '/demonstrations/airline/', '/demonstrations/supplier/', '/demonstrations/experience/', '/demonstrations/external-drs/', '/research/incident-atlas/', '/research/geometry/', '/build/football-authorship/', '/understand/growth/', '/understand/one-kernel/');
 const requiredCaseIds = ['workspace','wedding','football','sentinel','testflix','airline','supplier','experience','external-drs','incident-atlas'];
 const readerRoute = '/workshop/work-assistant-handoff/read/';
-const allRoutes = [...contentRoutes, atlasBase, readerRoute, '/search/', '/sitemap/', '/404.html', githubStatusRoute];
+const allRoutes = [...contentRoutes, atlasBase, mathBase, readerRoute, '/search/', '/sitemap/', '/404.html', githubStatusRoute];
 const handoffName = 'RADIOLARIA_PUBLIC_WORK_HANDOFF_EN_V01_20261001.txt';
 const handoffHash = '923094f179625462303dd70d1e84ad4482de257ed97b5375c417516fce4700f7';
 const expectedAssets = ['RADIOLARIA_PRESENTATION.pdf', 'RADIOLARIA_PRESENTATION.pptx', 'RADIOLARIA_WHITEPAPER.pdf', 'RADIOLARIA_ATLAS.pdf', 'READ_RADIOLARIA.xml', 'RADIOLARIA_FULL_SOURCE_BUNDLE.zip', 'RADIOLARIA_FULL_SOURCE.xml', 'RADIOLARIA_REVIEW_BUNDLE.zip', handoffName];
@@ -204,7 +206,16 @@ await section('Required HTML routes and metadata', async () => {
     const ids = $('[id]').toArray().map(el => $(el).attr('id'));
     check(new Set(ids).size === ids.length, `Unique document anchors: ${route}`);
     check($('a[href="#"],a[href=""]').length === 0, `No empty navigation targets: ${route}`);
-    if (route === atlasBase) {
+    if (route === mathBase) {
+      check($('[data-pagefind-body]').length === 1 && $('link[rel="alternate"]').attr('href') === mathBase + 'index.md', 'Searchable standalone mathematics map');
+      const data = JSON.parse($('#data').text());
+      check(Object.keys(data.m.records).length === 224 && data.sc.length === 6 && data.stories.length === 33 && Object.keys(data.titles).length === 24, 'Map, chapters, stories and R1 entries');
+      check(isDeepEqualJSON(map.radik_mathematics, mathIndex(origin)), 'AI index describes both file pairs and all four readings');
+      for (const item of mathOriginals) {
+        const bytes = await readFile(path.join(dist,item.route));
+        check(bytes.length === item.bytes && digest(bytes) === item.sha256, 'Original R1 size and digest', item.name);
+      }
+    } else if (route === atlasBase) {
       const links = $('header .atlas-site-links a').toArray().map(node => $(node).attr('href'));
       check(links[0] === '/understand/' && links[1] === '/understand/multiroot/', 'The atlas header links to Understand and MultiRoot in order');
       check($('[data-pagefind-body]').length === 1, 'The Core Architecture atlas is included in English search');
@@ -409,6 +420,7 @@ async function resolveLocal(url) {
   }
   return null;
 }
+let viewAnchors;
 async function validateLink(value, from, kind) {
   if (!value || value === '#') { check(false, `${kind} has a real target`, `${from}: ${value}`); return; }
   if (/^(?:mailto|tel):/i.test(value)) {
@@ -431,6 +443,11 @@ async function validateLink(value, from, kind) {
     resolvedDocs.set(file, $target);
   }
   const anchor = decodeURIComponent(url.hash.slice(1));
+  if (url.pathname === mathBase) {
+    viewAnchors ??= mathAnchors(JSON.parse($target('#data').text()));
+    check(viewAnchors.has(anchor), 'Radik deep link resolves to a view, scene, chapter, story or rule', `${from} → ${value}`);
+    return;
+  }
   check($target('[id]').toArray().some(el => $target(el).attr('id') === anchor), 'Internal anchor exists', `${from} → ${value}`);
 }
 
@@ -457,7 +474,7 @@ await section('All HTML and Markdown links, not only navigation', async () => {
     await validateLink(value, '/', 'sitemap');
   }
   const human = html.get('/sitemap/').$;
-  check([...contentRoutes, atlasBase].every(route => human(`main a[href="${route}"]`).length > 0), 'Human sitemap contains every content page');
+  check([...contentRoutes, atlasBase, mathBase].every(route => human(`main a[href="${route}"]`).length > 0), 'Human sitemap contains every content page');
 });
 
 await section('Prepared image provenance and exact public asset identities', async () => {
@@ -491,7 +508,7 @@ await section('Prepared image provenance and exact public asset identities', asy
     const localIllustration = route === '/' && node.attr('src') === '/radik/assets/21.2/media/03-warehouse-recorded.png';
     const milestoneImage = milestoneRoutes.includes(route) && milestoneData.gallery.frames.find(frame => frame.site_path === node.attr('src'));
     const derivative = uxImage(route, node.attr('src'));
-    check(Boolean(asset || radikImage || derivative || localIllustration || milestoneImage) || architectureImage(route, node.attr('src')), `Displayed image is explicitly allowlisted: ${route} ${node.attr('src')}`);
+    check((route === mathBase && node.attr('src') === './radiolaria.webp') || Boolean(asset || radikImage || derivative || localIllustration || milestoneImage) || architectureImage(route, node.attr('src')), `Displayed image is explicitly allowlisted: ${route} ${node.attr('src')}`);
     const width = Number(node.attr('width')), height = Number(node.attr('height'));
     check(width > 0 && height > 0 && (!asset || Math.abs(width / height - asset.width / asset.height) < 0.001) && (!radikImage || (width === radikImage.dimensions[0] && height === radikImage.dimensions[1])), `Image reserves its intrinsic aspect ratio: ${route} ${node.attr('src')}`);
     check(node.attr('alt') !== undefined, `Image has a deliberate text alternative: ${route} ${node.attr('src')}`);
@@ -515,7 +532,7 @@ await section('Publication allowlist and static-search outputs', async () => {
     check(textOf(view, `${scope}a[href="${zenodoDoi}"]`) === 'Radiolaria OS on Zenodo', 'Downloads identifies the existing Zenodo record by name');
   }
   const preservedPaths = new Set([...oneRequestAssetPaths, ...radikAssetPaths, ...milestoneAssetPaths, ...evidenceBriefs.map(brief => brief.href.slice(1))]);
-  const publicAllowed = new Set([...atlasMedia, ...multiRootEntryMedia, 'robots.txt', '_headers', `downloads/${handoffName}`, ...preservedPaths,
+  const publicAllowed = new Set([...mathAssets, ...atlasMedia, ...multiRootEntryMedia, 'robots.txt', '_headers', `downloads/${handoffName}`, ...preservedPaths,
     ...uxImages.assets.map(asset => asset.path.slice(1)),
     ...registry.filter(a => a.case_id).map(a => a.local_route.slice(1)),
     ...(assetManifest?.assets || []).map(a => a.local_route.slice(1)),
@@ -562,7 +579,7 @@ await section('Publication allowlist and static-search outputs', async () => {
   check(files.some(file => /pagefind\.js$/.test(file)) && files.some(file => /(?:\.wasm|wasm\.[^/]+\.pagefind)$/.test(file)), 'Built Pagefind JavaScript and search engine exist');
   check(files.some(file => /\.(?:pf_fragment|pf_index|pf_meta)$/.test(file)), 'Built Pagefind index is nonempty');
   const searchEntry = await readJSON(path.join(dist, 'pagefind/pagefind-entry.json'));
-  check(searchEntry.languages?.en?.page_count === contentRoutes.length + 1, 'Pagefind indexes the substantive English pages');
+  check(searchEntry.languages?.en?.page_count === contentRoutes.length + 2 + readings.length, 'Pagefind indexes the substantive English pages and four math guides');
   check(html.get('/search/').$('[data-pagefind-body]').length === 0 && html.get('/sitemap/').$('[data-pagefind-body]').length === 0, 'Service pages do not enter content search');
   const robots = await readFile(path.join(dist, 'robots.txt'), 'utf8');
   check(robots === policy.robotsText, `Exact deterministic ${policy.mode} robots policy`);
@@ -585,13 +602,13 @@ await section('Evidence, publisher sources, and Workspace verification', async (
     check(pdf.length === brief.bytes && digest(pdf) === brief.sha256 && pdf.subarray(0,5).toString()==='%PDF-','Exact Evidence brief bytes',brief.href);
   }
   const catalogue = html.get('/milestones/').$;
-  check(catalogue('#month-2026-12 .milestone-card').first().find('h3 a').attr('href') === '/milestones/multiroot-evidence/' && catalogue('#month-2026-12 .milestone-card h3 a[href="/milestones/green-r8-rc3-two-macs/"]').length===1 && catalogue('#month-2026-12 .milestone-card h3 a[href="/milestones/gutenberg-ninth-box/"]').length===1 && catalogue(`#month-2026-12 #${round2Milestone.id}`).length===1 && catalogue(`#${round2Milestone.id} h3 a`).attr('href') === round2Milestone.evidenceUrl && catalogue(`#${round2Milestone.id} a[href="${round2Milestone.operatorUrl}"]`).length===1, 'Both R8 stories appear in December and Round 2 retains both links');
+  check(catalogue('#month-2026-12 .milestone-card').first().find('h3 a').attr('href') === '/milestones/radik-m224/' && catalogue('#month-2026-12 .milestone-card h3 a[href="/milestones/multiroot-evidence/"]').length===1 && catalogue('#month-2026-12 .milestone-card h3 a[href="/milestones/green-r8-rc3-two-macs/"]').length===1 && catalogue('#month-2026-12 .milestone-card h3 a[href="/milestones/gutenberg-ninth-box/"]').length===1 && catalogue(`#month-2026-12 #${round2Milestone.id}`).length===1 && catalogue(`#${round2Milestone.id} h3 a`).attr('href') === round2Milestone.evidenceUrl && catalogue(`#${round2Milestone.id} a[href="${round2Milestone.operatorUrl}"]`).length===1, 'Both R8 stories appear in December and Round 2 retains both links');
   for (const id of ['mill-discovery-choice', 'mill-directory-identity', 'green-linux-seller']) {
     const href = '/milestones/' + id + '/';
     check(catalogue('#month-2026-12 .milestone-card h3 a[href="' + href + '"]').length === 1, 'One December card for ' + id);
     check(html.has(href), 'Compiled story for ' + id);
   }
-  for (const [name,count] of [['All',35],['Radik',20],['Core',15]]) check(catalogue(`button[data-filter="${name}"] span`).text()===String(count),`Milestone count: ${name}`);
+  for (const [name,count] of [['All',36],['Radik',21],['Core',15]]) check(catalogue(`button[data-filter="${name}"] span`).text()===String(count),`Milestone count: ${name}`);
   check(catalogue('a.mr-bookmark[href="/milestones/multiroot-evidence/"]').length === 1, 'Math bookmark points to the same milestone');
   const multiMap = html.get('/understand/multiroot/').$;
   check(multiMap('#mr-work #chart0 svg').length === 2 && multiMap('#otlp tbody tr').length === 18, 'MultiRoot includes both pizza diagrams and the 18 recorded spans');
@@ -680,7 +697,15 @@ await section('Evidence, publisher sources, and Workspace verification', async (
   check(html.get('/').$('#github-access-temporarily-unavailable').attr('href')==='https://github.com/AAkhtanin/hedgehog-os','Old Home anchor now opens the project');
   const web=html.get('/demonstrations/workspace/').$;
   check(web('#verify-on-linux').length===1 && web('a[href="https://github.com/AAkhtanin/hedgehog-os/wiki/verify-workspace-linux"]').length===1,'Linux instructions and Wiki are accessible');
-  for (const route of ['/', '/downloads/', '/radik/', '/radik/download/', '/radik/play/']) {
+  for (const route of ['/', '/understand/']) {
+    const $ = html.get(route).$;
+    check(isDeepEqualJSON($('.architecture-switcher-labels article > a').map((_,el)=>$(el).attr('href')).get(),
+      [atlasBase, '/understand/multiroot/#network', mathBase]), 'Three maps with direct links in order: ' + route);
+  }
+  check(isDeepEqualJSON(await readJSON(path.join(dist,greenR8.metadata_url)),r8Metadata) &&
+    await readFile(path.join(dist,greenR8.checksums_url),'utf8') === r8Checksum, 'Preserve the R8 package and checksum');
+  check(html.get('/radik/play/').$('[data-pizzeria-download]').attr('href') === legacyGreen.download_url, 'Online Pizzeria uses 21.3-r05');
+  for (const route of ['/', '/downloads/', '/radik/', '/radik/download/', '/build/']) {
     const $=html.get(route).$;
     check($('[data-green-download]').length === 1 && $('[data-green-download]').attr('href')===currentGreen.download_url,`Current installer on ${route}`);
   }
@@ -893,10 +918,12 @@ await section('Static initial-resource budgets', async () => {
 
 await section('Published website preservation, legacy anchors, facts and case Readers', async () => {
   const preservation = JSON.parse(execFileSync('python3', ['scripts/verify-one-request.py'], {cwd:root,encoding:'utf8'}));
-  const baseline = await readJSON(path.join(root,'review/task06-baseline-anchors.json'));
-  check(Object.keys(baseline.routes).length === 30, 'Task06 uses the complete actual Task04 30-route anchor baseline');
-  for(const [route, old] of Object.entries(baseline.routes)) for(const id of old.ids) check(html.get(route)?.$(`[id="${id}"]`).length === 1, `Retained Task04 anchor: ${route}#${id}`);
-  metrics.baseline_anchor_comparison = 'PASS: recorded actual Task04 before anchors retained';
+  await section('Task06 historical anchors', async () => {
+    const baseline = await readJSON(path.join(root,'review/task06-baseline-anchors.json'));
+    check(Object.keys(baseline.routes).length === 30, 'Task06 uses the complete actual Task04 30-route anchor baseline');
+    for(const [route, old] of Object.entries(baseline.routes)) for(const id of old.ids) check(html.get(route)?.$(`[id="${id}"]`).length === 1, `Retained Task04 anchor: ${route}#${id}`);
+    metrics.baseline_anchor_comparison = 'PASS: recorded actual Task04 before anchors retained';
+  });
   for(const id of ['semantic-changes','quantum']) check(html.get('/demonstrations/wedding/').$(`[id="${id}"]`).length===1, `Wedding stable anchor ${id}`);
   for(const [route, value] of html) for(const a of value.$('.table-of-contents a[href^="#"]').toArray()) check(value.$(`[id="${value.$(a).attr('href').slice(1)}"]`).length===1, `TOC target: ${route} ${value.$(a).text()}`);
   const cases = await readJSON(path.join(root,'src/data/cases.generated.json'));
