@@ -1,4 +1,4 @@
-# Radiolaria · Architecture · R10 · Internal review
+# Radiolaria · Architecture atlas · R10
 
 Logical roles and document dependencies. These diagrams are not network traces. Each view has its own scope and sources.
 
