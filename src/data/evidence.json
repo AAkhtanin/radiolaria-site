@@ -785,39 +785,66 @@
     {
       "id": "openssf-aegis-rule-authority",
       "group": "records",
-      "project": "OpenSSF AI/ML discussion · Aegis 1.6.0",
-      "status": "Reproduced by the Aegis author · Synthetic inputs",
-      "title": "Did a rule ask for review, or did the policy?",
-      "summary": "The Aegis author reproduced Andrii Akhtanin’s 12 Kubernetes checks and then matched the results for a modified rule and an existing Azure pair. In the Azure case, an authorized rule and a policy fallback can both return ESCALATE. Only the first cites a rule.",
-      "scope": "The author selected the Azure pair for a second example and agreed to keep both policies. The shared test set is still in preparation.",
+      "project": "OpenSSF AI/ML Security Working Group · Roadmap #64",
+      "status": "Draft for the January 2027 meeting",
+      "title": "Why did Aegis ask for human review?",
+      "summary": "The Aegis-DevOps maintainer credited Andrii Akhtanin (Radiolaria) with §3 of the shared test cases and reported matching all 20 decisions. In two Azure cases, Aegis returned ESCALATE. Switching the policy to discard left one verdict at ESCALATE and changed the other to ALLOW.",
+      "scope": "Both contributors used Aegis 1.6.0 offline with synthetic inputs. No infrastructure actions ran. The shared cases are a proposal for discussion.",
       "sources": [
         {
-          "label": "Read the author’s second replay",
-          "url": "https://github.com/ossf/ai-ml-security/issues/64#issuecomment-7804850520"
+          "label": "Read §3 and the credits",
+          "url": "https://github.com/ossf/ai-ml-security/issues/64#issuecomment-7953584042"
         },
         {
-          "label": "Compare the two policies",
+          "label": "Compare the Azure decisions",
           "url": "https://github.com/ossf/ai-ml-security/issues/64#issuecomment-7803776206",
           "placement": "action"
         },
         {
-          "label": "First replay and 12 checks",
+          "label": "Akhtanin’s 12 Kubernetes decisions",
+          "url": "https://github.com/ossf/ai-ml-security/issues/64#issuecomment-7768879559"
+        },
+        {
+          "label": "Maintainer’s Kubernetes replay",
           "url": "https://github.com/ossf/ai-ml-security/issues/64#issuecomment-7788737476"
         },
         {
-          "label": "Original Kubernetes comparison",
-          "url": "https://github.com/ossf/ai-ml-security/issues/64#issuecomment-7768879559"
+          "label": "Maintainer’s Azure replay",
+          "url": "https://github.com/ossf/ai-ml-security/issues/64#issuecomment-7804850520"
+        },
+        {
+          "label": "Aegis-DevOps maintainer’s proposal",
+          "url": "https://github.com/ossf/ai-ml-security/issues/64#issuecomment-7754750795"
         },
         {
           "label": "Azure input i-0151",
           "url": "https://github.com/moneytool/aegis-devops/blob/f5b84a987b3e5c016510134613f69b88eb487cd9/data/corpus/intents.jsonl#L151"
+        },
+        {
+          "label": "Azure rule c-0256 · ESCALATE",
+          "url": "https://github.com/moneytool/aegis-devops/blob/f5b84a987b3e5c016510134613f69b88eb487cd9/data/corpus/constraints.yaml#L4224-L4239"
+        },
+        {
+          "label": "Azure rule c-0148 · BLOCK",
+          "url": "https://github.com/moneytool/aegis-devops/blob/f5b84a987b3e5c016510134613f69b88eb487cd9/data/corpus/constraints.yaml#L2445-L2460"
+        },
+        {
+          "label": "Handling discarded rules",
+          "url": "https://github.com/moneytool/aegis-devops/blob/f5b84a987b3e5c016510134613f69b88eb487cd9/src/aegis_core/interceptor.py#L295-L302"
+        },
+        {
+          "label": "Verdicts and rule citations",
+          "url": "https://github.com/moneytool/aegis-devops/blob/f5b84a987b3e5c016510134613f69b88eb487cd9/src/aegis_core/interceptor.py#L338-L346"
         }
       ],
-      "reviewed_on": "2026-12-17",
-      "event_date": "2026-12-17",
-      "date_basis": "Second replay reported",
+      "reviewed_on": "2026-12-22",
+      "event_date": "2026-12-22",
+      "date_basis": "Discussion draft posted",
       "details": [
-        "In the original pair, changing which author had authority changed the cited rule while the verdict stayed BLOCK. In the Azure pair, the discard policy separates an explicit review request from a case with no authorized rule. The comparison used the formal effects. The author identified a wording mismatch in c-0256 and plans to state how conflicting effects are resolved. No infrastructure action was required."
+        "Section 3.1 covers 12 Kubernetes decisions. Two rules matched the same action. Switching authority from the security lead to the SRE lead changed which rule Aegis cited. The verdict stayed BLOCK.",
+        "Section 3.2 covers eight Azure decisions. Both rules were present. With the escalate policy, a matching rule from an unauthorized author can trigger review. The discard policy ignores that rule.",
+        "When only the security lead had authority, rule c-0256 still required review under discard. When neither author had authority, no rule remained and Aegis returned ALLOW. Under escalate, Aegis had cited no rule in that second case.",
+        "The offline checks used the original c-0256. Its text said to block the change, while its configured effect required review. The draft aligns the wording with that effect and states that the stricter rule wins when both authors have authority in Aegis."
       ]
     },
     {

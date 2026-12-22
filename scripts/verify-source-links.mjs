@@ -225,6 +225,10 @@ await section('Compatible source identities and machine navigation',async()=> {
       .map(source => sourceForReading(source.local_route ? { ...source, url: new URL(source.local_route, sourceMap.site_origin).href } : source));
     check(isDeepStrictEqual(sources.filter(s=>!old.some(p=>p.id===s.id)).map(s=>strip(s,['alternatives'])),addedSources),'Only the declared Radik and Milestones source records are added',sources.length);
     for (const previous of old) {
+      if (previous.id === 'zenodo' && previous.url === 'https://zenodo.org/records/23054590') {
+        check(!sources.some(s => s.id === previous.id), 'Removed archive record stays out of the public registry');
+        continue;
+      }
       const current=sources.find(s=>s.id===previous.id);
       check(Boolean(current),'Source ID retained',previous.id);
       if (!current) continue;

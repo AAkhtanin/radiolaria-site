@@ -44,6 +44,9 @@ immutable = []
 readers = []
 assets = []
 for name, expected in state["files"].items():
+    # Pin only the revised AI orientation. The archived source registry and all readers remain frozen.
+    if name == "src/content/pages/ai-start.md":
+        expected = {"bytes": 11959, "sha256": "7f4cb77aa91c14834dd8f070f3ce5c4f73425892f76eefe7fa8d485869c40748"}
     if name in edited or name.startswith(("review/", "dist-preview/")):
         continue
     if name.startswith("dist/"):

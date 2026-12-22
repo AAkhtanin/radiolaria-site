@@ -1,4 +1,4 @@
-import { mathBase, mathAssets, mathAnchors, readings, originals as mathOriginals, mathIndex } from '../src/lib/radik-math.mjs';
+import { mathBase, mathAssets, mathHomeMedia, mathAnchors, readings, originals as mathOriginals, mathIndex } from '../src/lib/radik-math.mjs';
 import { greenR8, r8Metadata, r8Checksum } from '../src/lib/green-releases.mjs';
 import { atlasBase, atlasMedia, atlasOutputs, multiRootEntryMedia } from '../src/lib/architecture-atlas.mjs';
 import { readFile, readdir, stat, mkdir, writeFile } from 'node:fs/promises';
@@ -30,7 +30,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const policy = getSitePolicy();
 const dist = path.join(root, policy.outputDir);
 const origin = policy.origin;
-const zenodoDoi = 'https://doi.org/10.5281/zenodo.23054590';
+const archiveNotice = '/about/#zenodo-notice';
+const removedArchive = /(?:doi\.org\/10\.5281\/zenodo\.|zenodo\.org\/records?\/)(?:23054589|23054590)\b/i;
 const reportPrefix = `review/evidence-a2-${policy.mode}`;
 const contentRoutes = ['/', '/vision/', '/understand/', '/demonstrations/', '/demonstrations/workspace/', '/build/', '/research/', '/about/', '/read-with-ai/', '/read-with-ai/start/', '/workshop/', '/workshop/work-assistant-handoff/', '/downloads/'];
 contentRoutes.push('/downloads/source-links/');
@@ -139,7 +140,8 @@ await section('Generated source map and source identities', async () => {
     'lg-v01-gnu-faq': 'https://www.gnu.org/licenses/gpl-faq.en.html#DoesTheGPLAllowMoney',
   };
   check(licensingSources.length === 4 && new Set(licensingSources.map(source => source.id)).size === 4 && licensingSources.every(source => source.url === licensingSourceURLs[source.id]), 'Only four reviewed licensing/governance primary-source records are added');
-  const expectedWebSources = [...sourceSources, ...contextSources, ...licensingSources, ...radikRelease.sources, fieldPurchase.source, ...green213.sources, ...greenReleaseSources, ...milestoneSources, ...evidenceSources].map(source => sourceForReading({ ...source, url: source.local_route ? new URL(source.local_route, origin).href : source.url, alternatives:sourceAlternatives(source.url) }, origin));
+  check(sourceSources.filter(s => s.id === 'zenodo' && removedArchive.test(s.url)).length === 1, 'Keep the original archive citation in the historical registry');
+  const expectedWebSources = [...sourceSources.filter(s => s.id !== 'zenodo'), ...contextSources, ...licensingSources, ...radikRelease.sources, fieldPurchase.source, ...green213.sources, ...greenReleaseSources, ...milestoneSources, ...evidenceSources].map(source => sourceForReading({ ...source, url: source.local_route ? new URL(source.local_route, origin).href : source.url, alternatives:sourceAlternatives(source.url) }, origin));
   check(JSON.stringify(map.sources) === JSON.stringify(expectedWebSources), 'Website preserves source provenance and adds the field checkpoint with active reading links');
   map.claims = [];
   for (const page of map.pages) {
@@ -158,6 +160,7 @@ await section('Generated source map and source identities', async () => {
   check(map.site_origin === origin, 'Source-map origin matches SITE_ORIGIN');
   check(map.artifacts_url === new URL('/downloads/artifacts.json', origin).href && ['artifacts_url', 'original_publications', 'reader_id', 'XML'].every(term => map.scope.includes(term)), 'Root map explains reader resolution through both catalog namespaces');
   check(Array.isArray(map.pages) && map.pages.length === contentRoutes.length, 'Source map has all required content entries');
+  check(!removedArchive.test(JSON.stringify(map.sources)) && !map.sources.some(s => s.id === 'zenodo'), 'Public reading links omit the removed record');
   check(Array.isArray(map.sources) && map.sources.length > 0, 'Source registry is nonempty');
   check(new Set(map.sources.map(s => s.id)).size === map.sources.length, 'Source IDs are unique');
   for (const source of map.sources) {
@@ -207,6 +210,7 @@ await section('Required HTML routes and metadata', async () => {
     check(new Set(ids).size === ids.length, `Unique document anchors: ${route}`);
     check($('a[href="#"],a[href=""]').length === 0, `No empty navigation targets: ${route}`);
     if (route === mathBase) {
+      check($('#brand[href="/"]').length === 1 && $('#toplinks a[href="/"]').length === 1, 'Mathematics has a site exit even before the interactive map loads');
       check($('[data-pagefind-body]').length === 1 && $('link[rel="alternate"]').attr('href') === mathBase + 'index.md', 'Searchable standalone mathematics map');
       const data = JSON.parse($('#data').text());
       check(Object.keys(data.m.records).length === 224 && data.sc.length === 6 && data.stories.length === 33 && Object.keys(data.titles).length === 24, 'Map, chapters, stories and R1 entries');
@@ -228,7 +232,9 @@ await section('Required HTML routes and metadata', async () => {
         navigation.find('a[href="/read-with-ai/"]').length === 1 &&
         navigation.find('a[href="/downloads/"]').length === 1, `Static header shows both primary actions: ${route}`);
       check($('.site-header .project-links').length === 1 && $('.site-footer .project-links').length === 1 &&
-        textOf($, `.site-footer a[href="${zenodoDoi}"]`) === 'Radiolaria OS on Zenodo', `Project repositories and DOI in shared navigation: ${route}`);
+        textOf($, `.site-footer a[href="${archiveNotice}"]`) === 'Radiolaria OS on Zenodo', `Project repositories and local Zenodo notice: ${route}`);
+      check($('dialog#zenodo-notice:not([open])').length === 1 && $('#zenodo-notice .archive-close').length === 1 &&
+        $('#zenodo-notice .repository-links a').length === 2, `One initially closed notice with release mirrors: ${route}`);
       const navLinks = navigation.find('.primary-navigation a').toArray().map(node => $(node).attr('href'));
       check(navLinks[0] === '/understand/' && navLinks[1] === '/understand/multiroot/', 'MultiRoot follows Understand in the primary menu', route);
     }
@@ -495,7 +501,7 @@ await section('Prepared image provenance and exact public asset identities', asy
   check(assetManifest.total_derivative_bytes === assetManifest.assets.reduce((sum, asset) => sum + asset.bytes, 0), 'Derivative total byte count is exact');
   const atlasHomeMedia = new Set([
     ...atlasMedia.filter(file => /\/home(-small)?\.svg$/.test(file)),
-    ...multiRootEntryMedia,
+    ...multiRootEntryMedia, ...mathHomeMedia,
   ]);
   const architectureImage = (route, source) => ['/','/understand/one-request/'].includes(route) &&
     ((oneRequestAssetPaths.includes(source?.slice(1)) && /\.(png|svg)$/.test(source)) ||
@@ -520,6 +526,11 @@ await section('Prepared image provenance and exact public asset identities', asy
     }
   }
   const home = html.get('/').$;
+  const mathLink = home('#home-math-pane figure > a');
+  check(mathLink.attr('href') === mathBase &&
+    mathLink.find('picture img').attr('src') === '/' + mathHomeMedia[0] &&
+    mathLink.find('picture source').attr('srcset') === '/' + mathHomeMedia[1],
+    'The full Mathematics preview opens the interactive decision map at either width');
   for (const candidate of home('.architecture-switcher source[srcset]').toArray()) {
     const source = home(candidate).attr('srcset');
     check(architectureImage('/', source), 'Responsive homepage architecture diagram is allowlisted', source);
@@ -529,7 +540,14 @@ await section('Prepared image provenance and exact public asset identities', asy
 
 await section('Publication allowlist and static-search outputs', async () => {
   for (const [view,scope] of [[html.get('/downloads/').$,'main '],[markdown.get('/downloads/index.md').$,'']]) {
-    check(textOf(view, `${scope}a[href="${zenodoDoi}"]`) === 'Radiolaria OS on Zenodo', 'Downloads identifies the existing Zenodo record by name');
+    check(view(`${scope}a[href]`).toArray().some(el => new URL(view(el).attr('href'), origin).href === new URL(archiveNotice, origin).href), 'Downloads points to the on-demand Zenodo notice');
+    check(view(`${scope}a[href]`).toArray().some(el => new URL(view(el).attr('href'),origin).pathname === '/downloads/artifacts.json'), 'Downloads links to the file registry');
+  }
+  for (const [route, { $ }] of html) {
+    check(!$('a[href]').toArray().some(el => removedArchive.test($(el).attr('href'))), 'No active link to the removed record', route);
+  }
+  for (const name of ['llms.txt', 'downloads/index.md', 'about/index.md', 'read-with-ai/start/index.md', 'read-with-ai/sources.json']) {
+    check(!removedArchive.test(await readFile(path.join(dist, name), 'utf8')), 'No removed archive URL in current reading material', name);
   }
   const preservedPaths = new Set([...oneRequestAssetPaths, ...radikAssetPaths, ...milestoneAssetPaths, ...evidenceBriefs.map(brief => brief.href.slice(1))]);
   const publicAllowed = new Set([...mathAssets, ...atlasMedia, ...multiRootEntryMedia, 'robots.txt', '_headers', `downloads/${handoffName}`, ...preservedPaths,
@@ -745,7 +763,8 @@ await section('Bounded commercial licensing and governance context', async () =>
   for (const [route, sectionNode, paragraphs, requiredSources] of [['/about/', commercial, commercialParagraphs, ['lg-v01-commercial', 'lg-v01-stewardship', 'lg-v01-gnu-faq']], ['/research/', governance, governanceParagraphs, ['lg-v01-accord']]]) {
     const page = pageByRoute.get(route);
     const md = markdown.get(`${route}index.md`).$;
-    check(page.updated_at === '2026-12-10' && requiredSources.every(id => page.sources.includes(id)), `New section has its actual editorial date and bounded source bindings: ${route}`);
+    const editorialDate = route === '/about/' ? '2026-12-22' : '2026-12-10';
+    check(page.updated_at === editorialDate && requiredSources.every(id => page.sources.includes(id)), `New section has its actual editorial date and bounded source bindings: ${route}`);
     check(paragraphs.every(text => editorialText(md.root().html()).includes(text)), `All licensing/governance wording and limits remain present in Markdown: ${route}`);
     check(sectionNode.find('details,form,input,button,iframe,script,img').length === 0, `New section is visible ordinary content without forms, hidden text or third-party embeds: ${route}`);
     check(!/commercial licence granted|automatic AGPL exemption|exclusive ownership of everything|patent-cleared|legally certified|regulator-approved|complete compliance|universal safety|is (?:a law|an executive order)/i.test(sectionNode.text()), `No automatic licence grant, universal compliance or false legal-standard status: ${route}`);

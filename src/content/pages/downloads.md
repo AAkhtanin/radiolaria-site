@@ -5,7 +5,7 @@ title: "Downloads"
 visitor_question: "Which file is useful for my next step?"
 short_answer: "Get Green Cockpit for Mac, open the presentation or choose a technical document."
 genre: "Downloads"
-sources: [release, zenodo, rights, source-handoff, "radik-m224-math"]
+sources: [release, rights, source-handoff, "radik-m224-math"]
 related_pages: [/read-with-ai/, /research/, /workshop/work-assistant-handoff/]
 updated_at: "2026-12-22"
 ---
@@ -18,12 +18,12 @@ Earlier exercises: [Two-Mac shop · R8](/radik/download/#r8-shop) · [Online Piz
 
 ## Reference source & technical documents
 
-<a data-direct-source href="https://github.com/AAkhtanin/hedgehog-os">Source on GitHub</a> · [Release & documents](https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01) · [Radiolaria OS on Zenodo](https://doi.org/10.5281/zenodo.23054590).
+<a data-direct-source href="https://github.com/AAkhtanin/hedgehog-os">Source on GitHub</a> · [Release & documents](https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01) · <a id="source-zenodo" href="/about/#zenodo-notice">Radiolaria OS on Zenodo</a>.
 
 <details>
-<summary>Release details, sizes and archived records</summary>
+<summary>Release files and checksums</summary>
 
-The eight original release files below are available from the [Reference release](https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01), with an [archived release record](https://zenodo.org/records/23054590). Their original sizes and hashes are preserved; the completed repository migration verified all eight files. This website update does not regenerate those files. The separately supplied public handoff has been checked locally.
+The [Reference release](https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01) contains the eight original files. See the [Zenodo record status](/about/#zenodo-notice) or compare the original filenames, sizes and SHA-256 hashes in the [download registry](/downloads/artifacts.json). The separate public handoff has its own checksum.
 
 **MB means 1,000,000 bytes; MiB means 1,048,576 bytes.** Both describe the same file. Large source exports need file search and bounded extraction. No file is fetched in the background when you open this page.
 

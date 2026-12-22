@@ -7,7 +7,7 @@ short_answer: "This short entry connects the human purpose, present reference, m
 genre: "AI reading"
 sources: [chapter-intent, chapter-geometry, chapter-time-memory, chapter-compute, chapter-experience, chapter-method, chapter-football, chapter-wedding, chapter-workspace, chapter-cross-case, chapter-integration, release, source-handoff]
 related_pages: [/read-with-ai/, /understand/, /vision/, /research/, /build/]
-updated_at: '2026-11-09'
+updated_at: '2026-12-22'
 ---
 
 ## Purpose and horizon
@@ -34,7 +34,7 @@ Real original calls include Gemini 2.5 Flash in Wedding semantic roles and two R
 
 Radiolaria is an architecture and application execution kernel/reference. The source repository is `radiolaria/radiolaria-os` on GitLab; its historical GitHub name is `hedgehog-os`. The implementation is described as the RDL Kernel. “OS” concerns organising and executing application work, rather than a bootable replacement for Linux or macOS.
 
-The present offer is **reference v0.1, source code, contracts, recorded demonstrations, publication materials and a way to continue development**. The [GitLab Release](https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01) is pinned to publication commit `800f38c3407b3f4ec93dc943c977ffeecb614881`. The [Zenodo record](https://zenodo.org/records/23054590) is the archive route. A later repository entry and the public handoff have their own dates and roles.
+The present offer is **reference v0.1, source code, contracts, recorded demonstrations, publication materials and a way to continue development**. The [GitLab Release](https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01) is pinned to publication commit `800f38c3407b3f4ec93dc943c977ffeecb614881`. See the [Zenodo record status](/about/#zenodo-notice). Use the [download registry](/downloads/artifacts.json) for the original filenames, byte counts and SHA-256 hashes. A later repository entry and the public handoff have their own dates and roles.
 
 The accepted technical basis, publication snapshot, later main navigation, this website explanation and future proposals should remain distinct. Historical PENDING, INCOMPLETE and NOT_RUN statements retain their original scope. A later accepted result can complete a particular transition without rewriting an earlier attempt. Publication does not declare the entire broader Gate 6 roadmap complete.
 

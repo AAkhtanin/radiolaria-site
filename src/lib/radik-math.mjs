@@ -10,9 +10,10 @@ export const readings = [
 ].map(([file, title]) => ({file, title, route: mathBase + file}));
 
 export const originals = edition.reference.files.map(file => ({...file, route: mathBase + 'r1/' + file.name}));
+export const mathHomeMedia = ['decision.svg', 'decision-small.svg'].map(file => mathBase.slice(1) + file);
 export const mathAssets = ['index.html', 'radik.js', 'styles.css', 'radiolaria.webp', 'r1/SHA256SUMS.txt',
   ...readings.map(item => item.file), ...originals.map(file => 'r1/' + file.name)
-].map(file => mathBase.slice(1) + file);
+].map(file => mathBase.slice(1) + file).concat(mathHomeMedia);
 
 export function mathIndex(origin) {
   const url = route => new URL(route, origin).href;

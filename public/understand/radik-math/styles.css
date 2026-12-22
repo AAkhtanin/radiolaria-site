@@ -65,3 +65,10 @@ footer.shell { flex-flow: column; align-items: stretch; }
 #foot, .site-records { display: flex; justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap; }
 .site-records { font-size: .9rem; }
 #foot span, .site-records span { min-width: 0; overflow-wrap: break-word; }
+/* Keep a genuine site exit next to the local guide at every width. */
+#brand{display:inline-flex;flex:none}
+#toplinks{flex-wrap:wrap;justify-content:flex-end}
+#toplinks a[aria-current]{background:var(--lil);border-color:var(--purple)}
+@media(max-width:940px){.mast .mark{display:none}}
+@media(max-width:720px){#toplinks a.outside{display:none}}
+@media(max-width:410px){.mast{flex-wrap:wrap;gap:4px;padding:7px 0}#toplinks{width:100%;justify-content:space-between;margin:0}#toplinks a{flex:1;min-height:40px}#toplinks .site-home .ico{display:none}}

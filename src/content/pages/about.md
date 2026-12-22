@@ -5,9 +5,9 @@ title: "A foundation to examine and continue."
 visitor_question: "Who created Radiolaria, and what is being offered?"
 short_answer: "Radiolaria is a technology and reference implementation by Akhtanin Andrii. The public materials offer an architecture, source code, contracts, recorded results and a practical way to continue the work."
 genre: "About"
-sources: [chapter-identity, release, zenodo, rights, source-handoff, lg-v01-commercial, lg-v01-stewardship, lg-v01-gnu-faq]
+sources: [chapter-identity, release, rights, source-handoff, lg-v01-commercial, lg-v01-stewardship, lg-v01-gnu-faq]
 related_pages: [/vision/, /build/, /research/, /downloads/]
-updated_at: '2026-12-10'
+updated_at: '2026-12-22'
 ---
 
 ## The purpose
@@ -20,7 +20,7 @@ The human ambition is to make more people’s knowledge and imagination actionab
 
 Reference v0.1 provides an inspectable implementation and a publication corpus: source, contracts, demonstrations, evidence routes, presentation, whitepaper and Geometry Atlas. The source is available on [GitLab](https://gitlab.com/radiolaria/radiolaria-os). The historical GitHub repository is named `hedgehog-os`; Radiolaria is the public project name.
 
-The [Reference release](https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01) identifies the published files, with an [archived record on Zenodo](https://zenodo.org/records/23054590). The [current reference map](/research/#reference-today) separates technical acceptance, the publication snapshot, later navigation and future work.
+The [Reference release](https://gitlab.com/radiolaria/radiolaria-os/-/releases/radiolaria-os-reference-g6b6f-v01) identifies the eight original files. View the <a id="source-zenodo" href="/about/#zenodo-notice">Zenodo record status</a> or check file sizes and SHA-256 hashes in the [download catalogue](/downloads/#reference-source--technical-documents). The [current reference map](/research/#reference-today) separates technical acceptance, the publication snapshot, later navigation and future work.
 
 ## What can continue
 

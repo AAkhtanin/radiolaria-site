@@ -31,9 +31,9 @@ const ico=(s)=>'<svg aria-hidden="true" class="ico" viewBox="0 0 24 24" stroke="
 const menu={map:"Decision map",math:"Mathematics",formulas:"Formulas",history:"24 chapters",try:"Get started",ai:"For your AI",faq:"FAQ"};
 function shell(which){
  document.documentElement.lang=('en');
- $('toplinks').innerHTML='<a href="#home">'+ico('home')+('Overview')+'</a><a class="outside" href="'+host+'/understand/one-request/atlas/">'+('Architecture')+' ↗</a><a class="outside" href="'+host+'/understand/multiroot/#network">MultiRoot ↗</a><a href="#try" class="cta">'+('Download')+'</a>';
+ $('toplinks').innerHTML='<a href="/" class="site-home">'+ico('home')+'Home</a><a href="#home"'+(which==='home'?' aria-current="page"':'')+'>Math guide</a><a class="outside" href="'+host+'/understand/one-request/atlas/">'+('Architecture')+' ↗</a><a class="outside" href="'+host+'/understand/multiroot/#network">MultiRoot ↗</a><a href="#try" class="cta">'+('Download')+'</a>';
  $('tabs').innerHTML=Object.entries(menu).map(([k,v])=>'<a href="#'+k+'" '+(k===which?'aria-current="page"':'')+'>'+ico(k)+L(v)+'</a>').join('');
- $('foot').innerHTML='<span>Radiolaria OS · Radik Green M2.24 · '+('Mathematics')+' 2.0-r1</span><span>'+ext(gh+'/releases/tag/green-m2.24','GitHub')+' · '+ext(gl+'/-/releases/green-m2.24','GitLab')+' · <a href="#home">'+('Overview')+'</a> · <a href="/milestones/radik-m224/">Milestone</a> · <a href="/">Radiolaria OS</a></span>';
+ $('foot').innerHTML='<span>Radiolaria OS · Radik Green M2.24 · '+('Mathematics')+' 2.0-r1</span><span>'+ext(gh+'/releases/tag/green-m2.24','GitHub')+' · '+ext(gl+'/-/releases/green-m2.24','GitLab')+' · <a href="#home">Math guide</a> · <a href="/#rla-home-title">All three maps</a> · <a href="/milestones/radik-m224/">Milestone</a> · <a href="/">Radiolaria OS</a></span>';
 
 }
 
@@ -249,7 +249,7 @@ function homeView(){
  let mini='<svg viewBox="0 0 524 288" aria-hidden="true">'+shine+'<g stroke="#7866bf" stroke-width="2" fill="none"><path d="M92 80Q192 81 262 141T430 80M92 210Q208 207 262 141T430 210"/><path d="M430 210Q264 320 92 210" stroke-dasharray="6 6" stroke="#00786d"/></g>';
  for(let [x,y,a,c]of [[92,72,'ira',0],[92,203,'flask',1],[262,142,'calc',3],[430,72,'leo',0],[430,203,'check',1]])mini+='<g transform="translate('+x+','+y+')">'+medallion(a,c,x===262?53:42)+'</g>';
  mini+='</svg>';
- $('page').innerHTML='<section class="hero"><div><span class="cap">Radiolaria OS &nbsp; / &nbsp; Green M2.24</span><h1>'+('One shared task. Each owner decides.')+'</h1><p>'+('With Radik you can share part of a task, check the result and pick up where you left off. Change one condition and see whose decision it affects.')+'</p><div class="actions"><a class="btn cta" href="#map">'+('Explore the decision map')+' →</a><a class="btn" href="#try">'+('Get Green for Mac')+'</a></div><small class="sub">'+('Apple silicon · 39.7 MB · The first exercise runs locally')+'</small></div><div class="board">'+mini+'</div></section>'+
+ $('page').innerHTML='<section class="hero"><div><span class="cap">Radiolaria OS &nbsp; / &nbsp; Green M2.24</span><h1>'+('Mathematics 2.0 guide')+'</h1><p>'+('With Radik you can share part of a task, check the result and pick up where you left off. Change one condition and see whose decision it affects.')+'</p><div class="actions"><a class="btn cta" href="#map">'+('Explore the decision map')+' →</a><a class="btn" href="#try">'+('Get Green for Mac')+'</a></div><small class="sub">'+('Apple silicon · 39.7 MB · The first exercise runs locally')+'</small></div><div class="board">'+mini+'</div></section>'+
  '<section><h2>'+('Three maps of Radiolaria')+'</h2><div class="grid3">'+
  [[('Core Architecture'),('How does one request become work for several contributors? Who checks the result?'),host+'/understand/one-request/atlas/'],['MultiRoot',('How do independent owners exchange results while keeping control of their decisions?'),host+'/understand/multiroot/#network'],[('What changes the decision?'),('Move a meeting, revise a measurement or give Radik new evidence. Follow the change down to the formula.'),'#map']].map(([a,b,url],i)=>'<article class="maplink '+(i===2?'act':'')+'"><span class="cap">0'+(i+1)+' / '+['Radiolaria OS','MultiRoot',('Mathematics 2.0')][i]+'</span><h3>'+a+'</h3><p>'+b+'</p><a href="'+url+'" '+(i<2?'target="_blank" rel="noopener noreferrer"':'')+'>'+('Open map')+(i<2?' ↗':' →')+'</a></article>').join('')+'</div></section>'+
  '<div class="grid2 section"><article class="tone"><span class="cap">Milestones · Green M2.24</span><h2>'+('139 albums. Can we make the budget?')+'</h2><p>'+('Seven full boxes and six albums left over. Box eight changes the quote. See how the calculation reached the customer.')+'</p><div class="actions"><a href="#stage-22b">'+('Read the story')+'</a><a href="#math-packing">'+('Change the print run')+'</a><a href="#history">'+('All 24 chapters')+'</a></div></article><article class="panel"><span class="cap">'+('Online game · R8-RC3 en.1')+'</span><h2>'+('Open a shop. Give a friend one word.')+'</h2><p>'+('Two Macs, imaginary goods and a shared directory. Can your friend find a price and show it after you close the shop?')+'</p><div class="actions">'+ext(gh+'/blob/green-r8-rc3-en.1/docs/public/green-r8-rc3/README.md',('Two-player guide'))+'<a href="/radik/download/#r8-shop">'+('R8 downloads')+'</a></div></article></div>'
@@ -505,7 +505,7 @@ function route(keep=false){
  }
  if($('modal').open)$('modal').close();
  let view=root==='stage'?'history':root==='home'?'home':Object.hasOwn(menu,root)?root:'map';
- document.title='Radik · '+(view==='map'?('What changes the decision?'):view==='home'?'Radiolaria OS':L(menu[view]))+' · M2.24';
+ document.title='Radik · '+(view==='map'?('What changes the decision?'):view==='home'?'Mathematics 2.0 guide':L(menu[view]))+' · M2.24';
  lastPage=view;shell(view);
  if(!keep)scrollTo(0,0);
  if(view==='map')mapView(id,st);
@@ -520,7 +520,7 @@ function route(keep=false){
 function dismiss(){
  $('modal').close();
  if(location.hash.startsWith('#rule-')){let origin=modalOrigin||'#math-index';history.replaceState(null,'',origin);if(!modalOrigin)route()}
- document.title='Radik · '+(menu[lastPage]?L(menu[lastPage]):'Radiolaria OS')+' · M2.24';
+ document.title='Radik · '+(menu[lastPage]?L(menu[lastPage]):'Mathematics 2.0 guide')+' · M2.24';
  returnTarget?.focus({preventScroll:true});returnTarget=null;modalOrigin=''
 }
 document.addEventListener('click',ev=>{
