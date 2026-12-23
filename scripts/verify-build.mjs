@@ -551,7 +551,17 @@ await section('Publication allowlist and static-search outputs', async () => {
     check(!removedArchive.test(await readFile(path.join(dist, name), 'utf8')), 'No removed archive URL in current reading material', name);
   }
   const preservedPaths = new Set([...oneRequestAssetPaths, ...radikAssetPaths, ...milestoneAssetPaths, ...evidenceBriefs.map(brief => brief.href.slice(1))]);
-  const publicAllowed = new Set([...mathAssets, ...atlasMedia, ...multiRootEntryMedia, 'robots.txt', '_headers', `downloads/${handoffName}`, ...preservedPaths,
+  const timestampFiles = [
+    ['archives/timestamp/Radiolaria-39.json', 12372, '1c0a61caf06e86be54b17da3f9f4f2d22760809c5808101756c6b779d3ec9fb5'],
+    ['archives/timestamp/Radiolaria-39.json.ots', 4160, '458462dc92cc05c886a3a1b3e26b3d87f99fb8694663e2149f9d2c9bdf5b4daf']
+  ];
+  for (const [name, size, hash] of timestampFiles) {
+    for (const folder of [path.join(root, 'public'), dist]) {
+      const bytes = await readFile(path.join(folder, name));
+      check(bytes.length === size && digest(bytes) === hash, 'Exact timestamp bytes', name);
+    }
+  }
+  const publicAllowed = new Set([...timestampFiles.map(([name]) => name), ...mathAssets, ...atlasMedia, ...multiRootEntryMedia, 'robots.txt', '_headers', `downloads/${handoffName}`, ...preservedPaths,
     ...uxImages.assets.map(asset => asset.path.slice(1)),
     ...registry.filter(a => a.case_id).map(a => a.local_route.slice(1)),
     ...(assetManifest?.assets || []).map(a => a.local_route.slice(1)),
@@ -635,8 +645,13 @@ await section('Evidence, publisher sources, and Workspace verification', async (
   check(evidencePublic.records.length === 32, '32 evidenced contributions and releases');
   check(evidencePublic.records.filter(r => r.id === 'wimse-pos03-reverse-intact' && r.group === 'records' && !r.head).length === 1,
     'POS-03 retains its original anchor as a merged profile control');
-  check(isDeepEqualJSON(evidencePublic.page.groups.map(g => evidencePublic.records.filter(r => r.group === g.id).length), [3,21,8]),
-    'Evidence groups contain three highlights, twenty-one records and eight open contributions');
+  const webml = evidencePublic.records.filter(r => r.id === 'webml-evals-order-and-rounding');
+  check(webml.length === 1 && webml[0].group === 'records' && !('head' in webml[0]) &&
+    webml[0].event_date === '2026-12-23' && webml[0].date_basis === 'Merged' &&
+    webml[0].sources.some(s => s.url === 'https://github.com/webmachinelearning/built-in-ai-evals/commit/f9aa62f996b11e0041f0ea0ff5794bc3d4517ded'),
+    'WebML #1 keeps one anchor with the merged evaluator and test sources');
+  check(isDeepEqualJSON(evidencePublic.page.groups.map(g => evidencePublic.records.filter(r => r.group === g.id).length), [3,22,7]),
+    'Evidence groups contain three highlights, twenty-two records and seven open contributions');
   const $md = markdown.get(route+'index.md').$;
   for (const view of [$,$md]) {
     check(view('.evidence-record').length === evidencePublic.records.length &&

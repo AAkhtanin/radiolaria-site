@@ -1,0 +1,328 @@
+{
+  "format": "Radiolaria release inventory v1",
+  "scope": "SHA-256 of original file bytes. Release identifiers and Git references are context, not statements of time or authorship. Component licenses are unchanged.",
+  "releases": [
+    {
+      "id": "core",
+      "title": "Radiolaria OS reference G6B6F v01",
+      "doi_reference": "10.5281/zenodo.23054590",
+      "git_release": "https://github.com/AAkhtanin/hedgehog-os/releases/tag/radiolaria-os-reference-g6b6f-v01",
+      "git_tag": "radiolaria-os-reference-g6b6f-v01",
+      "commit": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+      "extracted_tree": {
+        "source": "https://github.com/AAkhtanin/hedgehog-os/releases/download/radiolaria-os-reference-g6b6f-v01/RADIOLARIA_FULL_SOURCE_BUNDLE.zip",
+        "swhid": "swh:1:dir:a9560b9dc6f93e42e02cc8656b8399ebd169db4f"
+      },
+      "files": [
+        {
+          "name": "RADIOLARIA_ATLAS.pdf",
+          "bytes": 36663,
+          "sha256": "835acce5837b8c8138e07ae3657d011ab454d0446a708fbdc2a1d164c8aaa9b6"
+        },
+        {
+          "name": "RADIOLARIA_FULL_SOURCE.xml",
+          "bytes": 807537837,
+          "sha256": "01c19c93ee6d2707ac43db62b3e0868ce009c18225adb0602acda59990b04bb9"
+        },
+        {
+          "name": "RADIOLARIA_FULL_SOURCE_BUNDLE.zip",
+          "bytes": 339347838,
+          "sha256": "6a176f910cdb9737f8417128911f80a6d0590397f806cfc6fc189ae400135f7c"
+        },
+        {
+          "name": "RADIOLARIA_PRESENTATION.pdf",
+          "bytes": 616975,
+          "sha256": "74bcce61dc67da68ec749a94d1587b1b2c47e795c72c33ac555dc68de6c55fc9"
+        },
+        {
+          "name": "RADIOLARIA_PRESENTATION.pptx",
+          "bytes": 1728230,
+          "sha256": "01e9482b304929d7bae63e01479dd0365e172ba4e5bd3d625f4b25b0262dd48f"
+        },
+        {
+          "name": "RADIOLARIA_REVIEW_BUNDLE.zip",
+          "bytes": 12895598,
+          "sha256": "027f694fdd06cf8d686bfbd42bad47a29a8bbdec8418cd74c380fa6cc8b12a29"
+        },
+        {
+          "name": "RADIOLARIA_WHITEPAPER.pdf",
+          "bytes": 302367,
+          "sha256": "d47f1e06ca597f80b6e3bf8846f5a91c57dbc474ef72ffa4e4907a84fb1722d2"
+        },
+        {
+          "name": "READ_RADIOLARIA.xml",
+          "bytes": 1488319,
+          "sha256": "b3fc2c160eabf5d8e3ff342c7d1da1e6558dd5d50ea0576196b5e71a9459d033"
+        }
+      ]
+    },
+    {
+      "id": "Green-21.3-r05",
+      "title": "Radik Green 21.3-r05",
+      "doi_reference": "10.5281/zenodo.24939099",
+      "git_release": "https://github.com/AAkhtanin/radiolaria-radik/releases/tag/online-pizzeria-21.3",
+      "git_tag": "online-pizzeria-21.3",
+      "commit": "3f3b8ba9d322313d555171f071d7787d49132c90",
+      "extracted_tree": {
+        "source": "https://github.com/AAkhtanin/radiolaria-radik/releases/download/online-pizzeria-21.3/Radik_Online_Pizzeria_21.3-r05_Mac_arm64.tar.gz",
+        "swhid": "swh:1:dir:313205189b7502bbcb37f4f566df087fcd0b10aa"
+      },
+      "files": [
+        {
+          "name": "FILE_MANIFEST.json",
+          "bytes": 3321,
+          "sha256": "0bd31d80f83465c452bce3896e261fab4de623d9fbc0a270d9c325e27783b48a"
+        },
+        {
+          "name": "Green_Field_and_Live_EN.zip",
+          "bytes": 5136,
+          "sha256": "78e83ba0a812b0fae5d12dd5ea4e024a62267fa7f94814642171f5cd58dc353c"
+        },
+        {
+          "name": "LICENSE_RADIK.txt",
+          "bytes": 34523,
+          "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+        },
+        {
+          "name": "RADIK_21_2_FIELD_DRS_TRACE_20261203_V2.zip",
+          "bytes": 32980,
+          "sha256": "8acdb2ec588b8fb230d525ea3b02eb86813e7c19ea7fd38d3eeec6a060adf101"
+        },
+        {
+          "name": "RADIK_ARCHITECTURE_EN.pdf",
+          "bytes": 1022499,
+          "sha256": "0514c599ce239ae00f82b61c8b9921a2ce2709e29d4a79bf91eb2c46356cc894"
+        },
+        {
+          "name": "RADIK_GREEN_21_3_R05_OVERVIEW_EN.pdf",
+          "bytes": 1664776,
+          "sha256": "cf5b29d8634b9c96df5cc0e39dee231f4e39b14e0cd9d7c064fed27c6495ec37"
+        },
+        {
+          "name": "RADIK_GREEN_21_3_R05_START_HERE_EN.md",
+          "bytes": 10296,
+          "sha256": "524de52e72b662dcafbaf17f919e15120c3c1635c12247f1990acc85532b6dee"
+        },
+        {
+          "name": "RADIK_PUBLIC_EVIDENCE_AND_PRESENTATIONS_20261207.zip",
+          "bytes": 48190729,
+          "sha256": "66a4c21eae3d7b87a73d1de097ba1467bd58fde75f9c6a327341bec394eea7d7"
+        },
+        {
+          "name": "RADIK_STATION_WORKSHOP_PRESENTATION_EN.pdf",
+          "bytes": 226420,
+          "sha256": "d901c74bc9abacc86f0ab6246dfa8617b51a2009e576fdaf1b15cfecca7b580d"
+        },
+        {
+          "name": "Radik_Online_Pizzeria_21.3-r05_Mac_arm64.tar.gz",
+          "bytes": 38108950,
+          "sha256": "e0951e3b126fc5f8517dcf99bab7cefa35b46f415eab3aa564fdb1dd592055ca"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "bytes": 1195,
+          "sha256": "b4f673d89366be1b014bdf712dfe5ce8722f16949517f05e585662780056b873"
+        },
+        {
+          "name": "THIRD_PARTY_NOTICES.txt",
+          "bytes": 625,
+          "sha256": "653c6849566a216ec8749e8dae3f89ec31c1d732431daf40ff60f2def9f10d18"
+        },
+        {
+          "name": "VERIFICATION_REPORT_EN.md",
+          "bytes": 2350,
+          "sha256": "7308fb566ff4f61aceb3b5c7d6eab6d058bda6174a1da921615f0006b7146288"
+        }
+      ]
+    },
+    {
+      "id": "Green-M2.24",
+      "title": "Radik Green M2.24 with Mathematics 2.0-r1",
+      "doi_reference": "10.23728/b2share.87yzj-77s31",
+      "git_release": "https://github.com/AAkhtanin/radiolaria-radik/releases/tag/green-m2.24",
+      "git_tag": "green-m2.24",
+      "commit": "00dfe1963f0b43af90467b33aebbb2e01491dbb9",
+      "extracted_tree": {
+        "source": "https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m2.24/Green-M2.24-Full-EN.zip",
+        "swhid": "swh:1:dir:cf2f71a6e432734a7a33269511083e815e0e3a65"
+      },
+      "files": [
+        {
+          "name": "00-Start-Here-Radik-M2.24.pdf",
+          "bytes": 48642,
+          "sha256": "ce12c9221bc0c7aa2ff0386adb4790b4446104d7b3175f07127c770adeb421c1"
+        },
+        {
+          "name": "Green-M2.24-Debian-arm64.zip",
+          "bytes": 37917249,
+          "sha256": "d6df6d534ae3a4500375d0a056b9b414fb41cda47246490bbe8fdd1748c2485f"
+        },
+        {
+          "name": "Green-M2.24-Full-EN.zip",
+          "bytes": 77737139,
+          "sha256": "e08b52dee1a484d1c19787b983331facb828fd42045d9d069878f1a2de65131d"
+        },
+        {
+          "name": "Green-M2.24-Mac-EN.pdf",
+          "bytes": 87228,
+          "sha256": "996fc0459669bf34eb4a8c05b1ced67327c23d23dd942bb6d45ef3e7b88cceae"
+        },
+        {
+          "name": "Green-M2.24-Mac-arm64.zip",
+          "bytes": 39714081,
+          "sha256": "e7f54b083bbcec22cb72c4b08023ab74d73b02c5302e8464e4c4b76571b4e197"
+        },
+        {
+          "name": "Green-M2.24-Milestones-EN.zip",
+          "bytes": 46845,
+          "sha256": "c00aee9ce8c855646abfb37868abd6017d2f0d18345846891d0cfac7c78aac8d"
+        },
+        {
+          "name": "Green-M2.24-Owner-Mac-arm64.zip",
+          "bytes": 58892,
+          "sha256": "3d9d2d13553786a56872d69e9169b9b0862aec6b9b86db4f7111f46735d17e04"
+        },
+        {
+          "name": "Green-M2.24-Source.zip",
+          "bytes": 22897297,
+          "sha256": "3f78e026d1844c1d486b041e80d39eac935ff6d3d9b800e8fb9f99208035b4e0"
+        },
+        {
+          "name": "MACHINE_MANIFEST_2_0.json",
+          "bytes": 68477,
+          "sha256": "7a07f8fefb52f65c1d3c49c7bd1df82fc667ad149467b9f275c238e9a25e316c"
+        },
+        {
+          "name": "MACHINE_MANIFEST_2_0_EXTENDED.json",
+          "bytes": 683834,
+          "sha256": "36aff9ef0cec334e25cddb5ae4729f2bd48a5d910d85b834fe30f2500461086e"
+        },
+        {
+          "name": "MATH_APPENDIX_2_0.xml",
+          "bytes": 212964,
+          "sha256": "7e85ef3f2e4d807ce742fd73c5815feeb47263a137deac1f084a9dccb83f1d9d"
+        },
+        {
+          "name": "MATH_APPENDIX_2_0_EXTENDED.xml",
+          "bytes": 759429,
+          "sha256": "0e3997dcae6e7667d56a446a19b75a13a032752ed48941b9757a9019be70a96a"
+        },
+        {
+          "name": "Mathematics-2.0-r1-Reference.zip",
+          "bytes": 715359,
+          "sha256": "a81368eeabf6e65cefedaadcdd74feb1bd4712c8500f2121961248e6116713c7"
+        },
+        {
+          "name": "READ-ME-EN.md",
+          "bytes": 4204,
+          "sha256": "3937aaa17296cfcbf95427c69bbc7f6525987bd27e648140f093c40f9376e0c8"
+        },
+        {
+          "name": "Radik-Green-M2.24-EN.pdf",
+          "bytes": 1452345,
+          "sha256": "bac4c4df39d1fe8130fcfaf8effdb784c04dfc66bcd9ac9e9476d8a79ed014b8"
+        },
+        {
+          "name": "Radik-M2.24-Interactive-EN.html",
+          "bytes": 2977160,
+          "sha256": "0ac841fc97290ebe3d65b4e6177e3c69e312a3b66fae7f45f91f4b903b97646d"
+        },
+        {
+          "name": "SHA256SUMS",
+          "bytes": 471,
+          "sha256": "959bf82bce2a457eb6ff9f20b0e6b2e4ee0d8bebad266f60d81b89d6476e4721"
+        },
+        {
+          "name": "SHA256SUMS-ZENODO.txt",
+          "bytes": 1568,
+          "sha256": "396e1ca6270991efd76324b1517d2941045b94a70a00b93d1dd4f03ccca21c63"
+        }
+      ],
+      "record": "https://b2share.eudat.eu/records/87yzj-77s31",
+      "reference_tag": "green-m2.24-math-r1",
+      "reference_commit": "2890ead042e97af9721eca3e30d863d78d2aa462"
+    }
+  ],
+  "git_references": [
+    {
+      "repository": "https://github.com/AAkhtanin/hedgehog-os",
+      "tag": "radiolaria-os-reference-g6b6f-v01",
+      "commit": "800f38c3407b3f4ec93dc943c977ffeecb614881"
+    },
+    {
+      "repository": "https://github.com/AAkhtanin/radiolaria-radik",
+      "tag": "checkpoint/network-19-typed-cart-2026-12-02",
+      "commit": "9120bd9f11681d6d18b78dd8b9d956e894f6b8d1"
+    },
+    {
+      "repository": "https://github.com/AAkhtanin/radiolaria-radik",
+      "tag": "green-m2.24",
+      "commit": "00dfe1963f0b43af90467b33aebbb2e01491dbb9"
+    },
+    {
+      "repository": "https://github.com/AAkhtanin/radiolaria-radik",
+      "tag": "green-m2.24-math-r1",
+      "commit": "2890ead042e97af9721eca3e30d863d78d2aa462"
+    },
+    {
+      "repository": "https://github.com/AAkhtanin/radiolaria-radik",
+      "tag": "green-r8-rc3",
+      "commit": "9b7c0bfd512c8de72a3419c51f68b988aa7d8e0e"
+    },
+    {
+      "repository": "https://github.com/AAkhtanin/radiolaria-radik",
+      "tag": "green-r8-rc3-en.1",
+      "commit": "601eef215dd837c7902ffc91a43805bdae02d43d"
+    },
+    {
+      "repository": "https://github.com/AAkhtanin/radiolaria-radik",
+      "tag": "mac-green-station-preview-20261122",
+      "commit": "8622a8b0cd17d65a7615db559a37fa9a557577e1"
+    },
+    {
+      "repository": "https://github.com/AAkhtanin/radiolaria-radik",
+      "tag": "mac-pilot-20261118",
+      "commit": "772c61f72d2fe0d1c6f1df4ab149e32d8f2a8793"
+    },
+    {
+      "repository": "https://github.com/AAkhtanin/radiolaria-radik",
+      "tag": "mac-pilot-en-20261120",
+      "commit": "3793ba6e092eb05f795f58525b2b9812a411e979"
+    },
+    {
+      "repository": "https://github.com/AAkhtanin/radiolaria-radik",
+      "tag": "mac-pilot-en-20261120-r2",
+      "commit": "ebc8be40eee96a2854b7c39fc54ce4edd712f19f"
+    },
+    {
+      "repository": "https://github.com/AAkhtanin/radiolaria-radik",
+      "tag": "mac-pilot-green-20261120",
+      "commit": "af302c8d7c5e8265cf41dc4d7bf462b4095fe298"
+    },
+    {
+      "repository": "https://github.com/AAkhtanin/radiolaria-radik",
+      "tag": "online-pizzeria-21.0-preview.1",
+      "commit": "7f93756b129e97df4a9affeef870e7aac095239a"
+    },
+    {
+      "repository": "https://github.com/AAkhtanin/radiolaria-radik",
+      "tag": "online-pizzeria-21.1-field.2",
+      "commit": "2224d1b76d1ba13c151ab587f0cdc99f0ce93171"
+    },
+    {
+      "repository": "https://github.com/AAkhtanin/radiolaria-radik",
+      "tag": "online-pizzeria-21.2",
+      "commit": "efd90045c765047759633934f0bef92ec32c3c1e"
+    },
+    {
+      "repository": "https://github.com/AAkhtanin/radiolaria-radik",
+      "tag": "online-pizzeria-21.3",
+      "commit": "3f3b8ba9d322313d555171f071d7787d49132c90"
+    },
+    {
+      "repository": "https://github.com/AAkhtanin/radiolaria-radik",
+      "tag": "v0.4.0-preview.1",
+      "commit": "6498c827571f50c0dde2d0f0a1d1e03d6ab6e968"
+    }
+  ]
+}

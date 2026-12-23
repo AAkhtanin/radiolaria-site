@@ -21,7 +21,7 @@
         "note": "Each entry links to its review history or original discussion. Open contributions include proposed changes to drafts and results shared on public mailing lists. See each entry for the date its sources were checked."
       }
     ],
-    "updated_at": "2026-12-22"
+    "updated_at": "2026-12-23"
   },
   "records": [
     {
@@ -335,6 +335,66 @@
       "event_date": "2026-11-01",
       "date_basis": "Merge of PR #385",
       "details": "PR #385 links three follow-up findings to these four cases. The v0.38.0 release on 22 November is a later snapshot."
+    },
+    {
+      "id": "webml-evals-order-and-rounding",
+      "group": "records",
+      "project": "W3C Web Machine Learning Community Group · Built-in AI Evals #1",
+      "status": "Merged into main · Two fixes with regression tests",
+      "title": "Can 199 passes out of 200 count as a perfect run?",
+      "summary": "The summary showed a perfect run after rounding 199 passes out of 200 to 100%. In another test, an order for two coffees and one bun passed even when the quantities were swapped. Mike Wasserman credited Andrii Akhtanin’s review and added fixes and regression tests for both cases.",
+      "scope": "The tests use synthetic responses to check the evaluator. Both fixes reached the project’s main branch on 23 December 2026.",
+      "sources": [
+        {
+          "label": "Read the author’s confirmation",
+          "url": "https://github.com/webmachinelearning/built-in-ai-evals/pull/1#issuecomment-7825834414"
+        },
+        {
+          "label": "View merged PR #1",
+          "url": "https://github.com/webmachinelearning/built-in-ai-evals/pull/1",
+          "placement": "action"
+        },
+        {
+          "label": "Inspect the merge commit",
+          "url": "https://github.com/webmachinelearning/built-in-ai-evals/commit/f9aa62f996b11e0041f0ea0ff5794bc3d4517ded"
+        },
+        {
+          "label": "Original examples and expected outcomes",
+          "url": "https://github.com/webmachinelearning/built-in-ai-evals/pull/1#issuecomment-7599981156"
+        },
+        {
+          "label": "The json-03 order and schema",
+          "url": "https://github.com/webmachinelearning/built-in-ai-evals/blob/f9aa62f996b11e0041f0ea0ff5794bc3d4517ded/data/prompts.jsonl#L6"
+        },
+        {
+          "label": "Reordered items and swapped quantities",
+          "url": "https://github.com/webmachinelearning/built-in-ai-evals/blob/f9aa62f996b11e0041f0ea0ff5794bc3d4517ded/test/evals.test.mjs#L55-L61"
+        },
+        {
+          "label": "One failure in 200 versus a clean run",
+          "url": "https://github.com/webmachinelearning/built-in-ai-evals/blob/f9aa62f996b11e0041f0ea0ff5794bc3d4517ded/test/evals.test.mjs#L165-L170"
+        },
+        {
+          "label": "Exact check before rounding",
+          "url": "https://github.com/webmachinelearning/built-in-ai-evals/blob/f9aa62f996b11e0041f0ea0ff5794bc3d4517ded/eval.mjs#L214-L224"
+        },
+        {
+          "label": "W3C WebML Community Group minutes",
+          "url": "https://www.w3.org/2026/12/10-webmachinelearning-minutes.html#ef55"
+        },
+        {
+          "label": "Decision to start the project",
+          "url": "https://github.com/webmachinelearning/built-in-ai-evals/issues/2#issuecomment-7802052011"
+        }
+      ],
+      "reviewed_on": "2026-12-23",
+      "event_date": "2026-12-23",
+      "date_basis": "Merged",
+      "details": [
+        "In json-03, JSON Schema pairs each item name with its quantity using allOf and contains. The items can appear in either order. Swapping their quantities fails the check.",
+        "A case needs at least one supported response in a run. Every supported response must pass. The evaluator now checks this before rounding the displayed percentage, so one failure in 200 makes the case fail.",
+        "On 17 December, the Web Machine Learning Community Group agreed to use PR #1 as the basis for the project. Mike Wasserman reported both fixes on 18 December and merged the pull request on 23 December."
+      ]
     },
     {
       "id": "agent2agent-pool-access",
@@ -1090,13 +1150,22 @@
         {
           "label": "Separate Radik example with only B’s receipt",
           "url": "https://github.com/AAkhtanin/radiolaria-experiments/blob/bea3cd0c3d13573ea90ba4fc417ff13f8d7192db/experiments/green-346/README.md#L35-L47"
+        },
+        {
+          "label": "Case 4 with and without prior evidence",
+          "url": "https://github.com/google-agentic-commerce/AP2/issues/346#issuecomment-7962802784"
+        },
+        {
+          "label": "January test plan for both versions",
+          "url": "https://github.com/google-agentic-commerce/AP2/issues/346#issuecomment-7967421172"
         }
       ],
-      "reviewed_on": "2026-12-18",
+      "reviewed_on": "2026-12-23",
       "event_date": "2026-11-03",
       "details": [
         "In a separate Radik example, a signed reply for operation B listed debits for A and B. The enclosed receipt belonged only to B. A’s debit was visible while A’s receipt was still missing.",
-        "On 17 December, VoiceScapee agreed that a later lookup outage alone cannot erase a debit already verified for the same operation. Without earlier evidence, even use of the mandate can remain unknown. A gateway test was proposed for January."
+        "On 17 December, VoiceScapee agreed that a later lookup outage alone cannot erase a debit already verified for the same operation. Without earlier evidence, even use of the mandate can remain unknown.",
+        "On 22 December, VoiceScapee agreed to test two versions of the 10:15 lookup in January. With no prior evidence, the question is whether the mandate was used. With use and debit already confirmed, only the receipt remains open. The plan is to publish the open questions before and after each check, including any disagreements."
       ]
     },
     {
@@ -1214,13 +1283,22 @@
         {
           "label": "Origins of the G4 and G5 checks",
           "url": "https://github.com/DSHCorrectover/correctover-recovery-admission/blob/58ef65869cf756febde3ccc95862c5b82f2aa0d1/PORT-PARITY.md#L1-L25"
+        },
+        {
+          "label": "Node verifier at the tested revision",
+          "url": "https://github.com/DSHCorrectover/correctover-recovery-admission/blob/4c44ee3ea45e17f08d94c98153aa9077b351ecd9/verify.mjs"
+        },
+        {
+          "label": "Download recovery-admission 0.1.6 from npm (.tgz)",
+          "url": "https://registry.npmjs.org/recovery-admission/-/recovery-admission-0.1.6.tgz"
         }
       ],
-      "reviewed_on": "2026-12-11",
+      "reviewed_on": "2026-12-23",
       "event_date": "2026-12-10",
       "details": [
         "In AH-05, an empty list of open questions still leaves the second route unaccounted for. In AH-08, both ledgers cover the same request at the same checkpoint. The tests check eligibility and stop before dispatch.",
-        "In a separate change, Correctover credited Akhtanin with reporting a difference between its Node and Python verifiers. Version 0.1.6 brought the G4 and G5 checks to Node."
+        "In a separate change, Correctover credited Akhtanin with reporting a difference between its Node and Python verifiers. Version 0.1.6 brought the G4 and G5 checks to Node.",
+        "The 9,885 bytes of verify.mjs in the recovery-admission 0.1.6 npm package match the file Akhtanin tested at commit 4c44ee3. This comparison covers that file alone."
       ]
     },
     {
@@ -1275,14 +1353,23 @@
         {
           "label": "P4 · Scope of the runtime comparison",
           "url": "https://github.com/aaif/wg-observability-and-traceability/issues/82#issuecomment-7799653946"
+        },
+        {
+          "label": "Joanne’s reader results for P4 and Kyvvu",
+          "url": "https://github.com/aaif/wg-observability-and-traceability/issues/82#issuecomment-7986004877"
+        },
+        {
+          "label": "What the separate reader checked",
+          "url": "https://github.com/eberhardtj/agent-behavioral-history/blob/6dc10322a245ec4303bf827cd0d2c60d1c60e14a/observability-evidence/assessments/kyvvu-stock-enhanced/README.md#L49-L60"
         }
       ],
-      "reviewed_on": "2026-12-17",
+      "reviewed_on": "2026-12-23",
       "event_date": "2026-12-11",
       "details": [
         "The fourth export adds P3’s creation receipt to a case where P1’s receipt is missing. Both actions belong to the same tenant. P2’s update still refers to T-1042. The fixture author checked this synthetic export with a local reader.",
         "In a follow-up, another contributor checked nine synthetic Radiolaria exports with a separate reader. In one export, P1 and P4 proposed the same destination. Only P1 had a recorded approval. P4’s approval remained unknown, and the export showed no submission for P4.",
-        "On 16 and 17 December, Joanne used the supplied P4 reader and @niejingchuan used a separate reader. Both reported consistent results for nine saved exports across 108 span orders. Two histories presented byte-identical inputs after the gate record was removed. The recorded decision remained unknown in both. The working discussion keeps P4 separate from the planned comparison of runtime exports."
+        "On 16 and 17 December, Joanne used the supplied P4 reader and @niejingchuan used a separate reader. Both reported consistent results across 108 span orderings. Removing the gate record left two histories with byte-identical inputs. Both yielded the same answer about approval, which remained unknown.",
+        "On 23 December, Joanne reported reproducing all nine P4 rows across 108 span orderings with a separate reader. The identical pair counted once, giving eight distinct P4 inputs. In a separate test, all eight answers about ticket creation matched the expected results for eight saved Kyvvu exports."
       ]
     },
     {
@@ -1418,63 +1505,6 @@
       "details": [
         "The operation ID links the initial observation to the bank’s later result. An explicit judgment of “unknown” and a missing judgment receive different scores.",
         "In a separate control, the only trace evidence available to the reader is an OTLP span with status UNSET. That span alone cannot show whether the caller detected the timeout. The later bank result cannot supply the missing observation."
-      ]
-    },
-    {
-      "id": "webml-evals-order-and-rounding",
-      "group": "open",
-      "project": "W3C Web Machine Learning Community Group · Built-in AI Evals #1",
-      "status": "Open PR · Two fixes with regression tests",
-      "title": "Can 199 passes out of 200 count as a perfect run?",
-      "summary": "A rounded percentage hid one failure. In a separate check, a customer ordered two coffees and one bun, but one coffee and two buns also passed. Mike Wasserman credited Andrii Akhtanin’s review and added fixes and regression tests for both cases.",
-      "scope": "Both changes are in the open pull request. The tests use synthetic responses to check the evaluator itself.",
-      "head": "1d7c65536c1501dcf42f7642038daae9dd065840",
-      "sources": [
-        {
-          "label": "Read the author’s confirmation",
-          "url": "https://github.com/webmachinelearning/built-in-ai-evals/pull/1#issuecomment-7825834414"
-        },
-        {
-          "label": "View open PR #1",
-          "url": "https://github.com/webmachinelearning/built-in-ai-evals/pull/1",
-          "placement": "action"
-        },
-        {
-          "label": "Original examples and expected outcomes",
-          "url": "https://github.com/webmachinelearning/built-in-ai-evals/pull/1#issuecomment-7599981156"
-        },
-        {
-          "label": "The json-03 order and schema",
-          "url": "https://github.com/webmachinelearning/built-in-ai-evals/blob/1d7c65536c1501dcf42f7642038daae9dd065840/data/prompts.jsonl#L6"
-        },
-        {
-          "label": "Reordered items and swapped quantities",
-          "url": "https://github.com/webmachinelearning/built-in-ai-evals/blob/1d7c65536c1501dcf42f7642038daae9dd065840/test/evals.test.mjs#L55-L61"
-        },
-        {
-          "label": "One failure in 200 versus a clean run",
-          "url": "https://github.com/webmachinelearning/built-in-ai-evals/blob/1d7c65536c1501dcf42f7642038daae9dd065840/test/evals.test.mjs#L164-L169"
-        },
-        {
-          "label": "Exact check before rounding",
-          "url": "https://github.com/webmachinelearning/built-in-ai-evals/blob/1d7c65536c1501dcf42f7642038daae9dd065840/eval.mjs#L204-L209"
-        },
-        {
-          "label": "W3C WebML Community Group minutes",
-          "url": "https://www.w3.org/2026/12/10-webmachinelearning-minutes.html#ef55"
-        },
-        {
-          "label": "Decision to start the project",
-          "url": "https://github.com/webmachinelearning/built-in-ai-evals/issues/2#issuecomment-7802052011"
-        }
-      ],
-      "reviewed_on": "2026-12-18",
-      "event_date": "2026-12-18",
-      "date_basis": "Author confirmation",
-      "details": [
-        "In json-03, JSON Schema pairs each item name with its quantity using allOf and contains. The items can appear in either order. Swapping their quantities fails the check.",
-        "A case passes only if it has at least one supported response and every supported response passes. The evaluator decides this before rounding the percentage for display. One failure in 200 makes the case fail.",
-        "On 17 December, the W3C Web Machine Learning Community Group agreed to start the project using PR #1 as its basis. The author reported both fixes on 18 December. The code remains under review."
       ]
     },
     {

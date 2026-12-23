@@ -17,7 +17,9 @@
       "doi": "10.23728/b2share.87yzj-77s31",
       "seriesDoi": "10.23728/b2share.5rsd2-yh343",
       "record": "https://b2share.eudat.eu/records/87yzj-77s31",
-      "archive": "https://b2share.eudat.eu/api/records/87yzj-77s31/files-archive"
+      "archive": "https://b2share.eudat.eu/api/records/87yzj-77s31/files-archive",
+      "sourceRevisionSwhid": "swh:1:rev:00dfe1963f0b43af90467b33aebbb2e01491dbb9",
+      "documentationRevisionSwhid": "swh:1:rev:2890ead042e97af9721eca3e30d863d78d2aa462"
     },
     {
       "id": "green-21-3-r05",
@@ -28,7 +30,9 @@
       "version": "21.3-r05",
       "historicalDoi": "10.5281/zenodo.24939099",
       "issued": "2026-12-03",
-      "record": "https://github.com/AAkhtanin/radiolaria-radik/releases/tag/online-pizzeria-21.3"
+      "record": "https://github.com/AAkhtanin/radiolaria-radik/releases/tag/online-pizzeria-21.3",
+      "githubPublished": "2026-12-08",
+      "sourceRevisionSwhid": "swh:1:rev:3f3b8ba9d322313d555171f071d7787d49132c90"
     },
     {
       "id": "frozen-reference",
@@ -39,7 +43,68 @@
       "version": "v0.1",
       "historicalDoi": "10.5281/zenodo.23054590",
       "issued": "2026-09-29",
-      "record": "https://github.com/AAkhtanin/hedgehog-os/releases/tag/radiolaria-os-reference-g6b6f-v01"
+      "record": "https://github.com/AAkhtanin/hedgehog-os/releases/tag/radiolaria-os-reference-g6b6f-v01",
+      "sourceRevisionSwhid": "swh:1:rev:800f38c3407b3f4ec93dc943c977ffeecb614881"
     }
-  ]
+  ],
+  "timestamp": {
+    "method": "OpenTimestamps",
+    "inventory": {
+      "url": "/archives/timestamp/Radiolaria-39.json",
+      "bytes": 12372,
+      "sha256": "1c0a61caf06e86be54b17da3f9f4f2d22760809c5808101756c6b779d3ec9fb5"
+    },
+    "proof": {
+      "url": "/archives/timestamp/Radiolaria-39.json.ots",
+      "bytes": 4160,
+      "sha256": "458462dc92cc05c886a3a1b3e26b3d87f99fb8694663e2149f9d2c9bdf5b4daf"
+    },
+    "groups": [
+      {
+        "id": "m224",
+        "inventoryId": "Green-M2.24",
+        "files": 18
+      },
+      {
+        "id": "green-21-3-r05",
+        "inventoryId": "Green-21.3-r05",
+        "files": 13
+      },
+      {
+        "id": "frozen-reference",
+        "inventoryId": "core",
+        "files": 8
+      }
+    ],
+    "scope": "All three paths commit to the same inventory of 39 files. Block header times do not establish publication dates, authorship or ownership.",
+    "verification": {
+      "status": "MATCH_TWO_EXPLORERS",
+      "checkedAtMinuteUTC": "2026-12-23T07:45Z",
+      "sources": [
+        "Blockstream",
+        "mempool.space"
+      ],
+      "ownBitcoinCore": false
+    },
+    "blocks": [
+      {
+        "height": 981229,
+        "block_hash": "000000000000000000013401ed400639473660f8a0b69121b1cd2b0e0f4b7349",
+        "merkle_root": "c70649f799001cf23257d68b11d0e40428518b65b5b2497c6bba2f65353f4c2f",
+        "header_utc": "2026-12-22T21:34:03Z"
+      },
+      {
+        "height": 981230,
+        "block_hash": "0000000000000000000176729c83136a5cb291a210db872196af8abd0f188cb3",
+        "merkle_root": "5b04ebf93d89ca32e1e8c946a724c6d798b1a7dbf6f3949ea75a6532eb24d129",
+        "header_utc": "2026-12-22T21:44:16Z"
+      },
+      {
+        "height": 981244,
+        "block_hash": "00000000000000000000067f21d21ca19485e95b00965eb3ee45791ba854013e",
+        "merkle_root": "7fba8e82c7a01a856b13a0537ee633ed705bf2b8be37f65f47c7c31cb02fa67d",
+        "header_utc": "2026-12-22T23:46:30Z"
+      }
+    ]
+  }
 }

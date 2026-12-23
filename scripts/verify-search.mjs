@@ -18,7 +18,7 @@ await pf.options({ basePath: '/pagefind/', baseUrl: '/', language: 'en', noWorke
 const fieldQueries = ['field purchase', 'three Macs', '11 signatures'];
 const rehearsalQuery = 'Three owners ask Green Cockpit';
 const queries = [
-  ...['Archives Citation', 'B2SHARE', 'Software Heritage', 'BibTeX citation'].map(q=>[q,'/archives/']),
+  ...['Archives Citation', 'B2SHARE', 'Software Heritage', 'BibTeX citation', 'OpenTimestamps'].map(q=>[q,'/archives/']),
   ['What changes the decision','/understand/radik-math/'], ['M2.24','/milestones/radik-m224/'],
   ['Three practices','/understand/radik-math/index.md'], ['Pareto','/understand/radik-math/formulas.md'],
   ['Six attempts','/understand/radik-math/history.md'], ['Which two files','/understand/radik-math/faq.md'],
@@ -54,7 +54,7 @@ const queries = [
   [rehearsalQuery,'/radik/checkpoints/'], ['One purchase across independent owners','/radik/field-and-live/'],
   ['Revision 6','/evidence/'], ['Download from GitLab','/radik/download/'],
   ['Bitgrit','/evidence/'], ['Three reference demos match','/milestones/'], ['author_operated','/evidence/'], ['AP2 local controls','/evidence/'], ['Verify on Linux','/demonstrations/workspace/'],
-  ...['Correctover','T-2048','fourth record','Model Signing','Wheeler','Round 2','Kintzele','stored instruction','AgentProto','P4 approval'].map(query=>[query,'/evidence/']),
+  ...['Built-in AI Evals','199 passes','Kyvvu','VoiceScapee','Correctover','T-2048','fourth record','Model Signing','Wheeler','Round 2','Kintzele','stored instruction','AgentProto','P4 approval'].map(query=>[query,'/evidence/']),
   ['Radiolaria','/'],['Hedgehog','/read-with-ai/start/'],
   ['Work','/understand/'],['Root','/understand/'],['memory','/understand/']
 ];
