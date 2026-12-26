@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { verifyEnglishWebsite } from './english-website.mjs';
 import { emitArchitecture } from './architecture-atlas.mjs';
+import { studyBase, studyReader } from './rattle-study.mjs';
 import { mathBase, readings } from './radik-math.mjs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { getSitePolicy } from './origin.mjs';
@@ -23,6 +24,19 @@ async function emitMath(dir, policy) {
   }
 }
 
+async function emitStudy(dir, policy) {
+  const file = studyBase.slice(1) + 'index.html';
+  const url = new URL(studyBase, policy.origin).href;
+  const robots = policy.robotsMeta(studyBase);
+  const html = (await readFile('public/' + file, 'utf8')).replace('</head>',
+    '<link rel="canonical" href="' + url + '"><meta property="og:url" content="' + url + '">' +
+    '<link rel="alternate" type="text/markdown" href="' + studyReader + '">' +
+    '<link rel="describedby" type="application/json" href="' + studyBase + 'Machine-Manifest.json">' +
+    (robots ? '<meta name="robots" content="' + robots + '">' : '') + '</head>');
+  await mkdir(new URL(studyBase.slice(1), dir), {recursive:true});
+  await writeFile(new URL(file, dir), html);
+}
+
 export function staticPolicyIntegration(policy = getSitePolicy()) {
   return {
     name: 'radiolaria-static-policy',
@@ -31,6 +45,7 @@ export function staticPolicyIntegration(policy = getSitePolicy()) {
         await Promise.all([
           emitArchitecture(dir, policy),
           emitMath(dir, policy),
+          emitStudy(dir, policy),
           writeFile(new URL('robots.txt', dir), policy.robotsText),
           writeFile(new URL('_headers', dir), policy.headersText),
           writeFile(new URL('_redirects', dir), '/github-status/ /downloads/source-links/ 301\n'),

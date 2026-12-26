@@ -55,6 +55,8 @@ const queries = [
   ['Revision 6','/evidence/'], ['Download from GitLab','/radik/download/'],
   ['Bitgrit','/evidence/'], ['Three reference demos match','/milestones/'], ['author_operated','/evidence/'], ['AP2 local controls','/evidence/'], ['Verify on Linux','/demonstrations/workspace/'],
   ...['Built-in AI Evals','199 passes','Kyvvu','VoiceScapee','Correctover','T-2048','fourth record','Model Signing','Wheeler','Round 2','Kintzele','stored instruction','AgentProto','P4 approval'].map(query=>[query,'/evidence/']),
+  ['Research Lab','/understand/rattle-r6/'],['Rattle','/understand/rattle-r6/Reader.md'],
+  ['reopen-returns-clause-silent','/understand/rattle-r6/'],
   ['Radiolaria','/'],['Hedgehog','/read-with-ai/start/'],
   ['Work','/understand/'],['Root','/understand/'],['memory','/understand/']
 ];

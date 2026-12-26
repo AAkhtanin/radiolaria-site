@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Swap two reports and the count stays right while the wrong case closes. Inspect the Rattle contract, a rollback, a balance check and a rejected reply in Radik research.">
+  <title>One case closes. Which one? | Radik × Rattle · Radiolaria</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./study.js" defer></script>
+  <noscript><style>#lab, #stage, #journey, #bits, #caption, #bridge, nav a[href="#lab"], nav a[href="#journey"] {display:none}</style></noscript>
+</head>
+<body>
+  <header id="top">
+    <div class="mark"><a href="/" aria-label="Radiolaria home"><img src="./radiolaria.webp" width="141" height="51" alt="Radiolaria OS"></a><b>Radik</b></div>
+    <nav aria-label="Study">
+      <a href="/research/#evidence-and-verification">Research</a>
+      <a href="#lab">Try it</a>
+      <a href="#question">Open question</a>
+      <a href="./Reader.md">Text &amp; data</a>
+      <a href="#journey">Research trail</a>
+      <a href="#experiments">Research Lab</a>
+      <a href="#reproduce">Reproduce</a>
+    </nav>
+  </header>
+  <main data-pagefind-body data-pagefind-filter="genre:Research">
+    <div class="intro">
+      <div class="k">Radik × Rattle &nbsp; / &nbsp; Recovery research</div>
+      <h1>One case closes. Which one?</h1>
+      <p>Imagine two refunds. Both replies passed a check. Only Beta’s result was saved. The caller receives both reports in the right order. Swap them inside the caller. Can the count alone expose the mistake?</p>
+    </div>
+    <div class="tabs" id="lab" role="group" aria-label="Choose an experiment">
+      <button aria-pressed="true" aria-controls="stage">01 · Which case?</button>
+      <button aria-pressed="false" aria-controls="stage">02 · Which attempt?</button>
+      <button aria-pressed="false" aria-controls="stage">03 · Which balance?</button>
+      <button aria-pressed="false" aria-controls="stage">04 · Which reply?</button>
+    </div>
+    <div class="stage" id="stage" role="region" aria-label="Interactive example" aria-describedby="caption"></div>
+    <p class="note" id="caption">Offline replay of recorded results. No compiler or service runs here.</p>
+    <div id="bridge"></div>
+    <div class="visually-hidden" id="announcement" role="status" aria-live="polite" aria-atomic="true"></div>
+    <noscript>
+      <p>Alpha should stay open and Beta should close. Swapping their reports closes Alpha instead. Rattle sealed 8/8, 7/8 and then 8/8 obligations as the line changed and was restored. The separate attempt model gave 9/9, 8/9 and 9/9. A 410-unit receipt can coexist with a balance of 310. A rejected confirmation can still establish a posting. <a href="./Reader.md">Read every state and source</a> or <a href="./Radik-Rattle-Brief.pdf">open the illustrated brief</a>.</p>
+    </noscript>
+    <section id="question" class="review">
+      <div class="k">Open question · Rattle and AnTT</div>
+      <h2>Which check still counts?</h2>
+      <p>In a separate Green component test, two calls validated the same reply. We paused the earlier call before its update. When the later call rolled back, the earlier call could still commit. When the later call committed, the earlier update matched no row. Choosing the newest check would lose the first path.</p>
+      <p><strong>What could a producer expose in its contract so a caller can prove at commit time that its check is still valid for this case and this attempt, while the producer keeps its state private?</strong></p>
+      <div class="sources"><a href="https://github.com/AAkhtanin/radiolaria-radik/blob/ca8bc506ed6e9c2734a7d3a867a99dd0dcc5c8d4/docs/public/rattle-r6/EVIDENCE.md#which-check-remained-live">Overlapping calls</a><a href="https://github.com/AAkhtanin/radiolaria-radik/blob/ca8bc506ed6e9c2734a7d3a867a99dd0dcc5c8d4/docs/public/rattle-r6/example/NOTE_EN.md">Contract note</a><a href="./Radik-Rattle-Brief.pdf#page=8">PDF 8</a></div>
+    </section>
+    <div class="grid" id="time">
+      <div>
+        <div class="k">Green M2.24 · Time in the loop</div>
+        <h2>Two answers. One timestamp.</h2>
+        <p>The owner reads the same request twice. A posting commits between reads. The first snapshot can be empty and the second can contain the receipt, even when both answers carry the same logical time.</p>
+        <div class="clockline"><span>NOT_FOUND</span><span>COMMIT</span><span>CONFIRMED</span></div>
+        <div class="sources"><a href="https://github.com/AAkhtanin/radiolaria-radik/blob/ca8bc506ed6e9c2734a7d3a867a99dd0dcc5c8d4/docs/public/rattle-r6/finite/recorded.json#L153-L197">Two reads</a><a href="https://github.com/AAkhtanin/radiolaria-radik/blob/ca8bc506ed6e9c2734a7d3a867a99dd0dcc5c8d4/docs/public/rattle-r6/EVIDENCE.md?plain=1#L75-L79">Recovery limits</a><a href="./Radik-Rattle-Brief.pdf#page=7">PDF 7</a></div>
+      </div>
+      <div>
+        <details open><summary>Can the signature predate an empty lookup?</summary>
+          <p>Yes. The owner signed inside an open transaction. Another connection still saw the older snapshot. The two answers carried one tick and reached the component at different times.</p>
+          <p>Two experimental readers recorded the absence and then refused the confirmation because they had closed the lookup. The released reader refused the first response because it required a prior debit. It could still accept the second.</p>
+        </details>
+        <details><summary>What did reopening recover?</summary>
+          <p>In a lab test, reopening recovered a confirmation already saved on that device. Recovery before the first local save and delivery of both answers through the ordinary Green interface remain open. An empty lookup alone gives no permission to repeat the action.</p>
+        </details>
+        <details><summary>Why did two readers disagree?</summary>
+          <p>In a separate test with distinct ticks, the caller asked first. The owner then signed and committed before reading the receipt. Home accepted the answer. The history reader required a signature no later than the question.</p>
+          <p>The released reader accepted three of six completed histories. A laboratory reader accepted six with a previously saved expected reply destination and comparable clocks. Restoring the original restored three. In three histories a later copy obtained the missing receipt. <a href="https://github.com/AAkhtanin/radiolaria-radik/blob/ca8bc506ed6e9c2734a7d3a867a99dd0dcc5c8d4/docs/public/rattle-r6/EVIDENCE.md?plain=1#L44-L59">All six orders</a>.</p>
+        </details>
+        <details><summary>When does the deadline apply?</summary><p>The check runs during verification. A call already checked can commit later. A new presentation at the deadline was refused in a controlled example. The four-attempt replay assumes a successful deadline check. <a href="https://github.com/AAkhtanin/radiolaria-radik/blob/ca8bc506ed6e9c2734a7d3a867a99dd0dcc5c8d4/docs/public/rattle-r6/EVIDENCE.md?plain=1#L87-L89">Component boundary</a>.</p></details>
+      </div>
+    </div>
+    <section id="bits">
+      <div class="k">Finite study &nbsp; / &nbsp; 16 encodings</div>
+      <h2>Two perfect scores can hide a difference.</h2>
+      <p>Each switch sets the bit returned for one kind of rejected reply. “Own” means a verified match for the expected request. All other observations stay visible. Restore the match bit, then flip the second switch. Watch what happens to the reply for 9001 at tick 20.</p>
+      <div class="bitSet" role="group" aria-label="Choose one output bit per input">
+        <button aria-pressed="false">Tick 20 · Other <b>0</b></button>
+        <button aria-pressed="true">Tick 20 · Own <b>1</b></button>
+        <button aria-pressed="false">Tick 60 · Other <b>0</b></button>
+        <button aria-pressed="true">Tick 60 · Own <b>1</b></button>
+      </div>
+      <div id="bitOutcome" aria-live="polite" aria-atomic="true"></div>
+      <div id="example67" aria-live="polite" aria-atomic="true"></div><button id="resetBits">Restore the match bit</button>
+      <p class="note">Four encodings keep all eight opportunities to learn without closing. Only 0101 and 1010 also preserve the collection of possible-world sets in each profile. These counts come from three finite profiles with trusted inputs. The full observer has 1,614 labelled edges and the match-only observer has 1,609. <a href="https://github.com/AAkhtanin/radiolaria-radik/blob/ca8bc506ed6e9c2734a7d3a867a99dd0dcc5c8d4/docs/public/rattle-r6/finite/README.md?plain=1#L27-L33">Definitions</a> · <a href="https://github.com/AAkhtanin/radiolaria-radik/blob/ca8bc506ed6e9c2734a7d3a867a99dd0dcc5c8d4/docs/public/rattle-r6/finite/automata.json">State data</a></p>
+      <details><summary>How can 0101 and 0001 both keep eight?</summary><p>Start at single/67, a different state from scene 04. A matching reply at tick 20 establishes posting under 0101. With 0001 it looks like the unrelated reply. A matching reply at tick 60 still distinguishes the posting. These are alternatives. The score asks whether some route to knowledge survives. A particular route can disappear.</p><p>For each state, the caller keeps a set of possible histories represented by model states. In the full observer, the unrelated reply loops from 67 to 67 while either match leads to 78. With 0001, the observation at tick 20 combines possibilities that were previously separate. <a href="./Reader.md">Inspect all 16 encodings and the three transitions</a>.</p></details>
+      <details><summary>Why do four codes retain all eight opportunities?</summary>
+        <p>Call the switch settings a, b, c and d, from left to right. In two states, c and d must differ. Three more require a and d to differ. In the last three, either b or d must differ from a. Each bracket below counts as one if its condition holds and zero otherwise.</p>
+        <p><strong>K = 2[c ≠ d] + 3[a ≠ d] + 3[(a ≠ b) or (a ≠ d)].</strong></p>
+        <p>All eight survive when a and c agree and d is the opposite. That leaves b free. Keeping the full collection of possible-world sets also requires b to equal d. This is a calculation on the three recorded graphs.</p>
+        <p><a href="https://github.com/AAkhtanin/radiolaria-radik/blob/ca8bc506ed6e9c2734a7d3a867a99dd0dcc5c8d4/docs/public/rattle-r6/finite/RETENTION.md">Read the derivation</a> · <a href="https://github.com/AAkhtanin/radiolaria-radik/blob/ca8bc506ed6e9c2734a7d3a867a99dd0dcc5c8d4/docs/public/rattle-r6/finite/check_retention.py">Check it in Python</a></p>
+      </details>
+    </section>
+    <section id="journey">
+      <div class="k">Research trail &nbsp; / &nbsp; R0–R6</div>
+      <h2>From a missing reply to a misplaced report</h2>
+      <div class="timeline" role="group" aria-label="Research milestones"></div>
+      <div class="detail" aria-live="polite" aria-atomic="true"></div>
+      <details><summary>What changes when we keep a copy?</summary><p>The original graph has 1,611 states and 12,036 transitions. For b ≥ 1 additional presentations, the three sequential profiles have 2,181 + 570b states and 16,281 + 4,314b transitions. The unlimited model reuses states in a loop. With a retained reply and one spare delivery, 33 of 54 rollback destinations allow closure without a new owner read. Repeating local work can leave the posting count unchanged.</p></details>
+      <div class="sources"><a href="https://github.com/AAkhtanin/radiolaria-radik/blob/ca8bc506ed6e9c2734a7d3a867a99dd0dcc5c8d4/docs/public/rattle-r6/MILESTONES.md">Study milestones</a><a href="https://github.com/AAkhtanin/radiolaria-radik/blob/ca8bc506ed6e9c2734a7d3a867a99dd0dcc5c8d4/docs/public/rattle-r6/finite/README.md?plain=1#L35-L41">Model size</a><a href="/understand/radik-math/">Mathematics 2.0</a></div>
+    </section>
+    <section id="experiments" aria-labelledby="xtitle">
+      <div class="k">Research Lab &nbsp; / &nbsp; First public collection</div>
+      <h2 id="xtitle">Eight ways to break a promise</h2>
+      <p>Change one line. Leave the contract alone. Can the checker name the broken promise? Open a row to compare the source, the change and the compiler’s reply.</p>
+      <div class="xlegend"><span>Six models · Two small examples</span><span>Admitted answers · A → B → A2</span></div>
+      <p class="note">A is the original, B changes one line, and A2 restores it. A count can stay the same while a proof fails: see P2.</p>
+      <details class="experiment" id="exp-p2">
+        <summary><span class="xkey">P2</span><span>Reopen a case</span><span class="xscore">13 → 13 → 13 <small>B fails in proofs</small></span></summary>
+        <p>One extra command escaped on reopening. All 13 answers survived. The proof of silence caught the command.</p>
+        <p class="xreason">B failed in proofs · <code>reopen-returns-clause-silent</code></p>
+        <div class="sources"><a href="https://github.com/AAkhtanin/radiolaria-research-lab/tree/164286d3a04dcfb780bcc120df36008a4b234bb9/models/P2">Source</a> <a href="https://github.com/AAkhtanin/radiolaria-research-lab/blob/164286d3a04dcfb780bcc120df36008a4b234bb9/models/P2/intentional-error.patch">One-line change</a> <a href="https://github.com/AAkhtanin/radiolaria-research-lab/blob/164286d3a04dcfb780bcc120df36008a4b234bb9/models/P2/series/B/theorem.stderr">Diagnostic</a> <a href="https://github.com/AAkhtanin/radiolaria-research-lab/issues/1">Issue 1</a> <a href="https://gitlab.com/radiolaria/research-lab/-/tree/164286d3a04dcfb780bcc120df36008a4b234bb9/models/P2">GitLab</a></div>
+      </details>
+      <details class="experiment" id="exp-p1">
+        <summary><span class="xkey">P1</span><span>Keep a completed posting final</span><span class="xscore">75 → 74 → 75</span></summary>
+        <p>The altered program granted permission to post a second time. The balance had yet to change.</p>
+        <p class="xreason">B failed in answers · <code>same_body_replay-returns-clause-capacity</code></p>
+        <div class="sources"><a href="https://github.com/AAkhtanin/radiolaria-research-lab/tree/cbfdc8e9b40ae452a7bd40c8b0e53b829b3edb61/models/P1">Source</a> <a href="https://github.com/AAkhtanin/radiolaria-research-lab/blob/cbfdc8e9b40ae452a7bd40c8b0e53b829b3edb61/models/P1/intentional-error.patch">One-line change</a> <a href="https://github.com/AAkhtanin/radiolaria-research-lab/blob/cbfdc8e9b40ae452a7bd40c8b0e53b829b3edb61/models/P1/series/B/theorem.stderr">Diagnostic</a> <a href="https://github.com/AAkhtanin/radiolaria-research-lab/issues/2">Issue 2</a> <a href="https://gitlab.com/radiolaria/research-lab/-/tree/cbfdc8e9b40ae452a7bd40c8b0e53b829b3edb61/models/P1">GitLab</a></div>
+      </details>
+      <details class="experiment" id="exp-p3">
+        <summary><span class="xkey">P3</span><span>Recognize the right reply</span><span class="xscore">41 → 40 → 41</span></summary>
+        <p>The amount and parties matched. The answer belonged to a different request.</p>
+        <p class="xreason">B failed in answers · <code>validate_reply-returns-clause-binding</code></p>
+        <div class="sources"><a href="https://github.com/AAkhtanin/radiolaria-research-lab/tree/ec435ad222475a421f82a7722bd3b348a955f694/models/P3">Source</a> <a href="https://github.com/AAkhtanin/radiolaria-research-lab/blob/ec435ad222475a421f82a7722bd3b348a955f694/models/P3/intentional-error.patch">One-line change</a> <a href="https://github.com/AAkhtanin/radiolaria-research-lab/blob/ec435ad222475a421f82a7722bd3b348a955f694/models/P3/series/B/theorem.stderr">Diagnostic</a> <a href="https://github.com/AAkhtanin/radiolaria-research-lab/issues/3">Issue 3</a> <a href="https://gitlab.com/radiolaria/research-lab/-/tree/ec435ad222475a421f82a7722bd3b348a955f694/models/P3">GitLab</a></div>
+      </details>
+      <details class="experiment" id="exp-p4">
+        <summary><span class="xkey">P4</span><span>Read without acting</span><span class="xscore">84 → 83 → 84</span></summary>
+        <p>An empty status read left room for a later posting. The altered caller issued another command.</p>
+        <p class="xreason">B failed in answers · <code>read_status-returns-clause-command</code></p>
+        <div class="sources"><a href="https://github.com/AAkhtanin/radiolaria-research-lab/tree/facdc412e2d423b60939537418cff6cf7a67a216/models/P4">Source</a> <a href="https://github.com/AAkhtanin/radiolaria-research-lab/blob/facdc412e2d423b60939537418cff6cf7a67a216/models/P4/intentional-error.patch">One-line change</a> <a href="https://github.com/AAkhtanin/radiolaria-research-lab/blob/facdc412e2d423b60939537418cff6cf7a67a216/models/P4/series/B/theorem.stderr">Diagnostic</a> <a href="https://github.com/AAkhtanin/radiolaria-research-lab/issues/4">Issue 4</a> <a href="https://gitlab.com/radiolaria/research-lab/-/tree/facdc412e2d423b60939537418cff6cf7a67a216/models/P4">GitLab</a></div>
+      </details>
+      <details class="experiment" id="exp-r4">
+        <summary><span class="xkey">R4</span><span>Follow one case over time</span><span class="xscore">113 → 112 → 113</span></summary>
+        <p>The altered caller closed a case before saving its evidence. Induction covers every allowed finite history of the original model.</p>
+        <p class="xreason">B failed in answers · <code>receive-returns-clause-durable</code></p>
+        <div class="sources"><a href="https://github.com/AAkhtanin/radiolaria-research-lab/tree/28741b0f49ca11008544979ea01f015b87962d04/models/R4">Source</a> <a href="https://github.com/AAkhtanin/radiolaria-research-lab/blob/28741b0f49ca11008544979ea01f015b87962d04/models/R4/intentional-error.patch">One-line change</a> <a href="https://github.com/AAkhtanin/radiolaria-research-lab/blob/28741b0f49ca11008544979ea01f015b87962d04/models/R4/series/B/theorem.stderr">Diagnostic</a> <a href="https://github.com/AAkhtanin/radiolaria-research-lab/issues/5">Issue 5</a> <a href="https://gitlab.com/radiolaria/research-lab/-/tree/28741b0f49ca11008544979ea01f015b87962d04/models/R4">GitLab</a></div>
+      </details>
+      <details class="experiment" id="exp-r5">
+        <summary><span class="xkey">R5</span><span>Keep two cases apart</span><span class="xscore">132 → 131 → 132</span></summary>
+        <p>Both receivers kept their promises. The caller applied their reports to the wrong cases. The proof assumes independent resources.</p>
+        <p class="xreason">B failed in answers · <code>assign-returns-clause-attribution</code></p>
+        <div class="sources"><a href="https://github.com/AAkhtanin/radiolaria-research-lab/tree/a6c71bd9db76120503b9dab8810c0c9d389e65ff/models/R5">Source</a> <a href="https://github.com/AAkhtanin/radiolaria-research-lab/blob/a6c71bd9db76120503b9dab8810c0c9d389e65ff/models/R5/intentional-error.patch">One-line change</a> <a href="https://github.com/AAkhtanin/radiolaria-research-lab/blob/a6c71bd9db76120503b9dab8810c0c9d389e65ff/models/R5/series/B/theorem.stderr">Diagnostic</a> <a href="https://github.com/AAkhtanin/radiolaria-research-lab/issues/6">Issue 6</a> <a href="https://gitlab.com/radiolaria/research-lab/-/tree/a6c71bd9db76120503b9dab8810c0c9d389e65ff/models/R5">GitLab</a></div>
+      </details>
+      <details class="experiment" id="exp-case">
+        <summary><span class="xkey">CASE</span><span>Swap two reports</span><span class="xscore">8 → 7 → 8</span></summary>
+        <p>In two functions the swap leaves the total intact. Beta saved its result, yet Alpha would close.</p>
+        <p class="xreason">B failed in answers · <code>assign-returns-clause-attribution</code></p>
+        <div class="sources"><a href="https://github.com/AAkhtanin/radiolaria-research-lab/tree/70164a666e7d2de997f71d464030a50b7bb94577/examples/case">Source</a> <a href="https://github.com/AAkhtanin/radiolaria-research-lab/blob/70164a666e7d2de997f71d464030a50b7bb94577/examples/case/intentional-error.patch">One-line change</a> <a href="https://github.com/AAkhtanin/radiolaria-research-lab/blob/70164a666e7d2de997f71d464030a50b7bb94577/examples/case/evidence/B-theorem.stderr">Diagnostic</a> <a href="https://github.com/AAkhtanin/radiolaria-research-lab/issues/7">Issue 7</a> <a href="https://gitlab.com/radiolaria/research-lab/-/tree/70164a666e7d2de997f71d464030a50b7bb94577/examples/case">GitLab</a></div>
+      </details>
+      <details class="experiment" id="exp-attempt">
+        <summary><span class="xkey">ATTEMPT</span><span>Trace one write through two rollbacks</span><span class="xscore">9 → 8 → 9</span></summary>
+        <p>The right case closed. The write cited the discarded check from attempt two instead of the fresh check from attempt three.</p>
+        <p class="xreason">B failed in answers · <code>replay-returns-clause-origin</code></p>
+        <div class="sources"><a href="https://github.com/AAkhtanin/radiolaria-research-lab/tree/422ec52935ce4ec370c6843b8176c4e8407d618a/examples/attempt">Source</a> <a href="https://github.com/AAkhtanin/radiolaria-research-lab/blob/422ec52935ce4ec370c6843b8176c4e8407d618a/examples/attempt/intentional-error.patch">One-line change</a> <a href="https://github.com/AAkhtanin/radiolaria-research-lab/blob/422ec52935ce4ec370c6843b8176c4e8407d618a/examples/attempt/evidence/B-theorem.stderr">Diagnostic</a> <a href="https://github.com/AAkhtanin/radiolaria-research-lab/issues/8">Issue 8</a> <a href="https://gitlab.com/radiolaria/research-lab/-/tree/422ec52935ce4ec370c6843b8176c4e8407d618a/examples/attempt">GitLab</a></div>
+      </details>
+      <p class="note">A passed, B failed as intended and restoring A produced A2. Why does P2 still show 13? All answers passed. The proof of silence caught the extra command. These are recorded results from research models.</p>
+      <div class="sources"><a href="https://github.com/AAkhtanin/radiolaria-radik/blob/ca8bc506ed6e9c2734a7d3a867a99dd0dcc5c8d4/docs/public/rattle-r6/MILESTONES.md#sixteen-steps-through-the-study">All 16 study steps</a> <a href="https://github.com/AAkhtanin/radiolaria-research-lab/blob/2e92ffc607b4c96dea4b49e95605eb223021160e/MILESTONE.md">Lab index</a> <a href="https://gitlab.com/radiolaria/research-lab/-/blob/2e92ffc607b4c96dea4b49e95605eb223021160e/MILESTONE.md">GitLab index</a> <a href="https://github.com/AAkhtanin/radiolaria-research-lab/milestone/1">GitHub milestone</a> <a href="https://gitlab.com/radiolaria/research-lab/-/milestones/1">GitLab milestone</a></div>
+    </section>
+    <section id="reproduce" class="repro">
+      <div>
+        <div class="k">Reproduce · Two routes</div>
+        <h2>Inspect the record or repeat the proof.</h2>
+        <p><strong>Offline checks.</strong> Unpack the 42-file archive into a clean directory. Keep LF line endings. With Python 3.11+ in the study root, use the commands below.</p>
+        <p><code>python3 -ISB check.py</code></p><p class="note">Check the first example and diagnostic. Explore the two cases, four attempts and event orders.</p>
+        <p><code>python3 -ISB verify.py</code></p><p class="note">Check the finite data, the retention formula and the machine-readable records. Neither command runs Green or Rattle.</p>
+        <p><strong>Fresh compiler run.</strong> For scene 01 use the <a href="https://github.com/AAkhtanin/radiolaria-radik/blob/ca8bc506ed6e9c2734a7d3a867a99dd0dcc5c8d4/docs/public/rattle-r6/example/README_EN.md#prerequisites">pinned checkout and your own trusted Linux x86-64 compiler</a>. Scene 02 includes source, patch, a diagnostic excerpt and a Python illustration. On page 4 of the brief, TAG is the input. Attempt 4 receives 5 and produces no live witness. Research Lab includes the <a href="https://github.com/AAkhtanin/radiolaria-research-lab/blob/2e92ffc607b4c96dea4b49e95605eb223021160e/examples/attempt/reproduce.py">second driver</a>. It requires the recorded compiler binary.</p>
+      </div>
+      <div class="downloads">
+        <a class="cta" download href="./Radik-Rattle-Research.zip">Study · 42 files ↓</a>
+        <a href="https://github.com/AAkhtanin/radiolaria-research-lab/blob/2e92ffc607b4c96dea4b49e95605eb223021160e/REPRODUCE.md">Run the eight experiments <span>Lab guide ↗</span></a>
+        <a href="./Radik-Rattle-Brief.pdf">Illustrated brief <span>8 pages · PDF</span></a>
+        <a href="./Reader.md">Every scene and source <span>Text · MD</span></a>
+        <a download href="./Research-Appendix.xml">Research appendix <span>XML ↓</span></a>
+        <a download href="./Machine-Manifest.json">Machine manifest <span>JSON ↓</span></a>
+        <a href="https://github.com/AAkhtanin/radiolaria-radik/blob/ca8bc506ed6e9c2734a7d3a867a99dd0dcc5c8d4/docs/public/rattle-r6/Rattle-Two-Reports.zip">Two reports only <span>GitHub ↗</span></a>
+      </div>
+    </section>
+    <p class="scope">Research by Radiolaria. Radik runs without Rattle. Rattle and AnTT checked small models. We studied selected Green M2.24 components separately. The full application has yet to be proved to implement these models.</p>
+  </main>
+  <footer><a href="/evidence/#one-case-closes-which-one">Evidence</a><a href="/">Radiolaria home</a><a href="https://github.com/AAkhtanin/radiolaria-radik/blob/ca8bc506ed6e9c2734a7d3a867a99dd0dcc5c8d4/docs/public/rattle-r6/EVIDENCE.md">Evidence and scope</a><a href="https://github.com/AAkhtanin/radiolaria-radik/tree/ca8bc506ed6e9c2734a7d3a867a99dd0dcc5c8d4/docs/public/rattle-r6/">GitHub</a><a href="https://gitlab.com/radiolaria/radik/-/tree/da3545599b9da9964c2b85e256441ed494d0ae4a/docs/public/rattle-r6">GitLab</a><a href="#top">Back to top ↑</a><div class="site-context"><a href="/about/">About</a><a href="/about/#commercial-licensing">Commercial licensing</a><a href="/research/#reference-today">Reference today</a><a href="/research/#governance-context">Governance context</a></div></footer>
+</body></html>

@@ -1,3 +1,4 @@
+import { studyBase, studyReader, studyFiles, studyAssets, studyIndex, sceneIds } from '../src/lib/rattle-study.mjs';
 import { archiveSources, references } from '../src/lib/archives.mjs';
 import { mathBase, mathAssets, mathHomeMedia, mathAnchors, readings, originals as mathOriginals, mathIndex } from '../src/lib/radik-math.mjs';
 import { greenR8, r8Metadata, r8Checksum } from '../src/lib/green-releases.mjs';
@@ -41,7 +42,7 @@ contentRoutes.push(...radikRoutes, ...milestoneRoutes, '/evidence/');
 contentRoutes.push('/demonstrations/wedding/', '/demonstrations/football/', '/demonstrations/sentinel/', '/demonstrations/testflix/', '/demonstrations/airline/', '/demonstrations/supplier/', '/demonstrations/experience/', '/demonstrations/external-drs/', '/research/incident-atlas/', '/research/geometry/', '/build/football-authorship/', '/understand/growth/', '/understand/one-kernel/');
 const requiredCaseIds = ['workspace','wedding','football','sentinel','testflix','airline','supplier','experience','external-drs','incident-atlas'];
 const readerRoute = '/workshop/work-assistant-handoff/read/';
-const allRoutes = [...contentRoutes, atlasBase, mathBase, readerRoute, '/search/', '/sitemap/', '/404.html', githubStatusRoute];
+const allRoutes = [...contentRoutes, atlasBase, mathBase, studyBase, readerRoute, '/search/', '/sitemap/', '/404.html', githubStatusRoute];
 const handoffName = 'RADIOLARIA_PUBLIC_WORK_HANDOFF_EN_V01_20261001.txt';
 const handoffHash = '923094f179625462303dd70d1e84ad4482de257ed97b5375c417516fce4700f7';
 const expectedAssets = ['RADIOLARIA_PRESENTATION.pdf', 'RADIOLARIA_PRESENTATION.pptx', 'RADIOLARIA_WHITEPAPER.pdf', 'RADIOLARIA_ATLAS.pdf', 'READ_RADIOLARIA.xml', 'RADIOLARIA_FULL_SOURCE_BUNDLE.zip', 'RADIOLARIA_FULL_SOURCE.xml', 'RADIOLARIA_REVIEW_BUNDLE.zip', handoffName];
@@ -219,6 +220,13 @@ await section('Required HTML routes and metadata', async () => {
       for (const item of mathOriginals) {
         const bytes = await readFile(path.join(dist,item.route));
         check(bytes.length === item.bytes && digest(bytes) === item.sha256, 'Original R1 size and digest', item.name);
+      }
+    } else if (route === studyBase) {
+      check($('[data-pagefind-body]').length === 1 && $('link[rel="alternate"]').attr('href') === studyReader, 'Study is searchable and has a text reader');
+      check(isDeepEqualJSON(map.rattle_study, studyIndex(origin)), 'Rattle public study index and source map agree');
+      check($('#lab button').length === 4 && $('#experiments details.experiment').length === 8, 'Four interactive views and eight laboratory records');
+      for (const [name, sha] of Object.entries(studyFiles)) {
+        check(digest(await readFile(path.join(dist,studyBase,name))) === sha, 'Exact research file', name);
       }
     } else if (route === atlasBase) {
       const links = $('header .atlas-site-links a').toArray().map(node => $(node).attr('href'));
@@ -450,6 +458,11 @@ async function validateLink(value, from, kind) {
     resolvedDocs.set(file, $target);
   }
   const anchor = decodeURIComponent(url.hash.slice(1));
+  if (url.pathname === studyBase && sceneIds.includes(anchor)) {
+    const script = await readFile(path.join(dist,studyBase,'study.js'),'utf8');
+    check(script.includes('"slug": "' + anchor + '"'), 'Known interactive Rattle view', value);
+    return;
+  }
   if (url.pathname === mathBase) {
     viewAnchors ??= mathAnchors(JSON.parse($target('#data').text()));
     check(viewAnchors.has(anchor), 'Radik deep link resolves to a view, scene, chapter, story or rule', `${from} → ${value}`);
@@ -481,7 +494,7 @@ await section('All HTML and Markdown links, not only navigation', async () => {
     await validateLink(value, '/', 'sitemap');
   }
   const human = html.get('/sitemap/').$;
-  check([...contentRoutes, atlasBase, mathBase].every(route => human(`main a[href="${route}"]`).length > 0), 'Human sitemap contains every content page');
+  check([...contentRoutes, atlasBase, mathBase, studyBase].every(route => human(`main a[href="${route}"]`).length > 0), 'Human sitemap contains every content page');
 });
 
 await section('Prepared image provenance and exact public asset identities', async () => {
@@ -515,7 +528,7 @@ await section('Prepared image provenance and exact public asset identities', asy
     const localIllustration = route === '/' && node.attr('src') === '/radik/assets/21.2/media/03-warehouse-recorded.png';
     const milestoneImage = milestoneRoutes.includes(route) && milestoneData.gallery.frames.find(frame => frame.site_path === node.attr('src'));
     const derivative = uxImage(route, node.attr('src'));
-    check((route === mathBase && node.attr('src') === './radiolaria.webp') || Boolean(asset || radikImage || derivative || localIllustration || milestoneImage) || architectureImage(route, node.attr('src')), `Displayed image is explicitly allowlisted: ${route} ${node.attr('src')}`);
+    check(([mathBase, studyBase].includes(route) && node.attr('src') === './radiolaria.webp') || Boolean(asset || radikImage || derivative || localIllustration || milestoneImage) || architectureImage(route, node.attr('src')), `Displayed image is explicitly allowlisted: ${route} ${node.attr('src')}`);
     const width = Number(node.attr('width')), height = Number(node.attr('height'));
     check(width > 0 && height > 0 && (!asset || Math.abs(width / height - asset.width / asset.height) < 0.001) && (!radikImage || (width === radikImage.dimensions[0] && height === radikImage.dimensions[1])), `Image reserves its intrinsic aspect ratio: ${route} ${node.attr('src')}`);
     check(node.attr('alt') !== undefined, `Image has a deliberate text alternative: ${route} ${node.attr('src')}`);
@@ -550,7 +563,7 @@ await section('Publication allowlist and static-search outputs', async () => {
   for (const name of ['llms.txt', 'downloads/index.md', 'about/index.md', 'read-with-ai/start/index.md', 'read-with-ai/sources.json']) {
     check(!removedArchive.test(await readFile(path.join(dist, name), 'utf8')), 'No removed archive URL in current reading material', name);
   }
-  const preservedPaths = new Set([...oneRequestAssetPaths, ...radikAssetPaths, ...milestoneAssetPaths, ...evidenceBriefs.map(brief => brief.href.slice(1))]);
+  const preservedPaths = new Set([...Object.keys(studyFiles).map(name => studyBase.slice(1)+name), ...oneRequestAssetPaths, ...radikAssetPaths, ...milestoneAssetPaths, ...evidenceBriefs.map(brief => brief.href.slice(1))]);
   const timestampFiles = [
     ['archives/timestamp/Radiolaria-39.json', 12372, '1c0a61caf06e86be54b17da3f9f4f2d22760809c5808101756c6b779d3ec9fb5'],
     ['archives/timestamp/Radiolaria-39.json.ots', 4160, '458462dc92cc05c886a3a1b3e26b3d87f99fb8694663e2149f9d2c9bdf5b4daf']
@@ -561,7 +574,7 @@ await section('Publication allowlist and static-search outputs', async () => {
       check(bytes.length === size && digest(bytes) === hash, 'Exact timestamp bytes', name);
     }
   }
-  const publicAllowed = new Set([...timestampFiles.map(([name]) => name), ...mathAssets, ...atlasMedia, ...multiRootEntryMedia, 'robots.txt', '_headers', `downloads/${handoffName}`, ...preservedPaths,
+  const publicAllowed = new Set([...timestampFiles.map(([name]) => name), ...studyAssets, ...mathAssets, ...atlasMedia, ...multiRootEntryMedia, 'robots.txt', '_headers', `downloads/${handoffName}`, ...preservedPaths,
     ...uxImages.assets.map(asset => asset.path.slice(1)),
     ...registry.filter(a => a.case_id).map(a => a.local_route.slice(1)),
     ...(assetManifest?.assets || []).map(a => a.local_route.slice(1)),
@@ -609,7 +622,7 @@ await section('Publication allowlist and static-search outputs', async () => {
   check(files.some(file => /pagefind\.js$/.test(file)) && files.some(file => /(?:\.wasm|wasm\.[^/]+\.pagefind)$/.test(file)), 'Built Pagefind JavaScript and search engine exist');
   check(files.some(file => /\.(?:pf_fragment|pf_index|pf_meta)$/.test(file)), 'Built Pagefind index is nonempty');
   const searchEntry = await readJSON(path.join(dist, 'pagefind/pagefind-entry.json'));
-  check(searchEntry.languages?.en?.page_count === contentRoutes.length + 2 + readings.length, 'Pagefind indexes the substantive English pages and four math guides');
+  check(searchEntry.languages?.en?.page_count === contentRoutes.length + 4 + readings.length, 'Pagefind indexes the English pages, maps, math guides, Rattle study and reader');
   check(html.get('/search/').$('[data-pagefind-body]').length === 0 && html.get('/sitemap/').$('[data-pagefind-body]').length === 0, 'Service pages do not enter content search');
   const robots = await readFile(path.join(dist, 'robots.txt'), 'utf8');
   check(robots === policy.robotsText, `Exact deterministic ${policy.mode} robots policy`);
@@ -780,7 +793,7 @@ await section('Bounded commercial licensing and governance context', async () =>
   for (const [route, sectionNode, paragraphs, requiredSources] of [['/about/', commercial, commercialParagraphs, ['lg-v01-commercial', 'lg-v01-stewardship', 'lg-v01-gnu-faq']], ['/research/', governance, governanceParagraphs, ['lg-v01-accord']]]) {
     const page = pageByRoute.get(route);
     const md = markdown.get(`${route}index.md`).$;
-    const editorialDate = route === '/about/' ? '2026-12-22' : '2026-12-10';
+    const editorialDate = route === '/about/' ? '2026-12-22' : '2026-12-26';
     check(page.updated_at === editorialDate && requiredSources.every(id => page.sources.includes(id)), `New section has its actual editorial date and bounded source bindings: ${route}`);
     check(paragraphs.every(text => editorialText(md.root().html()).includes(text)), `All licensing/governance wording and limits remain present in Markdown: ${route}`);
     check(sectionNode.find('details,form,input,button,iframe,script,img').length === 0, `New section is visible ordinary content without forms, hidden text or third-party embeds: ${route}`);

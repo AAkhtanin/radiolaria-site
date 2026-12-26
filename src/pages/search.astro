@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { allEntries, policy } from '../lib/content';
-const genres = [...new Set(["Mathematics", ...(await allEntries()).map(entry => entry.data.genre.replaceAll('_', ' ').replaceAll('-', ' '))])].sort();
+const genres = [...new Set(["Mathematics", "Research", ...(await allEntries()).map(entry => entry.data.genre.replaceAll('_', ' ').replaceAll('-', ' '))])].sort();
 ---
 <BaseLayout title="Search Radiolaria" description={policy.labels.searchDescription} route="/search/">
   <article class="service-page prose search-page">

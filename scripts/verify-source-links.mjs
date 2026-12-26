@@ -21,6 +21,8 @@ import { greenReleaseSources } from '../src/lib/green-releases.mjs';
 import { evidenceSources } from '../src/lib/evidence.mjs';
 const evidencePins = new Set(evidenceSources.map(source=>source.url));
 import greenM224 from '../src/data/green-m224.json' with { type: 'json' };
+import { createHash } from 'node:crypto';
+import { studyBase, studyReader, studyFiles } from '../src/lib/rattle-study.mjs';
 import { mathBase, readings } from '../src/lib/radik-math.mjs';
 const mac = greenM224.software_release;
 const radikHosts = ['https://github.com/AAkhtanin/radiolaria-radik','https://gitlab.com/radiolaria/radik/-'];
@@ -107,7 +109,26 @@ function occurrence(row, location) {
     source_ids:sourceIds.get(row.github_url)||[], ref:row.ref, path:row.path,
     fragment:row.fragment, gitlab_fragment:row.gitlab_fragment, basis:row.basis, status:row.status });
 }
+// Only the signed-off reader's permalinks and the specific extra anchors in
+// the interactive study and its two editorial entries are independent of the
+// general repository-pair registry.
+const suppliedReader = await readFile(path.join(root, 'public', studyReader), 'utf8');
+check(createHash('sha256').update(suppliedReader).digest('hex') === studyFiles['Reader.md'], 'Research reader matches its approved digest');
+const studyGit = 'https://github.com/AAkhtanin/radiolaria-radik/';
+const studyRef = 'ca8bc506ed6e9c2734a7d3a867a99dd0dcc5c8d4/docs/public/rattle-r6/';
+const studyPins = new Set([
+  ...suppliedReader.match(/https:\/\/(?:github|gitlab)\.com\/[^()"< >\s]+/g) || [],
+  studyGit + 'tree/' + studyRef,
+  'https://gitlab.com/radiolaria/radik/-/tree/da3545599b9da9964c2b85e256441ed494d0ae4a/docs/public/rattle-r6',
+  ...['example/README_EN.md#prerequisites','MILESTONES.md#sixteen-steps-through-the-study',
+    'finite/README.md?plain=1#L27-L33','finite/README.md?plain=1#L3-L16','example/intentional-error.patch',
+    'EVIDENCE.md#which-case'].map(p => studyGit + 'blob/' + studyRef + p),
+]);
 function exception(url, location) {
+  if ([studyBase, studyReader, '/evidence/', '/research/'].includes(location.page) && studyPins.has(url)) {
+    exclusions.push({...location,original_url:url,reason:'Exact research reference in the supplied R6 reader or its editorial entries.',status:'RATTLE_PIN'});
+    return;
+  }
   if (evidencePins.has(url) || approvedNavigation.has(url)) return;
   if (radikGitLabUrls.has(url) || fieldUrls.has(url)) {
     exclusions.push({...location, original_url:url, reason:'Exact Radik GitLab destination in the accepted Green handoff. This publication has no historical GitHub counterpart.', status:'RADIK_GITLAB_ONLY'});
@@ -157,8 +178,8 @@ function inspectPairs($, selector, location) {
 
 await section('Complete HTML navigation and Markdown parity', async()=> {
   const editorialPages = (await json(path.join(dist,'read-with-ai/source-map.json'))).pages.length;
-  check(htmlFiles.length===editorialPages+7,'Editorial HTML, five services and both standalone maps inspected',htmlFiles.length);
-  check(markdownFiles.length===editorialPages+2+readings.length,'Editorial Markdown, handoff, architecture atlas and Radik guides inspected',markdownFiles.length);
+  check(htmlFiles.length===editorialPages+8,'Editorial HTML, five services and three standalone publications inspected',htmlFiles.length);
+  check(markdownFiles.length===editorialPages+3+readings.length,'Editorial Markdown, handoff, architecture atlas, research reader and Radik guides inspected',markdownFiles.length);
   const htmlByRoute = new Map();
   for (const file of htmlFiles) {
     const route=routeFor(file), raw=await readFile(file,'utf8'), $=load(raw);
@@ -195,7 +216,7 @@ await section('Complete HTML navigation and Markdown parity', async()=> {
       check(isDeepStrictEqual($('pre code').toArray().map(n=>$(n).text()),previous('pre code').toArray().map(n=>previous(n).text())),'Complete handoff quoted Markdown code is unchanged');
     });
     const keys=inspectPairs($,'[data-source-pair]',{page:route,format:'markdown'});
-    const web=htmlByRoute.get(readings.some(item => item.route === route) ? mathBase : route);
+    const web=htmlByRoute.get(route === studyReader ? studyBase : readings.some(item => item.route === route) ? mathBase : route);
     check(Boolean(web),'Every editorial Markdown route has an HTML counterpart',route);
     if (!web) continue;
     const bodyKeys=web('.prose [data-source-pair]').toArray().map(n=>web(n).attr('data-source-pair'));

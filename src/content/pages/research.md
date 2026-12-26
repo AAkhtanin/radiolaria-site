@@ -7,7 +7,7 @@ short_answer: "The reference is organised for inspection at several depths: a co
 genre: "reference"
 sources: [architecture-lock, atlas-overview, geo-1, geo-2, geo-3, geo-4, geo-5, geo-6, geo-7, chapter-experience, chapter-wedding, chapter-method, chapter-verification, implementation-routes, paper-source-key, incident-atlas, incident-case-routes, limits, release, current-readme, source-handoff, lg-v01-accord]
 related_pages: [/understand/, /demonstrations/, /read-with-ai/, /downloads/]
-updated_at: '2026-12-10'
+updated_at: "2026-12-26"
 ---
 
 [Follow the research milestones](/milestones/) from the reference kernel to recorded experiments.
@@ -45,6 +45,14 @@ Keep five evidence classes separate: **accepted contract**, **recorded execution
 Start with a concrete claim in [Workspace](/demonstrations/workspace/#recorded-evidence), then follow its record ID and field into the selected source. The [Paper Source Key](https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/radiolaria_os_v01/PAPER_SOURCE_KEY.md) resolves editorial labels, primary paths, historical refs and selectors. [Five Implementation Routes](https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/radiolaria_os_v01/release/IMPLEMENTATION_ROUTES.md) connects Root/effect, child topology, memory/time, external evidence and authorship to contracts, code and recorded checks.
 
 Reading sources, checking saved artifacts, starting a new deterministic run, making a new live provider call, and independently admitting code are different activities. The [verification chapter](https://github.com/AAkhtanin/hedgehog-os/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/docs/showcase/radiolaria_os_v01/chapters/13_verification.md) describes those routes. This website performs no runtime campaign, and opening it authorises none.
+
+### What can a rejected reply still tell you?
+
+The caller is waiting for a reply to request 9003. Compare two verified replies signed at the same tick. Neither can close the case. The reply for 9002 leaves the outcome uncertain. The confirmation for 9003 establishes that the owner posted. What would you lose by recording both as “rejected”?
+
+[Compare the replies](/understand/rattle-r6/#reply) · [Follow the two branches](https://github.com/AAkhtanin/radiolaria-radik/blob/ca8bc506ed6e9c2734a7d3a867a99dd0dcc5c8d4/docs/public/rattle-r6/finite/README.md?plain=1#L3-L16)
+
+Follow the [six models and two examples](/understand/rattle-r6/#experiments) or go straight to the [Lab reproduction guide](https://github.com/AAkhtanin/radiolaria-research-lab/blob/2e92ffc607b4c96dea4b49e95605eb223021160e/REPRODUCE.md).
 
 ### Does the confirmation apply to this order?
 

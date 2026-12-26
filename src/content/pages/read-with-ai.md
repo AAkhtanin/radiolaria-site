@@ -7,7 +7,7 @@ short_answer: "Bring your own question and your own assistant. Start with a shor
 genre: "Guide"
 sources: [chapter-intent, implementation-routes, source-handoff, release, "radik-m224-math"]
 related_pages: [/read-with-ai/start/, /build/, /downloads/]
-updated_at: "2026-12-22"
+updated_at: "2026-12-26"
 ---
 
 ## Start from one event and keep the whole in view
@@ -54,6 +54,12 @@ Give it the [mathematical appendix](/understand/radik-math/r1/MATH_APPENDIX_2_0.
 [Copy a question and get both file pairs](/understand/radik-math/#ai) · [Check the four file hashes](/understand/radik-math/r1/SHA256SUMS.txt) · [Find a rule](/understand/radik-math/#math-index)
 
 [Decision map](/understand/radik-math/) · <!-- math-readings -->
+
+## Inspect a rejected proof
+
+[Radik × Rattle](/understand/rattle-r6/) · [Research Lab](/understand/rattle-r6/#experiments) · [Reader](/understand/rattle-r6/Reader.md) · [Machine manifest](/understand/rattle-r6/Machine-Manifest.json)
+
+Ask your assistant: “Why can all 13 answers pass in P2 when the proof fails? Name the extra command and the promise it breaks. Distinguish the model from the Green component runs.”
 
 ## Source map
 
