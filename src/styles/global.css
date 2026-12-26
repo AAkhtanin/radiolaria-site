@@ -448,7 +448,7 @@
 @layer reading {
   .architecture-switcher { position: relative; min-inline-size: 0; padding: 0; margin-inline: 0; border: 0; }
   .architecture-choice { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
-  .architecture-switcher-labels { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+  .architecture-switcher-labels { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
   .architecture-switcher-labels article { min-width: 0; }
   .architecture-switcher-labels article > a { display: block; font-size: 1rem; line-height: 1.45; margin: .5rem .25rem 0; }
   .map-directory article { border-block-start: 1px solid var(--rule); padding-top: .8rem; }
@@ -632,3 +632,37 @@
 }
 @media (max-width: 410px) { .rg8-record > dl > div { grid-template-columns:1fr; gap:.15rem; } }
 @media print { .rg8-pair,.rg8-server { grid-template-columns:1fr; } .rg8-field * { color:#111 !important; } .rg8-field { background:#fff; } }
+
+@layer shell {
+  .primary-navigation a[href="/understand/rattle-r6/"] { color: var(--accent-deep); font-weight: 700; }
+}
+@layer home {
+  .rattle-feature {
+    display: grid; gap: 4px; max-width: 62ch; margin-top: 18px; padding: 14px 18px;
+    border-inline-start: 4px solid var(--accent); border-radius: 0 10px 10px 0;
+    background: #f5f3ff; color: var(--ink); text-decoration: none; font-size: .95rem; line-height: 1.4;
+  }
+  .rattle-feature:hover, .rattle-feature:focus-visible { background: #ede9ff; color: var(--ink); }
+  .rattle-kicker { display: flex; gap: 3px 14px; flex-wrap: wrap; align-items: baseline; color: var(--accent-deep); font-weight: 700; }
+  .rattle-kicker span { font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 550; }
+  .rattle-feature strong { font-size: clamp(1.2rem,2vw,1.5rem); line-height: 1.18; letter-spacing: -.025em; }
+  .rattle-cta { font-size: .9rem; font-weight: 650; margin-top: 2px; color: var(--accent-deep); }
+  .rattle-feature:is(:hover,:focus-visible) .rattle-cta { text-decoration: underline; text-underline-offset: 3px; }
+}
+@layer interactive {
+  .architecture-switcher-labels .rattle-map > a { margin: 0; }
+  .rattle-map-title {
+    display: grid; place-items: center; min-height: 46px; padding: 8px 10px; font-weight: 650;
+    margin-bottom: .5rem; color: var(--accent-deep); border-radius: 4px; border: 1px solid #d9d1ed; background: var(--accent-soft);
+  }
+  .rattle-map:hover .rattle-map-title { background: var(--accent-deep); color: white; }
+  .map-directory .rattle-map-title {
+    display: block; min-height: 0; margin-bottom: .5rem; padding: 0; font-size: .875rem;
+    background: transparent; border: 0; letter-spacing: .04em; text-transform: uppercase;
+  }
+  .map-directory .rattle-map-title::before { content: '04 / '; }
+  .map-directory .rattle-map:hover .rattle-map-title { color: var(--accent-deep); background: transparent; }
+  @media (min-width: 741px) and (max-width: 960px) {
+    .architecture-switcher-labels { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  }
+}

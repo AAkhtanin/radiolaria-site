@@ -7,12 +7,12 @@ short_answer: "A meeting moves by half an hour. The team can book three practice
 genre: "milestone"
 sources: ["milestone-source-m224-01", "milestone-source-m224-02", "milestone-source-m224-03", "milestone-source-m224-04", "milestone-source-m224-05", "milestone-source-m224-06", "milestone-source-m224-07", "milestone-source-m224-08", "milestone-source-m224-09", "milestone-source-m224-10", "milestone-source-m224-11", "milestone-source-m224-12", "milestone-source-m224-13", "milestone-source-m224-14", "milestone-source-m224-15", "milestone-source-m224-16", "milestone-source-m224-17", "milestone-source-m224-18", "milestone-source-m224-19", "milestone-source-m224-20", "milestone-source-m224-21", "milestone-source-m224-22", "milestone-source-m224-23", "milestone-source-m224-24"]
 related_pages: ["/understand/radik-math/", "/understand/multiroot/", "/milestones/"]
-updated_at: "2026-12-22"
+updated_at: "2026-12-26"
 ---
 
 [Explore the formulas](/understand/radik-math/#formulas) · [Read the 224 rules](/understand/radik-math/#formulas-list)
 
-[Cite this version or download all 18 files](/archives/#m224)
+[Cite this version or download all 18 files](/archives/#m224) · [Follow the Radik × Rattle study](/milestones/#radik-rattle)
 
 ## The team needs three practice sessions
 

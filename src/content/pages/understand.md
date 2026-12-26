@@ -7,8 +7,14 @@ short_answer: "Radiolaria organises continuing application work. It connects a t
 genre: "Explanation"
 sources: [chapter-intent, chapter-geometry, chapter-time-memory, chapter-compute, chapter-experience, chapter-integration, architecture-lock, source-handoff, "radik-m224-math"]
 related_pages: [/demonstrations/workspace/, /vision/, /research/, /build/]
-updated_at: "2026-12-22"
+updated_at: "2026-12-26"
 ---
+
+## Radik × Rattle
+
+Two teams send valid reports. One case closes, exactly as expected. Swap the reports and the count still looks right. Which team’s work did the system actually finish?
+
+[Swap the reports](/understand/rattle-r6/) · [MultiRoot proof for two cases](/understand/rattle-r6/#exp-r5) · [Explore all eight experiments](/understand/rattle-r6/#experiments)
 
 ## Start with a task
 

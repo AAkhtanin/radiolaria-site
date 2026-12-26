@@ -329,7 +329,7 @@ setCode(code);showScene();route();
 window.addEventListener('hashchange',route);
 
 function openExperiment(){
-  if(!/^#exp-(p[1-4]|r[45]|attempt|case)$/.test(location.hash))return;
+  if(location.hash!=='#study-steps' && !/^#exp-(p[1-4]|r[45]|attempt|case)$/.test(location.hash))return;
   const row=document.querySelector(location.hash);
   if(row){
     row.open=true;

@@ -219,7 +219,7 @@ export function homeIntroduction(shortAnswer: string) {
 
 export async function serializePage(entry: SiteEntry) {
   const status = entry.data.id === 'home' ? '\nReference v0.1 · Source and recorded demonstrations available\n' : '';
-  const ctas = entry.data.id === 'home' ? `\n${homeGreenActions}\n\n${greenMetadata}\n\n${greenFirstLaunch} · [Understand Radiolaria](/understand/)\n` : '';
+  const ctas = entry.data.id === 'home' ? `\n[Radik × Rattle · One case closes. Which one?](/understand/rattle-r6/) · [8 experiments](/understand/rattle-r6/#experiments)\n\n${homeGreenActions}\n\n${greenMetadata}\n\n${greenFirstLaunch} · [Understand Radiolaria](/understand/)\n` : '';
   const intro = homeIntroduction(entry.data.short_answer);
   const shortAnswer = entry.data.id === 'home' ? `**${intro.definition}**${intro.continuation}` : entry.data.short_answer;
   return `# ${entry.data.title}\n\n${shortAnswer}\n${status}${ctas}\nVisitor question: ${entry.data.visitor_question}\n\nGenre: ${entry.data.genre}. ${policy.labels.status} · Updated ${entry.data.updated_at}.\n\n${await contentBody(entry, true)}`;

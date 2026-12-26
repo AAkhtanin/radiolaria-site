@@ -320,3 +320,22 @@ nav a:nth-child(3n+1){text-align:right}
 .xlegend span{display:block}
 .xscore{font-size:14px}
 .experiment[open] p,.experiment .sources{margin-left:4px}}
+
+.study-paths,.r5-paths{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;font-size:15px;font-weight:650}
+.study-paths{padding:8px 0 0}
+.study-paths a,.r5-paths a{padding:6px 0}
+.study-paths a:last-child{margin-left:auto}
+#study-steps{border:1px solid var(--line);background:#faf9ff;padding:0;border-radius:12px;scroll-margin-top:10px}
+#study-steps summary{color:var(--p);padding:15px 18px}
+#study-steps ol{padding:0 18px;margin:0;list-style:none}
+#study-steps li{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line);font-size:16px}
+#study-steps li span{font:700 14px/1.6 ui-monospace,monospace;color:var(--p)}
+#study-steps li p{max-width:82ch;margin-top:3px}
+#study-steps li a{font-size:14px;font-weight:650;white-space:nowrap;margin-left:5px}
+@media(max-width:600px){
+.study-paths{font-size:13px;gap:0 12px;justify-content:space-between}
+.study-paths a:last-child{margin-left:0}
+#study-steps li{grid-template-columns:1fr;gap:4px;font-size:15px}
+#study-steps summary{font-size:15px;padding-inline:12px}
+#study-steps ol{padding-inline:12px}
+}

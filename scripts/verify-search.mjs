@@ -4,7 +4,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { getSitePolicy } from '../src/lib/origin.mjs';
 import { load } from 'cheerio';
-import { selectSearchSections } from '../src/lib/search-sections.mjs';
+import { selectSearchSections, searchTerms } from '../src/lib/search-sections.mjs';
 const policy = getSitePolicy();
 const dist = path.resolve(policy.outputDir);
 globalThis.fetch = async input => {
@@ -55,14 +55,15 @@ const queries = [
   ['Revision 6','/evidence/'], ['Download from GitLab','/radik/download/'],
   ['Bitgrit','/evidence/'], ['Three reference demos match','/milestones/'], ['author_operated','/evidence/'], ['AP2 local controls','/evidence/'], ['Verify on Linux','/demonstrations/workspace/'],
   ...['Built-in AI Evals','199 passes','Kyvvu','VoiceScapee','Correctover','T-2048','fourth record','Model Signing','Wheeler','Round 2','Kintzele','stored instruction','AgentProto','P4 approval'].map(query=>[query,'/evidence/']),
-  ['Research Lab','/understand/rattle-r6/'],['Rattle','/understand/rattle-r6/Reader.md'],
+  ...['Radik × Rattle','Radik x Rattle','Ratel'].map(q => [q,'/understand/rattle-r6/']),
+  ['Research Lab','/understand/rattle-r6/'],['Rattle','/understand/rattle-r6/'],['Radik Rattle','/understand/rattle-r6/'],['Rattle','/understand/rattle-r6/Reader.md'],
   ['reopen-returns-clause-silent','/understand/rattle-r6/'],
   ['Radiolaria','/'],['Hedgehog','/read-with-ai/start/'],
   ['Work','/understand/'],['Root','/understand/'],['memory','/understand/']
 ];
 const checks=[];
 for(const [query,expected] of queries){
-  const found=await pf.search(query);
+  const found=await pf.search(searchTerms(query));
   const results=await Promise.all(found.results.slice(0,20).map(r=>r.data()));
   const index=results.findIndex(r=>r.url===expected);
   const result=results[index];
@@ -73,7 +74,8 @@ for(const [query,expected] of queries){
   const file=expected.endsWith('.md') ? path.join(dist,expected) : path.join(dist,expected,'index.html');
   const raw=await readFile(file,'utf8');
   const heading=expected.endsWith('.md') ? raw.startsWith('# ') : Boolean(load(raw)('h1').text());
-  checks.push({query,expected,rank:index+1,pass:index>=0 && heading && quantumAnchor && fieldAnchor,title:result?.meta?.title,quantum_anchor:quantumAnchor,...(section ? {section,field_anchor:fieldAnchor} : {})});
+  const studyFirst = expected === '/understand/rattle-r6/' && ['Rattle', 'Radik Rattle', 'Research Lab'].includes(searchTerms(query));
+  checks.push({query,expected,rank:index+1,pass:index>=0 && (!studyFirst || index===0) && heading && quantumAnchor && fieldAnchor,title:result?.meta?.title,quantum_anchor:quantumAnchor,...(section ? {section,field_anchor:fieldAnchor} : {})});
 }
 const disclosureChecks=[];
 const architectureRoute = '/understand/one-request/';

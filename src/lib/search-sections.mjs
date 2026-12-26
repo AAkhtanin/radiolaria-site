@@ -10,3 +10,10 @@ export function selectSearchSections(subResults, query, limit = 4) {
     strongest: Math.max(0, ...(section.weighted_locations || []).map(location => Number(location.balanced_score) || 0)),
   })).sort((a, b) => b.titleMatch - a.titleMatch || b.strongest - a.strongest || a.order - b.order).slice(0, limit).map(item => item.section);
 }
+
+// Accept the study's printed title, a plain keyboard "x" and the common spelling "Ratel".
+export function searchTerms(query) {
+  const name = query.trim();
+  if (/^radik\s*(?:×|x)\s*(?:rattle|ratel)$/i.test(name)) return 'Radik Rattle';
+  return /^ratel$/i.test(name) ? 'Rattle' : name;
+}

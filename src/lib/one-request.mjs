@@ -48,5 +48,5 @@ cards('.architecture-switcher-labels label').each((i, label) => {
   cards(label).replaceWith('<span class="eyebrow">0' + (i + 1) + ' / ' + cards(label).text() + '</span>');
 });
 export const oneRequestUnderstandMarkup = entryMarkup(understandFragment) +
-  '<nav class="architecture-switcher-labels map-directory" aria-label="Three maps of Radiolaria">' +
+  '<nav class="architecture-switcher-labels map-directory" aria-label="Architecture, MultiRoot, mathematics and the Rattle study">' +
   cards('.architecture-switcher-labels').html() + '</nav>';

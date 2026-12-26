@@ -7,7 +7,7 @@ short_answer: "Radiolaria OS is a computing architecture with a working executio
 genre: "Overview"
 sources: [chapter-intent, chapter-workspace, workspace-fields, chapter-wedding, chapter-football, chapter-method, release, t2-w4-keep-raw, t2-w4-mix-raw, t2-w3-capture, t2-airline-report, t2-authoring-result, chapter-time-memory, authoring-how, architecture-lock, airline-showcase, chapter-verification, t2-atlas-readme, chapter-compute, chapter-experience, t2-reuse-checked, t2-experience-ledger, "radik-m224-math"]
 related_pages: [/understand/, /read-with-ai/, /vision/, /demonstrations/workspace/]
-updated_at: "2026-12-22"
+updated_at: "2026-12-26"
 ---
 
 <!-- home-formulas -->

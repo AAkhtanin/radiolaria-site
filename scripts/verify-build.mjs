@@ -230,7 +230,7 @@ await section('Required HTML routes and metadata', async () => {
       }
     } else if (route === atlasBase) {
       const links = $('header .atlas-site-links a').toArray().map(node => $(node).attr('href'));
-      check(links[0] === '/understand/' && links[1] === '/understand/multiroot/', 'The atlas header links to Understand and MultiRoot in order');
+      check(links[0] === '/understand/' && links[1] === '/understand/multiroot/' && links.includes(studyBase), 'Atlas routes to Understand, MultiRoot and Rattle');
       check($('[data-pagefind-body]').length === 1, 'The Core Architecture atlas is included in English search');
       check($('link[rel="alternate"][type="text/markdown"]').attr('href') === atlasBase + 'index.md', 'Core Architecture Markdown is discoverable');
       check($('main .chapter .panel svg.map').length === 31, 'The Core Architecture atlas contains exactly 31 diagrams');
@@ -245,7 +245,7 @@ await section('Required HTML routes and metadata', async () => {
       check($('dialog#zenodo-notice:not([open])').length === 1 && $('#zenodo-notice .archive-close').length === 1 &&
         $('#zenodo-notice .repository-links a').length === 2, `One initially closed notice with release mirrors: ${route}`);
       const navLinks = navigation.find('.primary-navigation a').toArray().map(node => $(node).attr('href'));
-      check(navLinks[0] === '/understand/' && navLinks[1] === '/understand/multiroot/', 'MultiRoot follows Understand in the primary menu', route);
+      check(navLinks[0] === '/understand/' && navLinks[1] === '/understand/multiroot/' && navLinks[2] === studyBase, 'Understand, MultiRoot and Rattle lead the primary menu', route);
     }
     if (contentRoutes.includes(route)) {
       check($('[data-pagefind-body]').length === 1, `Content indexing boundary: ${route}`);
@@ -645,15 +645,24 @@ await section('Evidence, publisher sources, and Workspace verification', async (
     check(pdf.length === brief.bytes && digest(pdf) === brief.sha256 && pdf.subarray(0,5).toString()==='%PDF-','Exact Evidence brief bytes',brief.href);
   }
   const catalogue = html.get('/milestones/').$;
-  check(catalogue('#month-2026-12 .milestone-card').first().find('h3 a').attr('href') === '/milestones/radik-m224/' && catalogue('#month-2026-12 .milestone-card h3 a[href="/milestones/multiroot-evidence/"]').length===1 && catalogue('#month-2026-12 .milestone-card h3 a[href="/milestones/green-r8-rc3-two-macs/"]').length===1 && catalogue('#month-2026-12 .milestone-card h3 a[href="/milestones/gutenberg-ninth-box/"]').length===1 && catalogue(`#month-2026-12 #${round2Milestone.id}`).length===1 && catalogue(`#${round2Milestone.id} h3 a`).attr('href') === round2Milestone.evidenceUrl && catalogue(`#${round2Milestone.id} a[href="${round2Milestone.operatorUrl}"]`).length===1, 'Both R8 stories appear in December and Round 2 retains both links');
+  check(catalogue('#month-2026-12 .milestone-card').first().find('h3 a').attr('href') === studyBase && catalogue('#month-2026-12 .milestone-card').eq(1).find('h3 a').attr('href') === '/milestones/radik-m224/' && catalogue('#month-2026-12 .milestone-card h3 a[href="/milestones/multiroot-evidence/"]').length===1 && catalogue('#month-2026-12 .milestone-card h3 a[href="/milestones/green-r8-rc3-two-macs/"]').length===1 && catalogue('#month-2026-12 .milestone-card h3 a[href="/milestones/gutenberg-ninth-box/"]').length===1 && catalogue(`#month-2026-12 #${round2Milestone.id}`).length===1 && catalogue(`#${round2Milestone.id} h3 a`).attr('href') === round2Milestone.evidenceUrl && catalogue(`#${round2Milestone.id} a[href="${round2Milestone.operatorUrl}"]`).length===1, 'Both R8 stories appear in December and Round 2 retains both links');
   for (const id of ['mill-discovery-choice', 'mill-directory-identity', 'green-linux-seller']) {
     const href = '/milestones/' + id + '/';
     check(catalogue('#month-2026-12 .milestone-card h3 a[href="' + href + '"]').length === 1, 'One December card for ' + id);
     check(html.has(href), 'Compiled story for ' + id);
   }
-  for (const [name,count] of [['All',36],['Radik',21],['Core',15]]) check(catalogue(`button[data-filter="${name}"] span`).text()===String(count),`Milestone count: ${name}`);
+  for (const [name,count] of [['All',37],['Radik',22],['Core',15]]) check(catalogue(`button[data-filter="${name}"] span`).text()===String(count),`Milestone count: ${name}`);
   check(catalogue('a.mr-bookmark[href="/milestones/multiroot-evidence/"]').length === 1, 'Math bookmark points to the same milestone');
   const multiMap = html.get('/understand/multiroot/').$;
+  const study = html.get(studyBase).$;
+  check(html.get('/').$(`.hero-copy a.rattle-feature[href="${studyBase}"]`).length === 1, 'Home features Rattle before the maps');
+  check(multiMap(`.mr-journey a[href="${studyBase}#exp-r5"]`).length === 1 && multiMap(`#network a[href="${studyBase}"]`).length === 1, 'MultiRoot opens R5 and the interactive study');
+  for (const hash of ['study-steps', 'experiments', 'exp-r5']) {
+    check(catalogue(`#radik-rattle a[href="${studyBase}#${hash}"]`).length === 1 && study('#' + hash).length === 1, 'Rattle milestone links to ' + hash);
+  }
+  for (const dest of ['/understand/', '/understand/multiroot/#network', '/milestones/#radik-rattle']) {
+    check(study(`a[href="${dest}"]`).length > 0, 'Rattle links back to ' + dest);
+  }
   check(multiMap('#mr-work #chart0 svg').length === 2 && multiMap('#otlp tbody tr').length === 18, 'MultiRoot includes both pizza diagrams and the 18 recorded spans');
   check(evidencePublic.records.length === 32, '32 evidenced contributions and releases');
   check(evidencePublic.records.filter(r => r.id === 'wimse-pos03-reverse-intact' && r.group === 'records' && !r.head).length === 1,
@@ -748,7 +757,7 @@ await section('Evidence, publisher sources, and Workspace verification', async (
   for (const route of ['/', '/understand/']) {
     const $ = html.get(route).$;
     check(isDeepEqualJSON($('.architecture-switcher-labels article > a').map((_,el)=>$(el).attr('href')).get(),
-      [atlasBase, '/understand/multiroot/#network', mathBase]), 'Three maps with direct links in order: ' + route);
+      [atlasBase, '/understand/multiroot/#network', mathBase, studyBase]), 'Three maps and Rattle with direct links in order: ' + route);
   }
   check(isDeepEqualJSON(await readJSON(path.join(dist,greenR8.metadata_url)),r8Metadata) &&
     await readFile(path.join(dist,greenR8.checksums_url),'utf8') === r8Checksum, 'Preserve the R8 package and checksum');

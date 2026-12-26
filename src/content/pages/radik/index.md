@@ -7,12 +7,12 @@ short_answer: "One shared task. Each owner decides."
 genre: "Application guide"
 sources: ["radik-green-21-3-guide", "radik-green-21-3-rehearsal", "radik-green-field-and-live", "radik-green-21-2-field-purchase", "radik-green-21-2-guide", "radik-green-21-2-report", "radik-m224-math"]
 related_pages: ["/radik/download/", "/radik/play/", "/radik/local/", "/radik/checkpoints/"]
-updated_at: "2026-12-22"
+updated_at: "2026-12-26"
 ---
 
 Give part of a task to someone else. Check their answer. Pick up where you left off. Now change one condition and see whose decision needs another look.
 
-[Explore a decision](/understand/radik-math/#map) · [Try Green for Mac](/understand/radik-math/#try) · [Cite M2.24](/archives/#m224)
+[Explore a decision](/understand/radik-math/#map) · [Try Green for Mac](/understand/radik-math/#try) · [Cite M2.24](/archives/#m224) · [Radik × Rattle · What can a report prove?](/understand/rattle-r6/)
 
 <!-- green-actions -->
 

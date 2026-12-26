@@ -1,4 +1,4 @@
-import { selectSearchSections } from './search-sections.mjs';
+import { selectSearchSections, searchTerms } from './search-sections.mjs';
 const form = document.querySelector('#site-search');
   const query = document.querySelector('#search-query');
   const genre = document.querySelector('#search-genre');
@@ -18,7 +18,7 @@ const form = document.querySelector('#site-search');
     try {
       const path = '/pagefind/pagefind.js';
       api ??= import(/* @vite-ignore */ path);
-      const found = await (await api).search(value, genre.value ? { filters: { genre: genre.value } } : {});
+      const found = await (await api).search(searchTerms(value), genre.value ? { filters: { genre: genre.value } } : {});
       const items = await Promise.all(found.results.slice(0, 20).map(result => result.data()));
       if (request !== sequence) return;
       for (const item of items) {

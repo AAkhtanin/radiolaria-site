@@ -7,13 +7,15 @@ short_answer: "Explore how independent owners work together, then follow four di
 genre: "Explanation"
 sources: ["architecture-lock","chapter-geometry","milestone-source-mr-out","milestone-source-mr-route-field-workflow-py","milestone-source-mr-route-wallet-scene-py","milestone-source-mr-route-purchase-trace-py","milestone-source-mr-route-home-discovery-py","milestone-source-mr-route-outbound-py","milestone-source-mr-route-home-domains-py","milestone-source-4966cc274809cc6f","milestone-source-e3a861bbc98ebcc8","milestone-source-579822df2c0ffa05"]
 related_pages: ["/understand/radik-math/","/milestones/multiroot-evidence/","/understand/one-request/","/milestones/green-21-2-three-macs/","/milestones/green-21-3-live-questions/","/milestones/green-r8-rc3-two-macs/"]
-updated_at: "2026-12-16"
+updated_at: "2026-12-26"
 ---
 
-<div id="mr-work"><nav class="mr-journey" aria-label="Two views and a mathematics milestone">
+<div id="mr-work"><nav class="mr-journey" aria-label="MultiRoot views, mathematics and Rattle">
 <a href="#network" aria-current="location"><span data-mr-art="network-1"></span>Interaction map</a>
 <a href="#radik"><span data-mr-art="network-2"></span>Radik &amp; OTLP</a>
-<a href="/milestones/multiroot-evidence/"><span data-mr-art="network-3"></span>Mathematics <span aria-hidden="true">↗</span></a></nav><section id="network" aria-label="Network"><span class="mr-anchor" id="map-order"></span><span class="mr-anchor" id="map-drs"></span><span class="mr-anchor" id="map-mills"></span><span class="mr-anchor" id="map-inside"></span><span class="mr-anchor" id="map-disclosure"></span>
+<a href="/milestones/multiroot-evidence/"><span data-mr-art="network-3"></span>Mathematics <span aria-hidden="true">→</span></a>
+<a href="/understand/rattle-r6/#exp-r5">Rattle · R5 <span aria-hidden="true">→</span></a></nav><section id="network" aria-label="Network"><span class="mr-anchor" id="map-order"></span><span class="mr-anchor" id="map-drs"></span><span class="mr-anchor" id="map-mills"></span><span class="mr-anchor" id="map-inside"></span><span class="mr-anchor" id="map-disclosure"></span>
+<aside class="mr-proof" aria-label="MultiRoot research"><strong>MultiRoot × Rattle</strong> We used Rattle and AnTT to prove that every allowed sequence of events in our two-case model preserves the rules of each independent case. <a href="/understand/rattle-r6/#exp-r5">Inspect the R5 proof</a> · <a href="/understand/rattle-r6/">Swap the reports</a></aside>
 <div id="multiroot" data-scene="0">
 <div class="map-hd"><p id="sub">A circle is one owner’s decision boundary (Root). Participants share information. Each keeps its own authority.</p><div class="tools">
 <span class="visually-hidden" id="status">Illustrative exchanges</span><button type="button" id="motion" aria-label="Pause motion" aria-pressed="false"><span data-mr-art="network-4"></span></button>

@@ -7,7 +7,7 @@
   <title>One case closes. Which one? | Radik × Rattle · Radiolaria</title>
   <link rel="stylesheet" href="./styles.css">
   <script src="./study.js" defer></script>
-  <noscript><style>#lab, #stage, #journey, #bits, #caption, #bridge, nav a[href="#lab"], nav a[href="#journey"] {display:none}</style></noscript>
+  <noscript><style>#lab, #stage, #journey .timeline, #journey .detail, #bits, #caption, #bridge, nav a[href="#lab"] {display:none}</style></noscript>
 </head>
 <body>
   <header id="top">
@@ -23,8 +23,14 @@
     </nav>
   </header>
   <main data-pagefind-body data-pagefind-filter="genre:Research">
+    <div class="study-paths" role="navigation" aria-label="Related pages">
+      <a href="/understand/">Understand</a>
+      <a href="/understand/multiroot/#network">MultiRoot</a>
+      <a href="/milestones/#radik-rattle">Milestones</a>
+      <a href="#study-steps">16 steps ↓</a>
+    </div>
     <div class="intro">
-      <div class="k">Radik × Rattle &nbsp; / &nbsp; Recovery research</div>
+      <div class="k" data-pagefind-weight="10" data-pagefind-meta="title">Radik × Rattle · Recovery research</div>
       <h1>One case closes. Which one?</h1>
       <p>Imagine two refunds. Both replies passed a check. Only Beta’s result was saved. The caller receives both reports in the right order. Swap them inside the caller. Can the count alone expose the mistake?</p>
     </div>
@@ -97,11 +103,32 @@
       <h2>From a missing reply to a misplaced report</h2>
       <div class="timeline" role="group" aria-label="Research milestones"></div>
       <div class="detail" aria-live="polite" aria-atomic="true"></div>
+      <details id="study-steps">
+        <summary>All 16 research steps · R0 to R6.5</summary>
+        <ol>
+          <li><span>R0</span><div><strong>What are we checking?</strong><p>We pinned the Green M2.24 Mac client and followed a single operation across the caller and the owner. Each keeps a different record.</p></div></li>
+          <li><span>R1</span><div><strong>What survives a lost reply?</strong><p>The same signed reply can coexist with different records at the caller. A restart exposes which one survived.</p></div></li>
+          <li><span>R2</span><div><strong>Can the tool reject a false promise?</strong><p>A control program returned 42. A conflicting promise of 43 failed before execution. Restoring the original brought back 42. This calibrated the tool.</p></div></li>
+          <li><span>R3.1 · P2</span><div><strong>Reopen without acting</strong><p>One extra command escaped on reopening. All 13 answers survived. The proof of silence caught the command. <a href="#exp-p2">View P2</a></p></div></li>
+          <li><span>R3.2 · P1</span><div><strong>Can a finished operation be authorized again?</strong><p>We deliberately reopened permission after a posting. The model caught that change before a second posting occurred. <a href="#exp-p1">View P1</a></p></div></li>
+          <li><span>R3.3 · P3</span><div><strong>Whose reply is this?</strong><p>The parties and amount agreed. The request number differed. A separate check at the write boundary kept the case open. <a href="#exp-p3">View P3</a></p></div></li>
+          <li><span>R3.4 · P4</span><div><strong>What does an empty read allow?</strong><p>An empty result can precede a later posting. Checking status must leave the caller without a new command to send. <a href="#exp-p4">View P4</a></p></div></li>
+          <li><span>R4</span><div><strong>Does the rule hold for a longer history?</strong><p>Induction covers every permitted finite history of the original one-operation model. A separate comparison covered 12,036 transitions. <a href="#exp-r4">View R4</a></p></div></li>
+          <li><span>R5.1</span><div><strong>Can we read each case on its own?</strong><p>For two cases with independent resources, a combined history projects to a valid history for each case. <a href="#exp-r5">View R5</a></p></div></li>
+          <li><span>R5.2</span><div><strong>One case closes. Which one?</strong><p>The combined model and the two-function example both expose a report swap. A correct count can hide the wrong case. <a href="#exp-r5">View R5</a> <a href="#exp-case">View CASE</a></p></div></li>
+          <li><span>R6.1</span><div><strong>What crosses the application boundary?</strong><p>We mapped calls, stored records and observations to model transitions for a selected Mac client path.</p></div></li>
+          <li><span>R6.2</span><div><strong>Do the two readers agree?</strong><p>Controlled stops on either side of a commit exposed what the caller had saved. Home and the history reader disagreed on three of six event orders.</p></div></li>
+          <li><span>R6 refinement</span><div><strong>Which check supported the write?</strong><p>The harness kept the reply outside the buyer’s store. Two rollbacks preceded one commit. The sequential example follows that write. Two separate schedules test overlapping calls. <a href="#exp-attempt">View ATTEMPT</a></p></div></li>
+          <li><span>R6.3</span><div><strong>Can both answers be true?</strong><p>An operation committed between two snapshots. An absence and a later confirmation carried the same logical time.</p></div></li>
+          <li><span>R6.4</span><div><strong>What should happen to late evidence?</strong><p>A laboratory reader kept the absence and linked the later confirmation to its operation. The harness supplied the second read.</p></div></li>
+          <li><span>R6.5</span><div><strong>What reached the ordinary client?</strong><p>A component recovered an already saved confirmation. We could not establish the same path through the ordinary interface. The released client stayed at M2.24.</p></div></li>
+        </ol>
+      </details>
       <details><summary>What changes when we keep a copy?</summary><p>The original graph has 1,611 states and 12,036 transitions. For b ≥ 1 additional presentations, the three sequential profiles have 2,181 + 570b states and 16,281 + 4,314b transitions. The unlimited model reuses states in a loop. With a retained reply and one spare delivery, 33 of 54 rollback destinations allow closure without a new owner read. Repeating local work can leave the posting count unchanged.</p></details>
       <div class="sources"><a href="https://github.com/AAkhtanin/radiolaria-radik/blob/ca8bc506ed6e9c2734a7d3a867a99dd0dcc5c8d4/docs/public/rattle-r6/MILESTONES.md">Study milestones</a><a href="https://github.com/AAkhtanin/radiolaria-radik/blob/ca8bc506ed6e9c2734a7d3a867a99dd0dcc5c8d4/docs/public/rattle-r6/finite/README.md?plain=1#L35-L41">Model size</a><a href="/understand/radik-math/">Mathematics 2.0</a></div>
     </section>
     <section id="experiments" aria-labelledby="xtitle">
-      <div class="k">Research Lab &nbsp; / &nbsp; First public collection</div>
+      <div class="k" data-pagefind-weight="7">Research Lab &nbsp; / &nbsp; First public collection</div>
       <h2 id="xtitle">Eight ways to break a promise</h2>
       <p>Change one line. Leave the contract alone. Can the checker name the broken promise? Open a row to compare the source, the change and the compiler’s reply.</p>
       <div class="xlegend"><span>Six models · Two small examples</span><span>Admitted answers · A → B → A2</span></div>
@@ -137,8 +164,10 @@
         <div class="sources"><a href="https://github.com/AAkhtanin/radiolaria-research-lab/tree/28741b0f49ca11008544979ea01f015b87962d04/models/R4">Source</a> <a href="https://github.com/AAkhtanin/radiolaria-research-lab/blob/28741b0f49ca11008544979ea01f015b87962d04/models/R4/intentional-error.patch">One-line change</a> <a href="https://github.com/AAkhtanin/radiolaria-research-lab/blob/28741b0f49ca11008544979ea01f015b87962d04/models/R4/series/B/theorem.stderr">Diagnostic</a> <a href="https://github.com/AAkhtanin/radiolaria-research-lab/issues/5">Issue 5</a> <a href="https://gitlab.com/radiolaria/research-lab/-/tree/28741b0f49ca11008544979ea01f015b87962d04/models/R4">GitLab</a></div>
       </details>
       <details class="experiment" id="exp-r5">
-        <summary><span class="xkey">R5</span><span>Keep two cases apart</span><span class="xscore">132 → 131 → 132</span></summary>
-        <p>Both receivers kept their promises. The caller applied their reports to the wrong cases. The proof assumes independent resources.</p>
+        <summary><span class="xkey">R5</span><span>MultiRoot · Keep two cases apart</span><span class="xscore">132 → 131 → 132</span></summary>
+        <p>R5 proves that for two cases with independent resources, every allowed joint history projects to a valid history for each case.</p>
+        <p>In the altered program, both receivers kept their promises. The caller swapped their reports and closed the wrong case. The total still matched.</p>
+        <p class="r5-paths"><a href="/understand/multiroot/#network">Explore the MultiRoot network</a> <a href="#case">Try the report swap</a></p>
         <p class="xreason">B failed in answers · <code>assign-returns-clause-attribution</code></p>
         <div class="sources"><a href="https://github.com/AAkhtanin/radiolaria-research-lab/tree/a6c71bd9db76120503b9dab8810c0c9d389e65ff/models/R5">Source</a> <a href="https://github.com/AAkhtanin/radiolaria-research-lab/blob/a6c71bd9db76120503b9dab8810c0c9d389e65ff/models/R5/intentional-error.patch">One-line change</a> <a href="https://github.com/AAkhtanin/radiolaria-research-lab/blob/a6c71bd9db76120503b9dab8810c0c9d389e65ff/models/R5/series/B/theorem.stderr">Diagnostic</a> <a href="https://github.com/AAkhtanin/radiolaria-research-lab/issues/6">Issue 6</a> <a href="https://gitlab.com/radiolaria/research-lab/-/tree/a6c71bd9db76120503b9dab8810c0c9d389e65ff/models/R5">GitLab</a></div>
       </details>

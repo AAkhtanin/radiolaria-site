@@ -51,6 +51,12 @@ const caseInfo = cases.find(c => c.id === page.id);
             <p class="eyebrow">An architecture for continuing work</p>
             <h1 data-pagefind-meta="title">{page.title}</h1>
             <p class="hero-description"><strong>{introduction!.definition}</strong>{introduction!.continuation}</p>
+            <a class="rattle-feature" href="/understand/rattle-r6/">
+              <span class="rattle-kicker">Radik × Rattle <span>Formal verification</span></span>
+              <strong>One case closes. Which one?</strong>
+              <span>Swap two reports. The count stays right, but the wrong case closes.</span>
+              <span class="rattle-cta">See what Rattle caught <span aria-hidden="true">→</span></span>
+            </a>
             <Fragment set:html={homeGreenActions} />
             <p class="reference-status">{greenMetadata}</p>
             <p class="home-understand-link"><Fragment set:html={greenFirstLaunch} /> · <a class="text-link" href="/understand/">Understand Radiolaria</a></p>

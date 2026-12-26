@@ -11,6 +11,7 @@ const entries = await allEntries();
     <p class="eyebrow">Find your next step</p>
     <h1>Site map</h1>
     <p>{policy.labels.sitemapIntro}</p>
+    <p><a href={studyBase}>{studyTitle}</a> · <a href={studyBase + "#exp-r5"}>MultiRoot proof</a> · <a href="/milestones/#radik-rattle">Research milestone</a></p>
     <ul class="sitemap-list">{entries.map(entry => <li><a href={entry.data.route}>{entry.data.title}</a><p>{entry.data.visitor_question}</p></li>)}</ul>
     <h2>Document and tools</h2>
     <ul>

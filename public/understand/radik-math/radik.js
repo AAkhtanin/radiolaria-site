@@ -31,7 +31,7 @@ const ico=(s)=>'<svg aria-hidden="true" class="ico" viewBox="0 0 24 24" stroke="
 const menu={map:"Decision map",math:"Mathematics",formulas:"Formulas",history:"24 chapters",try:"Get started",ai:"For your AI",faq:"FAQ"};
 function shell(which){
  document.documentElement.lang=('en');
- $('toplinks').innerHTML='<a href="/" class="site-home">'+ico('home')+'Home</a><a href="#home"'+(which==='home'?' aria-current="page"':'')+'>Math guide</a><a class="outside" href="'+host+'/understand/one-request/atlas/">'+('Architecture')+' ↗</a><a class="outside" href="'+host+'/understand/multiroot/#network">MultiRoot ↗</a><a href="#try" class="cta">'+('Download')+'</a>';
+ $('toplinks').innerHTML='<a href="/" class="site-home">'+ico('home')+'Home</a><a href="#home"'+(which==='home'?' aria-current="page"':'')+'>Math guide</a><a class="outside" href="'+host+'/understand/one-request/atlas/">'+('Architecture')+' ↗</a><a class="outside" href="'+host+'/understand/multiroot/#network">MultiRoot ↗</a><a href="'+host+'/understand/rattle-r6/">Rattle</a><a href="#try" class="cta">'+('Download')+'</a>';
  $('tabs').innerHTML=Object.entries(menu).map(([k,v])=>'<a href="#'+k+'" '+(k===which?'aria-current="page"':'')+'>'+ico(k)+L(v)+'</a>').join('');
  $('foot').innerHTML='<span>Radiolaria OS · Radik Green M2.24 · '+('Mathematics')+' 2.0-r1</span><span>'+ext(gh+'/releases/tag/green-m2.24','GitHub')+' · '+ext(gl+'/-/releases/green-m2.24','GitLab')+' · <a href="#home">Math guide</a> · <a href="/#rla-home-title">All three maps</a> · <a href="/milestones/radik-m224/">Milestone</a> · <a href="/">Radiolaria OS</a></span>';
 
