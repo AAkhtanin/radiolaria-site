@@ -1116,11 +1116,11 @@
     {
       "id": "aaif-d2-clarification-restart",
       "group": "records",
-      "project": "AAIF Accuracy & Reliability · D2 #22",
-      "status": "External reproduction reported · SQLite",
+      "project": "Agentic AI Foundation (AAIF) · Accuracy & Reliability · D2 #22",
+      "status": "External checks · SQLite restart and receipt swaps",
       "title": "A clarification and a verified answer. Did they belong to the same submission?",
       "summary": "GitGPT-jpg reproduced Andrii Akhtanin’s comparison with SQLite and a real process restart. Both runs recorded a clarification and a verified answer. Moving the clarification between the two submissions left no single submission that met both conditions.",
-      "scope": "Only submission A had a verification receipt. It was synthetic. The test establishes the order of events. Whether the model received or used the clarification remains unknown.",
+      "scope": "In a separate test of Akhtanin’s two receipt swaps, GitGPT-jpg found that all four rejections could carry the wrong reasons while the totals still looked right.",
       "sources": [
         {
           "label": "Read the restart report",
@@ -1158,16 +1158,27 @@
         {
           "label": "Why a rejected input differs from an empty set",
           "url": "https://github.com/aaif/wg-accuracy-and-reliability/issues/22#issuecomment-7884168970"
+        },
+        {
+          "label": "Receipt swaps · External results",
+          "url": "https://github.com/aaif/wg-accuracy-and-reliability/issues/22#issuecomment-8181879970",
+          "placement": "action"
+        },
+        {
+          "label": "Akhtanin’s two permutations and expected results",
+          "url": "https://github.com/aaif/wg-accuracy-and-reliability/issues/22#issuecomment-8147828082"
         }
       ],
-      "reviewed_on": "2026-12-20",
+      "reviewed_on": "2026-12-29",
       "event_date": "2026-12-15",
       "date_basis": "Reproduction reported",
       "details": [
-        "The first worker saved A and was killed. A fresh process reopened SQLite and submitted B with identical answer bytes. Only A received a verification receipt. With the clarification before A, A met both conditions. With it between A and B, neither did. B followed the clarification but remained pending.",
+        "The first worker saved A and was killed. A fresh process reopened SQLite and submitted B with identical answer bytes. Only A received a verification receipt. With the clarification before A, A met both conditions. With it between A and B, neither did. B followed the clarification but remained pending. The event order alone cannot establish whether the model received or used the clarification.",
         "GitGPT-jpg extended a standalone fixture. This result concerns the paired comparison. Rafael’s six-case reproduction on stored instructions is a separate experiment.",
         "On 16 December 2026, Muhammad Usama Sardar confirmed that he had added the retry example to the shared Attestation & Evidence planning document with a link to Akhtanin’s proposal. The proposed exercise asks what a reviewer can reconstruct about an earlier checkpoint from the records retained at the end.",
-        "Liang Rao credits Akhtanin’s simulation in the first paired case of the proposed ARE exchange format. When clarification arrives between A and B, an empty set is a valid result. If a reader substitutes an observation from the other case, the proposal requires the reader to reject that input. Returning an empty set would hide the substitution."
+        "Liang Rao credits Akhtanin’s simulation in the first paired case of the proposed ARE exchange format. When clarification arrives between A and B, an empty set is a valid result. If a reader substitutes an observation from the other case, the proposal requires the reader to reject that input. Returning an empty set would hide the substitution.",
+        "On 29 December, GitGPT-jpg rebuilt the test from the public description. Only the receipt references changed. In both batches, filing each reason under the attempt being evaluated gave 4/4 correct. Filing it under the attempt that supplied the receipt gave 0/4. Each batch then matched the other batch’s expected reasons.",
+        "A simple two-way swap had scored 2/2 even with the wrong key because both rejections had the same reason. The four receipt payloads were identical. Without an independent reference, the reader reported that the source was unknown. This check used a separate fixture. The SQLite restart was not repeated."
       ]
     },
     {
@@ -1844,15 +1855,20 @@
         {
           "label": "IETF Datatracker · WIMSE working group draft",
           "url": "https://datatracker.ietf.org/doc/draft-ietf-wimse-aims/"
+        },
+        {
+          "label": "WIMSE AIMS #196 · Model and attribution",
+          "url": "https://github.com/ietf-wg-wimse/draft-ietf-wimse-aims/issues/196#issuecomment-8124572068"
         }
       ],
-      "reviewed_on": "2026-12-21",
+      "reviewed_on": "2026-12-29",
       "event_date": "2026-12-18",
       "date_basis": "Patch sent",
       "details": [
         "In the recorded run, both orders cost 24 GAME_EUR. The kitchen checked O2 before it accepted O1, so prior use of the confirmation cannot explain the refusal. The run used one computer and game currency.",
         "The proposed example distinguishes a match for the required order, a confirmation for a different order and a confirmation unavailable at decision time. Neither of the last two establishes whether the required order was paid. A match satisfies one prerequisite. The kitchen still has to check authorization, and the ticket itself needs a separate record.",
-        "Songbo also checked what happens when a matching confirmation arrives late. The earlier decision remains indeterminate. The service may make a new decision using the later evidence. This timing check is documented in the discussion, outside the three cases in the patch."
+        "Songbo also checked what happens when a matching confirmation arrives late. The earlier decision remains indeterminate. The service may make a new decision using the later evidence. This timing check is documented in the discussion, outside the three cases in the patch.",
+        "On 27 December, Kai (kkrlstrm) credited Akhtanin’s two orders as the basis for an identical-transfer case in a separate offline model. Counting uses by matching payment details alone can block a second transfer that the user approved separately. The exercise did not run a WIMSE implementation."
       ]
     },
     {
