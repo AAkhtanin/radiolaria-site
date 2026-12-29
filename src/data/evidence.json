@@ -21,7 +21,7 @@
         "note": "Each entry links to its review history or original discussion. Open contributions include proposed changes to drafts and results shared on public mailing lists. See each entry for the date its sources were checked."
       }
     ],
-    "updated_at": "2026-12-23"
+    "updated_at": "2026-12-29"
   },
   "records": [
     {
@@ -81,9 +81,21 @@
         {
           "label": "Bitgrit’s correction notice · 19 Dec 2026",
           "url": "https://github.com/aaif/wg-identity-and-trust/issues/13#issuecomment-7858032746"
+        },
+        {
+          "label": "Bitgrit’s §6 correction notice · 28 Dec 2026",
+          "url": "https://github.com/aaif/wg-identity-and-trust/issues/13#issuecomment-8140005289"
+        },
+        {
+          "label": "Report before the §6 correction · 20 Dec",
+          "url": "https://aaif-direct.bitgrit.net/round2/revisions/final-report-20261220-daa885fe.md"
+        },
+        {
+          "label": "Corrected report · 28 Dec",
+          "url": "https://aaif-direct.bitgrit.net/round2/revisions/final-report-20261228-e9c05553.md"
         }
       ],
-      "reviewed_on": "2026-12-20",
+      "reviewed_on": "2026-12-29",
       "event_date": "2026-12-08",
       "release": "radiolaria-os-reference-g6b6f-v01",
       "revisions": [
@@ -183,7 +195,7 @@
           }
         }
       ],
-      "pdf_note": "The PDF covers the 12:37 UTC update on 10 December. The final report dates Revision 6 to 15:38 UTC that day. Its announcement followed at 15:44 UTC. The timestamp receipt covers the original report of 18 December. On 19 December Bitgrit documented two corrections concerning MintID. The Revision 6 files and the Radiolaria results stayed unchanged. Four separate receipts cover the replay files.",
+      "pdf_note": "The PDF covers the 12:37 UTC update on 10 December. The final report dates Revision 6 to 15:38 UTC that day. Its announcement followed at 15:44 UTC. The timestamp receipt covers the original report of 18 December. On 19 December Bitgrit documented two corrections concerning MintID. The Revision 6 files and the Radiolaria results stayed unchanged. Four separate receipts cover the replay files. On 28 December, Bitgrit brought the summaries in §6 into line with the 11 Revision 6 records. The evidence bundle, measurements and scorecard stayed unchanged.",
       "case_record_format": {
         "summary": "In Case 3, the replay used a supplied time. In Case 5a, RESERVED to CONSUMED describes a local reservation. The final report and the case record agree on not_applicable for the observed in-flight effect. The archived Revision 6 CSV still calls that effect consumed. The report clarifies the distinction without changing the archive. Marc Molas and Andrii Akhtanin reviewed these cases. Vlad Kostitsyn documented the second source for 5a. Format 0.3.1 lets each source carry its own claim and digest. All 49 manifest entries matched. A local validator change initially yielded 11/11. Akhtanin and the maintainer each obtained 8/11 with the published version at cf4ab1f. All 11 unchanged records passed the corrected validator and schema in 0.2.1.",
         "sources": [
@@ -335,6 +347,127 @@
       "event_date": "2026-11-01",
       "date_basis": "Merge of PR #385",
       "details": "PR #385 links three follow-up findings to these four cases. The v0.38.0 release on 22 November is a later snapshot."
+    },
+    {
+      "id": "rattle-coverage-p2",
+      "group": "records",
+      "project": "Rattle community · saromanov/rattle-coverage",
+      "status": "Regression test merged · PR #12",
+      "title": "13 → 13 → 13. Which proof failed?",
+      "summary": "Three Radiolaria runs exported the same 13 entries. The middle run failed a proof in a different module. The maintainer merged Andrii Akhtanin’s example and regression test into rattle-coverage.",
+      "scope": "The test checks how a community tool reports stored results. Restoring the original code in the third run does not show that anyone repaired the failed proof in the second.",
+      "sources": [
+        {
+          "label": "Maintainer’s confirmation",
+          "url": "https://github.com/saromanov/rattle-coverage/pull/12#issuecomment-8152077239"
+        },
+        {
+          "label": "Merged regression test",
+          "url": "https://github.com/saromanov/rattle-coverage/blob/ffd3c4e6c609dfcfeee46e772ff67cbb449702db/tests/radiolaria-p2.sh#L46-L74",
+          "placement": "action"
+        },
+        {
+          "label": "Invitation in the Anthropic Rattle issue",
+          "url": "https://github.com/anthropics/rattle/issues/355#issuecomment-8097406221"
+        },
+        {
+          "label": "Radiolaria contribution · PR #12",
+          "url": "https://github.com/saromanov/rattle-coverage/pull/12"
+        },
+        {
+          "label": "Merge commit",
+          "url": "https://github.com/saromanov/rattle-coverage/commit/ffd3c4e6c609dfcfeee46e772ff67cbb449702db"
+        },
+        {
+          "label": "P2 · One-byte change",
+          "url": "https://github.com/AAkhtanin/radiolaria-research-lab/blob/2e92ffc607b4c96dea4b49e95605eb223021160e/models/P2/intentional-error.patch"
+        }
+      ],
+      "reviewed_on": "2026-12-29",
+      "event_date": "2026-12-28",
+      "date_basis": "Merged",
+      "details": [
+        "In run B, reopening the case returns a send command. The original contract requires silence. The 13 admitted entries come from answers, while the failed obligation belongs to proofs.",
+        "The test reads three saved reports and the failure diagnostic. It expects one rejected variant with no reported follow-up. The merge belongs to the independently maintained rattle-coverage repository."
+      ]
+    },
+    {
+      "id": "openid-aiim-green-reply-uri",
+      "group": "records",
+      "project": "OpenID Foundation · AI Identity Management (AIIM) Community Group",
+      "status": "Two participants checked archived Green records",
+      "title": "The right receipt at the wrong URI",
+      "summary": "Takao Sato swapped two files in each of two Radiolaria datasets. The receipt IDs still matched in all six pairs of addresses. Jason Wang separately checked all six files. Each reply matched the signed lookup inside its file.",
+      "scope": "Moving the whole file moves the lookup and reply together. Sato detected the swap in all six pairs by comparing each lookup with an independent record of what belonged at that address.",
+      "sources": [
+        {
+          "label": "Takao Sato · Six pairs of URIs",
+          "url": "https://lists.openid.net/pipermail/openid-aiim/Week-of-Mon-20261228/000373.html"
+        },
+        {
+          "label": "Jason Wang · Six files",
+          "url": "https://lists.openid.net/pipermail/openid-aiim/Week-of-Mon-20261228/000375.html",
+          "placement": "action"
+        },
+        {
+          "label": "Andrii Akhtanin’s exercise",
+          "url": "https://lists.openid.net/pipermail/openid-aiim/Week-of-Mon-20261228/000367.html"
+        },
+        {
+          "label": "Green files and reading instructions",
+          "url": "https://github.com/AAkhtanin/radiolaria-experiments/blob/bea3cd0c3d13573ea90ba4fc417ff13f8d7192db/experiments/green-346/README.md#L33-L49"
+        },
+        {
+          "label": "How the two checks fit together",
+          "url": "https://lists.openid.net/pipermail/openid-aiim/Week-of-Mon-20261228/000387.html"
+        }
+      ],
+      "reviewed_on": "2026-12-29",
+      "event_date": "2026-12-28",
+      "date_basis": "Checks reported",
+      "details": [
+        "Each run contains three status exchanges. Two different lookups for order B return the same original receipt. Swapping those files preserves the receipt IDs and the link between each bank reply and its own lookup.",
+        "The participants examined published test records. The exercise covers file placement and request matching. It does not test a live payment service or establish OpenID certification."
+      ]
+    },
+    {
+      "id": "open-rattle-observer-replay",
+      "group": "records",
+      "project": "Open Rattle community · Discussion #456",
+      "status": "External check of the published Radik graph",
+      "title": "Two perfect scores hide three lost confirmations",
+      "summary": "Two ways of encoding replies each scored 8 out of 8. Bayram Eker replayed the published graph and counted the individual transitions that could establish a posting. One encoding preserved all 11. The other preserved only 8.",
+      "scope": "The score asks whether some future reply could establish the posting from a given state. Eker also checked whether that reply could still arrive after the actual sequence of events.",
+      "sources": [
+        {
+          "label": "Bayram Eker’s replay",
+          "url": "https://github.com/openrattleorg/rattle/discussions/456#discussioncomment-20845216"
+        },
+        {
+          "label": "Read the observation table",
+          "url": "https://github.com/AAkhtanin/radiolaria-radik/blob/ca8bc506ed6e9c2734a7d3a867a99dd0dcc5c8d4/docs/public/rattle-r6/finite/RETENTION.md#L7-L43",
+          "placement": "action"
+        },
+        {
+          "label": "Original Radiolaria contribution",
+          "url": "https://github.com/openrattleorg/rattle/discussions/456#discussioncomment-20772920"
+        },
+        {
+          "label": "Published state graphs",
+          "url": "https://github.com/AAkhtanin/radiolaria-radik/blob/ca8bc506ed6e9c2734a7d3a867a99dd0dcc5c8d4/docs/public/rattle-r6/finite/automata.json"
+        },
+        {
+          "label": "Radiolaria follow-up · Restart checks",
+          "url": "https://github.com/openrattleorg/rattle/discussions/456#discussioncomment-20866611"
+        }
+      ],
+      "reviewed_on": "2026-12-29",
+      "event_date": "2026-12-28",
+      "date_basis": "Replay reported",
+      "details": [
+        "With encoding 0001, a reply matching the request at tick 20 looks like an unrelated reply. Eker checked the exits from state 78. A different match at tick 60 could settle the question from state 67, but it cannot follow the match that already arrived.",
+        "On 29 December Radiolaria added a separate restart example using WitnessPlan and Python. Eker’s earlier check concerns the published graph. Neither result establishes behaviour of a deployed service."
+      ]
     },
     {
       "id": "webml-evals-order-and-rounding",
@@ -508,17 +641,22 @@
       "id": "intra-approval-recipient-scope",
       "group": "records",
       "project": "IETF Datatracker · Individual Internet-Draft by Sardar et al.",
-      "status": "Revision 72 · Recipient scope and delivery attempts in §14.4",
+      "status": "Revision 73 · Recipient scope, execution limits and delivery in §14.4",
       "title": "Who can receive the document after the group changes?",
       "summary": "A new group member has permission to read a document. Approval for a fixed list of recipients still excludes the newcomer. If the reviewer explicitly approved the group as it stands at delivery, joining the group alone need not trigger another review. At the last opportunity to stop delivery, the service should check both the scope of approval and each recipient’s current access rights.",
-      "scope": "Andrii Akhtanin asked the authors to include the recipient example in §14.4 (PR #62). He also approved Mikhail Sergeev’s clarification in PR #69. A service can confirm delivery even if it cannot identify the successful attempt.",
+      "scope": "At Andrii Akhtanin’s request, the authors included the recipient example in PR #62. In PR #77 they adopted his wording on execution limits. By default, one approval covers at most one execution across all attempts and paths combined.",
       "sources": [
         {
-          "url": "https://datatracker.ietf.org/doc/html/draft-intra-handshake-fail-72#section-14.4-5",
+          "url": "https://datatracker.ietf.org/doc/html/draft-intra-handshake-fail-73#section-14.4-5",
           "label": "Recipient scope · §14.4, ¶5"
         },
         {
-          "url": "https://datatracker.ietf.org/doc/html/draft-intra-handshake-fail-72#section-14.4-10",
+          "label": "Execution limit · ¶4",
+          "url": "https://datatracker.ietf.org/doc/html/draft-intra-handshake-fail-73#section-14.4-4",
+          "placement": "action"
+        },
+        {
+          "url": "https://datatracker.ietf.org/doc/html/draft-intra-handshake-fail-73#section-14.4-10",
           "label": "Delivery attempts · ¶10",
           "placement": "action"
         },
@@ -548,25 +686,54 @@
         },
         {
           "label": "Akhtanin’s approval of PR #69",
-          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/69#pullrequestreview-6436945253",
-          "placement": "action"
+          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/69#pullrequestreview-6436945253"
         },
         {
           "label": "Maintainer’s decision after five approvals",
           "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/69#issuecomment-7909329494"
         },
         {
+          "label": "PR #77 · Akhtanin’s proposed wording",
+          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/77#pullrequestreview-6477222048"
+        },
+        {
+          "label": "Kyle June confirms the change",
+          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/77#issuecomment-7992533328"
+        },
+        {
+          "label": "Akhtanin’s approval of PR #77",
+          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/77#pullrequestreview-6506473610"
+        },
+        {
+          "label": "PR #77 · Decision after five approvals",
+          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/77#issuecomment-8070903461"
+        },
+        {
+          "label": "PR #77 · Merged wording",
+          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/blob/27fdfe0bc2ef6c611d30901d151bedb550fe6ee7/draft-intra-handshake-fail.md?plain=1#L1499-L1500"
+        },
+        {
           "label": "IETF Datatracker · Document status and authors",
           "url": "https://datatracker.ietf.org/doc/draft-intra-handshake-fail/"
+        },
+        {
+          "url": "https://datatracker.ietf.org/doc/html/draft-intra-handshake-fail-72#section-14.4-5",
+          "label": "Revision 72 · Recipient scope · §14.4, ¶5"
+        },
+        {
+          "url": "https://datatracker.ietf.org/doc/html/draft-intra-handshake-fail-72#section-14.4-10",
+          "label": "Revision 72 · Delivery attempts · ¶10"
         }
       ],
-      "reviewed_on": "2026-12-22",
+      "reviewed_on": "2026-12-29",
       "event_date": "2026-12-18",
       "date_basis": "PR #62 merged",
       "details": [
-        "At Andrii Akhtanin’s request, the authors incorporated the example from the description of PR #62 into §14.4 of draft-intra-handshake-fail. The example first appeared in revision 71 on 18 December 2026. Revision 72 retains it in paragraph 5.",
+        "The recipient example first appeared in revision 71 on 18 December 2026. Revision 73 retains it in §14.4, paragraph 5.",
         "A member can also lose access without leaving the group. If the service cannot establish both conditions for a recipient, the draft calls for withholding the document from that recipient.",
-        "The authors merged PR #69 on 21 December after five approvals, including Akhtanin’s. Paragraph 10 of revision 72 distinguishes an unknown delivery outcome from uncertainty about the path or attempt. When delivery itself remains unknown, the draft calls for escalation and prohibits a retry.",
+        "A delayed duplicate can return a recorded status without executing the action again. Conversely, two paths can each see an unused approval. The execution limit applies across both paths. Each further execution requires fresh approval unless the reviewer explicitly authorized repetition and that execution stays within the approved limits.",
+        "Kyle June accepted Akhtanin’s two sentences in PR #77. The authors merged the change on 25 December 2026 after five approvals, including Akhtanin’s. Both sentences appear in revision 73, §14.4, paragraph 4.",
+        "On 21 December, the authors merged Mikhail Sergeev’s clarification in PR #69 after five approvals, including Akhtanin’s. A service can confirm delivery even if it cannot identify the successful attempt. When delivery itself remains unknown, paragraph 10 calls for recording the uncertainty, escalating and withholding any retry.",
         "The review history documents Akhtanin’s role. The authors submitted this draft in an individual capacity. Publication does not establish IETF endorsement or implementation by a service."
       ]
     },
@@ -1041,12 +1208,25 @@
     {
       "id": "agentproto-mailbox-reply-correlation",
       "group": "records",
-      "project": "IETF Datatracker · Justin Kintzele’s LoRa mailbox",
-      "status": "Individual Internet-Draft · Revisions 01 and 02",
+      "project": "IETF Datatracker · Justin Kintzele’s LoRa mailbox draft",
+      "status": "Individual Internet-Draft · Revisions 01–03",
       "title": "Does the reply match the request?",
-      "summary": "Justin Kintzele credits Andrii Akhtanin (Radiolaria) for a test that swaps replies between requests and for identifying a consistency check between a retry flag and the signed status code.",
-      "scope": "Appendix C of revision 02 credits both contributions. The author submitted the draft to AgentProto in an individual capacity.",
+      "summary": "A gateway refuses a request. Before the refusal arrives, the client sends the same request again. If policy has changed, the second copy may have run. Even a genuine refusal for the first copy leaves the second outcome open.",
+      "scope": "In revision 03, Justin Kintzele credits Andrii Akhtanin (Radiolaria) for identifying this case, checking retrieval replies and extending the rules for keeping a result when replies arrive out of order.",
       "sources": [
+        {
+          "label": "Author credit · Appendix C",
+          "url": "https://datatracker.ietf.org/doc/html/draft-kintzele-agentproto-lora-idempotent-mailbox-03#appendix-C-3"
+        },
+        {
+          "label": "Delayed refusal · §3.2",
+          "url": "https://datatracker.ietf.org/doc/html/draft-kintzele-agentproto-lora-idempotent-mailbox-03#section-3.2-19",
+          "placement": "action"
+        },
+        {
+          "label": "Tied replies · §3.5",
+          "url": "https://datatracker.ietf.org/doc/html/draft-kintzele-agentproto-lora-idempotent-mailbox-03#section-3.5-8"
+        },
         {
           "label": "Read the credit in revision 02 · Appendix C",
           "url": "https://datatracker.ietf.org/doc/html/draft-kintzele-agentproto-lora-idempotent-mailbox-02#appendix-C-2"
@@ -1057,8 +1237,7 @@
         },
         {
           "label": "View revision 01 on IETF Datatracker",
-          "url": "https://datatracker.ietf.org/doc/draft-kintzele-agentproto-lora-idempotent-mailbox/01/",
-          "placement": "action"
+          "url": "https://datatracker.ietf.org/doc/draft-kintzele-agentproto-lora-idempotent-mailbox/01/"
         },
         {
           "label": "Check the retry flag",
@@ -1077,11 +1256,12 @@
           "url": "https://datatracker.ietf.org/doc/html/draft-kintzele-agentproto-lora-idempotent-mailbox-02#section-3.8-2.6"
         }
       ],
-      "reviewed_on": "2026-12-21",
+      "reviewed_on": "2026-12-29",
       "event_date": "2026-12-13",
       "date_basis": "Revision 01 published",
       "details": [
-        "Revision 01 appeared on 13 December 2026. Revision 02, dated 19 December, retains the credit for the B1-6 swapped-reply test and the consistency check. Section 3.8 requires a verifier to derive retry_safe from the signed status_code and check any value supplied in the JSON record."
+        "Revision 01 appeared on 13 December 2026. Revision 02, dated 19 December, retains the credit for the B1-6 swapped-reply test and the consistency check. Section 3.8 requires a verifier to derive retry_safe from the signed status_code and check any value supplied in the JSON record.",
+        "Revision 03, dated 28 December 2026, also credits Akhtanin for the swapped-reply test and the check that the retry flag agrees with the signed refusal. When the execution sequence and issue time tie, a delayed reply must not displace a stronger result already held by the client. The draft is an individual submission."
       ]
     },
     {
@@ -1117,12 +1297,37 @@
     {
       "id": "ap2-local-controls",
       "group": "records",
-      "project": "Agent Payments Protocol (AP2) · Sample discussion #346",
-      "status": "Contributor report · Local tests",
+      "project": "Agent Payments Protocol (AP2) · Discussion #346 · BotVow adapter",
+      "status": "Local controls · BotVow PR #63 merged",
       "title": "Preserving outcomes across payment retries",
-      "summary": "An AP2 sample contributor reported running 50 focused Radiolaria checks. Retained results survived revisions without repeating the original mock effect. The contributor separately published seven offline controls for the AP2 sample.",
-      "scope": "Local samples and mock effects. The seven controls document existing behaviour before the proposed payment identity change.",
+      "summary": "After a lookup outage, two cases carry the same status. In one, the debit and receipt are still unconfirmed. In the other, only the receipt is unconfirmed. At Andrii Akhtanin’s suggestion, BotVow added a column named “open” to show the difference.",
+      "scope": "BotVow implemented the change in its own offline adapter. Its regression test compares the table with the JSON output across 45 cases. These are synthetic examples, with no real payments or AP2 conformance assessment.",
       "sources": [
+        {
+          "label": "BotVow implementation · PR #63",
+          "url": "https://github.com/Santiago1971/botvow/pull/63"
+        },
+        {
+          "label": "Original suggestion · AP2 #346",
+          "url": "https://github.com/google-agentic-commerce/AP2/issues/346#issuecomment-8146840367",
+          "placement": "action"
+        },
+        {
+          "label": "Maintainer’s confirmation and sample output",
+          "url": "https://github.com/google-agentic-commerce/AP2/issues/346#issuecomment-8147165482"
+        },
+        {
+          "label": "Test for all 45 rows",
+          "url": "https://github.com/Santiago1971/botvow/blob/36c6c89d7be34144c3df5952ea90caef488d7711/tests/test_ap2_346_adapter.py#L238-L259"
+        },
+        {
+          "label": "Three lookup cases · 27 Dec",
+          "url": "https://github.com/Santiago1971/botvow/blob/c7d0f44bd70e276ef7e54c0d150d38013798407e/tests/test_ap2_346_adapter.py#L178-L191"
+        },
+        {
+          "label": "Initial BotVow report",
+          "url": "https://github.com/google-agentic-commerce/AP2/issues/346#issuecomment-8117778682"
+        },
         {
           "label": "Read the run report",
           "url": "https://github.com/google-agentic-commerce/AP2/issues/346#issuecomment-6596285596"
@@ -1160,12 +1365,15 @@
           "url": "https://github.com/google-agentic-commerce/AP2/issues/346#issuecomment-7967421172"
         }
       ],
-      "reviewed_on": "2026-12-23",
+      "reviewed_on": "2026-12-29",
       "event_date": "2026-11-03",
       "details": [
+        "An AP2 sample contributor reported running 50 focused Radiolaria checks. Retained results survived revisions without repeating the original mock effect. The contributor separately published seven offline controls documenting existing behaviour in the AP2 sample.",
         "In a separate Radik example, a signed reply for operation B listed debits for A and B. The enclosed receipt belonged only to B. A’s debit was visible while A’s receipt was still missing.",
         "On 17 December, VoiceScapee agreed that a later lookup outage alone cannot erase a debit already verified for the same operation. Without earlier evidence, even use of the mandate can remain unknown.",
-        "On 22 December, VoiceScapee agreed to test two versions of the 10:15 lookup in January. With no prior evidence, the question is whether the mandate was used. With use and debit already confirmed, only the receipt remains open. The plan is to publish the open questions before and after each check, including any disagreements."
+        "On 22 December, VoiceScapee agreed to test two versions of the 10:15 lookup in January. With no prior evidence, the question is whether the mandate was used. With use and debit already confirmed, only the receipt remains open. The plan is to publish the open questions before and after each check, including any disagreements.",
+        "On 27 December, BotVow reported an offline test for the two lookup outages Akhtanin described. BotVow added a third case in which only use of the mandate is confirmed. All three cases stay on hold and create no new receipt.",
+        "On 28 December, BotVow merged PR #63. The two cases with prior evidence share the same label, prior_evidence_retained. The open column shows which facts the caller still needs to establish. The 45 rows belong to BotVow’s test set."
       ]
     },
     {
@@ -1304,11 +1512,11 @@
     {
       "id": "aaif-ticket-attribution",
       "group": "records",
-      "project": "AAIF Observability & Traceability · #82",
-      "status": "Reproduced by the fixture author",
+      "project": "Agentic AI Foundation (AAIF) · Observability & Traceability #82 · Kyvvu demo",
+      "status": "Author replay · Kyvvu example updated in PR #18",
       "title": "Which action created the ticket?",
       "summary": "Only one of two actions had a creation receipt. The SQLite fixture author reproduced Andrii Akhtanin’s fourth case and reversed the order of the service spans. In both orders, the reader attributed ticket T-2048 to P3. P1’s result remained unconfirmed.",
-      "scope": "The export confirms what P3 created. It contains no record of approval for P3.",
+      "scope": "The export establishes who created the ticket. Approval is a separate question. Kyvvu updated its example to distinguish an action from each attempt to execute it.",
       "sources": [
         {
           "label": "Read the reproduction report",
@@ -1361,15 +1569,51 @@
         {
           "label": "What the separate reader checked",
           "url": "https://github.com/eberhardtj/agent-behavioral-history/blob/6dc10322a245ec4303bf827cd0d2c60d1c60e14a/observability-evidence/assessments/kyvvu-stock-enhanced/README.md#L49-L60"
+        },
+        {
+          "label": "Akhtanin’s comparison of the two refusals",
+          "url": "https://github.com/aaif/wg-observability-and-traceability/issues/82#issuecomment-7988925061"
+        },
+        {
+          "label": "Kyvvu PR #18 · Merged example and attribution",
+          "url": "https://github.com/Kyvvu/shadi-kyvvu-demo/pull/18",
+          "placement": "action"
+        },
+        {
+          "label": "Maintainer’s explanation of the corrected example",
+          "url": "https://github.com/aaif/wg-observability-and-traceability/issues/82#issuecomment-7990208431"
+        },
+        {
+          "label": "Which export version the comparison used",
+          "url": "https://github.com/aaif/wg-observability-and-traceability/issues/82#issuecomment-7990580970"
+        },
+        {
+          "label": "Corrected standard export · P1 retry",
+          "url": "https://github.com/Kyvvu/shadi-kyvvu-demo/blob/b76c37fdfebc7ca1b02be61e538b764e23db81e8/examples/aaif-ticket-service/cases/approved-receipt-once/records.otlp.json#L368-L410"
+        },
+        {
+          "label": "Corrected standard export · P3",
+          "url": "https://github.com/Kyvvu/shadi-kyvvu-demo/blob/b76c37fdfebc7ca1b02be61e538b764e23db81e8/examples/aaif-ticket-service/cases/refused/records.otlp.json#L241-L283"
+        },
+        {
+          "label": "SDK issue #93 closed without a change",
+          "url": "https://github.com/Kyvvu/kyvvu-integrations/issues/93#issuecomment-7990199032"
+        },
+        {
+          "label": "Joanne’s choice of reference · 27 Dec",
+          "url": "https://github.com/aaif/wg-observability-and-traceability/issues/82#issuecomment-8117054536"
         }
       ],
-      "reviewed_on": "2026-12-23",
+      "reviewed_on": "2026-12-29",
       "event_date": "2026-12-11",
       "details": [
         "The fourth export adds P3’s creation receipt to a case where P1’s receipt is missing. Both actions belong to the same tenant. P2’s update still refers to T-1042. The fixture author checked this synthetic export with a local reader.",
         "In a follow-up, another contributor checked nine synthetic Radiolaria exports with a separate reader. In one export, P1 and P4 proposed the same destination. Only P1 had a recorded approval. P4’s approval remained unknown, and the export showed no submission for P4.",
         "On 16 and 17 December, Joanne used the supplied P4 reader and @niejingchuan used a separate reader. Both reported consistent results across 108 span orderings. Removing the gate record left two histories with byte-identical inputs. Both yielded the same answer about approval, which remained unknown.",
-        "On 23 December, Joanne reported reproducing all nine P4 rows across 108 span orderings with a separate reader. The identical pair counted once, giving eight distinct P4 inputs. In a separate test, all eight answers about ticket creation matched the expected results for eight saved Kyvvu exports."
+        "On 23 December, Joanne reported reproducing all nine P4 rows across 108 span orderings with a separate reader. The identical pair counted once, giving eight distinct P4 inputs. She also read eight saved Kyvvu exports from commit f12596c. All eight answers about ticket creation matched the expected results. Those files predate the change below.",
+        "Andrii Akhtanin pointed out that the P1 retry and P3 both showed “blocked” for different reasons. In the earlier example, the retry reused a call ID. The SDK stopped it before policy evaluation. The approval policy blocked P3.",
+        "Kyvvu merged PR #18 on 23 December 2026. The example now keeps P1 as the action reference and gives its calls separate IDs, P1-1 and P1-2. Approval covers P1-1. The standard export shows the policy decision and reason for blocking both P1-2 and P3. The maintainer reported unchanged ticket outcomes on the regenerated cases. The fix was in the example. The SDK did not change.",
+        "On 27 December, Joanne selected the version from PR #18 as the reference for a proposed comparison with Goose. Her earlier check used the previous files."
       ]
     },
     {
@@ -1417,6 +1661,50 @@
         "The published pilot contains 12 trials. Interface A supplies the first-page comparison. Interfaces C and D supply the paired answers. Liang Rao reported the experiment in AAIF Accuracy & Reliability #22.",
         "Separate research follow-up. The draft ARE 2027 inventory cites Radiolaria’s independent Python reader and a wrong-answer control for candidate study ER-003. The reader matched eight published outcomes. In the additional case, delivery was timely even though the answer was wrong. This reference concerns the earlier check and carries no new model runs."
       ]
+    },
+    {
+      "id": "aaif-attestation-report-pairing",
+      "group": "open",
+      "project": "Agentic AI Foundation (AAIF) · Attestation & Evidence · PR #14",
+      "status": "Open PR · Example credited in the proposed text",
+      "title": "Both rejections are right. Both cite the wrong evidence.",
+      "summary": "In a worked example, two orders each receive a duplicate refund. Swapping the verdicts between early and late exports leaves the totals intact. Both rejections still agree with the complete ledger, but each now cites an export showing only one refund.",
+      "scope": "DSHCorrectover recomputed the two rows. The PR author checked the four cases by hand and added the reporting example with credit to Andrii Akhtanin. The proposal remains under review.",
+      "sources": [
+        {
+          "label": "Credited example in the proposed text",
+          "url": "https://github.com/KomalSrinivasan/wg-attestation-and-evidence/blob/9e281ff0f2aedbb067e5c5bf07d78faeeb268862/contributions/evaluation-record-worked-cases.md?plain=1#L28-L39"
+        },
+        {
+          "label": "PR author’s confirmation",
+          "url": "https://github.com/aaif/wg-attestation-and-evidence/pull/14#issuecomment-8181399977",
+          "placement": "action"
+        },
+        {
+          "label": "Original example",
+          "url": "https://github.com/aaif/wg-attestation-and-evidence/pull/14#issuecomment-8151547986"
+        },
+        {
+          "label": "Second participant’s calculation",
+          "url": "https://github.com/aaif/wg-attestation-and-evidence/pull/14#issuecomment-8152191924"
+        },
+        {
+          "label": "Proposed one-to-one check",
+          "url": "https://github.com/KomalSrinivasan/wg-attestation-and-evidence/blob/9e281ff0f2aedbb067e5c5bf07d78faeeb268862/docs/accuracy-and-reliability-half-page.md?plain=1#L25"
+        },
+        {
+          "label": "Current pull request",
+          "url": "https://github.com/aaif/wg-attestation-and-evidence/pull/14"
+        }
+      ],
+      "reviewed_on": "2026-12-29",
+      "event_date": "2026-12-29",
+      "date_basis": "Added to the proposal",
+      "details": [
+        "The first order has postings in slots 1 and 2. The second has postings in slots 2 and 3. A window containing two postings establishes a duplicate. A window containing only one cannot exclude another outside the window.",
+        "In the synthetic example, the report pairs exports in submission order with verdicts in completion order. The proposed check matches every report entry to the evaluator’s original run, criterion, evidence digest, time window and verdict."
+      ],
+      "head": "9e281ff0f2aedbb067e5c5bf07d78faeeb268862"
     },
     {
       "id": "eagf-q17-signing-authority",

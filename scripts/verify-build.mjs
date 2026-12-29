@@ -664,7 +664,7 @@ await section('Evidence, publisher sources, and Workspace verification', async (
     check(study(`a[href="${dest}"]`).length > 0, 'Rattle links back to ' + dest);
   }
   check(multiMap('#mr-work #chart0 svg').length === 2 && multiMap('#otlp tbody tr').length === 18, 'MultiRoot includes both pizza diagrams and the 18 recorded spans');
-  check(evidencePublic.records.length === 32, '32 evidenced contributions and releases');
+  check(evidencePublic.records.length === 36, '36 evidenced contributions and releases');
   check(evidencePublic.records.filter(r => r.id === 'wimse-pos03-reverse-intact' && r.group === 'records' && !r.head).length === 1,
     'POS-03 retains its original anchor as a merged profile control');
   const webml = evidencePublic.records.filter(r => r.id === 'webml-evals-order-and-rounding');
@@ -672,8 +672,8 @@ await section('Evidence, publisher sources, and Workspace verification', async (
     webml[0].event_date === '2026-12-23' && webml[0].date_basis === 'Merged' &&
     webml[0].sources.some(s => s.url === 'https://github.com/webmachinelearning/built-in-ai-evals/commit/f9aa62f996b11e0041f0ea0ff5794bc3d4517ded'),
     'WebML #1 keeps one anchor with the merged evaluator and test sources');
-  check(isDeepEqualJSON(evidencePublic.page.groups.map(g => evidencePublic.records.filter(r => r.group === g.id).length), [3,22,7]),
-    'Evidence groups contain three highlights, twenty-two records and seven open contributions');
+  check(isDeepEqualJSON(evidencePublic.page.groups.map(g => evidencePublic.records.filter(r => r.group === g.id).length), [3,25,8]),
+    'Evidence groups contain three highlights, twenty-five records and eight open contributions');
   const $md = markdown.get(route+'index.md').$;
   for (const view of [$,$md]) {
     check(view('.evidence-record').length === evidencePublic.records.length &&
