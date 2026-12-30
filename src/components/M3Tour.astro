@@ -1,0 +1,44 @@
+---
+import { frames, base, tour, comparison, pathFor } from '../lib/m3-preview.mjs';
+---
+<section id="screens" class="m3-section">
+  <p class="m3-label">14 recorded screens · Mac and Ubuntu</p>
+  <h2>Same fee. Two different answers.</h2>
+  <p>Compare screens 2 and 3. At 52 the supplier’s answer changes the price. The operating system does not.</p>
+  <div class="m3-gallery">
+    {frames.map((frame,i)=><figure id={'screen-'+(i+1)} data-screen={i}>
+      <a href={base+frame.file} target="_blank" rel="noopener" aria-label={'Enlarge screen '+(i+1)+' in a new tab'}>
+        <img src={base+frame.file} alt={frame.platform+' · '+frame.caption+'. '+frame.text} width={frame.width} height={frame.height} loading="lazy" />
+      </a>
+      <figcaption>
+        <span class="m3-label">{frame.platform} · {i+1} / 14</span>
+        <h3>{frame.caption}</h3><p>{frame.text}</p>
+        <a href={base+frame.file} target="_blank" rel="noopener">Full screen ↗</a>
+      </figcaption>
+    </figure>)}
+  </div>
+  <div hidden id="m3-frames" class="m3-options" role="group" aria-label="Show a recorded screen">
+    {frames.map((f,i)=><button type="button" aria-label={'Screen '+(i+1)+' · '+f.caption} data-frame={i}>{i+1}</button>)}
+  </div>
+  <p class="m3-foot">Actual training screens, cropped and resized with local identifiers masked. Separate recorded cases. The controls on this page do not operate these windows.</p>
+</section>
+<section class="m3-section" id="risk">
+  <p class="m3-label">Separate lesson · Risk review at 5</p>
+  <h2>Did you agree to pay for the answer?</h2>
+  <p>X cannot serve Rye. The buyer has one free coverage receipt. The next question costs two training units and needs your permission.</p>
+  <div class="m3-flow" hidden>
+    <div role="status" aria-atomic="true">
+      <p class="m3-label" id="risk-state"></p><h3 id="risk-title" tabindex="-1"></h3>
+      <p id="risk-text"></p><dl id="risk-counts"></dl>
+    </div>
+    <div class="m3-options" id="risk-actions"></div>
+  </div>
+  <p>Declining keeps the free receipt. A missing reply after one send leaves 2 held, 0 paid. One permitted read of the original can settle the charge once. If the original stays missing, 2 remain held. Do not resend.</p>
+  <p><strong>Saved case:</strong> Risk at 5. <strong>Next decision:</strong> G4 at 51. Editing the next form does not rewrite the saved case. Compare screens 10–14.</p>
+  <details><summary>What did the two systems agree on?</summary><p>{comparison}</p></details>
+  <a href={pathFor('D2')}>D2 · One receipt, three buyer outcomes →</a>
+</section>
+<section class="m3-section" id="tour">
+  <h2>The lesson in eight steps</h2>
+  <ol class="m3-tour">{tour.map(([label,text,target])=><li><a href={'#'+target}>{label}</a><p>{text}</p></li>)}</ol>
+</section>

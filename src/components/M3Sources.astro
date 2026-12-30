@@ -1,0 +1,10 @@
+---
+interface Props { urls: string[]; label: string; action?: boolean }
+const { urls, label, action = false } = Astro.props;
+---
+<span class:list={['m3-pair',{ 'm3-direct':action }]}>
+  {!action && <span>{label} </span>}
+  <a href={urls[0]} aria-label={label + ' · GitHub'}>{action ? label : 'GitHub'}</a>
+  <span aria-hidden="true"> · </span>
+  <a href={urls[1]} aria-label={label + ' · GitLab'}>{action ? 'GitLab mirror' : 'GitLab'}</a>
+</span>

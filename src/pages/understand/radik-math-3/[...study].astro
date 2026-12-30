@@ -1,0 +1,8 @@
+---
+import GreenPreview from '../../../components/GreenPreview.astro';
+import { base, pathFor, ids } from '../../../lib/m3-preview.mjs';
+export function getStaticPaths() {
+  return ids.map(id => ({ params: { study: pathFor(id).slice(base.length,-1) || undefined }, props: { id } }));
+}
+---
+<GreenPreview id={Astro.props.id} />

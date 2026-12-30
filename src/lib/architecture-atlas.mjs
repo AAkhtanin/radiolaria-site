@@ -154,7 +154,7 @@ export async function emitArchitecture(dir, policy) {
   ]);
   await mkdir(dest, { recursive: true });
   await Promise.all([
-    writeFile(new URL('index.html', dest), html.replace('</head>', links + '</head>').replace('MultiRoot</a></nav>', 'MultiRoot</a><a class="opt" href="/understand/radik-math/">Mathematics 2.0</a><a class="opt" href="/understand/rattle-r6/">Rattle</a></nav>')),
-    writeFile(new URL('index.md', dest), markdown),
+    writeFile(new URL('index.html', dest), html.replace('</head>', links + '</head>').replace('MultiRoot</a></nav>', 'MultiRoot</a><a class="opt" href="/understand/radik-math/">Mathematics 2.0</a><a class="opt" href="/understand/rattle-r6/">Rattle</a><a class="opt" href="/understand/radik-math-3/">Mathematics 3.0</a></nav>')),
+    writeFile(new URL('index.md', dest), markdown + '\n\n[Green M3.0 Preview 1](/understand/radik-math-3/)\n'),
   ]);
 }

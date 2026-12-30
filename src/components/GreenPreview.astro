@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Pair from './M3Sources.astro';
+import Tour from './M3Tour.astro';
+import Release from './M3Release.astro';
+import { cards } from '../lib/m3-decisions.mjs';
+import { title, intro, pathFor, base, recordBase, slug, stages, claims, files, experiments, comparison,
+ source, fieldNames, conditions, referenceText, historyNotes, takeaways, localLinks } from '../lib/m3-preview.mjs';
+interface Props { id:string; }
+const {id}=Astro.props;
+const market=id==='P1', ledger=id==='records', route=pathFor(id);
+const labels:Record<string,string> = stages;
+const summaryById:Record<string,string> = takeaways;
+const notesById:Record<string,string> = historyNotes;
+type Control = {name:string;label:string;initial:string;options:[string,string][]};
+type Study = {type:string;anchor:string;limit:string;controls:Control[]};
+const card = (cards as Record<string,Study>)[id], answer=card && conditions(card);
+const sections=(Object.keys(stages) as (keyof typeof stages)[]).filter(k=>ledger||k===id);
+const fields = fieldNames as (keyof typeof claims[number])[];
+const nav=[['Market',base],['8 studies',base+'#studies'],['19 milestones',recordBase],['Evidence',recordBase+'#records'],['Download',base+'#download']];
+---
+<BaseLayout title={title(id)+' · Green M3.0 Preview 1'} description={intro(id)} route={route} markdownUrl={route+'index.md'}>
+  <link slot="head" href={base+'lab.css'} rel="stylesheet" />
+  <article class="m3" data-m3={id} data-pagefind-body data-pagefind-filter="genre:Mathematics">
+    <nav class="m3-bar" aria-label="Mathematics 3.0" data-pagefind-ignore>
+      <a class="m3-brand" href={base}>Green M3.0 <span>Preview 1</span></a>
+      {nav.map(([label,url])=><a aria-current={route===url?'page':undefined} href={url}>{label}</a>)}
+      <a href={route+'index.md'}>Markdown</a>
+    </nav>
+    <header class="m3-heading">
+      <p class="m3-label" data-pagefind-weight={market?'6':undefined}>{market?'Green M3.0 Preview 1 · Local market':ledger?'Research ledger':id+' / '+card.type} · 30 Dec 2026</p>
+      <h1 data-pagefind-meta="title">{title(id)}</h1>
+      <p>{intro(id)}</p>
+      {market && <nav class="m3-sub" aria-label="Lesson">
+        <a href="#tour">Eight steps</a><a href="#screens">Recorded screens</a>
+        <a href="#risk">Lost reply</a><a href="#download">Try it yourself</a><a href="#faq">FAQ</a>
+      </nav>}
+    </header>
+    {card && <>
+      <section class="m3-decision" id="decision" aria-label={card.type}>
+        <div class="m3-controls" hidden>
+          {card.controls.map(f=><fieldset data-field={f.name}>
+            <legend>{f.label}</legend>
+            <div class="m3-options">{f.options.map(([key,label]:string[])=>
+              <button type="button" data-option={key} aria-pressed={key===f.initial?'true':'false'}>{label}</button>)}</div>
+          </fieldset>)}
+        </div>
+        <noscript><p>Starting values: {card.controls.map(f=>f.options.find(o=>o[0]===f.initial)?.[1]).join(' · ')}. <a href={route+'index.md'}>Read all results</a> or enable JavaScript to change the inputs.</p></noscript>
+        <div class="m3-result" role="status" aria-atomic="true">
+          <p id="state" class="m3-label">{answer.state || 'Result'}</p>
+          <h2 id="result">{answer.result}</h2>
+          <p id="why">{answer.why}</p><p id="detail">{answer.detail}</p>
+        </div>
+      </section>
+      <p class="m3-foot">{card.limit}</p>
+      {market && <p class="m3-sum"><strong>Rye + X</strong> 365 + 52 + 3 = <b>420</b> <span>or</span> <strong>Rye + Y</strong> 365 + 75 + 3 = <b>443</b></p>}
+      <p class="m3-explain">{summaryById[id]}</p>
+      {id==='D2' && <><p>{comparison}</p><a href="/understand/multiroot/">← MultiRoot: independent owners</a></>}
+      <div class="m3-lines">
+        <a href={recordBase+'#'+card.anchor}>Evidence · {card.anchor.toUpperCase()}</a>
+        <Pair urls={source(id)} label={market?'Market guide':'Study material'} />
+      </div>
+    </>}
+    {market && <Tour />}
+    {!ledger && <section class="m3-section" id="studies">
+      <p class="m3-label">Mathematics 3.0 · Research Lab</p><h2>Eight experiments</h2>
+      <nav class="m3-studies" aria-label="Experiments" data-pagefind-ignore>{experiments.map(k=>
+        <a href={pathFor(k)} aria-current={id===k?'page':undefined}>
+          <span class="m3-label">{k}</span><span><strong>{labels[k]}</strong>{title(k)}</span><b aria-hidden="true">↗</b>
+        </a>)}</nav>
+    </section>}
+    {ledger && <nav class="m3-jumps" aria-label="Go to a stage">
+      {sections.map(k=><a href={'#stage-'+k.toLowerCase()}>{k}</a>)}
+      <a href="#files">XML &amp; JSON</a>
+    </nav>}
+    {market && <Release />}
+    <section id="records" class="m3-section">
+      <h2>{ledger?'19 stages · 64 records':'Evidence and limits'}</h2>
+      <p>{referenceText}</p>
+      {sections.map(k=><section class="m3-stage" id={'stage-'+k.toLowerCase()}>
+        {ledger && <><h3>{k} · {stages[k]}</h3>
+          {notesById[k] && <p>{notesById[k]}</p>}
+          {summaryById[k] && <><p>{summaryById[k]}</p><a href={pathFor(k)}>Open {k} · {title(k)} →</a></>}
+          <Pair urls={source(k)} label={k.startsWith('M')?'Chapter':'Study material'} /></>}
+        {claims.filter(c=>c.stage===k).map(c=><details id={slug(c.id)} class="m3-claim">
+          <summary><span>{c.id}</span> {c.title}</summary>
+          <p>{c.statement}</p>
+          <dl>{fields.map(key=><div><dt>{key}</dt><dd>{key==='formula'?<code>{c[key]}</code>:c[key]}</dd></div>)}</dl>
+          <Pair urls={source('record','#'+slug(c.id))} label={'Original record '+c.id} />
+        </details>)}
+      </section>)}
+      {!ledger && <a href={recordBase}>Browse all 19 stages and 64 records →</a>}
+    </section>
+    <section id="files" class="m3-section">
+      <h2>Read and verify</h2>
+      <p>For a full record, keep the statement with its assumptions, example, revision and limits. Use the compact pair to look up an ID.</p>
+      <div class="m3-lines">{['Full','Compact'].map((s,i)=><p><strong>{s}</strong> · {['xml','json'].map(ext=>{
+        const name=Object.keys(files).find(f=>f.endsWith('.'+ext)&&f.startsWith('CLAIMS')===Boolean(i));
+        return <a download href={base+name}>{ext.toUpperCase()} </a>
+      })}</p>)}</div>
+      <div class="m3-lines">
+        <a href={base+'index.json'}>Study index · JSON</a>
+        <Pair urls={source('pdf')} label="Two-page PDF" /><Pair urls={source('math')} label="Mathematics 3.0" />
+        <Pair urls={source('report')} label="Tables &amp; tests" /><Pair urls={source('reader')} label="Reader" />
+        <Pair urls={source('example')} label="Python check" /><Pair urls={source('history')} label="Milestones" />
+      </div>
+    </section>
+    <nav class="m3-lines m3-end" aria-label="Continue reading" data-pagefind-ignore>
+      {localLinks.map(([label,url])=><a href={url}>{label}</a>)}
+    </nav>
+  </article>
+  <script src="../scripts/m3-interactions.js"></script>
+</BaseLayout>

@@ -1,0 +1,52 @@
+---
+import Pair from './M3Sources.astro';
+import { steps, macNotice, linuxNotice, source, asset, assetLinks, faq, releases } from '../lib/m3-preview.mjs';
+const systems = [
+ {title:'Mac · Apple silicon',notice:macNotice,guide:'Private labels describe the earlier review of these same bytes. Keep system protections enabled. Stop if blocked.', file:asset('Mac-arm64'), src:asset('Mac-source')},
+ {title:'Ubuntu · x86-64',notice:linuxNotice,guide:'Use an ordinary desktop account. The launcher depends on the tested system libraries.',file:asset('Ubuntu-amd64'),src:asset('Ubuntu-source')}
+];
+---
+<section id="download" class="m3-section">
+  <p class="m3-label">Green Cockpit · Developer downloads</p>
+  <h2>Try it yourself</h2>
+  <p>Two local roles, training units and simulated prices. No live model, account, order or real payment. <a href="/radik/download/">Get stable Green M2.24 instead</a>.</p>
+  <div class="m3-products">
+    {systems.map(({title,notice,guide,file,src},i)=><section class="m3-system">
+      <h3>{title}</h3><p><strong>{notice}</strong></p><p>{guide}</p>
+      {i === 0 ? <Pair urls={source('notes','#mac-setup')} label="Mac setup" /> : <>
+        <Pair urls={source('packages')} label="Exact packages" />
+        <Pair urls={source('deps')} label="Dependencies" />
+        <Pair urls={source('setup')} label="Desktop setup" />
+      </>}
+      <div class="m3-binary">
+        <Pair urls={assetLinks(file)} label={i===0?'Download Mac ZIP':'Download Ubuntu tar.gz'} action />
+        <p>{file.name} · {file.bytes.toLocaleString('en-US')} bytes</p>
+        <code>SHA-256 · {file.sha256}</code>
+      </div>
+      <details><summary>Source &amp; verification</summary>
+        <Pair urls={assetLinks(src)} label="Corresponding source" />
+        <code>SHA-256 · {src.sha256}</code>
+        {i===0 ? <><Pair urls={assetLinks(asset('CANDIDATE'))} label="Mac checksum" />
+          <p>The Mac recipe compares application files against the <a href="/understand/radik-math/#try">M2.24 base</a>. It does not rebuild the entire toolchain.</p></> :
+          <Pair urls={source('build')} label="Build instructions" />}
+      </details>
+    </section>)}
+  </div>
+  <div class="m3-lines">
+    <Pair urls={assetLinks(asset('SHA256SUMS'))} label="Check all seven files" />
+    <Pair urls={source('licenses')} label="Source and licences" />
+    <Pair urls={releases} label="Release notes" />
+  </div>
+  <h3>First run</h3><ol>{steps.map(step=><li>{step}</li>)}</ol>
+  <div class="m3-offline">
+    <h3>Take the experiments offline</h3>
+    <p>Extract the complete English archive. Open <code>Green-Preview1/lab/index.html</code> for the nine interactive pages and 14 frames. No installation required.</p>
+    <Pair urls={assetLinks(asset('Evidence-EN'))} label="Download Evidence ZIP" action />
+    <code>SHA-256 · {asset('Evidence-EN').sha256}</code>
+  </div>
+</section>
+<section id="faq" class="m3-section">
+  <h2>Questions about Preview 1</h2>
+  {faq.map(item=><details><summary>{item.title}</summary><p>{item.text}</p></details>)}
+  <Pair urls={source('faq')} label="Original FAQ" />
+</section>

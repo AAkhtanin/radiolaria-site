@@ -1,0 +1,97 @@
+.m3{max-width:calc(1150px + 2 * var(--gutter));padding:0 var(--gutter);margin:auto;overflow-wrap:anywhere}
+.m3 :is(a,button,summary):focus-visible{outline:3px solid #9e6d0b;outline-offset:3px}
+.m3 a{color:var(--accent-deep);text-underline-offset:.22em}
+.m3 a:hover{text-decoration-thickness:2px}
+.m3 p{max-width:76ch;line-height:1.55}
+.m3 :where(p,ol,ul,details)+:where(p,ol,ul,details,a,.m3-lines,.m3-pair){margin-top:.8rem}
+.m3 nav,.m3-lines,.m3-options,.m3-sub{display:flex;align-items:baseline;flex-wrap:wrap;gap:.6rem 1.2rem}
+.m3-bar{padding:1rem 0;border-bottom:1px solid var(--rule);font-size:.9rem}
+.m3-bar a{text-decoration:none;color:var(--ink)}
+.m3-bar a:hover,.m3-bar a[aria-current]{color:var(--accent);text-decoration:underline}
+.m3-bar .m3-brand{margin-right:auto;font-weight:700;font-size:1rem}
+.m3-brand span{color:var(--accent)}
+.m3 .m3-label,.m3-claim summary span,.m3 dt{font:600 .77rem/1.5 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+.m3-heading{padding:clamp(1.6rem,3.2vw,2.8rem) 0 1.5rem}
+.m3 h1{font-size:clamp(2.05rem,4vw,3.35rem);line-height:1.08;letter-spacing:-.045em;margin:.55rem 0 1rem;text-wrap:balance}
+.m3 h2{font-size:clamp(1.65rem,2.65vw,2.35rem);letter-spacing:-.033em;line-height:1.13;margin:.35rem 0 1rem;text-wrap:balance}
+.m3 h3{font-size:1.3rem;letter-spacing:-.02em;line-height:1.25;margin:1.25rem 0 .7rem}
+.m3-sub,.m3-lines,.m3-jumps{font-size:.9rem;margin-top:1rem}
+.m3-decision,.m3-products,.m3-tour,.m3 .m3-studies,.m3-gallery figure{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:0}
+.m3-decision{border:1px solid var(--rule)}
+.m3-controls,.m3-result,.m3-decision noscript,.m3-flow,.m3-offline,.m3-system,.m3-gallery figcaption{padding:clamp(1rem,2.3vw,2rem);min-width:0}
+.m3 fieldset{border:0;padding:0;min-width:0;margin:0 0 1.1rem}
+.m3 fieldset:last-child{margin:0}
+.m3 legend{padding:0 0 .45rem;font-weight:650;font-size:.92rem}
+.m3-options{gap:.36rem}
+.m3 button{border:1px solid #aaa8b6;color:var(--ink);padding:.52rem .85rem;background:white;min-height:44px;min-width:44px;font-size:.9rem;line-height:1.25}
+.m3 button:hover{background:var(--accent-soft)}
+.m3 button[aria-pressed=true],.m3-direct a:first-child,.m3-flow button:first-child{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
+.m3-result{background:#262331;color:#fff;display:flex;flex-direction:column;justify-content:center}
+.m3-result .m3-label{color:#d2c3ff}
+.m3-result h2{font-size:clamp(1.7rem,3vw,2.55rem);margin:.7rem 0}
+.m3 #detail{padding-top:.85rem;border-top:1px solid #ffffff42;color:#e2dced;font-size:.9rem}
+.m3-foot{color:var(--muted);font-size:.88rem;margin-top:.9rem}
+.m3 .m3-sum{font-size:1.06rem;line-height:1.8;max-width:none;font-variant-numeric:tabular-nums}
+.m3-sum b{color:var(--accent-deep)}
+.m3-sum span{margin:0 .7rem;color:var(--muted)}
+.m3-section{margin:2.25rem 0 0;padding:1.6rem 0 0;border-top:1px solid var(--rule)}
+.m3-gallery figure{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);align-items:center;margin:1rem 0 .8rem;background:#10251e;color:#fff}
+.m3-gallery img{width:100%;height:auto;max-height:470px;object-fit:contain}
+.m3-gallery figcaption :is(a,.m3-label){color:#c7ef8e}
+.m3-gallery h3{margin-top:.55rem}
+.m3-gallery figcaption a{display:inline-block;font-size:.87rem}
+.m3-flow,.m3-offline{margin:1.3rem 0;background:var(--accent-soft)}
+.m3-flow h3,.m3-offline h3{margin:.5rem 0}
+.m3 dl{margin:.9rem 0}
+.m3 dd{margin:0}
+.m3-flow dl{display:flex;gap:clamp(1rem,5vw,4rem)}
+.m3-flow dd{font-size:1.5rem;font-weight:600}
+.m3 .m3-tour,.m3-products,.m3 .m3-studies{gap:0 1.25rem;margin-top:1.3rem}
+.m3 ol{padding-left:1.5rem;max-width:76ch}
+.m3 li{padding-left:.4rem;margin-bottom:.7rem}
+.m3 .m3-tour{max-width:none;padding-left:0;list-style-position:inside}
+.m3-tour li{padding:1rem 0 0;border-top:1px solid var(--rule)}
+.m3-tour li::marker{font:600 .85rem var(--mono);color:var(--muted)}
+.m3-tour a{font-weight:600}
+.m3-tour p{font-size:.95rem;margin-top:.3rem}
+.m3-studies a{display:flex;gap:.8rem;padding:1rem .45rem;align-items:baseline;border-top:1px solid var(--rule);text-decoration:none;font-size:.96rem}
+.m3-studies a:is(:hover,[aria-current]),.m3 details:target{background:var(--accent-soft)}
+.m3-studies strong{display:block;color:var(--ink)}
+.m3-studies b{margin-left:auto}
+.m3-system{border:1px solid var(--rule);display:flex;flex-direction:column}
+.m3-system h3{margin-top:0}
+.m3-system p{margin-bottom:.6rem}
+.m3-system .m3-pair{display:block;margin:0 0 .5rem}
+.m3-pair{font-size:.9rem;display:inline-block}
+.m3-direct a:first-child{display:inline-block;padding:.78rem .9rem;text-decoration:none;font-weight:600}
+.m3-direct a:first-child:hover,.m3-flow button:hover{background:var(--ink);color:#fff}
+.m3-binary{margin-top:auto;padding-top:1.3rem}
+.m3-binary p,.m3 code{font-size:.87rem}
+.m3 code{overflow-wrap:anywhere;white-space:normal}
+.m3 :is(.m3-offline,.m3-system) code{display:block;margin:.75rem 0}
+.m3 details{border-top:1px solid var(--rule);padding:.85rem 0}
+.m3 summary{cursor:pointer;font-weight:600;line-height:1.5}
+.m3 summary:hover{color:var(--accent)}
+.m3 details[open] summary{margin-bottom:.8rem}
+.m3 details+p,.m3 .m3-stage{margin-top:1.5rem}
+.m3-stage>.m3-pair{display:block;margin:.5rem 0 1rem}
+.m3-stage h3{border-top:2px solid var(--ink);padding-top:1.1rem}
+.m3 .m3-claim{margin-top:0;padding:.9rem}
+.m3-claim summary span{margin-right:.5rem}
+.m3-claim dl>div{display:grid;grid-template-columns:10rem minmax(0,1fr);padding:.4rem 0;line-height:1.5}
+.m3-claim dt{padding-top:.22rem}
+.m3 .m3-jumps{gap:.3rem}
+.m3-jumps a{min-width:44px;text-align:center;background:var(--soft);padding:.6rem .7rem}
+.m3-end{border-top:1px solid var(--rule);padding:1.3rem 0 2rem}
+@media(max-width:760px){
+ .m3-decision,.m3-products,.m3-tour,.m3 .m3-studies,.m3-gallery figure,.m3-claim dl>div{grid-template-columns:minmax(0,1fr)}
+ .m3 .m3-products{gap:1rem}
+ .m3 .m3-bar,.m3 nav,.m3 .m3-lines{gap:.5rem .85rem}
+ .m3-bar .m3-brand{width:100%}
+ .m3 .m3-sum span{display:block;margin:0}
+ .m3 button{font-size:.85rem;padding:.5rem .65rem}
+ .m3 .m3-claim{padding:.9rem .35rem}
+ .m3-flow dl{justify-content:space-between;gap:.4rem}
+ .m3 .m3-options{gap:.3rem}
+ .m3 .m3-sub{font-size:.85rem}
+}
