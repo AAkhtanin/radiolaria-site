@@ -3,6 +3,15 @@ import data from '../data/milestones.json' with { type: 'json' };
 import { round2Milestone } from './evidence.mjs';
 import { studyBase, studyTitle } from './rattle-study.mjs';
 
+import { toursBase, mapBase, base as marketBase, recordBase, source as previewSource } from './m3-preview.mjs';
+
+const math3Milestone = {
+  id: 'math3-preview1', date: '2026-12-30', date_label: 'Published',
+  track: 'Radik', scope: 'Mathematics 3.0 · Developer preview',
+  title: 'Green M3.0 Preview 1 · How much do we need to know?', evidenceUrl: mapBase,
+  summary: 'The cheapest price can stay the same while the list of winners changes. Change the goal and see why Green may need one more answer. Follow the decision from a printing quote to the training market.'
+};
+
 const rattleMilestone = {
   id: 'radik-rattle', date: '2026-12-26', date_label: 'Published',
   track: 'Radik', scope: 'Formal verification with Rattle and AnTT',
@@ -39,7 +48,7 @@ function figure(frame, headingLevel) {
 }
 
 function catalogueBody() {
-  const entries = [...data.catalogue, round2Milestone, rattleMilestone].sort((a,b) => b.date.localeCompare(a.date));
+  const entries = [...data.catalogue, round2Milestone, rattleMilestone, math3Milestone].sort((a,b) => b.date.localeCompare(a.date));
   const months = Map.groupBy(entries, item => item.date.slice(0, 7));
   const preview = data.gallery.frames[0];
   const options = [['All', entries.length], ...['Radik', 'Core'].map(track => [track, entries.filter(item => item.track === track).length])];
@@ -64,7 +73,9 @@ ${items.map(item => `<article class="milestone-card" data-filter-item="${item.tr
 ${item.id === 'radik-m224' ? `<p><strong>139 albums. Can we make the budget?</strong> Seven boxes are full. Six albums still need to travel. That last box changes the shipping bill. See how the team checked its quote with six training euros to spare.</p>
 <p><a href="/understand/radik-math/#stage-22b">Follow the quote</a> · <a href="/understand/radik-math/#math-packing">Change the print run</a> · <a href="/understand/radik-math/#history">Explore all 24 chapters</a></p>` : ''}
 ${item.id === 'green-21-2-three-macs' ? `<a href="${route(item)}#participant-views" class="milestone-card-image"><img src="${preview.site_path}" alt="${escape(preview.alt_en)}" width="${preview.width}" height="${preview.height}" loading="lazy" decoding="async"></a>` : ''}
-<p class="milestone-actions">${item.id === rattleMilestone.id
+<p class="milestone-actions">${item.id === math3Milestone.id
+  ? `<a href="${toursBase}">Presentation atlas</a> <a href="${marketBase}#studies">8 experiments</a> <a href="${recordBase}">19 stages and 64 records</a> <a href="${marketBase}#download">Installation</a> <a href="${marketBase}#offline-lab">Offline lab</a> <a href="${recordBase}#files">XML and JSON</a> <a href="${previewSource('guide')[0]}">README on GitHub</a> <a href="${previewSource('guide')[1]}">README on GitLab</a> <a href="${previewSource('report')[0]}">Research on GitHub</a> <a href="${previewSource('report')[1]}">Research on GitLab</a>`
+  : item.id === rattleMilestone.id
   ? `<a href="${studyBase}#study-steps">16 research steps</a> <a href="${studyBase}#experiments">8 experiments</a> <a href="${studyBase}#exp-r5">MultiRoot · R5 proof</a>`
   : item.evidenceUrl
   ? `<a href="${item.evidenceUrl}">Inspect the evidence</a> ${sourceLink({url:item.operatorUrl}, 'Operator report')}`

@@ -1,6 +1,6 @@
 ---
 import Pair from './M3Sources.astro';
-import { steps, macNotice, linuxNotice, source, asset, assetLinks, faq, releases } from '../lib/m3-preview.mjs';
+import { toursBase, clientScope, steps, macNotice, linuxNotice, source, asset, assetLinks, faq, releases } from '../lib/m3-preview.mjs';
 const systems = [
  {title:'Mac · Apple silicon',notice:macNotice,guide:'Private labels describe the earlier review of these same bytes. Keep system protections enabled. Stop if blocked.', file:asset('Mac-arm64'), src:asset('Mac-source')},
  {title:'Ubuntu · x86-64',notice:linuxNotice,guide:'Use an ordinary desktop account. The launcher depends on the tested system libraries.',file:asset('Ubuntu-amd64'),src:asset('Ubuntu-source')}
@@ -9,7 +9,10 @@ const systems = [
 <section id="download" class="m3-section">
   <p class="m3-label">Green Cockpit · Developer downloads</p>
   <h2>Try it yourself</h2>
-  <p>Two local roles, training units and simulated prices. No live model, account, order or real payment. <a href="/radik/download/">Get stable Green M2.24 instead</a>.</p>
+  <p><a class="m3-presentation" href={toursBase}>Open the presentation atlas →</a> · <a href={toursBase} download="Green-M3-Atlas.html">Save the atlas as one HTML file</a></p>
+  <p>The original <a href="#offline-lab">Evidence ZIP</a> contains the compact lab. Extract it and open <code>Green-Preview1/lab/index.html</code>.</p>
+  <p class="m3-scope">{clientScope}</p>
+  <p>The lesson uses two local roles, training units and simulated prices. No live model, account, order or real payment. <a href="/radik/download/">Get stable Green M2.24 instead</a>.</p>
   <div class="m3-products">
     {systems.map(({title,notice,guide,file,src},i)=><section class="m3-system">
       <h3>{title}</h3><p><strong>{notice}</strong></p><p>{guide}</p>
@@ -38,7 +41,7 @@ const systems = [
     <Pair urls={releases} label="Release notes" />
   </div>
   <h3>First run</h3><ol>{steps.map(step=><li>{step}</li>)}</ol>
-  <div class="m3-offline">
+  <div class="m3-offline" id="offline-lab">
     <h3>Take the experiments offline</h3>
     <p>Extract the complete English archive. Open <code>Green-Preview1/lab/index.html</code> for the nine interactive pages and 14 frames. No installation required.</p>
     <Pair urls={assetLinks(asset('Evidence-EN'))} label="Download Evidence ZIP" action />

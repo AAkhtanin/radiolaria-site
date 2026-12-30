@@ -448,7 +448,7 @@
 @layer reading {
   .architecture-switcher { position: relative; min-inline-size: 0; padding: 0; margin-inline: 0; border: 0; }
   .architecture-choice { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
-  .architecture-switcher-labels { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+  .architecture-switcher-labels { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; }
   .architecture-switcher-labels article { min-width: 0; }
   .architecture-switcher-labels article > a { display: block; font-size: 1rem; line-height: 1.45; margin: .5rem .25rem 0; }
   .map-directory article { border-block-start: 1px solid var(--rule); padding-top: .8rem; }
@@ -650,20 +650,27 @@
   .rattle-feature:is(:hover,:focus-visible) .rattle-cta { text-decoration: underline; text-underline-offset: 3px; }
 }
 @layer interactive {
+  .architecture-switcher-labels .math3-map > a,
   .architecture-switcher-labels .rattle-map > a { margin: 0; }
+  .math3-map-title,
   .rattle-map-title {
     display: grid; place-items: center; min-height: 46px; padding: 8px 10px; font-weight: 650;
     margin-bottom: .5rem; color: var(--accent-deep); border-radius: 4px; border: 1px solid #d9d1ed; background: var(--accent-soft);
   }
+  .math3-map a:is(:hover,:focus-visible) .math3-map-title,
   .rattle-map:hover .rattle-map-title { background: var(--accent-deep); color: white; }
+  .map-directory .math3-map-title,
   .map-directory .rattle-map-title {
     display: block; min-height: 0; margin-bottom: .5rem; padding: 0; font-size: .875rem;
     background: transparent; border: 0; letter-spacing: .04em; text-transform: uppercase;
   }
+  .map-directory .math3-map-title::before { content: '05 / '; }
   .map-directory .rattle-map-title::before { content: '04 / '; }
   .map-directory .rattle-map:hover .rattle-map-title { color: var(--accent-deep); background: transparent; }
-  @media (min-width: 741px) and (max-width: 960px) {
-    .architecture-switcher-labels { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  @media (min-width: 741px) and (max-width: 1120px) {
+    .architecture-switcher-labels { grid-template-columns: repeat(6,minmax(0,1fr)); }
+    .architecture-switcher-labels article { grid-column: span 2; }
+    .architecture-switcher-labels article:nth-child(n+4) { grid-column: span 3; }
   }
 }
 
@@ -675,3 +682,5 @@
 .m3-feature b { color:var(--accent-deep) }
 .m3-feature:hover b { text-decoration:underline }
 .preview-studies { display:grid; width:100%; gap:.55rem; grid-template-columns:repeat(auto-fit,minmax(min(100%, 13rem), 1fr)); margin:.45rem 0 }
+.m3 a.m3-presentation {display:inline-flex;align-items:center;min-height:44px;max-width:100%;padding:7px 14px;border:1px solid currentColor;border-radius:8px;font-weight:650;overflow-wrap:anywhere}
+.m3 a.m3-presentation:focus-visible {outline:3px solid currentColor;outline-offset:4px}

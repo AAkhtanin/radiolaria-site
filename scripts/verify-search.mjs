@@ -19,6 +19,7 @@ const fieldQueries = ['field purchase', 'three Macs', '11 signatures'];
 const rehearsalQuery = 'Three owners ask Green Cockpit';
 const queries = [
   ['When does one more question matter','/understand/radik-math-3/'],
+  ['Mathematics 3.0','/understand/radik-math-3/map/'], ['Presentation atlas','/understand/radik-math-3/tours/'], ['Four claims put to the test','/understand/radik-math-3/tours/'],
   ['Green M3.0 Preview 1','/understand/radik-math-3/'],
   ['morning shift','/understand/radik-math-3/zh3/'],
   ['Gutenberg packing','/understand/radik-math-3/zh2/'],

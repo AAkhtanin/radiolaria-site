@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { allEntries, handoffRoute, handoffTitle, policy } from '../lib/content';
-import { ids, title, pathFor } from '../lib/m3-preview.mjs';
+import { toursBase, mapBase, ids, title, pathFor } from '../lib/m3-preview.mjs';
 import { studyBase, studyTitle, studyReader } from '../lib/rattle-study.mjs';
 import { mathBase, mathTitle, readings } from '../lib/radik-math.mjs';
 import { atlasBase, atlasTitle, atlasDescription } from "../lib/architecture-atlas.mjs";
@@ -14,6 +14,7 @@ const entries = await allEntries();
     <p>{policy.labels.sitemapIntro}</p>
     <p><a href={studyBase}>{studyTitle}</a> · <a href={studyBase + "#exp-r5"}>MultiRoot proof</a> · <a href="/milestones/#radik-rattle">Research milestone</a></p>
     <h2>Green M3.0 Preview 1</h2>
+    <p><a href={toursBase}>Eight research presentations</a> · <a href={mapBase}>Mathematics 3.0 · Interactive map</a> · <a href="/milestones/#math3-preview1">Research milestone</a></p>
     <ul>{ids.map(id=><li><a href={pathFor(id)}>{id} · {title(id)}</a></li>)}</ul>
     <h2>Browse the site</h2>
     <ul class="sitemap-list">{entries.map(entry => <li><a href={entry.data.route}>{entry.data.title}</a><p>{entry.data.visitor_question}</p></li>)}</ul>

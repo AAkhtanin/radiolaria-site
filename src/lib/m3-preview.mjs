@@ -3,6 +3,10 @@ import manifest from '../../public/understand/radik-math-3/MACHINE_MANIFEST.json
 import { cards } from './m3-decisions.mjs';
 
 export const base = '/understand/radik-math-3/';
+export const mapBase = base + 'map/';
+export const toursBase = base + 'tours/';
+export const presentation = id => toursBase + '#' + id.toLowerCase();
+export const clientScope = 'Both platforms run the training market. Ubuntu Preview 1 offers the market only. Mac Preview 1 has a separate free-text Home interface and provider settings. A live reply from a user-selected model has yet to be verified in these downloads.';
 export const recordBase = base + 'evidence/';
 export const tag = 'green-m3.0-preview1';
 export const { stages, frames, assets, faq, files } = data;
@@ -45,13 +49,13 @@ export const pins = new Set([...releases,...source('notes','#mac-setup'),...Obje
 export const pointer = origin => ({
  tag, stable:'Green M2.24', url:new URL(base,origin).href,
  markdown:new URL(base+'index.md',origin).href, index:new URL(base+'index.json',origin).href,
- evidence:new URL(recordBase,origin).href
+ map:new URL(mapBase,origin).href,presentations:new URL(toursBase,origin).href, evidence:new URL(recordBase,origin).href
 });
 export const index = origin => {
  const url=s=>new URL(s,origin).href;
  return {title:'Green M3.0 Preview 1',tag,release_pages:releases,stable:'Green M2.24',
-   url:url(base),evidence:url(recordBase),downloads:url(base+'#download'),
-   pages:ids.map(id=>({id,title:title(id),url:url(pathFor(id)),markdown:url(pathFor(id)+'index.md')})),
+   url:url(base),map:url(mapBase),presentations:url(toursBase),evidence:url(recordBase),downloads:url(base+'#download'),
+   pages:ids.map(id=>({id,...(experiments.includes(id)?{presentation:url(presentation(id))}:{}),title:title(id),url:url(pathFor(id)),markdown:url(pathFor(id)+'index.md')})),
    records:claims.map(c=>({id:c.id,kind:c.kind,url:url(recordBase+'#'+slug(c.id))})),
    documents:Object.entries(files).map(([name,sha256])=>({url:url(base+name),sha256}))};
 };
@@ -105,7 +109,7 @@ export const localLinks = [
 ];
 export function entryFor(id) {
  const entries = {
-  understand:'Try the market: when does one more question matter?',
+  understand:'Mathematics 3.0 · When is one more question worth asking?',
   multiroot:'D2 · What can one receipt tell two owners?',
   milestones:'Mathematics 3.0 · 19 milestones, from result binding to Preview 1',
   evidence:'Mathematics 3.0 · Explore 64 research records and their limits',
@@ -116,9 +120,10 @@ export function entryFor(id) {
   'read-with-ai':'Mathematics 3.0 · Read 64 records with their limits'
  };
  if(!Object.hasOwn(entries,id)) return '';
- const dest = {multiroot:pathFor('D2'),evidence:recordBase,downloads:base+'#download','radik-download':base+'#download',
+ const dest = {understand:mapBase,milestones:recordBase,multiroot:pathFor('D2'),evidence:recordBase,downloads:base+'#download','radik-download':base+'#download',
   'read-with-ai':recordBase+'#files',research:recordBase}[id] || base;
  const link = (href,label)=>`<a href="${href}">${label}</a>`;
- const rows = id==='milestones' ? `<div class="preview-studies">${experiments.map(k=>link(pathFor(k),k+' · '+stages[k])).join('')}</div>${link(recordBase,'All 19 stages and 64 records')}` : '';
+ const catalogue = link(toursBase,'Open all eight presentations');
+ const rows = id==='understand' ? catalogue +  link(base,'Try the market') : id==='milestones' ? catalogue + `<div class="preview-studies">${experiments.map(k=>link(pathFor(k),k+' · '+stages[k])+link(presentation(k),'Full presentation · '+k)).join('')}</div>${link(recordBase,'All 19 stages and 64 records')}` : ['downloads','radik-download','research','evidence','read-with-ai'].includes(id) ? catalogue : '';
  return `<div class="preview-entry" id="green-preview1"><strong>${link(dest,entries[id])}</strong>${rows}</div>`;
 }

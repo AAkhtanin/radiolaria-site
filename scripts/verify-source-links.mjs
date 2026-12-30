@@ -19,7 +19,7 @@ import { milestoneAssetPaths } from '../src/lib/milestones.mjs';
 import { greenReleaseSources } from '../src/lib/green-releases.mjs';
 
 import { evidenceSources } from '../src/lib/evidence.mjs';
-import { routes as m3Routes, pins as m3Pins } from '../src/lib/m3-preview.mjs';
+import { mapBase, source as previewSource, routes as m3Routes, pins as m3Pins } from '../src/lib/m3-preview.mjs';
 const evidencePins = new Set(evidenceSources.map(source=>source.url));
 import greenM224 from '../src/data/green-m224.json' with { type: 'json' };
 import { createHash } from 'node:crypto';
@@ -130,7 +130,9 @@ function exception(url, location) {
     exclusions.push({...location,original_url:url,reason:'Exact research reference in the supplied R6 reader or its editorial entries.',status:'RATTLE_PIN'});
     return;
   }
-  if (m3Routes.includes(location.page) && m3Pins.has(url)) {
+  if ((m3Routes.includes(location.page) && m3Pins.has(url)) ||
+      (location.page === '/milestones/' && [...previewSource('report'),...previewSource('guide')].includes(url)) ||
+      (location.page === mapBase && (m3Pins.has(url) || url === 'https://github.com/AAkhtanin/radiolaria-radik/tree/green-m3.0-preview1/docs/public/green-m3.0/research/gutenberg/lean'))) {
     check(['html','markdown'].includes(location.format), 'Pinned Green Preview release or source reference',url);
     return;
   }
@@ -183,7 +185,7 @@ function inspectPairs($, selector, location) {
 
 await section('Complete HTML navigation and Markdown parity', async()=> {
   const editorialPages = (await json(path.join(dist,'read-with-ai/source-map.json'))).pages.length;
-  check(htmlFiles.length===editorialPages+8+m3Routes.length,'All Preview pages, editorial HTML, five services and three standalone publications inspected',htmlFiles.length);
+  check(htmlFiles.length===editorialPages+10+m3Routes.length,'All Preview pages, editorial HTML, five services and five standalone publications inspected',htmlFiles.length);
   check(markdownFiles.length===editorialPages+3+readings.length+m3Routes.length,'All Preview pages, editorial Markdown, handoff, architecture atlas, research reader and Radik guides inspected',markdownFiles.length);
   const htmlByRoute = new Map();
   for (const file of htmlFiles) {
