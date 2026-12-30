@@ -39,6 +39,7 @@ async function emitMath3Map(dir, policy, mapBase) {
       '<link rel="alternate" type="text/markdown" href="' + marketBase + 'index.md">' +
       '<link rel="describedby" type="application/json" href="' + marketBase + 'index.json">' +
       (robots ? '<meta name="robots" content="' + robots + '">' : '') + '</head>')
+    .replace('</body>', `<script>if(location.protocol==='file:'){for(const a of document.querySelectorAll('a[href^="/"]')){if(!a.getAttribute("href").startsWith("//"))a.href="https://radiolaria.dev"+a.getAttribute("href")}}</script></body>`)
     .replace('</footer>', '<nav class="footerlinks" aria-label="About and research">' +
       '<a href="/about/">About</a> <a href="/about/#commercial-licensing">Commercial licensing</a> ' +
       '<a href="/research/#reference-today">Research</a> <a href="/research/#governance-context">Governance context</a></nav></footer>');
