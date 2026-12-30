@@ -1,0 +1,250 @@
+{
+  "stages": {
+    "M0": "Result binding",
+    "M1": "Sufficient information",
+    "M2": "Compatibility",
+    "M3": "Choosing a question",
+    "M4": "Continuing from memory",
+    "M5": "MultiRoot",
+    "M6": "Games and risk",
+    "M7": "Integrated market",
+    "M8": "Transfer between domains",
+    "M9": "Private candidate",
+    "ZH1": "Printing offers",
+    "ZH2": "Gutenberg",
+    "ZH3": "Morning shift",
+    "ZH4": "Museum",
+    "D1": "Common answers",
+    "D2": "Recovery",
+    "D3": "Penalty units",
+    "D4": "Twelve filters",
+    "P1": "Green M3.0 Preview 1 · Mac and Ubuntu developer downloads · Mac walkthroughs"
+  },
+  "frames": [
+    {
+      "file": "frames/01.webp",
+      "platform": "Mac",
+      "caption": "51 · No question",
+      "text": "Y wins in both possible cases. The recommendation is 443.",
+      "width": 1420,
+      "height": 817,
+      "sha256": "8250be4c5baff4d2d0c1a6872243bbfe02f9a78e55a9a37c521373af6a464633"
+    },
+    {
+      "file": "frames/02.webp",
+      "platform": "Mac",
+      "caption": "52 · X cannot serve Rye",
+      "text": "Green asked once. Y remains the answer at 443.",
+      "width": 1420,
+      "height": 817,
+      "sha256": "a923a2783b1d642e40179fe3808a6ac85f7a10d896a994848aa9d54f428e2853"
+    },
+    {
+      "file": "frames/03.webp",
+      "platform": "Ubuntu",
+      "caption": "52 · X can serve Rye",
+      "text": "X is available. The sum is 365 + 52 + 3, or 420.",
+      "width": 1420,
+      "height": 982,
+      "sha256": "d0a51831fb2242178f952550a008f70b52297a1e0ec4e873452c8da10fcbf4c9"
+    },
+    {
+      "file": "frames/04.webp",
+      "platform": "Ubuntu",
+      "caption": "52 · A repeat",
+      "text": "The same case reused its coverage receipt. The free question count stayed at one.",
+      "width": 1420,
+      "height": 982,
+      "sha256": "884ca164c80b4b2fe4a69f40ba5bb95e5e1e07acd52c0c5cec1cb37f9fa5e863"
+    },
+    {
+      "file": "frames/05.webp",
+      "platform": "Ubuntu",
+      "caption": "75 · Name one winner",
+      "text": "Y at 443 is enough. A second winner would still leave this answer valid.",
+      "width": 1420,
+      "height": 982,
+      "sha256": "4f194a1a4b1b780c8879047156626ab131f6057acc1f6dcb52ad92b66819be5c"
+    },
+    {
+      "file": "frames/06.webp",
+      "platform": "Ubuntu",
+      "caption": "75 · Name all winners",
+      "text": "A positive coverage answer adds X. Both offers cost 443.",
+      "width": 1420,
+      "height": 982,
+      "sha256": "7cc0d603121cd91c04add29effc3f33d0b69f8825acc317b6ba08212c422dccc"
+    },
+    {
+      "file": "frames/07.webp",
+      "platform": "Mac",
+      "caption": "75 · Two minimum prices",
+      "text": "With the same positive fact, the Mac also lists both pairs.",
+      "width": 1420,
+      "height": 785,
+      "sha256": "5ac64194e8ca39dedc52ff3bcbad2afac34df46f31f9dc572778d1cf0b78da25"
+    },
+    {
+      "file": "frames/08.webp",
+      "platform": "Mac",
+      "caption": "Decline after a free check",
+      "text": "The owner declined the paid step. One free coverage question had already been answered.",
+      "width": 1420,
+      "height": 846,
+      "sha256": "1e2a85489703e2fb5a6b9d788257f9d3ce8b7dc3a21645f10a8cc0b3260d026e"
+    },
+    {
+      "file": "frames/09.webp",
+      "platform": "Mac",
+      "caption": "Two declines · One receipt",
+      "text": "In another case, the second decline followed reuse of the first free receipt. No paid step was sent.",
+      "width": 1420,
+      "height": 846,
+      "sha256": "f4c51c94540449c9970d2dad9e32ae8ac16d997645b5a1f983b9f0ec0da20e06"
+    },
+    {
+      "file": "frames/10.webp",
+      "platform": "Mac",
+      "caption": "A reply goes missing",
+      "text": "Two training units are held. One original status check remains available.",
+      "width": 1420,
+      "height": 600,
+      "sha256": "15c9a43e077019bc091a2b6729aceb6063f90a7ac4efc2f4ec696c103ee9a8fa"
+    },
+    {
+      "file": "frames/11.webp",
+      "platform": "Mac",
+      "caption": "The original arrives",
+      "text": "Two units settled once. The saved answer is for Risk at fee 5. The new form shows G4 at 51.",
+      "width": 1420,
+      "height": 809,
+      "sha256": "75573f4971a7a1d3d887ae6d79a55cc98a1fb05efc9b9d7a2c751db3de7dc21e"
+    },
+    {
+      "file": "frames/12.webp",
+      "platform": "Ubuntu",
+      "caption": "Reopen a recovered case",
+      "text": "The original is present and the two units have settled. No second paid request was needed.",
+      "width": 1420,
+      "height": 1002,
+      "sha256": "7ac01e2c7990dcdb77c905057db40f3719c67d72f59e10009fc079fb07bde420"
+    },
+    {
+      "file": "frames/13.webp",
+      "platform": "Mac",
+      "caption": "No read left",
+      "text": "No original was found. Two units remain on hold. Keep the case open for review.",
+      "width": 1420,
+      "height": 580,
+      "sha256": "1bc5afee65d60175467886208ca78d141907374fe1ac00f54c43ba9fac95400d"
+    },
+    {
+      "file": "frames/14.webp",
+      "platform": "Ubuntu",
+      "caption": "The hold survives",
+      "text": "Reopening the missing-record case preserves the unresolved hold. The buyer cannot infer completion.",
+      "width": 1420,
+      "height": 746,
+      "sha256": "0446471b2495755f60851ba4cc238703ece94594bf2489043149c8f18162e368"
+    }
+  ],
+  "assets": [
+    {
+      "name": "CANDIDATE.sha256",
+      "bytes": 101,
+      "sha256": "26540f6f6d5567fac5b67375cfdb529b91a8957a5cc1963901d3f8718ee6c427",
+      "github": "https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m3.0-preview1/CANDIDATE.sha256",
+      "gitlab": "https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/3.0.0-preview1/CANDIDATE.sha256"
+    },
+    {
+      "name": "Green-M3.0-Preview-1-Mac-arm64.zip",
+      "bytes": 39792850,
+      "sha256": "0b38228d031d94ec0f86807d74b2407a0c319664b9508b4a7b63a9c6bf64cafa",
+      "github": "https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m3.0-preview1/Green-M3.0-Preview-1-Mac-arm64.zip",
+      "gitlab": "https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/3.0.0-preview1/Green-M3.0-Preview-1-Mac-arm64.zip"
+    },
+    {
+      "name": "Green-M3.0-Preview1-Evidence-EN.zip",
+      "bytes": 1334645,
+      "sha256": "58d5e226ba5772fc3dc0c86799f14ebafd43b56f4e6e60b84fce4fa2c20f3b60",
+      "github": "https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m3.0-preview1/Green-M3.0-Preview1-Evidence-EN.zip",
+      "gitlab": "https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/3.0.0-preview1/Green-M3.0-Preview1-Evidence-EN.zip"
+    },
+    {
+      "name": "Green-M3.0-Preview1-Mac-source.zip",
+      "bytes": 86042,
+      "sha256": "d5dd041f80c8df1d63527a7ab5f211e5e48e78e8630da11b97ef4b3180a6935c",
+      "github": "https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m3.0-preview1/Green-M3.0-Preview1-Mac-source.zip",
+      "gitlab": "https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/3.0.0-preview1/Green-M3.0-Preview1-Mac-source.zip"
+    },
+    {
+      "name": "Green-M3.0-Preview1-Ubuntu-amd64.tar.gz",
+      "bytes": 3201161,
+      "sha256": "88d000c51b329607bd2d3e12529bf8446fb73c83be877e39e622511f72966db1",
+      "github": "https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m3.0-preview1/Green-M3.0-Preview1-Ubuntu-amd64.tar.gz",
+      "gitlab": "https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/3.0.0-preview1/Green-M3.0-Preview1-Ubuntu-amd64.tar.gz"
+    },
+    {
+      "name": "Green-M3.0-Preview1-Ubuntu-source.tar.gz",
+      "bytes": 3176617,
+      "sha256": "dafdd6cade21376f424df219d765037723c46d3b7d86a603f1d15db20ff323bf",
+      "github": "https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m3.0-preview1/Green-M3.0-Preview1-Ubuntu-source.tar.gz",
+      "gitlab": "https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/3.0.0-preview1/Green-M3.0-Preview1-Ubuntu-source.tar.gz"
+    },
+    {
+      "name": "SHA256SUMS",
+      "bytes": 600,
+      "sha256": "7ac3b5e1dae0fdd35f1d2df5addf0c440fedd1d1247aba53a92a713ed61cb1be",
+      "github": "https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m3.0-preview1/SHA256SUMS",
+      "gitlab": "https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/3.0.0-preview1/SHA256SUMS"
+    }
+  ],
+  "files": {
+    "MACHINE_MANIFEST.json": "e35ba9dd003e92f299a5602186110cb5be25c182e9679b16b28eb62195393ba8",
+    "CLAIMS.xml": "4e939cd886348610a5e41b426e3ed6412af6a910cc715eb333b2fbca806852f5",
+    "CLAIMS.json": "fdc2ffc17d90ad80a3517e3682a695cd844003b36acfe4bc77300435a8f0f8b5",
+    "MATHEMATICAL_APPENDIX.xml": "b09fc2661777911c27fd641c2e9bf24aab4e40d12f0c5c74d5cb6fa1fe4cfab0"
+  },
+  "faq": [
+    {
+      "title": "Why does the Mac archive say Private?",
+      "text": "The public developer download preserves the exact local teaching build. The original review, interface and bundled guide describe the private test at build time. Their labels remain in place for reproducibility. The distribution record describes the developer release. There is no Apple distribution signature or notarization. Keep protections enabled and stop if blocked."
+    },
+    {
+      "title": "Can I use languages other than English?",
+      "text": "These release guides are in English. The publication language does not restrict the languages people can use in their own input. Individual fields can still require numbers or specific values. We have not tested every language."
+    },
+    {
+      "title": "What can I reproduce from the download?",
+      "text": "Open the interactive examples or run the arithmetic check. The installed lesson uses local roles. A historical provider call in the lab does not imply that the lesson sends prompts. The evidence ledger records the scope of each result."
+    },
+    {
+      "title": "Can I spend the 443?",
+      "text": "443 is a simulated recommendation. The processor allowance is two training units. A free coverage check is tracked separately. A used slot tells you an attempt occupied capacity. Delivery, a saved receipt and a finished recommendation each need their own evidence."
+    },
+    {
+      "title": "Why do I see 420 on one machine and 443 on another?",
+      "text": "At X fee 52 the answer depends on whether X can serve Rye. With coverage, G4 recommends Rye+X for 420. Without it, G4 recommends Rye+Y for 443. Use the same case conditions on both platforms when comparing results. At fee 51, Rye+Y wins G4 either way.\n\nReopen a saved G4 case at 52. Both platforms display 52 in the saved case. The Mac form offers 52 for a new calculation. Ubuntu starts the next form at 51. Check the input before asking again."
+    },
+    {
+      "title": "What did I decline?",
+      "text": "In a fresh Mac lesson, choose X cannot serve Rye, Risk review, fee 5 and Check decision. Choose Decline. The message reads “The owner declined. No paid processor inquiry was sent.” It also explains the free coverage step. The buyer may have asked a free question earlier or reused a current receipt. Declining the paid step leaves that earlier fact intact. To see reuse while the receipt is current, stay in this same case, keep the inputs unchanged and choose Check decision again, then Decline. Look for “Reused the current coverage receipt.” The two declines share one free answer. The paid, held and send counters stay at zero."
+    },
+    {
+      "title": "What happens if I switch the market off?",
+      "text": "A pending hold survives. Reopening the lesson does not authorize a second send. If the original is missing, read its status only when the profile still permits a read. If that allowance is exhausted, keep the hold and the workspace. There is no automatic retry. Choosing Interrupted before record can leave the case blocked. Use only disposable training workspaces for that exercise."
+    },
+    {
+      "title": "What does PENDING_USE mean?",
+      "text": "The original can already be saved and paid for while the parent decision remains open. Select Use saved receipt when offered. This finishes the calculation locally without another status read or charge. Expired authority can leave a readable historical record without a current recommendation. A completed internal step alone cannot close the parent. Receipt evidence"
+    },
+    {
+      "title": "Why did the second attempt skip a question?",
+      "text": "Green can reuse a fact if its context, permission and lifetime still match. The earlier answer may also be sufficient for the new goal. Ask for all lowest prices instead of a single winner to see why the distinction matters. Compare the objectives"
+    },
+    {
+      "title": "Is every experiment available in Home?",
+      "text": "The walkthrough covers the Training market. Gutenberg is a historical generation experiment with a separate arithmetic replay. Morning shift and Museum are constructed cases. Twelve filters is a harness exercise. The Water profile is closed in ordinary Home. The research ledger covers the cases described. Each candidate has a separate platform record."
+    }
+  ]
+}
