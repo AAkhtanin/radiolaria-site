@@ -1,3 +1,4 @@
+import { base as m3Base, routes as m3Routes, originals as m3Originals, frames as m3Frames, files as m3Files, claims as m3Claims, slug as m3Slug, recordBase, pointer as m3Pointer, index as m3Index } from '../src/lib/m3-preview.mjs';
 import { studyBase, studyReader, studyFiles, studyAssets, studyIndex, sceneIds } from '../src/lib/rattle-study.mjs';
 import { archiveSources, references } from '../src/lib/archives.mjs';
 import { mathBase, mathAssets, mathHomeMedia, mathAnchors, readings, originals as mathOriginals, mathIndex } from '../src/lib/radik-math.mjs';
@@ -42,7 +43,7 @@ contentRoutes.push(...radikRoutes, ...milestoneRoutes, '/evidence/');
 contentRoutes.push('/demonstrations/wedding/', '/demonstrations/football/', '/demonstrations/sentinel/', '/demonstrations/testflix/', '/demonstrations/airline/', '/demonstrations/supplier/', '/demonstrations/experience/', '/demonstrations/external-drs/', '/research/incident-atlas/', '/research/geometry/', '/build/football-authorship/', '/understand/growth/', '/understand/one-kernel/');
 const requiredCaseIds = ['workspace','wedding','football','sentinel','testflix','airline','supplier','experience','external-drs','incident-atlas'];
 const readerRoute = '/workshop/work-assistant-handoff/read/';
-const allRoutes = [...contentRoutes, atlasBase, mathBase, studyBase, readerRoute, '/search/', '/sitemap/', '/404.html', githubStatusRoute];
+const allRoutes = [...m3Routes, ...contentRoutes, atlasBase, mathBase, studyBase, readerRoute, '/search/', '/sitemap/', '/404.html', githubStatusRoute];
 const handoffName = 'RADIOLARIA_PUBLIC_WORK_HANDOFF_EN_V01_20261001.txt';
 const handoffHash = '923094f179625462303dd70d1e84ad4482de257ed97b5375c417516fce4700f7';
 const expectedAssets = ['RADIOLARIA_PRESENTATION.pdf', 'RADIOLARIA_PRESENTATION.pptx', 'RADIOLARIA_WHITEPAPER.pdf', 'RADIOLARIA_ATLAS.pdf', 'READ_RADIOLARIA.xml', 'RADIOLARIA_FULL_SOURCE_BUNDLE.zip', 'RADIOLARIA_FULL_SOURCE.xml', 'RADIOLARIA_REVIEW_BUNDLE.zip', handoffName];
@@ -247,7 +248,7 @@ await section('Required HTML routes and metadata', async () => {
       const navLinks = navigation.find('.primary-navigation a').toArray().map(node => $(node).attr('href'));
       check(navLinks[0] === '/understand/' && navLinks[1] === '/understand/multiroot/' && navLinks[2] === studyBase, 'Understand, MultiRoot and Rattle lead the primary menu', route);
     }
-    if (contentRoutes.includes(route)) {
+    if (contentRoutes.includes(route) || m3Routes.includes(route)) {
       check($('[data-pagefind-body]').length === 1, `Content indexing boundary: ${route}`);
       check($('link[rel="alternate"][type="text/markdown"]').attr('href') === `${route}index.md`, `Discoverable Markdown: ${route}`);
       check($('link[rel="describedby"]').attr('href') === '/read-with-ai/source-map.json', `Discoverable source map: ${route}`);
@@ -255,6 +256,26 @@ await section('Required HTML routes and metadata', async () => {
     }
   }
   metrics.html_routes = html.size;
+});
+
+await section('Green M3.0 Preview 1', async () => {
+  check(isDeepEqualJSON(map.green_preview1,m3Pointer(origin)), 'Root map includes the Preview index');
+  check(isDeepEqualJSON(JSON.parse(await readFile(path.join(dist,m3Base,'index.json'),'utf8')),m3Index(origin)), 'Machine map preserves the Preview record types and routes');
+  for (const [name,sha] of [...Object.entries(m3Files), ...m3Frames.map(f=>[f.file,f.sha256])]) {
+    check(digest(await readFile(path.join(dist,m3Base,name)))===sha, 'Approved Green Preview bytes', name);
+  }
+  const ledger = html.get(recordBase).$;
+  const md = await readFile(mdFile(recordBase),'utf8');
+  check(ledger('.m3-stage').length===19 && ledger('.m3-claim').length===64, '19 stages and 64 Preview records');
+  for (const c of m3Claims) {
+    const text = normal(ledger('#'+m3Slug(c.id)).text());
+    check([c.statement,c.limit].every(v=>md.includes(v) && text.includes(normal(v))), 'Preview claim and limits in both formats',c.id);
+  }
+  for (const route of m3Routes) {
+    const page=html.get(route).$;
+    const reader=await readFile(mdFile(route),'utf8');
+    check(reader.startsWith('# '+textOf(page,'h1')+'\n') && reader.includes(route),'Readable Preview page',route);
+  }
 });
 
 await section('HTML and Markdown content parity', async () => {
@@ -494,7 +515,7 @@ await section('All HTML and Markdown links, not only navigation', async () => {
     await validateLink(value, '/', 'sitemap');
   }
   const human = html.get('/sitemap/').$;
-  check([...contentRoutes, atlasBase, mathBase, studyBase].every(route => human(`main a[href="${route}"]`).length > 0), 'Human sitemap contains every content page');
+  check([...contentRoutes, ...m3Routes, atlasBase, mathBase, studyBase].every(route => human(`main a[href="${route}"]`).length > 0), 'Human sitemap contains every content page');
 });
 
 await section('Prepared image provenance and exact public asset identities', async () => {
@@ -527,8 +548,10 @@ await section('Prepared image provenance and exact public asset identities', asy
     const radikImage = radikRoutes.includes(route) && radikAssets.find(asset => asset.dimensions && `/${asset.path}` === node.attr('src'));
     const localIllustration = route === '/' && node.attr('src') === '/radik/assets/21.2/media/03-warehouse-recorded.png';
     const milestoneImage = milestoneRoutes.includes(route) && milestoneData.gallery.frames.find(frame => frame.site_path === node.attr('src'));
+    const capture = route === m3Base && m3Frames.find(f=>node.attr('src')===m3Base+f.file);
+    if (capture) check(Number(node.attr('width')) === capture.width && Number(node.attr('height')) === capture.height && node.attr('alt')?.includes(capture.caption), 'Caption and exact size for the masked Preview frame', capture.file);
     const derivative = uxImage(route, node.attr('src'));
-    check(([mathBase, studyBase].includes(route) && node.attr('src') === './radiolaria.webp') || Boolean(asset || radikImage || derivative || localIllustration || milestoneImage) || architectureImage(route, node.attr('src')), `Displayed image is explicitly allowlisted: ${route} ${node.attr('src')}`);
+    check(([mathBase, studyBase].includes(route) && node.attr('src') === './radiolaria.webp') || Boolean(asset || capture || radikImage || derivative || localIllustration || milestoneImage) || architectureImage(route, node.attr('src')), `Displayed image is explicitly allowlisted: ${route} ${node.attr('src')}`);
     const width = Number(node.attr('width')), height = Number(node.attr('height'));
     check(width > 0 && height > 0 && (!asset || Math.abs(width / height - asset.width / asset.height) < 0.001) && (!radikImage || (width === radikImage.dimensions[0] && height === radikImage.dimensions[1])), `Image reserves its intrinsic aspect ratio: ${route} ${node.attr('src')}`);
     check(node.attr('alt') !== undefined, `Image has a deliberate text alternative: ${route} ${node.attr('src')}`);
@@ -574,7 +597,7 @@ await section('Publication allowlist and static-search outputs', async () => {
       check(bytes.length === size && digest(bytes) === hash, 'Exact timestamp bytes', name);
     }
   }
-  const publicAllowed = new Set([...timestampFiles.map(([name]) => name), ...studyAssets, ...mathAssets, ...atlasMedia, ...multiRootEntryMedia, 'robots.txt', '_headers', `downloads/${handoffName}`, ...preservedPaths,
+  const publicAllowed = new Set([...timestampFiles.map(([name]) => name), ...studyAssets, ...mathAssets, ...m3Originals, m3Base.slice(1)+'lab.css', m3Base.slice(1)+'index.json', ...atlasMedia, ...multiRootEntryMedia, 'robots.txt', '_headers', `downloads/${handoffName}`, ...preservedPaths,
     ...uxImages.assets.map(asset => asset.path.slice(1)),
     ...registry.filter(a => a.case_id).map(a => a.local_route.slice(1)),
     ...(assetManifest?.assets || []).map(a => a.local_route.slice(1)),
@@ -583,7 +606,7 @@ await section('Publication allowlist and static-search outputs', async () => {
     'archives/index.json', 'archives/citations.json', ...references.map(r => r.bib.slice(1)),
     ...greenGeneratedPaths,
     ...allRoutes.map(route => path.relative(dist, routeFile(route))),
-    ...[...contentRoutes, readerRoute].map(route => path.relative(dist, mdFile(route))),
+    ...[...contentRoutes, ...m3Routes, readerRoute].map(route => path.relative(dist, mdFile(route))),
     ...map.pages.map(page => new URL(page.topic_url).pathname.slice(1)),
   ]);
   const generatedStaticAsset = name => /^_astro\/[A-Za-z0-9_.-]+\.(?:js|css)$/.test(name) || /^pagefind\/(?:[A-Za-z0-9_.-]+\.(?:js|css|json|pagefind|pf_meta)|(?:index|fragment|filter)\/[A-Za-z0-9_.-]+\.(?:pf_index|pf_fragment|pf_filter))$/.test(name);
@@ -622,7 +645,7 @@ await section('Publication allowlist and static-search outputs', async () => {
   check(files.some(file => /pagefind\.js$/.test(file)) && files.some(file => /(?:\.wasm|wasm\.[^/]+\.pagefind)$/.test(file)), 'Built Pagefind JavaScript and search engine exist');
   check(files.some(file => /\.(?:pf_fragment|pf_index|pf_meta)$/.test(file)), 'Built Pagefind index is nonempty');
   const searchEntry = await readJSON(path.join(dist, 'pagefind/pagefind-entry.json'));
-  check(searchEntry.languages?.en?.page_count === contentRoutes.length + 4 + readings.length, 'Pagefind indexes the English pages, maps, math guides, Rattle study and reader');
+  check(searchEntry.languages?.en?.page_count === contentRoutes.length + 4 + readings.length + m3Routes.length, 'Pagefind indexes the English pages, maps, math guides, Rattle study and reader');
   check(html.get('/search/').$('[data-pagefind-body]').length === 0 && html.get('/sitemap/').$('[data-pagefind-body]').length === 0, 'Service pages do not enter content search');
   const robots = await readFile(path.join(dist, 'robots.txt'), 'utf8');
   check(robots === policy.robotsText, `Exact deterministic ${policy.mode} robots policy`);

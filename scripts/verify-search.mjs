@@ -18,6 +18,12 @@ await pf.options({ basePath: '/pagefind/', baseUrl: '/', language: 'en', noWorke
 const fieldQueries = ['field purchase', 'three Macs', '11 signatures'];
 const rehearsalQuery = 'Three owners ask Green Cockpit';
 const queries = [
+  ['When does one more question matter','/understand/radik-math-3/'],
+  ['Green M3.0 Preview 1','/understand/radik-math-3/'],
+  ['morning shift','/understand/radik-math-3/zh3/'],
+  ['Gutenberg packing','/understand/radik-math-3/zh2/'],
+  ['one issuer receipt','/understand/radik-math-3/d2/'],
+  ['disclosure','/understand/radik-math-3/evidence/'],
   ...['Archives Citation', 'B2SHARE', 'Software Heritage', 'BibTeX citation', 'OpenTimestamps'].map(q=>[q,'/archives/']),
   ['What changes the decision','/understand/radik-math/'], ['M2.24','/milestones/radik-m224/'],
   ['Three practices','/understand/radik-math/index.md'], ['Pareto','/understand/radik-math/formulas.md'],
