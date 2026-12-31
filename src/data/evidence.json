@@ -21,7 +21,7 @@
         "note": "Each entry links to its review history or original discussion. Open contributions include proposed changes to drafts and results shared on public mailing lists. See each entry for the date its sources were checked."
       }
     ],
-    "updated_at": "2026-12-30"
+    "updated_at": "2026-12-31"
   },
   "records": [
     {
@@ -349,6 +349,37 @@
       "details": "PR #385 links three follow-up findings to these four cases. The v0.38.0 release on 22 November is a later snapshot."
     },
     {
+      "id": "openid-aiim-londonbank-revocation",
+      "group": "records",
+      "project": "OpenID AIIM · LondonBank",
+      "status": "Independent implementation · 5/5 M-01 cases",
+      "title": "The mandate was valid at approval. What if it changed before payment?",
+      "summary": "Geoff Lundholm reports that LondonBank passed all five M-01 cases. The demo bank checked the mandate again just before recording the payment. The report credits Andrii Akhtanin (Radiolaria) and cites Radik’s description of the race between revocation and payment.",
+      "scope": "LondonBank wrote its own tests from the published scenarios. It used mock accounts and money, with a simulated gateway and authority service.",
+      "sources": [
+        {
+          "label": "LondonBank results · M-01, p. 1",
+          "url": "https://lists.openid.net/pipermail/openid-aiim/attachments/20261231/73507f70/attachment-0002.pdf#page=1"
+        },
+        {
+          "label": "Source credits · p. 4",
+          "url": "https://lists.openid.net/pipermail/openid-aiim/attachments/20261231/73507f70/attachment-0002.pdf#page=4",
+          "placement": "action"
+        },
+        {
+          "label": "Geoff Lundholm’s post to OpenID AIIM",
+          "url": "https://lists.openid.net/pipermail/openid-aiim/Week-of-Mon-20261228/000394.html"
+        }
+      ],
+      "reviewed_on": "2026-12-31",
+      "event_date": "2026-12-31",
+      "date_basis": "Results reported",
+      "details": [
+        "In a separate illustration on page 3, a customer approved a £150 payment. The mandate was revoked during the final step. The bank refused the payment and kept both the earlier approval and the later refusal in its record.",
+        "The source table on page 4 identifies AAkhtanin/radiolaria-radik as a source of scenario descriptions for the M-01 race and M-24. LondonBank copied no test code or fixtures. M-24 remains open with zero executable cases."
+      ]
+    },
+    {
       "id": "aaif-workflows-second-restart",
       "group": "records",
       "project": "Agentic AI Foundation (AAIF) · Workflows & Process Integration",
@@ -496,19 +527,31 @@
       "id": "open-rattle-observer-replay",
       "group": "records",
       "project": "Open Rattle community · Discussion #456",
-      "status": "Independent replay · WitnessPlan regression tests",
-      "title": "Both plans scored 7/7. Reusing a saved tag cut the score to 2/7.",
-      "summary": "Bayram Eker added Andrii Akhtanin’s seven reply histories to WitnessPlan. Each plan classified all seven correctly on its own. Reusing a saved number with a different meaning caused one false confirmation and four missed matches. Translating the number restored all seven decisions.",
-      "scope": "This was a replay of a finite model. The receiving plan needed to know what the saved number meant in the original plan.",
+      "status": "Independent replay · WitnessPlan",
+      "title": "All 20 answers were right. The adapter read the fourth reply too soon.",
+      "summary": "Bayram Eker tested Andrii Akhtanin’s checkpoint rule on ten four-reply histories. A deliberately faulty adapter answered all 20 questions correctly and recovered all ten original tags. When Eker blocked access to the fourth reply at the checkpoint, he caught four early reads.",
+      "scope": "Two AnTT kernels checked whether the original tag could be recovered from the supplied inputs. Eker tested the timing of reads separately in Python. The experiment used a finite model.",
       "sources": [
+        {
+          "label": "Eker’s results · Four early reads",
+          "url": "https://github.com/openrattleorg/rattle/discussions/456#discussioncomment-20945091"
+        },
+        {
+          "label": "Akhtanin’s checkpoint test",
+          "url": "https://github.com/openrattleorg/rattle/discussions/456#discussioncomment-20944448",
+          "placement": "action"
+        },
+        {
+          "label": "Eker’s replay · 168 checkpoints",
+          "url": "https://github.com/openrattleorg/rattle/discussions/456#discussioncomment-20926480"
+        },
         {
           "label": "Eker’s handoff results",
           "url": "https://github.com/openrattleorg/rattle/discussions/456#discussioncomment-20900246"
         },
         {
           "label": "Seven cases in WitnessPlan",
-          "url": "https://github.com/bayrameker/witnessplan/blob/c5455e8700866233e06324090c1aebe1c2298d49/examples/replies.wp#L1-L13",
-          "placement": "action"
+          "url": "https://github.com/bayrameker/witnessplan/blob/c5455e8700866233e06324090c1aebe1c2298d49/examples/replies.wp#L1-L13"
         },
         {
           "label": "Method and attribution",
@@ -524,8 +567,7 @@
         },
         {
           "label": "Read the observation table",
-          "url": "https://github.com/AAkhtanin/radiolaria-radik/blob/ca8bc506ed6e9c2734a7d3a867a99dd0dcc5c8d4/docs/public/rattle-r6/finite/RETENTION.md#L7-L43",
-          "placement": "action"
+          "url": "https://github.com/AAkhtanin/radiolaria-radik/blob/ca8bc506ed6e9c2734a7d3a867a99dd0dcc5c8d4/docs/public/rattle-r6/finite/RETENTION.md#L7-L43"
         },
         {
           "label": "Original Radiolaria contribution",
@@ -544,10 +586,13 @@
           "url": "https://github.com/openrattleorg/rattle/discussions/456#discussioncomment-20920857"
         }
       ],
-      "reviewed_on": "2026-12-30",
-      "event_date": "2026-12-28",
-      "date_basis": "Replay reported",
+      "reviewed_on": "2026-12-31",
+      "event_date": "2026-12-31",
+      "date_basis": "Latest replay reported",
       "details": [
+        "The restart comes after reply three. The adapter must translate each saved tag before it sees the question or reply four. Eker reproduced the best possible score of 18/20 for a fixed translation using the new tag alone. Saving the first raw bit alongside the new tag allowed exact recovery of the old tag on all ten histories.",
+        "In the earlier three-reply test, Eker checked seven histories under eight encoding sequences at three steps each. All 168 checkpoints matched the graph when the encoding was visible at each step. A reader that waited for the second reply got every final answer right but missed 16 first checkpoints.",
+        "Bayram Eker added Andrii Akhtanin’s seven reply histories to WitnessPlan. Each plan classified all seven correctly on its own. Reusing a saved number with a different meaning caused one false confirmation and four missed matches. Translating the number restored all seven decisions.",
         "On 30 December, Eker reported the same five errors after changing only the order of two groups in one plan. The reply encoding stayed fixed. The plan’s own numbering was enough to change the outcome.",
         "In the earlier graph replay, both encodings scored 8 out of 8 because each state still offered some way to establish posting. Counting individual confirming transitions instead, Eker found that one encoding preserved all 11 and the other preserved only 8.",
         "With encoding 0001, a reply matching the request at tick 20 looks like an unrelated reply. Eker checked the exits from state 78. A different match at tick 60 could settle the question from state 67, but it cannot follow the match that already arrived.",
