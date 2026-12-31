@@ -101,6 +101,11 @@ export const conditions = card => {
  const initial = Object.fromEntries(card.controls.map(f=>[f.name, f.initial]));
  return card.compute(initial);
 };
+export const lawStudy = [
+  'https://github.com/AAkhtanin/radiolaria-research-lab/tree/dbc9b939c02f118034122a91293c0bc79214e4d2/notes/observation-supports',
+  'https://gitlab.com/radiolaria/research-lab/-/tree/dbc9b939c02f118034122a91293c0bc79214e4d2/notes/observation-supports'
+];
+export const lawTitle = 'Two successful checks can require disjoint laws · Lean 4 and written proofs';
 export const localLinks = [
  ['MultiRoot','/understand/multiroot/'],['Mathematics 2.0','/understand/radik-math/'],
  ['Core Architecture','/understand/one-request/atlas/'],['Radik × Rattle','/understand/rattle-r6/'],
@@ -124,6 +129,6 @@ export function entryFor(id) {
   'read-with-ai':recordBase+'#files',research:recordBase}[id] || base;
  const link = (href,label)=>`<a href="${href}">${label}</a>`;
  const catalogue = link(toursBase,'Open all eight presentations');
- const rows = id==='understand' ? catalogue +  link(base,'Try the market') : id==='milestones' ? catalogue + `<div class="preview-studies">${experiments.map(k=>link(pathFor(k),k+' · '+stages[k])+link(presentation(k),'Full presentation · '+k)).join('')}</div>${link(recordBase,'All 19 stages and 64 records')}` : ['downloads','radik-download','research','evidence','read-with-ai'].includes(id) ? catalogue : '';
+ const rows = id==='understand' ? catalogue +  link(base,'Try the market') : id==='milestones' ? catalogue + `<div class="preview-studies">${experiments.map(k=>link(pathFor(k),k+' · '+stages[k])+link(presentation(k),'Full presentation · '+k)).join('')}</div>${link(recordBase,'All 19 stages and 64 records')}<span>${lawTitle} · ${link(lawStudy[0],'GitHub')} · ${link(lawStudy[1],'GitLab')}</span>` : ['downloads','radik-download','research','evidence','read-with-ai'].includes(id) ? catalogue : '';
  return `<div class="preview-entry" id="green-preview1"><strong>${link(dest,entries[id])}</strong>${rows}</div>`;
 }

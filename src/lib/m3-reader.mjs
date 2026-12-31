@@ -1,7 +1,7 @@
 import { cards } from './m3-decisions.mjs';
 import { toursBase, presentation, mapBase, clientScope, ids, title, intro, pathFor, base, recordBase, slug, stages, claims, frames, assets,
  source, fieldNames, files, comparison, referenceText, historyNotes, steps, tour, takeaways, releases,
- macNotice, linuxNotice, faq, localLinks } from './m3-preview.mjs';
+ macNotice, linuxNotice, faq, localLinks, lawStudy, lawTitle } from './m3-preview.mjs';
 
 const link=(s,u)=>'['+s+']('+u+')';
 const pair=([a,b])=>link('GitHub',a)+' · '+link('GitLab',b);
@@ -48,6 +48,7 @@ export function reader(id) {
  }
  out.push('## Files and references',...Object.entries(files).map(([f,h])=>link(f,base+f)+' · SHA-256: '+h),
    'Release: '+pair(releases), 'Mathematics 3.0: '+pair(source('math')), 'Research: '+pair(source('report')),
+   market && lawTitle+' · '+pair(lawStudy),
    '## More to explore',...ids.map(k=>link(title(k),pathFor(k))),...localLinks.map(([s,u])=>link(s,u)));
  return out.filter(Boolean).join('\n\n')+'\n';
 }

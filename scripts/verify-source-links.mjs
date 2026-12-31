@@ -19,7 +19,7 @@ import { milestoneAssetPaths } from '../src/lib/milestones.mjs';
 import { greenReleaseSources } from '../src/lib/green-releases.mjs';
 
 import { evidenceSources } from '../src/lib/evidence.mjs';
-import { mapBase, source as previewSource, routes as m3Routes, pins as m3Pins } from '../src/lib/m3-preview.mjs';
+import { base as m3Home, lawStudy, mapBase, source as previewSource, routes as m3Routes, pins as m3Pins } from '../src/lib/m3-preview.mjs';
 const evidencePins = new Set(evidenceSources.map(source=>source.url));
 import greenM224 from '../src/data/green-m224.json' with { type: 'json' };
 import { createHash } from 'node:crypto';
@@ -125,12 +125,31 @@ const studyPins = new Set([
     'finite/README.md?plain=1#L27-L33','finite/README.md?plain=1#L3-L16','example/intentional-error.patch',
     'EVIDENCE.md#which-case'].map(p => studyGit + 'blob/' + studyRef + p),
 ]);
+const lawPages = [m3Home, '/milestones/'];
+const studyRevision = 'dbc9b939c02f118034122a91293c0bc79214e4d2';
+await section('Mathematics 3.0 observation supports on both mirrors', async () => {
+  const paths = ['https://github.com/AAkhtanin/radiolaria-research-lab/tree/',
+    'https://gitlab.com/radiolaria/research-lab/-/tree/'];
+  check(isDeepStrictEqual(lawStudy, paths.map(prefix => prefix + studyRevision + '/notes/observation-supports')),
+    'Research Lab links pin the same reviewed commit on both mirrors');
+  for (const route of lawPages) {
+    for (const format of ['html','md']) {
+      const file = path.join(dist, route.slice(1), 'index.' + format);
+      const text = await readFile(file,'utf8');
+      const page = load(format === 'html' ? text : (await renderer.render(text)).code);
+      const links = page('a[href]').toArray().map(n => n.attribs.href);
+      check(isDeepStrictEqual(links.filter(u=>lawStudy.includes(u)),lawStudy),
+        'Both study links occur once in order', {route,format});
+    }
+  }
+});
 function exception(url, location) {
   if ([studyBase, studyReader, '/evidence/', '/research/'].includes(location.page) && studyPins.has(url)) {
     exclusions.push({...location,original_url:url,reason:'Exact research reference in the supplied R6 reader or its editorial entries.',status:'RATTLE_PIN'});
     return;
   }
-  if ((m3Routes.includes(location.page) && m3Pins.has(url)) ||
+  if ((lawPages.includes(location.page) && lawStudy.includes(url)) ||
+      (m3Routes.includes(location.page) && m3Pins.has(url)) ||
       (location.page === '/milestones/' && [...previewSource('report'),...previewSource('guide')].includes(url)) ||
       (location.page === mapBase && (m3Pins.has(url) || url === 'https://github.com/AAkhtanin/radiolaria-radik/tree/green-m3.0-preview1/docs/public/green-m3.0/research/gutenberg/lean'))) {
     check(['html','markdown'].includes(location.format), 'Pinned Green Preview release or source reference',url);
