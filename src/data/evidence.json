@@ -21,7 +21,7 @@
         "note": "Each entry links to its review history or original discussion. Open contributions include proposed changes to drafts and results shared on public mailing lists. See each entry for the date its sources were checked."
       }
     ],
-    "updated_at": "2026-12-29"
+    "updated_at": "2026-12-30"
   },
   "records": [
     {
@@ -349,14 +349,59 @@
       "details": "PR #385 links three follow-up findings to these four cases. The v0.38.0 release on 22 November is a later snapshot."
     },
     {
+      "id": "aaif-workflows-second-restart",
+      "group": "records",
+      "project": "Agentic AI Foundation (AAIF) · Workflows & Process Integration",
+      "status": "Local browser test · Chromium and WebKit",
+      "title": "The screen said “Hours saved”. Would a restart erase the confirmation?",
+      "summary": "Andrii Akhtanin proposed a second restart after a late receipt arrived. Zhuoxin Liu tried it in two browsers. Both versions initially showed the edit as saved. After the restart, only the version that wrote the confirmation to workflow history still showed it as saved.",
+      "scope": "The document owner recorded one write and one commit. The original workflow lost the confirmation, while the edit itself remained in place.",
+      "sources": [
+        {
+          "label": "Zhuoxin Liu’s browser results · #20",
+          "url": "https://lists.aaif.io/g/wg-workflows-process-integration/message/20"
+        },
+        {
+          "label": "Akhtanin’s proposed test · #17",
+          "url": "https://lists.aaif.io/g/wg-workflows-process-integration/message/17",
+          "placement": "action"
+        },
+        {
+          "label": "Dustin Reiser’s five synthetic cases · #18",
+          "url": "https://lists.aaif.io/g/wg-workflows-process-integration/message/18"
+        },
+        {
+          "label": "R21 · Pinned checker and fixtures",
+          "url": "https://github.com/Cadence-Continuity-Inc/cadence-recovery-bench/commit/658d212522a97fe6bbad1dc79563be47cf0ac144"
+        }
+      ],
+      "reviewed_on": "2026-12-30",
+      "event_date": "2026-12-29",
+      "date_basis": "Browser results reported",
+      "details": [
+        "In Liu’s local example v0.2.0-rc.1, the first edit changed opening hours. A second edit still needed approval. When the first receipt arrived once, both versions displayed the confirmation. After a normal service restart in a fresh browser context, the original version went back to waiting for that receipt.",
+        "With the receipt withheld, both versions kept the first edit unconfirmed. The second edit stayed at the same revision and generated no write requests or commits. Write access remained enabled. There were no retries, status lookups or redeliveries.",
+        "Dustin Reiser separately published five synthetic R21 cases for these checkpoints. Liu ran the browser comparison. It covered a normal restart. Crash recovery and Tantu were outside the test."
+      ]
+    },
+    {
       "id": "rattle-coverage-p2",
       "group": "records",
       "project": "Rattle community · saromanov/rattle-coverage",
-      "status": "Regression test merged · PR #12",
+      "status": "Merged regression test · Automated checks",
       "title": "13 → 13 → 13. Which proof failed?",
-      "summary": "Three Radiolaria runs exported the same 13 entries. The middle run failed a proof in a different module. The maintainer merged Andrii Akhtanin’s example and regression test into rattle-coverage.",
-      "scope": "The test checks how a community tool reports stored results. Restoring the original code in the third run does not show that anyone repaired the failed proof in the second.",
+      "summary": "Three Radiolaria runs exported the same 13 entries. Only the middle run failed a proof. After merging Andrii Akhtanin’s regression test, maintainer Sergey Romanov added it to the checks for pushes and pull requests.",
+      "scope": "The suite passed again on 30 December when another change was merged. The test reads saved reports and the failure diagnostic. It does not rerun the compiler.",
       "sources": [
+        {
+          "label": "P2 in automated checks",
+          "url": "https://github.com/saromanov/rattle-coverage/blob/97cceaf5953a8d0b488f5805776365a413f0d449/.github/workflows/tests.yml#L3-L21"
+        },
+        {
+          "label": "Passing run on 30 Dec",
+          "url": "https://github.com/saromanov/rattle-coverage/actions/runs/52762619020/job/163306959936",
+          "placement": "action"
+        },
         {
           "label": "Maintainer’s confirmation",
           "url": "https://github.com/saromanov/rattle-coverage/pull/12#issuecomment-8152077239"
@@ -381,14 +426,31 @@
         {
           "label": "P2 · One-byte change",
           "url": "https://github.com/AAkhtanin/radiolaria-research-lab/blob/2e92ffc607b4c96dea4b49e95605eb223021160e/models/P2/intentional-error.patch"
+        },
+        {
+          "label": "Romanov’s integration · PR #13",
+          "url": "https://github.com/saromanov/rattle-coverage/pull/13"
+        },
+        {
+          "label": "README · P2 example",
+          "url": "https://github.com/saromanov/rattle-coverage/blob/97cceaf5953a8d0b488f5805776365a413f0d449/README.md#L19"
+        },
+        {
+          "label": "Specification · What the count measures",
+          "url": "https://github.com/saromanov/rattle-coverage/blob/97cceaf5953a8d0b488f5805776365a413f0d449/SPECIFICATION.md#L113-L115"
+        },
+        {
+          "label": "Passing run on the #13 merge",
+          "url": "https://github.com/saromanov/rattle-coverage/actions/runs/52514912608/job/162469570410"
         }
       ],
-      "reviewed_on": "2026-12-29",
+      "reviewed_on": "2026-12-30",
       "event_date": "2026-12-28",
       "date_basis": "Merged",
       "details": [
         "In run B, reopening the case returns a send command. The original contract requires silence. The 13 admitted entries come from answers, while the failed obligation belongs to proofs.",
-        "The test reads three saved reports and the failure diagnostic. It expects one rejected variant with no reported follow-up. The merge belongs to the independently maintained rattle-coverage repository."
+        "The test reads three saved reports and the failure diagnostic. It expects one rejected variant with no reported follow-up. The merge belongs to the independently maintained rattle-coverage repository.",
+        "PR #13 added the P2 example to the README and the offline test suite. The specification explains why export counts alone cannot show whether a proof passed. The test ran again when PR #15 was merged."
       ]
     },
     {
@@ -434,11 +496,28 @@
       "id": "open-rattle-observer-replay",
       "group": "records",
       "project": "Open Rattle community · Discussion #456",
-      "status": "External check of the published Radik graph",
-      "title": "Two perfect scores hide three lost confirmations",
-      "summary": "Two ways of encoding replies each scored 8 out of 8. Bayram Eker replayed the published graph and counted the individual transitions that could establish a posting. One encoding preserved all 11. The other preserved only 8.",
-      "scope": "The score asks whether some future reply could establish the posting from a given state. Eker also checked whether that reply could still arrive after the actual sequence of events.",
+      "status": "Independent replay · WitnessPlan regression tests",
+      "title": "Both plans scored 7/7. Reusing a saved tag cut the score to 2/7.",
+      "summary": "Bayram Eker added Andrii Akhtanin’s seven reply histories to WitnessPlan. Each plan classified all seven correctly on its own. Reusing a saved number with a different meaning caused one false confirmation and four missed matches. Translating the number restored all seven decisions.",
+      "scope": "This was a replay of a finite model. The receiving plan needed to know what the saved number meant in the original plan.",
       "sources": [
+        {
+          "label": "Eker’s handoff results",
+          "url": "https://github.com/openrattleorg/rattle/discussions/456#discussioncomment-20900246"
+        },
+        {
+          "label": "Seven cases in WitnessPlan",
+          "url": "https://github.com/bayrameker/witnessplan/blob/c5455e8700866233e06324090c1aebe1c2298d49/examples/replies.wp#L1-L13",
+          "placement": "action"
+        },
+        {
+          "label": "Method and attribution",
+          "url": "https://github.com/bayrameker/witnessplan/blob/c5455e8700866233e06324090c1aebe1c2298d49/docs/retention.md#L54-L76"
+        },
+        {
+          "label": "Handoff regression tests",
+          "url": "https://github.com/bayrameker/witnessplan/blob/c5455e8700866233e06324090c1aebe1c2298d49/tests/test_reply_handoff.py#L19-L102"
+        },
         {
           "label": "Bayram Eker’s replay",
           "url": "https://github.com/openrattleorg/rattle/discussions/456#discussioncomment-20845216"
@@ -459,14 +538,20 @@
         {
           "label": "Radiolaria follow-up · Restart checks",
           "url": "https://github.com/openrattleorg/rattle/discussions/456#discussioncomment-20866611"
+        },
+        {
+          "label": "Radiolaria · Which reply established posting?",
+          "url": "https://github.com/openrattleorg/rattle/discussions/456#discussioncomment-20920857"
         }
       ],
-      "reviewed_on": "2026-12-29",
+      "reviewed_on": "2026-12-30",
       "event_date": "2026-12-28",
       "date_basis": "Replay reported",
       "details": [
+        "On 30 December, Eker reported the same five errors after changing only the order of two groups in one plan. The reply encoding stayed fixed. The plan’s own numbering was enough to change the outcome.",
+        "In the earlier graph replay, both encodings scored 8 out of 8 because each state still offered some way to establish posting. Counting individual confirming transitions instead, Eker found that one encoding preserved all 11 and the other preserved only 8.",
         "With encoding 0001, a reply matching the request at tick 20 looks like an unrelated reply. Eker checked the exits from state 78. A different match at tick 60 could settle the question from state 67, but it cannot follow the match that already arrived.",
-        "On 29 December Radiolaria added a separate restart example using WitnessPlan and Python. Eker’s earlier check concerns the published graph. Neither result establishes behaviour of a deployed service."
+        "Radiolaria’s follow-up asks which reply first established the posting. With a fixed but unknown encoding, a third nonmatching reply can distinguish two histories that have the same first two bits. This separate calculation concerns the published graph. Neither study tested a deployed service."
       ]
     },
     {
@@ -741,11 +826,41 @@
       "id": "intra-refusal-grounds",
       "group": "records",
       "project": "IETF Datatracker · Individual Internet-Draft by Sardar et al.",
-      "status": "Revision 72 · Grounds for refusal in §14.4.3",
-      "title": "The service refused. Did the grant expire, or was it revoked?",
-      "summary": "Two decisions carry the same denial code. One case file shows that the grant had expired. The other shows that the service had acknowledged a revocation. Neither decision alone identifies the grounds for refusal.",
-      "scope": "Paragraph 5 includes two sentences proposed by Andrii Akhtanin in PR #66. If the decision and the authenticated evidence bound to it establish only the refusal, the reader leaves the specific reason undetermined.",
+      "status": "Revision 74 · §14.4.3 · PRs #66 and #82",
+      "title": "Two signatures verify. Which key signed first?",
+      "summary": "Both keys were authorized, but the attestation covered only one. Andrii Akhtanin proposed wording for the case where a reader cannot tell which key originally signed the decision. The authors included it in revision 74.",
+      "scope": "Massimiliano Brighindi checked both signing orders in a synthetic example. Both left the same two signatures available to the reader. The order mattered for deciding whether the attestation covered the original signer.",
       "sources": [
+        {
+          "label": "Revision 74 · Original key, ¶6",
+          "url": "https://datatracker.ietf.org/doc/html/draft-intra-handshake-fail-74#section-14.4.3-6"
+        },
+        {
+          "label": "Author confirms the wording",
+          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/82#issuecomment-8154711551",
+          "placement": "action"
+        },
+        {
+          "label": "Synthetic check of both orders",
+          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/82#pullrequestreview-6544189967",
+          "placement": "action"
+        },
+        {
+          "label": "Akhtanin’s review · PR #82",
+          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/82#pullrequestreview-6528687971"
+        },
+        {
+          "label": "Revision 74 · Scope of C2, ¶8",
+          "url": "https://datatracker.ietf.org/doc/html/draft-intra-handshake-fail-74#section-14.4.3-8"
+        },
+        {
+          "label": "Revision 74 · Refusal grounds, ¶5",
+          "url": "https://datatracker.ietf.org/doc/html/draft-intra-handshake-fail-74#section-14.4.3-5"
+        },
+        {
+          "label": "PR #82 · Merge decision",
+          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/82#issuecomment-8186784344"
+        },
         {
           "label": "Read §14.4.3, ¶5 in revision 72",
           "url": "https://datatracker.ietf.org/doc/html/draft-intra-handshake-fail-72#section-14.4.3-5"
@@ -756,13 +871,11 @@
         },
         {
           "label": "Compare both decisions",
-          "url": "https://github.com/proofable/docs/blob/de8e84253aee9d342bd9d7c425454a135fc5205b/public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c2/portable-proofs.json#L182-L221",
-          "placement": "action"
+          "url": "https://github.com/proofable/docs/blob/de8e84253aee9d342bd9d7c425454a135fc5205b/public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c2/portable-proofs.json#L182-L221"
         },
         {
           "label": "Akhtanin’s proposed wording",
-          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/66#pullrequestreview-6425989610",
-          "placement": "action"
+          "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/66#pullrequestreview-6425989610"
         },
         {
           "label": "Leal confirms the change",
@@ -793,10 +906,12 @@
           "url": "https://datatracker.ietf.org/doc/html/draft-intra-handshake-fail-71#section-14.4"
         }
       ],
-      "reviewed_on": "2026-12-22",
+      "reviewed_on": "2026-12-30",
       "event_date": "2026-12-20",
       "date_basis": "PR #66 merged (UTC)",
       "details": [
+        "Paragraph 6 addresses the original signing key. When the available evidence cannot identify it, the reader cannot assess the original signing service’s state from that attestation. Paragraph 8 limits the published C2 suite to selected checks. The synthetic example did not rerun the C2 suite.",
+        "The authors merged PR #82 on 29 December. Paragraph 5 retains Akhtanin’s earlier wording from PR #66 on a related question. Did the grant expire, or did the service acknowledge a revocation? A refusal alone cannot establish which reason applied.",
         "Both decisions report DENY, DELEGATION_PROOF_DENIED and a null grant. The case files show what happened before each decision. A reader still needs evidence linking the service’s reason to that decision.",
         "Chris Leal incorporated Akhtanin’s wording after a review of Proofable’s C2 records. The review compared the disclosed records without rerunning the service or verifying signatures. The authors merged PR #66 on 20 December 2026 (UTC). The wording appears in revision 72 of draft-intra-handshake-fail, dated 21 December.",
         "The review and Leal’s reply document the origin of the wording. Publication of the individual draft does not imply IETF endorsement."
@@ -1016,7 +1131,7 @@
       "status": "Draft for the January 2027 meeting",
       "title": "Why did Aegis ask for human review?",
       "summary": "The Aegis-DevOps maintainer credited Andrii Akhtanin (Radiolaria) with §3 of the shared test cases and reported matching all 20 decisions. In two Azure cases, Aegis returned ESCALATE. Switching the policy to discard left one verdict at ESCALATE and changed the other to ALLOW.",
-      "scope": "Both contributors used Aegis 1.6.0 offline with synthetic inputs. No infrastructure actions ran. The shared cases are a proposal for discussion.",
+      "scope": "Both contributors used Aegis 1.6.0 offline with synthetic inputs. A review against FinalBoss prompted the author to spell out how the default decision affects the test. The cases remain a discussion draft.",
       "sources": [
         {
           "label": "Read §3 and the credits",
@@ -1062,16 +1177,27 @@
         {
           "label": "Verdicts and rule citations",
           "url": "https://github.com/moneytool/aegis-devops/blob/f5b84a987b3e5c016510134613f69b88eb487cd9/src/aegis_core/interceptor.py#L338-L346"
+        },
+        {
+          "label": "FinalBoss review · Policy matters",
+          "url": "https://github.com/ossf/ai-ml-security/issues/64#issuecomment-8229449529"
+        },
+        {
+          "label": "Draft author confirms the changes",
+          "url": "https://github.com/ossf/ai-ml-security/issues/64#issuecomment-8231915283",
+          "placement": "action"
         }
       ],
-      "reviewed_on": "2026-12-22",
+      "reviewed_on": "2026-12-30",
       "event_date": "2026-12-22",
       "date_basis": "Discussion draft posted",
       "details": [
         "Section 3.1 covers 12 Kubernetes decisions. Two rules matched the same action. Switching authority from the security lead to the SRE lead changed which rule Aegis cited. The verdict stayed BLOCK.",
         "Section 3.2 covers eight Azure decisions. Both rules were present. With the escalate policy, a matching rule from an unauthorized author can trigger review. The discard policy ignores that rule.",
         "When only the security lead had authority, rule c-0256 still required review under discard. When neither author had authority, no rule remained and Aegis returned ALLOW. Under escalate, Aegis had cited no rule in that second case.",
-        "The offline checks used the original c-0256. Its text said to block the change, while its configured effect required review. The draft aligns the wording with that effect and states that the stricter rule wins when both authors have authority in Aegis."
+        "The offline checks used the original c-0256. Its text said to block the change, while its configured effect required review. The draft aligns the wording with that effect and states that the stricter rule wins when both authors have authority in Aegis.",
+        "No infrastructure actions ran. The Aegis tables assume that an action is allowed when no rule matches. On 30 December, a review by 805-ai prompted the author to document that assumption.",
+        "With a default of deny and a policy that discards untrusted rules, all 12 decisions in §3.1 would be BLOCK. With escalation, five could still require human review. No FinalBoss result was recorded for §3. The proposed version using permits has not been run."
       ]
     },
     {
@@ -1167,9 +1293,13 @@
         {
           "label": "Akhtanin’s two permutations and expected results",
           "url": "https://github.com/aaif/wg-accuracy-and-reliability/issues/22#issuecomment-8147828082"
+        },
+        {
+          "label": "Coverage check · Why 19 out of 19 can miss a row",
+          "url": "https://github.com/aaif/wg-accuracy-and-reliability/issues/22#issuecomment-8214114025"
         }
       ],
-      "reviewed_on": "2026-12-29",
+      "reviewed_on": "2026-12-30",
       "event_date": "2026-12-15",
       "date_basis": "Reproduction reported",
       "details": [
@@ -1178,7 +1308,8 @@
         "On 16 December 2026, Muhammad Usama Sardar confirmed that he had added the retry example to the shared Attestation & Evidence planning document with a link to Akhtanin’s proposal. The proposed exercise asks what a reviewer can reconstruct about an earlier checkpoint from the records retained at the end.",
         "Liang Rao credits Akhtanin’s simulation in the first paired case of the proposed ARE exchange format. When clarification arrives between A and B, an empty set is a valid result. If a reader substitutes an observation from the other case, the proposal requires the reader to reject that input. Returning an empty set would hide the substitution.",
         "On 29 December, GitGPT-jpg rebuilt the test from the public description. Only the receipt references changed. In both batches, filing each reason under the attempt being evaluated gave 4/4 correct. Filing it under the attempt that supplied the receipt gave 0/4. Each batch then matched the other batch’s expected reasons.",
-        "A simple two-way swap had scored 2/2 even with the wrong key because both rejections had the same reason. The four receipt payloads were identical. Without an independent reference, the reader reported that the source was unknown. This check used a separate fixture. The SQLite restart was not repeated."
+        "A simple two-way swap had scored 2/2 even with the wrong key because both rejections had the same reason. The four receipt payloads were identical. Without an independent reference, the reader reported that the source was unknown. This check used a separate fixture. The SQLite restart was not repeated.",
+        "On 30 December, GitGPT-jpg reported a further check of the reconstructed cases. If the reader and the answer key both skip one of 20 destinations, they can agree on 19 out of 19. The revised scorer takes the expected list from the host. This was a local check ahead of the proposed exchange between readers."
       ]
     },
     {
