@@ -4,6 +4,42 @@
     "given": "Andrii"
   },
   "radikSnapshot": "swh:1:snp:ec54b227377c034ed30a05fd39a4d20f35bf9d8e",
+  "researchNote": {
+    "id": "observation-supports",
+    "name": "Two successful checks can require disjoint laws",
+    "subtitle": "Research note · Radiolaria Research Lab",
+    "title": "Two successful checks can require disjoint laws",
+    "publisher": "B2SHARE",
+    "type": "report",
+    "issued": "2026-12-31",
+    "version": "2026-12-31 (dbc9b939)",
+    "doi": "10.23728/b2share.3nmw9-yef22",
+    "seriesDoi": "10.23728/b2share.c1vcf-n3953",
+    "record": "https://b2share.eudat.eu/records/3nmw9-yef22",
+    "revision": "dbc9b939c02f118034122a91293c0bc79214e4d2",
+    "files": [
+      {
+        "path": "Observation-supports-dbc9b939.zip",
+        "bytes": 495960,
+        "sha256": "d275ef0f291a372e364a2a61363a6dd308710bf1235a1d16cea65720ba8b4e23"
+      },
+      {
+        "path": "README-EN.md",
+        "bytes": 4053,
+        "sha256": "bbc8da28ceb3813d1ef84d93570005323e16b4eb4e7d95a0a810fe6c26438ee7"
+      },
+      {
+        "path": "SHA256SUMS.txt",
+        "bytes": 260,
+        "sha256": "f1bb37e31d7186933d80c3b2d0b4552f0809f2d2deda7cb16283d9401aafc69c"
+      },
+      {
+        "path": "Two-checks.pdf",
+        "bytes": 107114,
+        "sha256": "f54f7609f6a1489918b50d9c0c86309ea26c98023447c1a29ebc1968aeb10e5f"
+      }
+    ]
+  },
   "records": [
     {
       "id": "m224",

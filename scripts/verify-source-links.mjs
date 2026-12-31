@@ -18,6 +18,7 @@ import greenR8 from '../src/data/green-r8-rc3-en1.json' with { type: 'json' };
 import { milestoneAssetPaths } from '../src/lib/milestones.mjs';
 import { greenReleaseSources } from '../src/lib/green-releases.mjs';
 
+import { archiveSources } from '../src/lib/archives.mjs';
 import { evidenceSources } from '../src/lib/evidence.mjs';
 import { base as m3Home, lawStudy, mapBase, source as previewSource, routes as m3Routes, pins as m3Pins } from '../src/lib/m3-preview.mjs';
 const evidencePins = new Set(evidenceSources.map(source=>source.url));
@@ -268,9 +269,9 @@ await section('Compatible source identities and machine navigation',async()=> {
   const sourceMap=await json(path.join(dist,'read-with-ai/source-map.json'));
   await section('Historical source registry', async()=> {
     const old=(await json(path.join(before,'read-with-ai/sources.json'))).sources;
-    const addedSources = [...radikRelease.sources,fieldPurchase.source,...green213.sources,...greenReleaseSources,...milestoneData.sources,...evidenceSources]
+    const addedSources = [...radikRelease.sources,fieldPurchase.source,...green213.sources,...greenReleaseSources,...milestoneData.sources,...evidenceSources,...archiveSources]
       .map(source => sourceForReading(source.local_route ? { ...source, url: new URL(source.local_route, sourceMap.site_origin).href } : source));
-    check(isDeepStrictEqual(sources.filter(s=>!old.some(p=>p.id===s.id)).map(s=>strip(s,['alternatives'])),addedSources),'Only the declared Radik and Milestones source records are added',sources.length);
+    check(isDeepStrictEqual(sources.filter(s=>!old.some(p=>p.id===s.id)).map(s=>strip(s,['alternatives'])),addedSources),'Only the declared release, milestone, evidence and archive records are added',sources.length);
     for (const previous of old) {
       if (previous.id === 'zenodo' && previous.url === 'https://zenodo.org/records/23054590') {
         check(!sources.some(s => s.id === previous.id), 'Removed archive record stays out of the public registry');

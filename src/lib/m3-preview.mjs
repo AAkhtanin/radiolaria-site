@@ -1,3 +1,4 @@
+import archives from '../data/archives.json' with { type: 'json' };
 import data from '../data/green-preview1.json' with { type: 'json' };
 import manifest from '../../public/understand/radik-math-3/MACHINE_MANIFEST.json' with { type: 'json' };
 import { cards } from './m3-decisions.mjs';
@@ -57,6 +58,7 @@ export const index = origin => {
    url:url(base),map:url(mapBase),presentations:url(toursBase),evidence:url(recordBase),downloads:url(base+'#download'),
    pages:ids.map(id=>({id,...(experiments.includes(id)?{presentation:url(presentation(id))}:{}),title:title(id),url:url(pathFor(id)),markdown:url(pathFor(id)+'index.md')})),
    records:claims.map(c=>({id:c.id,kind:c.kind,url:url(recordBase+'#'+slug(c.id))})),
+   related_research:[{title:archives.researchNote.title,version:archives.researchNote.version,doi:archives.researchNote.doi,url:noteDOI,sources:lawStudy}],
    documents:Object.entries(files).map(([name,sha256])=>({url:url(base+name),sha256}))};
 };
 
@@ -105,7 +107,8 @@ export const lawStudy = [
   'https://github.com/AAkhtanin/radiolaria-research-lab/tree/dbc9b939c02f118034122a91293c0bc79214e4d2/notes/observation-supports',
   'https://gitlab.com/radiolaria/research-lab/-/tree/dbc9b939c02f118034122a91293c0bc79214e4d2/notes/observation-supports'
 ];
-export const lawTitle = 'Two successful checks can require disjoint laws · Lean 4 and written proofs';
+export const lawTitle = archives.researchNote.title + ' · Lean 4 and written proofs';
+export const noteDOI = 'https://doi.org/' + archives.researchNote.doi;
 export const localLinks = [
  ['MultiRoot','/understand/multiroot/'],['Mathematics 2.0','/understand/radik-math/'],
  ['Core Architecture','/understand/one-request/atlas/'],['Radik × Rattle','/understand/rattle-r6/'],

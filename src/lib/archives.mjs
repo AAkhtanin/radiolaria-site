@@ -3,12 +3,12 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import data from '../data/archives.json' with { type: 'json' };
 
-const { records, creator, radikSnapshot, timestamp } = data;
+const { records, researchNote: note, creator, radikSnapshot, timestamp } = data;
 const m224 = records.find(item => item.id === 'm224');
 const doiUrl = doi => 'https://doi.org/' + doi;
 const heritage = id => 'https://archive.softwareheritage.org/' + id;
 const esc = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-export const archiveSources = [
+const softwareSources = [
   ['b2share', 'Green M2.24 · B2SHARE deposit', m224.record, m224.version],
   ['doi', 'Green M2.24 · version DOI', doiUrl(m224.doi), m224.doi],
   ['series', 'B2SHARE · all versions', doiUrl(m224.seriesDoi), m224.seriesDoi],
@@ -18,20 +18,31 @@ export const archiveSources = [
   access_state: 'Public record and version relationship checked against DataCite.'
 }));
 
-// Only the registered version is a DOI citation. Earlier items cite their release tags.
+export const archiveSources = softwareSources.concat([
+  ['b2share', 'Research note · B2SHARE deposit', note.record, note.version],
+  ['doi', 'Research note · version DOI', doiUrl(note.doi), note.doi],
+  ['series', 'Research note · all versions', doiUrl(note.seriesDoi), note.seriesDoi],
+].map(([key, title, url, ref]) => ({
+  id: note.id + '-' + key, title, url, path: url, ref, origin: 'public_publication',
+  source_role: 'archive_record', source_date: note.issued, checked_at: note.issued,
+  access_state: 'Version and series checked against DataCite. All four public files verified.'
+})));
+
+// Only registered versions are DOI citations. Earlier items cite their release tags.
 export function citationFor(r) {
   const year = r.issued.slice(0, 4);
   const link = r.doi ? doiUrl(r.doi) : r.record;
   const author = creator.family + ', ' + creator.given;
+  const kind = r.type === 'report' ? 'Report' : 'Software';
   const extra = r.doi ? ' (Version ' + r.version + ')' : '';
-  const text = `${author} (${year}). ${r.title}${extra} [Software]. ${r.publisher || 'GitHub'}. ${link}`;
+  const text = `${author} (${year}). ${r.title}${extra} [${kind}]. ${r.publisher || 'GitHub'}. ${link}`;
   const csl = {
-    id: 'radiolaria-' + r.id, type: 'software', title: r.title, author: [creator],
+    id: 'radiolaria-' + r.id, type: r.type || 'software', title: r.title, author: [creator],
     issued: { 'date-parts': [r.issued.split('-').map(Number)] }, version: r.version,
     publisher: r.publisher || 'GitHub', URL: link, ...(r.doi ? { DOI: r.doi } : {})
   };
   const fields = { author, title: '{' + r.title + '}', year, version: r.version,
-    publisher: csl.publisher, ...(r.doi ? { doi: r.doi } : {}), url: link, note: 'Software' };
+    publisher: csl.publisher, ...(r.doi ? { doi: r.doi } : {}), url: link, note: kind };
   const bibtex = `@misc{Akhtanin${year}${r.id.replaceAll('-', '')},
 ${Object.entries(fields).map(([k, v]) => '  ' + k + ' = {' + v + '}').join(',\n')}
 }`;
@@ -46,7 +57,7 @@ export const references = records.map(r => ({
     swhid: r.documentationRevisionSwhid, url: heritage(r.documentationRevisionSwhid)
   } } : {}),
   citation: citationFor(r)
-}));
+})).concat([{ ...note, bib: '/archives/' + note.id + '.bib', citation: citationFor(note) }]);
 export const archiveIndex = {
   version: 'radiolaria-archives-v1', radikRepository: { swhid: radikSnapshot, url: heritage(radikSnapshot) },
   rights: 'AGPL-3.0-only for Radiolaria OS source and Radik software. Other components retain their own rights and notices.',
@@ -55,6 +66,10 @@ export const archiveIndex = {
 const green = references.find(r => r.id === 'green-21-3-r05');
 const releaseDates = `GitLab first published this build on ${green.issued}. The GitHub mirror followed on ${green.githubPublished}.`;
 const descriptions = {
+  [note.id]: `<p>Two checks on the same three pairwise distributions each give a unique answer. The two answers assign positive probability to disjoint sets of outcomes.</p>
+<p>Andrii Akhtanin gives written arguments, executable examples and Lean 4 proofs of the finite path criterion and selected arithmetic results.</p>
+<p class="archive-links"><a class="button button-primary" href="${note.record}">Open the four files</a> <a href="/understand/radik-math-3/#files">Mathematics 3.0 · Study links</a></p>
+<p class="archive-hint">Start with <code>Two-checks.pdf</code>. The ZIP contains the full study at <code>${note.revision.slice(0,8)}</code>. The README and SHA-256 list accompany it. The DOI identifies this research note. Green software releases have separate records.</p>`,
   m224: `<p>Trace a scheduling decision from a team’s calendar to a booking. The deposit brings together ARM64 software, an offline decision map, 24 studies and the Mathematics 2.0-r1 reference.</p>
 <p class="archive-links"><a class="button button-primary" href="${m224.record}">Open B2SHARE</a> <a href="${m224.archive}">Download all 18 files</a></p>
 <p class="archive-hint">185.4 MB · Start with <code>00-Start-Here-Radik-M2.24.pdf</code>. The original <code>SHA256SUMS-ZENODO.txt</code> covers the other 17 files.</p>
@@ -83,7 +98,7 @@ function renderRecord(r) {
 <h2 id="${r.id}-title">${r.name}</h2>
 ${descriptions[r.id]}
 ${r.releasePackage ? `<p class="archive-source">${sourceLink(r.releasePackage.swhid, 'Software Heritage · release package contents')}</p>` : ''}
-<p class="archive-source">${sourceLink(r.sourceRevision.swhid, r.releasePackage ? 'Source revision' : 'Software Heritage · source revision')}</p>
+${r.sourceRevision ? `<p class="archive-source">${sourceLink(r.sourceRevision.swhid, r.releasePackage ? 'Source revision' : 'Software Heritage · source revision')}</p>` : ''}
 ${r.documentationRevision ? `<p class="archive-source">${sourceLink(r.documentationRevision.swhid, 'Mathematics 2.0-r1 documentation')}</p>` : ''}
 </div>
 <div class="archive-citation">
@@ -102,8 +117,8 @@ ${idNote}
 }
 
 export function archiveBody() {
-  const choices = references.map(r => `<a href="#${r.id}">${r.name}</a>`).join('');
-  return `<nav class="archive-jumps" aria-label="Releases and verification">${choices}<a href="#timestamp">Check a file</a></nav>
+  const choices = references.map(r => `<a href="#${r.id}">${r.type === 'report' ? 'Research note' : r.name}</a>`).join('');
+  return `<nav class="archive-jumps" aria-label="Releases, research and verification">${choices}<a href="#timestamp">Check a file</a></nav>
 
 ${references.map(renderRecord).join('\n\n')}
 

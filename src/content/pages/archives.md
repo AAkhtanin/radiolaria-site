@@ -2,12 +2,12 @@
 id: archives
 route: /archives/
 title: "Archives & Citation"
-visitor_question: "Which release should I cite, and where is its source preserved?"
-short_answer: "Cite a release, find its archived files or check a copy against the timestamped inventory."
+visitor_question: "Which research note or software release should I cite?"
+short_answer: "Cite a research note or software release, find the files or verify a release against the timestamped inventory."
 genre: "Research records"
-sources: [radik-m224-b2share, radik-m224-doi, radik-m224-series, radik-green-21-3-guide, release, rights]
+sources: [radik-m224-b2share, radik-m224-doi, radik-m224-series, observation-supports-b2share, observation-supports-doi, observation-supports-series, radik-green-21-3-guide, release, rights]
 related_pages: [/downloads/, /milestones/, /read-with-ai/]
-updated_at: "2026-12-23"
+updated_at: "2026-12-31"
 ---
 
 <!-- archive-records -->

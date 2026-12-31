@@ -5,7 +5,7 @@ import Tour from './M3Tour.astro';
 import Release from './M3Release.astro';
 import { cards } from '../lib/m3-decisions.mjs';
 import { toursBase, presentation, mapBase, title, intro, pathFor, base, recordBase, slug, stages, claims, files, experiments, comparison,
- source, fieldNames, conditions, referenceText, historyNotes, takeaways, localLinks, lawStudy, lawTitle } from '../lib/m3-preview.mjs';
+ source, fieldNames, conditions, referenceText, historyNotes, takeaways, localLinks, lawStudy, lawTitle, noteDOI } from '../lib/m3-preview.mjs';
 interface Props { id:string; }
 const {id}=Astro.props;
 const market=id==='P1', ledger=id==='records', route=pathFor(id);
@@ -106,7 +106,7 @@ const nav=[['Mathematics 3.0 map',mapBase],['Market',base],['8 studies',base+'#s
       })}</p>)}</div>
       <div class="m3-lines">
         <a href={base+'index.json'}>Study index · JSON</a>
-        {market && <Pair urls={lawStudy} label={lawTitle} />}
+        {market && <span><Pair urls={lawStudy} label={lawTitle} /> · <a href={noteDOI}>Research note DOI</a></span>}
         <Pair urls={source('pdf')} label="Two-page PDF" /><Pair urls={source('math')} label="Mathematics 3.0" />
         <Pair urls={source('report')} label="Tables &amp; tests" /><Pair urls={source('reader')} label="Reader" />
         <Pair urls={source('example')} label="Python check" /><Pair urls={source('history')} label="Milestones" />
